@@ -26,7 +26,7 @@ the team slot carries the **attacker's** colour.
 
 **Kit registration** (`HushKit.cpp`): `Accent` bone `#ede6d8`; `PrepSocket` `socket_emitter` (the muzzle at the
 front of his right forearm; a figure without it answers with its right hand); `Replaces` = `shotBolt`,
-`handTrails`, `respawnColumn`, `basicImpact`, `telegraphFill` (all five). Cut-in: art
+`handTrails`, `respawnColumn`, `basicImpact`, `telegraphFill` (all five). Cut-in: image
 `art/ui/gen/portraits/hush.webp`, tag `HUSH // EVERREST MUTUAL`, accent `#ede6d8`, focus `50% 17%`, glyph five
 candle flames, not spinning: view box 32 × 32; for i = 0 … 4 a group at (1 + 6.2·i, 9) holding the flame path
 `M3 1 C4.6 3.6 5.6 5 5.6 6.8 A2.6 2.6 0 0 1 0.4 6.8 C0.4 5 1.4 3.6 3 1 Z` filled `#ffb85c` and a candle rectangle
@@ -695,7 +695,7 @@ departure nor an arrival, so also at the start of a channel).
 
 ## Fixed and free
 
-- `HushKit.cpp`: fixed: accent, socket, the five replaced effects, cut-in art, tag, accent, focus, the glyph's
+- `HushKit.cpp`: fixed: accent, socket, the five replaced effects, cut-in image, tag, accent, focus, the glyph's
   shapes. Free: nothing.
 - `HushPools.cpp` and shaders: fixed: the six shapes, counts, draw order, every width given in metres (edges 5 cm,
   inlay, lattice pitches, 17 cm blocks), the two-pixel floor of lines, the colours of stone, bone, bronze and

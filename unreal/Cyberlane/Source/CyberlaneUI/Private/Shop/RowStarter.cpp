@@ -1,4 +1,4 @@
-// A Program or passive on offer in a drawer: art, name, facts, price, one buy button.
+// A Program or passive on offer in a drawer: image, name, facts, price, one buy button.
 // Design: docs/unreal/modules/ui/shop.md, section RowStarter.cpp.
 // Browser reference: packages/client/src/shop/sheetDrawers.ts (drawStarterChoiceRow), ui/shop-drawers.css (.picker-row).
 #include "Rows.h"

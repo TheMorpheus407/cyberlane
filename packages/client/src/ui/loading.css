@@ -15,7 +15,7 @@
     linear-gradient(180deg, var(--c-bg), var(--c-void));
 }
 
-/* The map's key art behind everything, darkened where the titles, the cards and the status sit. */
+/* The map's key image behind everything, darkened where the titles, the cards and the status sit. */
 .ml-keyart {
   position: absolute;
   inset: 0;
@@ -41,7 +41,7 @@
 }
 
 .ml-head { display: flex; align-items: center; justify-content: space-between; gap: var(--s-5); }
-/* Titles stand over the key art: a shadow of the void keeps them legible on its brightest lights. */
+/* Titles stand over the key image: a shadow of the void keeps them legible on its brightest lights. */
 .ml-titles, .ml-team-title, .ml-versus { text-shadow: 0 1px 2px var(--c-void), 0 0 16px var(--c-void); }
 .ml-titles { display: flex; flex-direction: column; gap: var(--s-1); }
 .ml-kicker { color: var(--terminal-blue); font-size: var(--t-small); font-weight: 700; letter-spacing: var(--track-label); text-transform: uppercase; }

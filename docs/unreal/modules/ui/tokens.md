@@ -110,7 +110,7 @@ shade (`hud.css:22-23`). "the team colour" in `hud.md` means this pair.
 | `--menu-display` | "Arial Black", "Inter", "Segoe UI", system-ui, sans-serif | display family (Slate: Inter Black Italic, see section 3) |
 | `--menu-paper` | `#f4f6ff` | light paper surfaces of the menu |
 | `--menu-hero-ink` | `#060a14` | ink on the hero |
-| `--menu-hero-shade` | `rgba(6, 10, 20, 0.9)` | shade over the hero art |
+| `--menu-hero-shade` | `rgba(6, 10, 20, 0.9)` | shade over the hero image |
 | `--menu-max-width` | 1680 px | widest menu content |
 
 ### Transient layout tokens (`tokens.css:131-135`)

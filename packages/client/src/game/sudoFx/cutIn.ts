@@ -1,5 +1,5 @@
 // The announcement of an ultimate (each figure with a kit brings its illustration and tag; SUDO's was the first): for a little over a second the arena dims toward its edges, a framed
-// banner with her cut-in art slides in from the left, holds, and slides on out. The dim leaves the middle of the
+// banner with her cut-in image slides in from the left, holds, and slides on out. The dim leaves the middle of the
 // screen untouched, so the fight stays readable; other players never see any of it.
 // With `ultimateCutIn` off or reduced motion on, a small still badge replaces the banner and nothing dims.
 

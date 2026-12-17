@@ -137,7 +137,7 @@ A card over the full height of the window's content: 1 px shop-rim-hi border, ra
 #163b7a, #1c4c92 at 16 %, #071426; inner 1 px line rgba(124,224,255,0.24), outer glow 0 0 14 px
 rgba(56,188,244,0.14). Content is clipped. Back to front:
 
-- **Stage art.** `art/ui/gen/stages/<ShopHero::figure>.webp` (1920 × 1080; figures: lux, hush, magpie, halo, afk,
+- **Stage image.** `art/ui/gen/stages/<ShopHero::figure>.webp` (1920 × 1080; figures: lux, hush, magpie, halo, afk,
   oma, opal, volty, mvp, sudo). It fills the area from 5.5 % below the card's top to its bottom, scaled to cover,
   with the picture's point (15.8 %, 36 %) held at the same point of the area. The top 10 % of that area fades in
   from transparent. Scale: `ShopHero::artScale` (1 + 0.015 per chassis level, at most 1.225 at level 15) about
@@ -382,7 +382,7 @@ the passives panel can read `Program limit reached.`
 - **Chevron** `▸`: 10 px, accent; turned 90° clockwise while the row is expanded, over 110 ms.
 - **Key cap** (`ShopRow::hotkey`): a square `clamp(20, 1.45 vw, 24) [24]`, fill shop-inset, 1 px shop-rim border,
   radius 3, ink, mono weight 800 `clamp(10, 0.72 vw, 12) [12]`.
-- **Program art**: a square `clamp(24, 2.8 vh, 32) [30.24]`, radius 4, 1 px shop-rim-hi border, shop-inset
+- **Program icon**: a square `clamp(24, 2.8 vh, 32) [30.24]`, radius 4, 1 px shop-rim-hi border, shop-inset
   behind, glow 0 0 8 px rgba(92,216,255,0.28).
 - The right end of a buyable row is, in this order: the price column, then the step controls (`RowControls.cpp`).
 - **Inspector.** Pointer over a row, or keyboard focus on the row or anything in it, sends
@@ -442,7 +442,7 @@ Expanded: its children follow (a `FamilyBar`, `FamilyHeading`s, `Starter` rows, 
 
 ## RowStarter.cpp
 `RowKind::Starter`: a Program or passive on offer in a drawer. Left to right:
-1. Program art from `icon` at `clamp(22, 2.5 vh, 28) [27]`.
+1. Program icon from `icon` at `clamp(22, 2.5 vh, 28) [27]`.
 2. Ident: `name` (view: `Needle`, `Smoke`, `Needle (a second copy)`); second line `sub`: the facts (view:
    `Damage 60 · Range 9 m · Recharge 6 s`) or, without facts, a summary.
 3. Price column: `price`, dimmed by `priceDimmed`.
@@ -456,7 +456,7 @@ Inspector: title `Needle`, badge `Damage · 120 CR` (the family's long name and 
 `RowKind::Equipped`: an equipped Program (with a key cap) or a passive (without). The pointer over the row is a
 hand. Left to right:
 1. Key cap `hotkey`, only when not empty.
-2. Program art from `icon`.
+2. Program icon from `icon`.
 3. Ident: a line with gap 5 holding `name` and the chevron (turned while `expanded`); then the level line:
    `level` (view: `Lv 2`), `pips` (of 4), and `sub` as the summary in ink-3 `clamp(9.5, 0.66 vw, 11) [11]`
    tabular, one line, ellipsis (view: `60`, `80 + 60% Compute`).
@@ -474,7 +474,7 @@ open add-effect list, the open tuning list.
 
 ## RowInnate.cpp
 `RowKind::Innate`: the Uplink, not for sale. Opacity 0.9, the pointer stays an arrow, no hover action. Left to
-right: key cap `hotkey` (view: `B`), Program art from `icon`, ident with `name` (view: `Uplink`) and second line
+right: key cap `hotkey` (view: `B`), Program icon from `icon`, ident with `name` (view: `Uplink`) and second line
 `sub` (view: `Innate · Return to base`), and at the right end the tag `tag` (view: `Innate`): padding 2 px 7 px,
 radius 2, 1 px shop-line border, fill shop-inset, ink-3, mono weight 700 10 px, line height 1.2, upper case.
 Tooltip of the whole row: the Uplink's summary (view; without one `Return to your base`; no field yet, see
@@ -818,7 +818,7 @@ The list view (`ShopView::EditorList`): the Programs of the build.
   (the shop's heading weight, ink). Right the default button (chrome) `New Program`; disabled while
   `Editor::canAdd` is false; a click sends `EditorNew{}`. When the list appears, the focus goes to this button.
 - **Rows**, one per `EditorProgram`, in order: a row with gap 8, padding 8, top line 1 px line, items centred:
-  1. the Program's icon from `icon`, 32 × 32 (Program art);
+  1. the Program's icon from `icon`, 32 × 32 (Program icon);
   2. `name` in bold ink, taking the free width (everything after it is right-aligned);
   3. default button (chrome) `Edit`: `EditorEdit{id}`;
   4. default button (chrome) `Duplicate`: `EditorDuplicate{id}` (the copy opens in the edit view under the name
@@ -1411,8 +1411,8 @@ Where tiles are drawn and at which size:
 
 | Place | Size | Frame |
 |---|---|---|
-| Program art of `Equipped`, `Innate` | `clamp(24, 2.8 vh, 32) [30.24]` | radius 4, 1 px shop-rim-hi, glow |
-| Program art of `Starter` | `clamp(22, 2.5 vh, 28) [27]` | the same |
+| Program icon of `Equipped`, `Innate` | `clamp(24, 2.8 vh, 32) [30.24]` | radius 4, 1 px shop-rim-hi, glow |
+| Program icon of `Starter` | `clamp(22, 2.5 vh, 28) [27]` | the same |
 | sub tile of sub rows | `clamp(16, 1.7 vh, 19) [18.36]` | radius 3, 1 px shop-line |
 | selector pill | 17 | radius 3, 1 px shop-line |
 | family heading | 13 | radius 2, 1 px shop-line |
@@ -1426,7 +1426,7 @@ vision `utility/07`, summons `utility/08`, signature `shop/revive`, conditions `
 [17]` in a price column, `clamp(22, 1.65 vw, 28) [28]` in the credits box. Dimmed with a dimmed price
 (saturation 0.25, brightness 0.68).
 
-**The tint rule.** Program tiles are drawn in the accent colour #62c9e5. A Program's own icon (the art of
+**The tint rule.** Program tiles are drawn in the accent colour #62c9e5. A Program's own icon (the image of
 `Equipped`, `Starter`, `Innate` rows and of the editor's list) is shifted to its damage type's colour: kinetic
 #f0dfb8, tech #4aa8ff, override #a77bff; a Program without damage stays #62c9e5. `SProgramIcon` does it as a
 tint in the material; the browser's measure, for the still: hue turned by the difference of the two hues,
@@ -1561,7 +1561,7 @@ the file leaves it out; the field belongs in the view.
 | `RowStat.cpp` | parts, order, sizes, the three value columns, strings | the icon's rim glow |
 | `RowGroup.cpp` | height, label look, chevron turn of 110 ms | hover sheen |
 | `RowEmptySlot.cpp` | parts, the dashed socket, the + that stays enabled while locked | the socket's line quality |
-| `RowStarter.cpp` | parts, sizes, one buy button | the art's frame glow |
+| `RowStarter.cpp` | parts, sizes, one buy button | the image's frame glow |
 | `RowEquipped.cpp` | parts, level line, block and drawer on expanding, tooltips | the block's surface |
 | `RowInnate.cpp` | parts, the tag, no actions | nothing beyond the surface |
 | `RowSelector.cpp` | the two strips, both pill forms, open look | the pill's bevel |
@@ -1601,7 +1601,7 @@ the file leaves it out; the field belongs in the view.
   own; in the view the line is one row. Whether the client gives each toggle its own row is open.
 - **Which panel `ShopNavigate` moves in** and whether it enters inner lists: the client's; the browser's rule is
   described under "The keyboard cursor".
-- **The fallback art of the hero** when a figure has no stage painting: the portrait of `ui/menus.md`
+- **The fallback image of the hero** when a figure has no stage painting: the portrait of `ui/menus.md`
   (`SPortrait`); its crop there.
 - **Words that name the browser.** The storage line (`Stored in this browser. …`) and the clipboard refusals
   (`The browser refused the clipboard. …`, `… press Ctrl+V instead.`) do not fit a native game; what the client

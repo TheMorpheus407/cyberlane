@@ -3,7 +3,7 @@ import { POOL_LEVEL, RUNOFF_GLSL, WET_DEPTH } from "./wetness.ts";
 /**
  * Ceilings for what the road may show (the strongest colour channel, linear light before the grade): for the
  * street's lights where units stand (the crown of the road) and along the curbs, and for the finished surface
- * anywhere. The rule, set against the key art: calmer and less glossy than painted, the scene stays easy
+ * anywhere. The rule, set against the key image: calmer and less glossy than painted, the scene stays easy
  * to read. So the lights are short and broken, strongest at the curb they come from, and faint on the crown; under
  * and around every body they are quietened further (groundPresence).
  */

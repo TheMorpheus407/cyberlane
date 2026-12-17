@@ -129,7 +129,7 @@ after the stored values, and is not stored unless a setting is changed afterward
 | `edgepan` | `edgePan` | 1 / other |
 | `figures` | `figures` | 1 / other |
 | `stage3d` | `stage3d` | 1 / other |
-| `stage` | `stage3d` | 3d on, art off |
+| `stage` | `stage3d` | 3D on, image off |
 | `mute` | `muted` | 1 / other |
 | `preset` | `mixPreset` | standard, focused, broadcast, night |
 | `announcer` | `announcer` | the six voice ids |

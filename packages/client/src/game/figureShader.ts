@@ -240,7 +240,7 @@ void main() {
   // Modulate terminator gently by baked Cavity AO so deep folds slip naturally into cel shadow.
   float shade = shadeNdl - (1.0 - ao) * mix(0.45, 0.14, isSkin);
 
-  // Crisp graphic anime cel ramp (two clean disciplined shadow bands matching splash art & target concept art!)
+  // Crisp graphic anime cel ramp (two clean disciplined shadow bands matching splash image & target concept image!)
   float fw = max(fwidth(shade) * 0.85, 0.010);
   float edge1 = mix(0.024, 0.052, isSkin);
   float th1 = mix(0.08, -0.02, isSkin);
@@ -250,10 +250,10 @@ void main() {
   if (stageMode < 0.5) lit *= mix(celShadow(vWorldPos, nToon, lDir), 1.0, isSkin);
   float mid = smoothstep(th2 - 0.045 - fw, th2 + 0.045 + fw, shade);
 
-  // Material-specific anime shadow colour palettes (inspired by splash art blue-hour palette!):
+  // Material-specific anime shadow colour palettes (inspired by splash image blue-hour palette!):
   //   Skin: warm peachy-rose shadow (never muddy grey!)
   //   Hair: rich warm burnt-apricot/coral shadow
-  //   Cloth/Props: cool twilight blue-violet shadow matching cyberlane's skyline & splash art!
+  //   Cloth/Props: cool twilight blue-violet shadow matching cyberlane's skyline & splash image!
   vec3 clothMid = vec3(0.62, 0.65, 0.82);
   vec3 clothDeep = vec3(0.40, 0.44, 0.64);
   vec3 skinMid = vec3(0.88, 0.72, 0.69);

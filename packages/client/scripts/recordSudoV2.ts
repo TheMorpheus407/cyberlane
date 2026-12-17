@@ -703,7 +703,7 @@ const gpuArgs =
     console.log("STUDIO READY:", JSON.stringify(info));
     if (info.gl?.lost) throw new Error(`WebGL context lost immediately on backend=${BACKEND}!`);
 
-    // 1. Exact Splash-Art Crop (3:4 aspect = 1152x1536, mid-thigh to cleanly above BOTH cat ears!)
+    // 1. Exact Splash Image Crop (3:4 aspect = 1152x1536, mid-thigh to cleanly above BOTH cat ears!)
     await tab.eval(`(() => {
       const S = window.__STUDIO;
       S.setTeamColor(0xf4f7ff);

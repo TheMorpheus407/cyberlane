@@ -136,7 +136,7 @@ Was noch fehlt
   - Im Shop haben die Zeilen noch keine Symbole (leere Kreise).
   - Die Minimap zeigt noch keinen Kartengrund; die Balken der Strukturen sitzen nicht genau.
   - Die Mischung des Tons ist bisher nur gemessen, noch nicht nach Gehoer abgestimmt.
-  - Das Key-Art im Hauptmenue und VOLTYs Karte im Ladebild zeigen ihn noch in Blau (im Spiel ist
+  - Das Titelbild im Hauptmenue und VOLTYs Karte im Ladebild zeigen ihn noch in Blau (im Spiel ist
     er limettengruen).
   - Von den Qualitaetsstufen wirken Licht, Schatten, Texturen, Renderskalierung, Kantenglaettung,
     Bloom, Bildgrenze und Fenstermodus; Weltdetail, Wetter, Pflanzen und Farbstimmung liest die

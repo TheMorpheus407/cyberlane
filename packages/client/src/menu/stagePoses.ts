@@ -94,7 +94,7 @@ export const STAGE_POSES: Partial<Record<string, StagePoseDef>> = {
       { bone: "leftLowerArm", amp: [0.014, 0.0, 0.008], freq: 1.55, phase: 1.4 },
       { bone: "lanyard", amp: [0.026, 0.0, 0.024], freq: 1.55, phase: 0.8 },
     ],
-    // Smooth 16-bone splash-art S-curve arching gracefully to her right, rising cleanly to ear height (~1.58 m) and curling back inward so the entire tail + 8-spoke spinner stay comfortably framed!
+    // Smooth 16-bone splash image S-curve arching gracefully to her right, rising cleanly to ear height (~1.58 m) and curling back inward so the entire tail + 8-spoke spinner stay comfortably framed!
     tailCurve: [
       [-0.36, 0.04],
       [-0.26, 0.09],
@@ -115,7 +115,7 @@ export const STAGE_POSES: Partial<Record<string, StagePoseDef>> = {
     ],
   },
 
-  // HUSH (docs/characters/hush.md + splash art): wide immovable wall contrapposto with weight planted on right leg,
+  // HUSH (docs/characters/hush.md + splash image): wide immovable wall contrapposto with weight planted on right leg,
   // left foot stepped forward-wide, broad shoulders angled 3/4, head bowed gently so the 5 visor candles gaze straight out,
   // left hospital-wrapped hand resting solemnly across his chest vigil-style, right hydraulic fist calm beside his cranes.
   hush: {

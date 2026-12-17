@@ -203,7 +203,7 @@ class ProgramEditor {
   void openProgram(base::Ref<sim::ProgramDef> def);
 
  private:
-  /** programs/visuals.ts ProgramVisuals.of, the icon's part: set, tile and tint of a Program's art. */
+  /** programs/visuals.ts ProgramVisuals.of, the icon's part: set, tile and tint of a Program's icon. */
   base::Null<editor_detail::Json> iconOf(base::Ref<sim::ProgramDef> def);
 
   /** advancedEditor.ts list's `fresh`. */

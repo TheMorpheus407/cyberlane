@@ -12,7 +12,7 @@ CYBERLANE_REGISTER(Kit, Sudo) {
   Kit.PrepSocket = TEXT("spring_tail_end");
   // Replaces stays empty: the shared bolt flies, the shared trails follow her tail, the respawn column stands.
 
-  // The banner's art is a path below art/. Her sheet sets no accent of her own: it is the interface's default,
+  // The banner's image is a path below art/. Her sheet sets no accent of her own: it is the interface's default,
   // which is her apricot, written here because the entry's default is white. Focus, glyph and the fallback title
   // are the interface's (fx/sudo.md lists them; the entry has no field for the last two).
   Kit.CutIn.Art = TEXT("vfx/gen/sudo/cutin_sudo.webp");

@@ -114,7 +114,7 @@ public:
       Page->SetPadding(Padding);
     }
     if (Loading.map != ShownMap) {
-      // Another map: its key art starts unseen and fades in (a map without key art keeps the gradient).
+      // Another map: its key image starts unseen and fades in (a map without key image keeps the gradient).
       ShownMap.assign(Loading.map);
       Art->SetPath(CyberlaneMenu::PicturePath(CyberlaneMenu::EPicture::LoadingArt, Loading.map));
       ArtSeconds = 0.f;

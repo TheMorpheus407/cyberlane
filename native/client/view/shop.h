@@ -55,8 +55,8 @@ enum class RowKind : std::uint8_t {
   EmptySlot,       // an empty Program slot: key, "+", price of the cheapest starter
   FamilyBar,       // chips of the families in a drawer; `choices` holds them
   FamilyHeading,   // a family's heading inside a drawer: icon, label, count
-  Starter,         // a Program or passive on offer: art, name, facts, price, +
-  Equipped,        // an equipped Program or passive: key, art, name, level, pips, summary, price, - and +
+  Starter,         // a Program or passive on offer: image, name, facts, price, +
+  Equipped,        // an equipped Program or passive: key, image, name, level, pips, summary, price, - and +
   Innate,          // the Uplink: not for sale
   SelectorStrip,   // the row of selector pills of a Program; its children are Selector rows
   Selector,        // one pill: icon, label, value; opens a tray

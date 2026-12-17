@@ -525,7 +525,7 @@ static const view::ShopRow& rowOf(view::List<view::ShopRow> rows, const std::str
 
 // The icons are the browser's (shop/sheetIcons.ts, sheetControls.ts statIcon and programArt), asked of its own
 // functions for the rows of these two frames.
-CL_TEST("seam frame: the shop's icons, from the stat atlases, the tiles and each Program's art") {
+CL_TEST("seam frame: the shop's icons, from the stat atlases, the tiles and each Program's icon") {
   SeamFrame seam;
   const view::Frame& f = seam.fill(sample("shopStarters"));
   test::equal(f.shop.hero.name, "LUX");
@@ -544,7 +544,7 @@ CL_TEST("seam frame: the shop's icons, from the stat atlases, the tiles and each
   for (const view::ShopRow& r : f.shop.body) {
     if (r.kind == view::RowKind::Stat) test::ok(!r.icon.empty(), std::string("stat row with an icon: ") + std::string(r.key));
   }
-  // The open starter drawer: family headings, and each starter's art: its own tile in its damage type's tint, or a
+  // The open starter drawer: family headings, and each starter's icon: its own tile in its damage type's tint, or a
   // dedicated shop tile (by its main block), never tinted.
   test::equal(rowOf(f.shop.programs, "famhead:drawer:starters:damage").icon, "tile:attack/01");
   test::equal(rowOf(f.shop.programs, "famhead:drawer:starters:signature").icon, "shop:revive");
@@ -562,7 +562,7 @@ CL_TEST("seam frame: the shop's icons, from the stat atlases, the tiles and each
   for (const view::ShopRow& r : f.shop.programs) {
     if (r.kind != view::RowKind::Starter) continue;
     ++starters;
-    test::ok(!r.icon.empty(), std::string("starter with art: ") + std::string(r.key));
+    test::ok(!r.icon.empty(), std::string("starter with an icon: ") + std::string(r.key));
   }
   test::equal(starters, 48);
   test::equal(rowOf(f.shop.programs, "slot:1").icon, "", "an empty slot shows its plus");
@@ -594,7 +594,7 @@ CL_TEST("seam frame: the shop's icons, from the stat atlases, the tiles and each
   test::equal(rowOf(open.shop.programs, "innate").icon, "tile:utility/13");
 
   // The passives' drawer (no recorded frame has it open): a passive shows its own dedicated tile (sheetIcons.ts
-  // PASSIVE_TILES), never the art the interface laid under its key, and never tinted.
+  // PASSIVE_TILES), never the image the interface laid under its key, and never tinted.
   const base::Json passiveFrame = base::Json::parse(sample("shopStarters").stringify());
   const base::Json sheet = passiveFrame["shop"]["sheet"];
   sheet.asObject().set("addPassiveOpen", true);

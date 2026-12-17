@@ -15,7 +15,7 @@ navy enamel (0.035, 0.085, 0.36), ivory edge (1.0, 0.92, 0.76). The team colour 
 light, no opacity), the lit sweep of the clock face, and outside the shaders: one chip in five, some pins and
 sparks, the floor light of a hit, the light of the self cast, the dash's ghost.
 **Kit registration** (`mvpKit.ts:14-22`, `figureFx/mvp.ts:7`): accent `#ebc76a`, prep socket `socket_hand_r`,
-`replaces` empty. Cut-in: art `art/vfx/gen/mvp/cutin_mvp.webp`, tag `MVP // LIVE DEMO`, accent `#ebc76a`, focus
+`replaces` empty. Cut-in: image `art/vfx/gen/mvp/cutin_mvp.webp`, tag `MVP // LIVE DEMO`, accent `#ebc76a`, focus
 `42% 30%`, no glyph of her own (the default turning spinner).
 **Shared layer that still draws for her** (`figureFx/mvp.ts`; "the build's gear bolt and hand ribbons stay; her
 kit draws around them"): shot bolt style 9 (a toothed gear head with a hub and a dotted trail), length 1.85, width

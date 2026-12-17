@@ -1,5 +1,5 @@
 import { markSellLock } from "./sellLockControl.ts";
-// Shared DOM primitives for the character-sheet shop: stat/atlas icons, program art, level pips,
+// Shared DOM primitives for the character-sheet shop: stat/atlas icons, program image, level pips,
 // price tags, +/- step buttons with hold-to-repeat and refund tooltip, and live in-place credit patching.
 import type { ProgramDef } from "@cyberlane/protocol";
 import { iconElement, type ProgramVisuals } from "../programs/visuals.ts";

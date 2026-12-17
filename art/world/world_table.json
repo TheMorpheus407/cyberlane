@@ -1767,7 +1767,7 @@
     "snap": "free, origin footprint centre, upright, face at +z",
     "play": "scenery",
     "outline": false,
-    "scale_from": "key art keyart_a_amber_cobalt, Meshy 7 Ultra master fitted to 1.5 x 2.0 x 1.1 m"
+    "scale_from": "key image keyart_a_amber_cobalt, Meshy 7 Ultra master fitted to 1.5 x 2.0 x 1.1 m"
   },
   "street_bike": {
     "glb": "world/gen/streetkit/street_bike.glb",

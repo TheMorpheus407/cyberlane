@@ -8,7 +8,7 @@ that place: the vision fog (unseen bank, 28 % veil), the grade's toe (darks time
 above display white), the cel ramp (front in the key light's shadow tone or lit), mip selection (texels per screen
 pixel of the drawn atlas) and the render scale (pixel ratio 1 at the high tier).
 
-  python3 -I washout.py <art dir> <stills dir of a map> <its boxes.json from report.ts --boxes> [<stills> <boxes> ...] > table.md
+  python3 -I washout.py <asset directory> <stills dir of a map> <its boxes.json from report.ts --boxes> [<stills> <boxes> ...] > table.md
 """
 import io
 import json

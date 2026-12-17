@@ -22,7 +22,7 @@ team slot carries the **attacker's** colour. Break red `#ff3b5c`: the broken Upl
 spark burst `#fff3e2` (every ninth spark). Spot core white (1, 1, 1) × 1.5.
 
 **Kit registration** (`HaloKit.cpp`): `Accent` `#2f5bff`; `PrepSocket` `socket_hand_r`; `Replaces` = `shotBolt`,
-`handTrails`, `respawnColumn`; cut-in: art `art/vfx/gen/halo/cutin_halo.webp`, tag `HALO // ENCORE`, accent
+`handTrails`, `respawnColumn`; cut-in: image `art/vfx/gen/halo/cutin_halo.webp`, tag `HALO // ENCORE`, accent
 `#6f8dff`, focus `42% 50%`, glyph none (the interface's default spinner is shown, see Unsettled).
 
 **Shared layer for this figure** (profile `G/figureFx/halo.ts`, accent there `#9ec4ff`): the shot bolt is replaced
@@ -689,7 +689,7 @@ S where he fell.
 
 ## Fixed and free
 
-- `HaloKit.cpp`: fixed: accent, socket, the three replaced effects, cut-in art, tag, accent, focus. Free: nothing.
+- `HaloKit.cpp`: fixed: accent, socket, the three replaced effects, cut-in image, tag, accent, focus. Free: nothing.
 - `HaloPools.cpp` and shaders: fixed: shapes and their dimensions, counts, draw order relative to each other, the
   bands and their colours, line widths in pixels, the broken second ring, wipes and fades as fractions of life,
   the factors over figures. Free: glow around the core lines, soft edges, real volumetric light and dust in the

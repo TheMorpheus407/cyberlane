@@ -55,7 +55,7 @@ public:
         Paragraph->SetText(Line);
         Stack->Add(Paragraph);
       };
-      Credit(INVTEXT("All art, 3D models, animations, music, sound effects and voices were generated with Higgsfield (higgsfield.ai)"));
+      Credit(INVTEXT("All images, 3D models, animations, music, sound effects and voices were generated with Higgsfield (higgsfield.ai)"));
       Credit(INVTEXT("Cyberlane uses Unreal® Engine. Unreal® is a trademark or registered trademark of Epic Games, Inc. in the United States of America and elsewhere."));
       Credit(INVTEXT("Unreal® Engine, Copyright 1998 – 2026, Epic Games, Inc. All rights reserved."));
     }

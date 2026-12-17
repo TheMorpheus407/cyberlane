@@ -1,6 +1,6 @@
 // SUDO's E (`ripple`): her tail arches over her head and comes down on the aim point; a cracked seal marks the
 // exact radius, a tall open dome stands over it and spikes rise along its rim
-// (after her key art). The middle of the seal stays dark: targets stand there.
+// (after her key image). The middle of the seal stays dark: targets stand there.
 import type { CastShape } from "./castShape.ts";
 import type { FxKit } from "./fxKit.ts";
 import { CORE_WHITE, SUDO_APRICOT } from "./fxKit.ts";

@@ -16,7 +16,7 @@ kill's light), STEEL `#cfd6dc` (the kill's glints and embers). In the shaders: i
 of every arc, gear and jaw, the tip of every plate, every edge on the road that marks an area, one chip in three,
 and the lights of hits and of the trap.
 **Kit registration** (`magpieKit.ts:16-22`, `figureFx/magpie.ts:7`): accent `#f2873d` (the profile's), prep socket
-`socket_hand_r` (DOLORES's knuckles), `replaces` empty. Cut-in: art `art/ui/gen/portraits/magpie.webp`, tag
+`socket_hand_r` (DOLORES's knuckles), `replaces` empty. Cut-in: image `art/ui/gen/portraits/magpie.webp`, tag
 `MAGPIE // SAY HELLO, DOLORES`, focus `50% 14%`, no accent given (the cut-in's default, `#ffb482`), no glyph of her
 own (the default turning spinner).
 **Shared layer that still draws for her** (`figureFx/magpie.ts`): shot bolt style 3 (a jagged sawtooth bolt),
@@ -518,5 +518,5 @@ Team, spread 1.3.
   with other kits (OPAL 2000 + id, 3000 + unit, 4000 + unit).
 - Limits of the browser kit: the saw arcs stand at fixed places beside her while the shared saw-blade trail
   follows the fist; the V of the self cast is hard to find among the sparks; the cut-in shows a crop of her
-  portrait and SUDO's spinner glyph, with no cut-in art and no voice line of her own; the effects are unchecked
+  portrait and SUDO's spinner glyph, with no cut-in images and no voice line of her own; the effects are unchecked
   in motion.

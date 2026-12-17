@@ -10,14 +10,14 @@ CYBERLANE_REGISTER(Kit, Lux) {
   Kit.PrepSocket = TEXT("socket_applicator_tip");
   // The default empty Replaces keeps all shared effects.
 
-  // Art paths in FCyberlaneCutIn are relative to art/.
+  // Image paths in FCyberlaneCutIn are relative to art/.
   Kit.CutIn.Art = TEXT("ui/gen/portraits/lux.webp");
   Kit.CutIn.Tag = TEXT("LUX // LIVE");
   Kit.CutIn.Accent = Kit.Accent;
   constexpr double Percent = 0.01;
   Kit.CutIn.Focus = FVector2D(50 * Percent, 11 * Percent);
   // The HUD sheet specifies the stationary Lux eye, CLIP THAT fallback title,
-  // plate, art fade, title glow and timed flash. FCyberlaneCutIn only carries the fields above.
+  // plate, image fade, title glow and timed flash. FCyberlaneCutIn only carries the fields above.
 
   // Beat dispatch uses the channel cadence from the LuxUplink.cpp section.
   Kit.MoteInterval = [](float Progress, float Anticipation) {

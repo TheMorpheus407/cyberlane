@@ -8,7 +8,7 @@ CYBERLANE_REGISTER(Kit, Opal) {
   Kit.PrepSocket = TEXT("socket_hand_r");
   // Replaces stays empty so all shared effects play.
 
-  // Art is relative to art/. The HUD draws the still, highlighted oval for the opal id.
+  // The image path is relative to art/. The HUD draws the still, highlighted oval for the opal id.
   Kit.CutIn.Art = TEXT("characters/splash/opal.png");
   Kit.CutIn.Tag = TEXT("OPAL // PERFECTION DOESN'T AGE");
   Kit.CutIn.Accent = FLinearColor::FromSRGBColor(FColor::FromHex(TEXT("#d9ccff")));

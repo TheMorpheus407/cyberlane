@@ -220,7 +220,7 @@ async function main(): Promise<void> {
     await sleep(160);
     await shotPng(tab, join(OUT, "stage_hero_3x4.png"), { x: 0, y: 0, width: 675, height: 900 });
 
-    // Close bust shot matching splash art crop (full cat-ear headset, bangs, eyes, fang, hoodie, 3-card lanyard, skirt waistband!)
+    // Close bust shot matching splash image crop (full cat-ear headset, bangs, eyes, fang, hoodie, 3-card lanyard, skirt waistband!)
     await tab.eval(`(() => {
       const c = document.querySelector('.character-stage')?.__stageControl;
       if (!c) return;
@@ -326,7 +326,7 @@ async function main(): Promise<void> {
 
       const e0 = getEntity(m.world, m.world.players[enemySeats[0]].entityId)!;
       e0.hp = e0.maxHp = 2500;
-      // Place primary opponent slightly forward-south so SUDO faces ~3/4 toward camera mid-fight (matching key art!)
+      // Place primary opponent slightly forward-south so SUDO faces ~3/4 toward camera mid-fight (matching key image!)
       put(e0, spot.x + fwd * 2.8, spot.y + 1.9);
 
       if (enemySeats[1] !== undefined) {

@@ -29,12 +29,12 @@ colour. Shader constants (linear): pearl (1.0, 0.905, 0.775), white (1.0, 0.97, 
 0.014); gold = accent × (1.0, 0.86, 0.62); LED = `electric(Team)`.
 
 **Kit registration** (`LuxKit.cpp`): `Accent` `#f2d39b`; `PrepSocket` `socket_applicator_tip` (fallback
-`socket_hand_r`); `Replaces` nothing; cut-in: art `art/ui/gen/portraits/lux.webp`, tag `LUX // LIVE`, accent
+`socket_hand_r`); `Replaces` nothing; cut-in: image `art/ui/gen/portraits/lux.webp`, tag `LUX // LIVE`, accent
 `#f2d39b`, focus `50% 11%`, glyph the Lux eye, not turning (in a 32-unit box: circle centre (14, 18) radius 9,
 line `#fff4e4` width 2.2; circle radius 5.4, line `#f2d39b` width 1; filled dot radius 1.8 `#fff4e4`; the lash
 as the filled path `M20.4 11.6 C24 9.6 27 6.6 29.4 2.6 C28.4 7.6 25.6 11.4 21.8 13.2 Z` in `#fff4e4`), fallback
 title `CLIP THAT`. Her look of the banner: the plate's upper edge is pearl `#fff4e4` (3 px) instead of the team
-colour, the plate runs from (10, 9, 14) to (22, 18, 16) at 97 % opacity, the lower edge is the accent; the art
+colour, the plate runs from (10, 9, 14) to (22, 18, 16) at 97 % opacity, the lower edge is the accent; the image
 fades out to the right between 52 % and 86 % of the band's width; the title has a champagne glow (14 px, 70 %);
 one camera flash covers the band 200 ms after it starts: `#fffaf0` from 95 % opacity to 0 over 260 ms, ease-out.
 
@@ -879,7 +879,7 @@ The pieces written `sparkle`, `ringPop`, `pipShutter`, `pipShutterAhead`, `pipFl
 ## Fixed and free
 
 - `LuxKit.cpp`: fixed: accent, prep socket and its fallback, the socket table and its fallback heights, cut-in
-  art, tag, focus, glyph, the flash across the band. Free: nothing.
+  image, tag, focus, glyph, the flash across the band. Free: nothing.
 - `LuxPools.cpp`: fixed: counts, draw order, unit shapes, the ring at 0.9 of its quad with its line weights, six
   shutter blades with the 55 % and 60 % timings, the gloss bands, the hairlines at 0.985 and 0.93, eight edge
   lamps per side, the factors over figures. Free: softness of haze and dust, bloom of the white lines, depth

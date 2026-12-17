@@ -1,4 +1,4 @@
-// The Uplink: key cap, art, name, "Innate · Return to base" and the tag; not for sale, no actions.
+// The Uplink: key cap, image, name, "Innate · Return to base" and the tag; not for sale, no actions.
 // Design: docs/unreal/modules/ui/shop.md, section RowInnate.cpp.
 // Browser reference: packages/client/src/shop/sheetRows.ts (drawInnateRow), ui/shop.css (.innate-slot).
 #include "Common/STooltip.h"

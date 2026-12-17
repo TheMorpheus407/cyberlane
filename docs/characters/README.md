@@ -57,13 +57,13 @@ Lore only, no effect on play: special lines when two of them meet, on the same t
 | LUX and SUDO | Sue has reset Lux's streaming password three times and will not let her forget it. |
 | MVP and SUDO | MVP has more open tickets than everyone else together. |
 
-## Splash arts and key art
+## Character images and the title image
 
 Painted images of the cast for the menus, in `art/characters/`. The 3D models stay what the match shows.
 
 | File | Use |
 |---|---|
-| `splash/<id>.png` (ids as in `art/models/operatives/`) | one splash art per character, 1536 x 2048 (3:4): figure-select cards (about 300 x 400), the large view (up to 900 high), and the HUD portrait as a crop of the face |
+| `splash/<id>.png` (ids as in `art/models/operatives/`) | one splash image per character, 1536 x 2048 (3:4): figure-select cards (about 300 x 400), the large view (up to 900 high), and the HUD portrait as a crop of the face |
 | `splash/faces.json` | face box of every splash in pixels (square, for the HUD crop) |
 | `keyart.png` | 3440 x 1440 header of the start menu; the left half is a calm area for title and button |
 | `splash/contact_sheet.jpg` | all eleven at a glance |
@@ -73,13 +73,13 @@ Identity reference of each splash is the character's costume sheet, the style re
 The images carry no team colour: whatever lights up in team colour in the
 game (LUX's ring light, HUSH's lens bar, OMA's lenses, VOLTY's eyes and so on) is drawn in pale white.
 
-**VOLTY.** His splash, his place in the key art and his stage painting (`art/ui/gen/stages/volty.webp`) show
+**VOLTY.** His splash, his place in the key image and his stage painting (`art/ui/gen/stages/volty.webp`) show
 Higgsfield's mascot (black, white, acid lime). The recipe keeps lime out of every splash because lime is a team colour;
 for him the rule is narrowed, not dropped: lime is his costume's dye (crest, bands, lanyard, patch, boots, can), flat and
 unlit, and nothing else in the picture is lime; his team light, the eyes, is pale white like the other nine's. The
 mark on his chest is Higgsfield's published file laid onto a patch the generator left empty (`mark` in
-`splash_choice.json`); it is never generated. In the key art only his area was repainted (an edit of the chosen key
-art, `patch`); every other pixel is the earlier picture.
+`splash_choice.json`); it is never generated. In the key image only his area was repainted (an edit of the chosen key
+image, `patch`); every other pixel is the earlier picture.
 
 ## Kept for later
 

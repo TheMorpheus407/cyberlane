@@ -68,7 +68,7 @@ class Visuals : public VisualSource {
 /** A model's output as plain data for the frame (see the head of this file). */
 base::Json plain(base::Json value);
 
-/** The art of every Program row the sheet draws, by the row's key: each Program's visual as plain data. */
+/** The image for each Program row the sheet draws, by the row's key: each Program's visual as plain data. */
 Json sheetArt(base::Ref<SheetViewModel> vm, base::Ref<Visuals> visuals);
 
 CL_ENUM(SheetChoiceKind, addPassive, paramScaling, addEffects, addScaling, family, editor, buy);

@@ -238,7 +238,7 @@ struct Samples {
       if (get(s, "phase") != "idle") take("shopBusy");
       const base::Json slots = get(get(s, "sheet"), "programSlots");
       if (any(slots, [&](const base::Json& p) { return get(p, "kind") != "empty"; })) take("shopProgram");
-      // The rows' art: a starter drawer open, and an equipped Program.
+      // The row images: a starter drawer open, and an equipped Program.
       if (any(slots, [&](const base::Json& p) { return get(p, "kind") == "empty" && pyTrue(get(p, "open")); })) take("shopStarters");
       if (any(slots, [&](const base::Json& p) { return get(p, "kind") != "empty"; })) take("shopEquipped");
     }

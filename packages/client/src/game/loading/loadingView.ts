@@ -3,7 +3,7 @@ import { operativeArt } from "../../menu/art.ts";
 import { el, setText, setValue } from "../hud/dom.ts";
 import type { LoadingScreen } from "./loadingModel.ts";
 
-/** The key art of each map, generated with Higgsfield (art/ui/gen/loading/). */
+/** The key image of each map, generated with Higgsfield (art/ui/gen/loading/). */
 const KEY_ART = import.meta.glob("../../../../../art/ui/gen/loading/*.webp", { query: "?url", import: "default", eager: true }) as Record<string, string>;
 
 interface SeatNodes {

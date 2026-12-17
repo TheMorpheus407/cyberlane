@@ -293,7 +293,7 @@ Everything above works in the deterministic rules core, is reachable through plu
 6. **Temporary cover brush (`ter.brush`):** Hides units inside from outside sight and obeys true-sight/sensor/reveal rules cleanly; rendered as a flat zone ring rather than a 3D bush mesh.
 7. **Provisional pricing:** `133` newly introduced pricing coefficients in `content/pricing.json` are marked `"provisional": true` (listed via `provisionalCoefficients()`) as first-pass values awaiting multi-round league calibration.
 8. **Safety & conservation invariants:** Full transaction, pricing, tick-isolation, fog, and hashing contracts are specified and verified in `docs/rules/invariants.md`.
-9. **Art & audio of the blocks:** Minimal placeholder status glyphs, rings, and zone colours exist so matches remain legible; full visual, animation, and sound passes are separate work.
+9. **Images & audio of the blocks:** Minimal placeholder status glyphs, rings, and zone colours exist so matches remain legible; full visual, animation, and sound passes are separate work.
 
 ---
 

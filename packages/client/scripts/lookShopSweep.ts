@@ -1,6 +1,6 @@
 import { expectShop, verifyShopClick } from "./shopSweepChecks.ts";
 // Automated live CDP sweep for the character-sheet shop (called from look.ts):
-// verifies stage art mode (no 3D load while stage3d is off), wheel/key scrolling across every shop list
+// verifies stage image mode (no 3D load while stage3d is off), wheel/key scrolling across every shop list
 // under live passive income, buying through every filter chip and search field, expandable added effects
 // with per-value scaling, +/- Credit/level accounting, and zero clipping at 1280x720.
 
@@ -92,7 +92,7 @@ export async function runShopSweep(
   const filteredBuys: string[] = [];
   const stepChecks: ShopSweepResult["stepChecks"] = [];
 
-  // 1. Verify stage painting (splash art) is active and zero 3D stage chunks/close GLBs loaded while stage3d is off.
+  // 1. Verify stage painting (splash image) is active and zero 3D stage chunks/close GLBs loaded while stage3d is off.
   const stageCheck = await page.eval<{ mode: string | null; hasCanvas: boolean; imgOk: boolean; leaked3d: string[] }>(`(() => {
     const s = document.querySelector('.character-stage');
     const leaked3d = performance.getEntriesByType('resource')
@@ -101,7 +101,7 @@ export async function runShopSweep(
     return { mode: s?.dataset.stageMode ?? null, hasCanvas: !!s?.querySelector('canvas'), imgOk: (s?.querySelector('img')?.naturalWidth ?? 0) > 0, leaked3d };
   })()`);
   if (stageCheck.mode !== "art" || stageCheck.hasCanvas || !stageCheck.imgOk || stageCheck.leaked3d.length > 0) {
-    failures.push(`stage art check failed: ${JSON.stringify(stageCheck)}`);
+    failures.push(`stage image check failed: ${JSON.stringify(stageCheck)}`);
   }
 
   // 2. Test starter drawer wheel scroll + realistic 180ms clicks under live passive income (normal low credits first).

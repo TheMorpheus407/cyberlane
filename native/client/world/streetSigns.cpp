@@ -945,7 +945,7 @@ base::Array<base::Ref<WorldPlacement>> streetSignPlacements(base::Ref<sim::MapDa
                      4.2);
       }
     }
-    // Low lanterns before the two flagship fronts, as the key art has them. The fronts stand at the very edge of the
+    // Low lanterns before the two flagship fronts, as the key image has them. The fronts stand at the very edge of the
     // deck: the lanterns sit on the head of the curb wall, the only ground between the glass and the road.
     if (bollardPart.has()) {
       for (const auto& lx : base::Array<double>{105.4, 107.6, 109.8, 111.6, 128.4, 130.6, 132.8, 135.0}) {
@@ -962,7 +962,7 @@ base::Array<base::Ref<WorldPlacement>> streetSignPlacements(base::Ref<sim::MapDa
 
     // The lower promenade under the bottom lane's south balustrade (overlook.ts): lit two-storey fronts stand with
     // their backs to the wall under the lane, their signs just below the rail; between them brand signs hang on the
-    // wall itself. The key art shows MERIDIAN below the balustrade on the left and GLOSS on the right.
+    // wall itself. The key image shows MERIDIAN below the balustrade on the left and GLOSS on the right.
     if (overlook) {
       const auto lean = base::inexact::atan(overlook->slope);
       // The fronts are flattened against the wall: seen from the lane's steep camera a deep roof would hide the facade.
@@ -1000,7 +1000,7 @@ base::Array<base::Ref<WorldPlacement>> streetSignPlacements(base::Ref<sim::MapDa
     }
 
     // Lanterns along the whole bottom lane, gate to gate: low pillar lanterns on the north curb between the lit
-    // fronts, and a few tall lamps on the south side, widely spaced (the key art's balustrade carries four in the
+    // fronts, and a few tall lamps on the south side, widely spaced (the key image's balustrade carries four in the
     // frame). They follow the lane's centre line (the loop above probes from one fixed y and so never reaches the
     // curbs where the lane bends north).
     const auto lane = map->lanes.find([&](base::Ref<sim::MapLane> l) { return l->id == "bottom"; });
@@ -1031,7 +1031,7 @@ base::Array<base::Ref<WorldPlacement>> streetSignPlacements(base::Ref<sim::MapDa
       }
     }
 
-    // What stands on the south balustrade of the middle block besides its lanterns, as the key art has it: a HOLDFAST
+    // What stands on the south balustrade of the middle block besides its lanterns, as the key image has it: a HOLDFAST
     // service booth at the west corner. It breaks the rail's straight line and gives the near curb height.
     if (overlook) {
       const auto onRail = [&](base::Null<std::string> part, double x, double elev, double size, double sz) {

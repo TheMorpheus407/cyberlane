@@ -1,5 +1,5 @@
 // What happens to SUDO rather than what she casts: taking a hit, scoring a kill, dying
-// (each after its own key art).
+// (each after its own key image).
 // In all three the figure concerned has to stay the easiest thing to find: the guard arc stands beside her, the
 // kill seal shows its emblem under the fallen target, the death seal is dark and its shards leave outward.
 import type { FxKit } from "./fxKit.ts";

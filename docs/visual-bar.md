@@ -38,7 +38,7 @@ care as the rest.
 - Playability is a condition, not the goal: figures, health bars, team colours, telegraphs and hits read at least as
   clearly as before; 60 FPS at 1600×900 with ten figures on the high tier; lower tiers may drop features and stay
   clean.
-- The asset rule holds: models, textures and painted art come from Higgsfield generation and may then be edited;
+- The asset rule holds: models, textures and illustrations come from Higgsfield generation and may then be edited;
   shaders, lighting, effects built from code and vector graphics are code. Highest quality settings.
 
 ## Figures are real-time 3D

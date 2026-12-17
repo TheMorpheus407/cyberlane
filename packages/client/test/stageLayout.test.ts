@@ -10,7 +10,7 @@ describe("stageLayout", () => {
     assert.equal(stageSurfaceOf({ contains: (c) => c === "result-stage" }), "result");
   });
 
-  it("uses stage art by default and enables 3d only when stage3d is on and a close model exists", () => {
+  it("uses stage image by default and enables 3d only when stage3d is on and a close model exists", () => {
     assert.equal(stageMode("shop", true), "art");
     assert.equal(stageMode("room", true), "art");
     assert.equal(stageMode("result", true), "art");

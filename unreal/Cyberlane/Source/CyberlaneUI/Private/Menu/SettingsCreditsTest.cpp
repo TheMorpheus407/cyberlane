@@ -43,7 +43,7 @@ bool FCyberlaneSettingsCreditsTest::RunTest(const FString&) {
 
   const TCHAR* Expected[] = {
     TEXT("Credits"),
-    TEXT("All art, 3D models, animations, music, sound effects and voices were generated with Higgsfield (higgsfield.ai)"),
+    TEXT("All images, 3D models, animations, music, sound effects and voices were generated with Higgsfield (higgsfield.ai)"),
     TEXT("Cyberlane uses Unreal® Engine. Unreal® is a trademark or registered trademark of Epic Games, Inc. in the United States of America and elsewhere."),
     TEXT("Unreal® Engine, Copyright 1998 – 2026, Epic Games, Inc. All rights reserved.")
   };

@@ -1,4 +1,4 @@
-// An equipped Program (with its key cap) or passive (without): art, name and chevron, level, pips and summary,
+// An equipped Program (with its key cap) or passive (without): image, name and chevron, level, pips and summary,
 // price, − and +. A click opens its drawer.
 // Design: docs/unreal/modules/ui/shop.md, section RowEquipped.cpp.
 // Browser reference: packages/client/src/shop/sheetRows.ts (drawEquippedRow), ui/shop.css (.prog-row).

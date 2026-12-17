@@ -28,7 +28,7 @@ Rough alto, loud, quick to laugh, swears creatively.
 - **Shapes:** saw teeth and triangles, everything slightly crooked.
 - **Colours:** rust orange and verdigris green, with black.
 - **Emblem:** a magpie skull with a bolt in its beak.
-- **Signature prop:** DOLORES, the oversized cybernetic arm with a shark-mouth painted on it like nose art.
+- **Signature prop:** DOLORES, the oversized cybernetic arm with a shark mouth painted on it like the nose of a fighter plane.
 - **Team LED:** the seams of DOLORES.
 - **Hair:** a mohawk of thick cable dreadlocks tipped with stolen bolts and rings.
 - **Face:** a three-lens optic plate above the brow that she flips down to work, a welded jaw plate, a wide grin.

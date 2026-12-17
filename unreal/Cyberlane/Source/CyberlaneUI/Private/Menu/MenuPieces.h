@@ -140,7 +140,7 @@ struct FInks {
   static const FInks& Get();
   /** `--loading-glow`: the loading background's glow and the countdown's. */
   FLinearColor LoadingGlow;
-  /** The hero's shade over the key art: from the left (three stops) and from the bottom. */
+  /** The hero's shade over the key image: from the left (three stops) and from the bottom. */
   FLinearColor HeroShadeLeft, HeroShadeMid, HeroShadeBottom;
   /** The Play and Start match buttons' fill: light end and dark end around the accent. */
   FLinearColor PlayLight, PlayDark;

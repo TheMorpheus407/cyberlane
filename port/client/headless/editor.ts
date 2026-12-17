@@ -191,7 +191,7 @@ export class ProgramEditor {
     this.edit(def);
   }
 
-  /** programs/visuals.ts ProgramVisuals.of, the icon's part: set, tile and tint of a Program's art. */
+  /** programs/visuals.ts ProgramVisuals.of, the icon's part: set, tile and tint of a Program's icon. */
   private iconOf(def: ProgramDef): Json | null {
     const key = JSON.stringify(def);
     const hit = this.icons.get(key);

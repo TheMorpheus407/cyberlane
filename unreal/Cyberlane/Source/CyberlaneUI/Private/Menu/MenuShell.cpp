@@ -1,5 +1,5 @@
 // The page of the menu: the hub at home, the room, and the drawer at the right over both. The hub lies on the key
-// art: top bar with the player's name and the settings, the wordmark, three large cards (Quick match, With friends,
+// image: top bar with the player's name and the settings, the wordmark, three large cards (Quick match, With friends,
 // Local network) and three small ones (Account, Scripts, Build orders). Every entry opens its panel in the drawer;
 // the page under it never moves. The one screen of the menu; every other file of Private/Menu is a part it builds
 // (MenuParts.h). Design: docs/unreal/modules/ui/menus.md, section MenuShell.cpp.
@@ -123,7 +123,7 @@ private:
   bool bStateShown = false;
 };
 
-/** The key art under the hub, shaded from the left and from the bottom. */
+/** The key image under the hub, shaded from the left and from the bottom. */
 TSharedRef<SWidget> KeyArt() {
   return SNew(SOverlay)
     + SOverlay::Slot()[SNew(CyberlaneMenu::SCyberlaneMenuCanvas).Paint([](const CyberlaneUiBrushes::FPaint& Paint) {
@@ -253,7 +253,7 @@ private:
     return SNew(SCyberlaneButton).Context(Context).Text(Entries[Index].Title).OnClicked_Lambda([this, Index] { Open(Index); });
   }
 
-  /** The hub: the top bar, the wordmark with the notices under it, the large cards and the small ones on the key art. */
+  /** The hub: the top bar, the wordmark with the notices under it, the large cards and the small ones on the key image. */
   TSharedRef<SWidget> MakeHub() {
     const FCyberlaneUiStyle& Style = *Context->Style;
     Identity.Block = CyberlaneMenu::Label(*Context);

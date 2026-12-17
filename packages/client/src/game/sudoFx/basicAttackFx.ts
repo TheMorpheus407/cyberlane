@@ -1,5 +1,5 @@
 // SUDO's basic attack: the tail's crescent behind her, the lance to the target and the star at contact
-// (after the key art of the ranged hit and of the melee).
+// (after the key image of the ranged hit and of the melee).
 import { pushPeakingIn } from "./bodyMotion.ts";
 import type { FxKit } from "./fxKit.ts";
 import { CORE_WHITE, SUDO_APRICOT } from "./fxKit.ts";
@@ -21,7 +21,7 @@ function aimOf(dx: number, dy: number): Aim {
   return { ux, uy, nx: uy, ny: -ux, yaw: Math.atan2(ux, uy) };
 }
 
-/** Square paint chips peeling off the outside of a crescent, as in the key art. */
+/** Square paint chips peeling off the outside of a crescent, as in the key image. */
 function crescentChips(kit: FxKit, now: number, cx: number, cz: number, yaw: number, radius: number, count: number, teamHex: number): void {
   for (let i = 0; i < kit.scaledCount(count); i++) {
     const a = yaw + Math.PI + (Math.random() - 0.5) * Math.PI * 1.3;

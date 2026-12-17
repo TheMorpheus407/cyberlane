@@ -46,7 +46,7 @@ export function stageSurfaceOf(classes: { contains(token: string): boolean }): S
   return "shop";
 }
 
-/** Chooses live 3D close-LOD rendering vs the static stage painting; stays on stage art while `enable3d` is off. */
+/** Chooses live 3D close-LOD rendering vs the static stage painting; stays on stage image while `enable3d` is off. */
 export function stageMode(_surface: StageSurface, hasCloseModel: boolean, enable3d = false): StageMode {
   if (!enable3d || !hasCloseModel) return "art";
   return "3d";

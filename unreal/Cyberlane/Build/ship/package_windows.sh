@@ -184,7 +184,7 @@ step_content() {
      && cmp -s "$LINUX_SHIP_HOME/content-settings" "$SHIP_HOME/dump/settings"; then
     theirs=$(cat "$LINUX_SHIP_HOME/built-from" 2>/dev/null || true)
   fi
-  # The same tree, or two commits between which nothing changed that the asset scripts read (the art, the game's
+  # The same tree, or two commits between which nothing changed that the asset scripts read (the images, the game's
   # content, the layout code, the scripts themselves, and of this directory env.sh and package.sh, which name the
   # dumped maps and models and the asset steps, and the bridges; not the other delivery scripts or the checks).
   # A file of this directory that is in neither list counts as read: a new one costs an import, never stale assets.
@@ -232,7 +232,7 @@ step_send() {
     }
     foreach (\$d in 'Source', 'Config', 'Build') { if (Test-Path \"\$c\\unreal\\Cyberlane\\\$d\") { Remove-Item -Recurse -Force \"\$c\\unreal\\Cyberlane\\\$d\" } }" >/dev/null
   # native/ and content/, and what the native tests read of the repository (base::repoPath): the TypeScript
-  # sources and tests, the documents, the oracle's recordings and the art's tables.
+  # sources and tests, the documents, the oracle's recordings and the image tables.
   (cd "$TREE" && { git ls-files native content port/oracle; git ls-files 'packages/*/src/*' 'packages/*/test/*' 'packages/*/package.json'; git ls-files 'docs/*.md'; git ls-files 'art/*.json'; } \
     | grep -v '^native/out/' | tar -cf - -T - ) | ssh -o BatchMode=yes "$WIN" "tar -xf - -C $WCOPY_FWD"
   # The league's TypeScript tools (step league): the commit's node modules (pure JavaScript), the workspace's own

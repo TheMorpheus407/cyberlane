@@ -265,13 +265,13 @@ case "$cmd" in
     rsync -a --delete --include '*.png' --exclude '*' "$REPO/art/icons/shop/" "$S/Icons/shop/"
     rsync -a --delete "$S/" "$AT$REL/ui/"
     remote "$EDITOR_STEP ui import_ui.py \$U/ui $*; rc=\$?; grep -a -h -E 'CYBERLANE_|LogPython: Error|Traceback|Error: .*[Mm]aterial|error X|rror: \\[' \$U/logs/ui-editor.log | cut -c30-\${COLS:-330} | tail -\${LINES_OUT:-25}; [ \$rc = 0 ] && grep -a -q 'CYBERLANE_UI_DONE .* 0 missing' \$U/logs/ui-editor.log"
-    # The interface's own art (make_ui_art.py): the tiles' atlas /Game/UI/Icons/Tiles, the portraits below
+    # The interface images (make_ui_art.py): the tiles' atlas /Game/UI/Icons/Tiles, the portraits below
     # /Game/UI/Art/Portraits and the two materials M_ProgramTile and M_Portrait that SProgramIcon.cpp and SPortrait.cpp
     # draw with; bezel and Credits mark as above. Staged with their content hashes; unchanged assets are kept.
     python3 "$HERE/make_ui_art.py" --stage "$REPO/tmp/unreal/ui-art" | tail -1
     rsync -a --delete "$REPO/tmp/unreal/ui-art/" "$AT$REL/ui-src/"
     remote "$EDITOR_STEP ui-art make_ui_art.py \$U/ui-src $*; rc=\$?; grep -a -h -E 'CYBERLANE_UI|LogPython: Error|Traceback|error X' \$U/logs/ui-art-editor.log | cut -c30-\${COLS:-330} | tail -\${LINES_OUT:-40}; [ \$rc = 0 ] && grep -a -q CYBERLANE_UI_DONE \$U/logs/ui-art-editor.log"
-    # The menus' pictures (make_menu_art.py): key art, deck, stage paintings, loading pictures, the tiles'
+    # The menus' pictures (make_menu_art.py): key image, deck, stage paintings, loading pictures, the tiles'
     # portraits and the material M_Picture. Without them the menus draw no picture.
     python3 "$HERE/make_menu_art.py" --stage "$REPO/tmp/unreal/menu-art" | tail -1
     rsync -a --delete "$REPO/tmp/unreal/menu-art/" "$AT$REL/menu-src/"

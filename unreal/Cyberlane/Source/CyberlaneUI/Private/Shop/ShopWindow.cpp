@@ -336,7 +336,7 @@ private:
     const FSlateRect Card = ShopPaint::Whole(AllottedGeometry);
     const FVector2D Size = Card.GetSize();
     constexpr float Radius = 4.f;
-    // Shares of the card's height: where the art begins, its faded top, the two shades.
+    // Shares of the card's height: where the image begins, its faded top, the two shades.
     constexpr float ArtTop = 0.055f, ArtFade = 0.10f, TopShade = 0.16f, BottomShade = 0.20f;
     // The painting's point held at the same point of the area, and the point it scales about.
     const FVector2D Held(0.158, 0.36), Pivot(0.5, 0.18);
@@ -360,7 +360,7 @@ private:
       CyberlanePortrait::Paint(CyberlaneUiBrushes::Inset(Paint, FVector2D(Area.GetTopLeft()), AreaSize, PortraitGeometry), Portrait, false);
     }
     ++Paint.Layer;
-    // The art's top tenth comes out of the card's blue; the shades keep caption and wallet readable.
+    // The image's top tenth comes out of the card's blue; the shades keep caption and wallet readable.
     ShopPaint::Gradient(Paint, FSlateRect(0.f, Area.Top, Size.X, Area.Top + AreaSize.Y * ArtFade), P.HeroArtFade, 0.f);
     ShopPaint::Gradient(Paint, FSlateRect(0.f, 0.f, Size.X, Size.Y * TopShade), P.HeroTopShade, 0.f);
     ShopPaint::Gradient(Paint, FSlateRect(0.f, Size.Y * (1.f - BottomShade), Size.X, Size.Y), P.HeroBottomShade, 0.f);

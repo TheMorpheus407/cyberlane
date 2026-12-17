@@ -51,7 +51,7 @@ bool FCyberlaneSudoKitTest::RunTest(const FString&) {
   TestEqual(TEXT("accent apricot"), Kit->Accent.ToFColorSRGB().ToHex(), FColor::FromHex(TEXT("ffb482")).ToHex());
   TestEqual(TEXT("the charge sits on the tail's tip"), Kit->PrepSocket, FName(TEXT("spring_tail_end")));
   TestEqual(TEXT("she replaces nothing of the shared effects"), Kit->Replaces.Num(), 0);
-  TestEqual(TEXT("the banner's art, below art/"), Kit->CutIn.Art, FString(TEXT("vfx/gen/sudo/cutin_sudo.webp")));
+  TestEqual(TEXT("the banner's image, below art/"), Kit->CutIn.Art, FString(TEXT("vfx/gen/sudo/cutin_sudo.webp")));
   TestEqual(TEXT("the banner's tag"), Kit->CutIn.Tag, FString(TEXT("SUDO // OVERRIDE")));
   TestEqual(TEXT("the banner's accent is her apricot, not the entry's white"), Kit->CutIn.Accent.ToFColorSRGB().ToHex(), FColor::FromHex(TEXT("ffb482")).ToHex());
   if (TestTrue(TEXT("the kit paces her Uplink's motes"), static_cast<bool>(Kit->MoteInterval))) {

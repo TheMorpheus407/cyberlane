@@ -54,7 +54,7 @@ bool FCyberlaneMvpKitTest::RunTest(const FString&) {
   TestEqual(TEXT("accent brass"), Kit->Accent.ToFColorSRGB().ToHex(), FColor::FromHex(TEXT("ebc76a")).ToHex());
   TestEqual(TEXT("the ratchet sits on her right hand"), Kit->PrepSocket, FName(TEXT("socket_hand_r")));
   TestEqual(TEXT("she replaces nothing of the shared effects"), Kit->Replaces.Num(), 0);
-  TestEqual(TEXT("the banner's art, below art/"), Kit->CutIn.Art, FString(TEXT("vfx/gen/mvp/cutin_mvp.webp")));
+  TestEqual(TEXT("the banner's image, below art/"), Kit->CutIn.Art, FString(TEXT("vfx/gen/mvp/cutin_mvp.webp")));
   TestEqual(TEXT("the banner's tag"), Kit->CutIn.Tag, FString(TEXT("MVP // LIVE DEMO")));
   if (TestTrue(TEXT("the kit paces her Uplink's motes"), static_cast<bool>(Kit->MoteInterval))) {
     TestEqual(TEXT("motes below half progress"), Kit->MoteInterval(0.2f, 0.f), 0.22f);

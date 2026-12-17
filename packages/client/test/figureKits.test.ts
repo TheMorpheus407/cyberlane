@@ -1,5 +1,5 @@
 // Every figure with an effect kit of its own (`heroFx/registry.ts`) loads in a match: its model with a skeleton and
-// every clip the clip director plays, the bone its kit charges on, its cut-in art, and its kit in an effect manager
+// every clip the clip director plays, the bone its kit charges on, its cut-in image, and its kit in an effect manager
 // of a match it plays alone in: the pools build, the beats draw, all that was drawn is returned, nothing stays behind.
 import assert from "node:assert/strict";
 import fs from "node:fs";
@@ -36,7 +36,7 @@ const drawnMeshes = (scene: THREE.Scene): number =>
   }, 0);
 
 for (const [id, kit] of Object.entries(HERO_FX_KITS)) {
-  test(`${id}: model, clips and cut-in art load, and its kit draws every beat in an effect manager`, () => {
+  test(`${id}: model, clips and cut-in image load, and its kit draws every beat in an effect manager`, () => {
     const entry = TABLE[id];
     assert.ok(entry, `${id} has an entry in operatives_table.json`);
     const glb = glbJson(path.resolve(import.meta.dirname, "../../../art/models", entry.glb));
@@ -45,7 +45,7 @@ for (const [id, kit] of Object.entries(HERO_FX_KITS)) {
     for (const clip of CLIPS) assert.ok(clips.has(clip), `${id}.glb has the clip ${clip}`);
     const nodes = new Set((glb.nodes ?? []).map((n) => n.name));
     if (kit.prepBone) assert.ok(nodes.has(kit.prepBone), `${id}.glb has the kit's charge bone ${kit.prepBone}`);
-    if (kit.cutIn) assert.ok(fs.existsSync(fileURLToPath(kit.cutIn.artUrl())), `${id}'s cut-in art exists`);
+    if (kit.cutIn) assert.ok(fs.existsSync(fileURLToPath(kit.cutIn.artUrl())), `${id}'s cut-in image exists`);
 
     const scene = new THREE.Scene();
     const fx = new SudoFxManager(scene, [id], () => false);

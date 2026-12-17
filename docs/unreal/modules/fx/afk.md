@@ -12,7 +12,7 @@ and emotes, the spent key, one third of the chips, exhaust squares); shader key 
 drawn at × 1.8 to × 2.3 (rail cores, the triangle, lit glyph cells, the hot flash of a line); core white
 `#fff3e2` (star flares, the accent of the take-hit panel); break red `#ff3b4a` (broken Uplink in place of the
 team colour, the death's floor accent and light). **Kit registration** (`afkFx/afkKit.ts:15-57`): accent
-`#ff5a3c`; prep socket `socket_muzzle`; `replaces`: nothing; cut-in: art `art/vfx/gen/afk/cutin_afk.webp`, tag
+`#ff5a3c`; prep socket `socket_muzzle`; `replaces`: nothing; cut-in: image `art/vfx/gen/afk/cutin_afk.webp`, tag
 `AFK // AUTORUN`, no accent, focus, fallback title or glyph set, so the interface's defaults apply (accent
 apricot `#ffb482`, title `OVERRIDE`, the turning spinner). **Shared layer that still draws for him**
 (`figureFx/afk.ts`): shot bolt style 6 (keycap block with a dashed wake), length 1.85 m, width 0.40 m, wake 2.0 m
@@ -460,7 +460,7 @@ Every frame; c = `At`, P = `Progress`, An = `Anticipation`; lit = 1.1 + 0.6 P + 
 
 ## Fixed and free
 
-- `AfkKit.cpp`: fixed: accent, socket, empty `replaces`, cut-in art and tag, the mote interval. Free: nothing.
+- `AfkKit.cpp`: fixed: accent, socket, empty `replaces`, cut-in image and tag, the mote interval. Free: nothing.
 - `AfkPools.cpp` and the four `.ush`: fixed: counts, orders, shapes, the three plate pictures with their
   timings (closed at 42 % of life, flash 36–64 %), line widths in screen pixels, the pixel patterns with their
   dark middle (nothing inside 0.62 of the radius for patterns 1 and 2), the four glyphs bit for bit, dash and

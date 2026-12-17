@@ -34,7 +34,7 @@ blink, shield, or execute are fine). Enforced by automated scans in `packages/si
 | Automation | one rule set | Four automation levels as modes; only "fully scripted" is ranked |
 | Accounts | none | Anonymous passkeys, a skill rating, ownership records |
 | Assets | free store assets, no generative services | Generated through Higgsfield, with provenance for every file |
-| Art | open | Anime cel-shading, blue hour, "only gameplay emits light" |
+| Visual style | open | Anime cel-shading, blue hour, "only gameplay emits light" |
 
 Out of scope for now, but the data model must not block them: in-game shop, paid skins, real sponsors.
 
@@ -68,7 +68,7 @@ spawns); the rules core takes team size and map from the mode definition.
 
 - **Match start** (a loading screen, so that all players are in sync and the world can build up fully). After the
   start every human loads the match behind a loading screen (the map's
-  key art, both teams with their figures, every player's progress) and reports ready once the world, the figures,
+  key image, both teams with their figures, every player's progress) and reports ready once the world, the figures,
   their effect kits and the sounds are loaded and drawn once. The clock stands at tick 0 until every human is ready;
   a player whose loading moves on is waited for however large the download (the loading screen is there for
   that), one whose loading makes no progress for `60 s`, or is still loading after `10 min`,

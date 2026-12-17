@@ -27,7 +27,7 @@ packages/client/shots/
 # Large originals kept locally only: raw generated models.
 art/models/**/raw_*/
 
-# Standalone Higgsfield artwork is reserved for official Cyberlane builds.
+# Standalone Higgsfield logo files are reserved for official Cyberlane builds.
 /art/models/operatives/volty/brand/
 higgsfield_glyph*
 higgsfield_icon*

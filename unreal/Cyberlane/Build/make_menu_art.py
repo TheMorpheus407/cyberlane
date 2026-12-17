@@ -24,7 +24,7 @@ M_Picture (UI domain, translucent): texture parameter `Picture`, scalar paramete
 (both 1: the picture as it is). The colour is filtered on sRGB-encoded values, as the browser's `filter:
 saturate() brightness()` does, and decoded again. The vertex colour's alpha is the opacity (Slate does not multiply
 a vertex colour into a custom mesh's material, so the material reads it). The loading card's portrait of a player
-who still loads is saturation 0.35, brightness 0.62; the loading screen's key art fades in by the alpha.
+who still loads is saturation 0.35, brightness 0.62; the loading screen's key image fades in by the alpha.
 
 An asset is made again when its staged file's hash changed, the material when its code changed, or with --force.
 One line "CYBERLANE_MENU_ART {json}" per asset; the last line is CYBERLANE_MENU_ART_DONE.

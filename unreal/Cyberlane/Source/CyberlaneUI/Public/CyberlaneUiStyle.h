@@ -162,7 +162,7 @@ struct CYBERLANEUI_API FCyberlaneUiStyle {
   FLinearColor MenuPaper;
   /** Ink on the hero (#060a14). */
   FLinearColor MenuHeroInk;
-  /** Shade over the hero art (rgba(6, 10, 20, 0.9)). */
+  /** Shade over the hero image (rgba(6, 10, 20, 0.9)). */
   FLinearColor MenuHeroShade;
   /** Widest menu content in px. */
   float MenuMaxWidth;

@@ -8,7 +8,7 @@ CYBERLANE_REGISTER(Kit, Halo) {
   Kit.PrepSocket = TEXT("socket_hand_r");
   Kit.Replaces = {TEXT("shotBolt"), TEXT("handTrails"), TEXT("respawnColumn")};
 
-  // Art is relative to art/. The interface supplies the default spinner.
+  // The image path is relative to art/. The interface supplies the default spinner.
   Kit.CutIn.Art = TEXT("vfx/gen/halo/cutin_halo.webp");
   Kit.CutIn.Tag = TEXT("HALO // ENCORE");
   Kit.CutIn.Accent = FLinearColor::FromSRGBColor(FColor::FromHex(TEXT("#6f8dff")));

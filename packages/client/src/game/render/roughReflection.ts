@@ -12,7 +12,7 @@ const MARCH_TAPS = 40;
 /**
  * How far a light's highlight lies out on the road from the foot of the light, in metres along the ground, at which
  * it has fallen to 1/e: between the two values, varying from one strip of asphalt to the next. By decision the
- * road is calmer than the key art's: the highlights stay at the curb they come from.
+ * road is calmer than the key image's: the highlights stay at the curb they come from.
  */
 export const STREAK_REACH = { short: 0.4, long: 1.1 } as const;
 /** The faint tail beyond a highlight: its share of the highlight's strength and how far it carries (metres). */

@@ -1181,7 +1181,7 @@ close button closes. A changed setting is saved at once. "Leave match" leaves th
 here is for `ui/menus.md`).
 
 ## CutIn.cpp
-**Purpose.** The announcement of an own ultimate: a banner with the figure's art that slides in from the left
+**Purpose.** The announcement of an own ultimate: a banner with the figure's image that slides in from the left
 while the edges of the arena dim, or a small still badge. Only the caster sees it.
 
 **View fields.** `Hud::cutIn` (`shown`, `full`, `figure`, `tag`, `title`, `relation`, `since`); `Self::team`.
@@ -1197,7 +1197,7 @@ the whole viewport that clips its content and takes no pointer events.
 (96 %, 100 %), (0, 100 %) of the band's box.
 1. Frame: P filled with a vertical gradient: the top 3 px in the team colour, then from `rgba(14, 10, 24, 0.97)`
    at 3 px to `rgba(30, 12, 32, 0.97)` at 3 px above the bottom, the bottom 3 px in the accent.
-2. Art: the figure's image, inset 3 px at top and bottom (height 162), full width, covering, positioned by the
+2. The figure's image, inset 3 px at top and bottom (height 162), full width, covering, positioned by the
    figure's focus (x %, y % as CSS `object-position`: that share of the overflow is cut before the left or top
    edge), clipped to P.
 3. Sheen: the same area and clip; a 112° gradient, transparent at 30 %, `rgba(255, 244, 224, 0.5)` at 48 %,
@@ -1228,7 +1228,7 @@ of the height: `rgba(6, 4, 14, 0)` from the centre to 55 % of the radius, rising
 |---|---|---|
 | Band | cubic-bezier(0.22, 0.9, 0.25, 1) | t 0: opacity 0, x = −110 % of the band's width · t 0.08: opacity 1 · t 0.20: opacity 1, x = 0 · t 0.74: opacity 1, x = 14 px · t 1: opacity 0, x = 120 px. (x has keys at 0, 0.20, 0.74 and 1 only; opacity at all five.) |
 | Dim | ease-in-out | t 0: opacity 0 · t 0.18: 1 · t 0.66: 1 · t 1: 0 |
-| Art drift | linear | t 0: scale 1.12, shifted left by 2 % of its width (the shift is scaled too) · t 1: scale 1.04, shifted right by 1.5 % |
+| Image drift | linear | t 0: scale 1.12, shifted left by 2 % of its width (the shift is scaled too) · t 1: scale 1.04, shifted right by 1.5 % |
 | Sheen | ease-out, 520 ms, starting 180 ms after the start | from x = −110 % to x = +130 % of its width; it stays at +130 % |
 | Spinning glyph | linear | one turn clockwise per 650 ms, endless |
 | Badge | ease-out, 900 ms | t 0: opacity 0 · t 0.20: 1 · t 0.80: 1 · t 1: 0 (t = share of 900 ms) |
@@ -1242,10 +1242,10 @@ After the end everything stays invisible (band and dim at opacity 0).
   `since`).
 - A figure without an entry in the table: nothing shows.
 
-**Per figure.** Art paths are below `art/`. Focus default 50 % 40 %. Accent default `#ffb482`. Glyph default the
+**Per figure.** Image paths are below `art/`. Focus default 50 % 40 %. Accent default `#ffb482`. Glyph default the
 spinner, spinning. Fallback title (a Program without a name) default "OVERRIDE".
 
-| Figure | Art file | Tag | Accent | Focus | Glyph | Fallback title |
+| Figure | Image file | Tag | Accent | Focus | Glyph | Fallback title |
 |---|---|---|---|---|---|---|
 | sudo | `vfx/gen/sudo/cutin_sudo.webp` | SUDO // OVERRIDE | `#ffb482` | 50 % 40 % | spinner, spins | OVERRIDE |
 | halo | `vfx/gen/halo/cutin_halo.webp` | HALO // ENCORE | `#6f8dff` | 42 % 50 % | spinner, spins | OVERRIDE |
@@ -1280,7 +1280,7 @@ Glyphs (view box 0 0 32 32 unless said):
 
 Looks of their own:
 - **lux**: the frame's top 3 px are `#fff4e4` and its body runs from `rgba(10, 9, 14, 0.97)` to
-  `rgba(22, 18, 16, 0.97)`; the art fades out to the right (fully shown up to 52 % of the width, gone at 86 %);
+  `rgba(22, 18, 16, 0.97)`; the image fades out to the right (fully shown up to 52 % of the width, gone at 86 %);
   the title's glow is `rgba(242, 211, 155, 0.7)`; a flash: P filled `#fffaf0` over everything, opacity 0.95 to 0
   over 260 ms ease-out, starting 200 ms after the start, invisible before and after.
 - **opal**: the oval glyph above.

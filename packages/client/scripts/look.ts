@@ -438,9 +438,9 @@ async function run(): Promise<number> {
     // ---- 08 character-sheet shop, 09 editor, 10 match HUD with the script panel
     await page.key("KeyP", "p", 80);
     await page.waitFor("document.querySelector('.shop') && !document.querySelector('.shop').classList.contains('hidden')", 4000, "shop");
-    if (!await page.waitFor("document.querySelector('.character-stage img')?.naturalWidth > 0", 10000, "operative stage art")) throw new Error("Shop stage image missing");
+    if (!await page.waitFor("document.querySelector('.character-stage img')?.naturalWidth > 0", 10000, "operative stage image")) throw new Error("Shop stage image missing");
     if (await page.eval<string>("document.querySelector('.character-stage')?.dataset.stageMode ?? ''") !== "art") {
-      throw new Error("Shop stage must stay on static stage art while stage3d is off");
+      throw new Error("Shop stage must stay on static stage image while stage3d is off");
     }
     await shot("08-shop-character");
     if (process.env.LOOK_SHOP_BUTTONS === "1") {

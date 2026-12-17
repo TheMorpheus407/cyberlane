@@ -4,7 +4,7 @@
 // A sheet lies on the road; its unit shape is Runtime/Shapes.h's Plane(2, 2): U runs to the right, V runs backwards.
 #pragma once
 
-// What a pixel of sticker art is made of: a white fill, a team line, pale-lime detail, the black edge, a soft glow.
+// What a pixel of sticker graphics is made of: a white fill, a team line, pale-lime detail, the black edge, a soft glow.
 // (Outside the namespace, and every call inside it qualified: the shader check's compiler reads no qualified type
 // name and does not look a name up in its own namespace.)
 struct FVoltyMasks

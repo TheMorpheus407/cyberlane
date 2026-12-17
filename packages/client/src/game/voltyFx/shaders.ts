@@ -1,5 +1,5 @@
 // VOLTY's three drawn surfaces (`docs/characters/volty.md`: one huge sphere, stubby limbs, one zigzag; his sponsor's
-// black and white with a pale lime). Everything he does is sticker art: fat white shapes with a black ink edge, a
+// black and white with a pale lime). Everything he does is sticker graphics: fat white shapes with a black ink edge, a
 // jagged lightning line, round fizz bubbles, the lid of a can seen from above, and his bolt on a rounded tile.
 // Premultiplied alpha like the rest of the effect layer, so the black edge is real ink and not a gap.
 // Per mesh: `uParam` = (age 0..1, mode, intensity, flag), `uExtra` = mode parameters (documented per mode).

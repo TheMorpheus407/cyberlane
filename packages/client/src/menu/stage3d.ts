@@ -149,7 +149,7 @@ function loadCloseTemplate(id: string): Promise<CloseTemplate | null> {
       for (const clip of gltf.animations) tpl.clips.set(clip.name, clip);
       return tpl;
     } catch (err) {
-      console.warn(`Close-view stage model "${id}" unavailable; keeping static stage art`, err);
+      console.warn(`Close-view stage model "${id}" unavailable; keeping static stage image`, err);
       return null;
     }
   })();
@@ -228,7 +228,7 @@ class ActiveStage {
     const dstMeshes: THREE.Mesh[] = [];
     this.model.traverse((o) => { if ((o as THREE.Mesh).isMesh) dstMeshes.push(o as THREE.Mesh); });
 
-    // Canonical signature neon rose-magenta (matches splash art and stage paintings).
+    // Canonical signature neon rose-magenta (matches splash image and stage paintings).
     const teamColor = new THREE.Color(0xff4fd8);
     const faceY = tpl.spec.head[1] ?? tpl.spec.height * 0.84;
     dstMeshes.forEach((m, i) => {
@@ -358,7 +358,7 @@ class ActiveStage {
     this.intersectObs?.observe(parent);
     document.addEventListener("visibilitychange", this.onVisibility);
 
-    // Mount deck + 3D canvas, render immediately, then remove temporary static stage art once deck + canvas are ready.
+    // Mount deck + 3D canvas, render immediately, then remove temporary static stage image once deck + canvas are ready.
     parent.appendChild(this.deck);
     parent.appendChild(this.canvas);
     this.layout();
@@ -610,6 +610,6 @@ export async function mountStage3d(
     const stage = new ActiveStage(parent, surface, tpl, fallbackImg);
     activeStages.add(stage);
   } catch (err) {
-    console.warn(`3D close stage failed for "${figure}"; keeping static stage art`, err);
+    console.warn(`3D close stage failed for "${figure}"; keeping static stage image`, err);
   }
 }

@@ -175,7 +175,7 @@ private:
 enum class EShopIconFrame : uint8 {
   /** A stat or section icon: a circle with a 1 px rim and a soft glow. */
   Stat,
-  /** Program art: radius 4, 1 px bright rim, the inset fill behind, a glow. */
+  /** Program icon: radius 4, 1 px bright rim, the inset fill behind, a glow. */
   Art,
   /** A sub tile, a selector's tile: radius 3, 1 px line. */
   Sub,

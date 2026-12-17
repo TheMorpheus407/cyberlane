@@ -59,7 +59,7 @@ export function sudoFlowNoiseTexture(): THREE.Texture {
   return tex;
 }
 
-/** Resolved URL for SUDO's Higgsfield-generated ultimate cut-in artwork. */
+/** Resolved URL for SUDO's Higgsfield-generated ultimate cut-in image. */
 export function sudoCutInArtUrl(): string {
   return new URL("../../../../../art/vfx/gen/sudo/cutin_sudo.webp", import.meta.url).href;
 }

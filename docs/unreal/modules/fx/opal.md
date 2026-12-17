@@ -14,7 +14,7 @@ pool is computed: `sheen(phase) = (0.84, 0.82, 0.95) + 0.13 × cos(2π × (phase
 enters as a share of the line colour (`Extra.x` of the line pools, 0.2 to 0.8), on the ground rim (85 %), on the
 bright edge of the sector, in the spear's facets and the case's foot, and in one floor light of the basic hit.
 **Kit registration** (`opalKit.ts:18-22`, `cutInLook.ts:19-25`, `figureFx/opal.ts:7`): accent `#dccdff` (the
-profile's; the shared layer uses it), prep socket `socket_hand_r`, `replaces` empty. Cut-in: art
+profile's; the shared layer uses it), prep socket `socket_hand_r`, `replaces` empty. Cut-in: image
 `art/characters/splash/opal.png`, tag `OPAL // PERFECTION DOESN'T AGE`, accent `#d9ccff`, focus `50% 8%`, glyph: a
 still upright oval 24 px wide with a 2 px border in the cut-in accent, a white highlight (radial gradient, ellipse
 30 % × 22 % at 36 % / 30 %) over a 160° gradient from white 50 % to white 8 %; it does not turn.

@@ -1,4 +1,4 @@
-// Where the client finds its art. Everything lives in art/ and is not copied into the client: the dev server reads
+// Where the client finds its images. Everything lives in art/ and is not copied into the client: the dev server reads
 // it from there, and the build copies exactly the files listed here (with hashed names). Only URLs are made here;
 // nothing is fetched until a match needs it (figures of the seats in play, the voice lines of those figures).
 // Browser only (import.meta.glob is Vite's).

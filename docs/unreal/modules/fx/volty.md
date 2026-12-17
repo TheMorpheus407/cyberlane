@@ -1,6 +1,6 @@
 # VOLTY: effect kit
 
-Sticker art thrown from a foam can: fat white shapes with a black ink edge, one jagged lightning line, round fizz
+Stickers thrown from a foam can: fat white shapes with a black ink edge, one jagged lightning line, round fizz
 bubbles, a can's lid seen from above as the ground picture, a snapped pull-tab, and his bolt on a rounded tile as
 the emblem that fills like a battery. **Palette:** team colour (lines, rims, outlines, one third of the fizz, the
 low road light of each beat); pale lime `#ecffa8` "spark" (the kit's accent: inner rings, cracks, forks, bubble
@@ -473,7 +473,7 @@ same recipe (`voltyKit.ts:62-66`, see Unsettled).
 
 ## Fixed and free
 
-- `VoltyKit.cpp`: fixed: accent, socket, empty `replaces`, the cut-in's art, tag, colours and the mark from the
+- `VoltyKit.cpp`: fixed: accent, socket, empty `replaces`, the cut-in's image, tag, colours and the mark from the
   published file; the mote intervals. Free: nothing.
 - `VoltyPools.cpp` and the three `.ush`: fixed: counts, orders, the unit shapes, every band, radius, tooth
   count, line width, wipe and fade of "Pools", the colour roles (white fill, team line, pale-lime detail, ink

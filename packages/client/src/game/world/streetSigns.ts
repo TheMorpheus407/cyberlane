@@ -674,7 +674,7 @@ export function streetSignPlacements(
         tryAddNudged(lampPart, lx, ly, yaw, { elev: ROOF_Y, sx: 0.96, sy: 0.94, sz: 0.96, solid: true }, 1.2, 4.2);
       }
     }
-    // Low lanterns before the two flagship fronts, as the key art has them. The fronts stand at the very edge of the
+    // Low lanterns before the two flagship fronts, as the key image has them. The fronts stand at the very edge of the
     // deck: the lanterns sit on the head of the curb wall, the only ground between the glass and the road.
     if (bollardPart) {
       for (const lx of [105.4, 107.6, 109.8, 111.6, 128.4, 130.6, 132.8, 135.0]) {
@@ -687,7 +687,7 @@ export function streetSignPlacements(
 
     // The lower promenade under the bottom lane's south balustrade (overlook.ts): lit two-storey fronts stand with
     // their backs to the wall under the lane, their signs just below the rail; between them brand signs hang on the
-    // wall itself. The key art shows MERIDIAN below the balustrade on the left and GLOSS on the right.
+    // wall itself. The key image shows MERIDIAN below the balustrade on the left and GLOSS on the right.
     if (overlook) {
       const lean = Math.atan(overlook.slope);
       // The fronts are flattened against the wall: seen from the lane's steep camera a deep roof would hide the facade.
@@ -717,7 +717,7 @@ export function streetSignPlacements(
     }
 
     // Lanterns along the whole bottom lane, gate to gate: low pillar lanterns on the north curb between the lit
-    // fronts, and a few tall lamps on the south side, widely spaced (the key art's balustrade carries four in the
+    // fronts, and a few tall lamps on the south side, widely spaced (the key image's balustrade carries four in the
     // frame). They follow the lane's centre line (the loop above probes from one fixed y and so never reaches the
     // curbs where the lane bends north).
     const bottom = map.lanes.find(l => l.id === "bottom")?.waypoints ?? [];
@@ -743,7 +743,7 @@ export function streetSignPlacements(
       }
     }
 
-    // What stands on the south balustrade of the middle block besides its lanterns, as the key art has it: a HOLDFAST
+    // What stands on the south balustrade of the middle block besides its lanterns, as the key image has it: a HOLDFAST
     // service booth at the west corner. It breaks the rail's straight line and gives the near curb height.
     if (overlook) {
       const onRail = (part: string | null, x: number, elev: number, size: number, sz: number): void => {

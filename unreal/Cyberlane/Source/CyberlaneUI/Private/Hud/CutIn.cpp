@@ -1,9 +1,9 @@
-// The announcement of an own ultimate: a banner with the figure's art that slides in from the left while the edges
+// The announcement of an own ultimate: a banner with the figure's image that slides in from the left while the edges
 // of the arena dim, or a small still badge. Design: docs/unreal/modules/ui/hud.md, section CutIn.cpp. Browser
 // reference: game/sudoFx/cutIn.ts, game/{hush,lux,opal,volty}Fx/cutInLook.ts.
 //
 // Sizes are plain pixels. The plate P is a pentagon whose every horizontal cut is a trapezoid, so each of its layers
-// (frame, art, sheen, flash) is a small grid of rows across it with the colour, and for the art the picture's
+// (frame, image, sheen, flash) is a small grid of rows across it with the colour, and for the image the picture's
 // place, worked out per corner.
 #include "HudElement.h"
 
@@ -20,7 +20,7 @@ using namespace CyberlaneHudPaint;
 // ---- The sheet's numbers ------------------------------------------------------------------------------------------
 constexpr float Length = 1.15f;                       // seconds, the whole animation
 constexpr float BandTopShare = 0.11f, BandWidth = 520.f, BandWidthVw = 38.f, BandLeastWidth = 320.f, BandHeight = 168.f;
-constexpr float Rim = 3.f;                            // the frame's top and bottom lines; the art's inset
+constexpr float Rim = 3.f;                            // the frame's top and bottom lines; the image's inset
 constexpr float PlateTopRight = 0.93f, PlateKneeY = 0.18f, PlateBottomRight = 0.96f;
 const FLinearColor BodyTop = FLinearColor(FColor(14, 10, 24)).CopyWithNewOpacity(0.97f);
 const FLinearColor BodyBottom = FLinearColor(FColor(30, 12, 32)).CopyWithNewOpacity(0.97f);
@@ -53,7 +53,7 @@ constexpr int32 PlateColumns = 24;
 
 enum class EGlyph : uint8 { Spinner, Flames, LuxEye, Oval, Higgsfield };
 
-/** The per-figure table of the sheet. Art is the texture's content path; Focus the picture's share cut before the left and top edge. */
+/** The per-figure table of the sheet. The image uses the texture's content path; Focus the picture's share cut before the left and top edge. */
 struct FLook {
   cl::view::Text Figure;
   const TCHAR* Art;
@@ -61,7 +61,7 @@ struct FLook {
   FVector2f Focus;
   EGlyph Glyph;
 };
-// The art's content paths: the pictures are imported below /Game/UI.
+// The image's content paths: the pictures are imported below /Game/UI.
 constexpr FColor DefaultAccent(0xff, 0xb4, 0x82);
 const FLook Looks[] = {
     {"sudo", TEXT("/Game/UI/CutIn/cutin_sudo"), DefaultAccent, {0.5f, 0.4f}, EGlyph::Spinner},
@@ -174,7 +174,7 @@ public:
       Look = nullptr;
       for (const FLook& Row : Looks)
         if (Row.Figure == Model.figure) Look = &Row;
-      // The art is loaded when the figure is first announced and kept while this figure is the last one shown.
+      // The image is loaded when the figure is first announced and kept while this figure is the last one shown.
       Art.Reset(Look ? LoadObject<UTexture2D>(nullptr, Look->Art, nullptr, LOAD_NoWarn | LOAD_Quiet) : nullptr);
       ArtBrush = FSlateBrush();
       if (Art.IsValid()) {
@@ -261,7 +261,7 @@ private:
     PlateLayer(Surface, Band, BandHeight - Rim, BandHeight, Plain, [&](FVector2f) { return FCorner{Accent}; });
     Surface.Lift();
 
-    // The art: covering the band between the two lines, placed by the figure's focus, drifting.
+    // The image: covering the band between the two lines, placed by the figure's focus, drifting.
     if (Art.IsValid()) {
       const FVector2f Area(Width, BandHeight - Rim * 2.f), Picture(Art->GetSizeX(), Art->GetSizeY());
       const float Cover = FMath::Max(Area.X / Picture.X, Area.Y / Picture.Y);

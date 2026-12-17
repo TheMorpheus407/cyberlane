@@ -108,7 +108,7 @@ kept true to the code.
 
 ## Credits
 
-All art, 3D models, animations, music, sound effects and voices were generated with Higgsfield (higgsfield.ai)
+All images, 3D models, animations, music, sound effects and voices were generated with Higgsfield (higgsfield.ai)
 
 ## Licence
 

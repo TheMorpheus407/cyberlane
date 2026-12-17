@@ -289,7 +289,7 @@ struct ScriptOverlay {
 struct CutIn {
   bool shown = false;
   bool full = true;  // false: the badge
-  Text figure;       // decides art, accent and glyph (the interface's table)
+  Text figure;       // decides image, accent and glyph (the interface's table)
   Text tag;          // "SUDO // OVERRIDE"
   Text title;        // the Program's name in capitals
   Relation relation = Relation::Self;

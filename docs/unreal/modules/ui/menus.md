@@ -116,12 +116,12 @@ These are `Private/Common/` widgets; the numbers are repeated so that a still ca
 
 | Picture | File | Used by |
 |---|---|---|
-| Key art of the home screen | `art/ui/gen/keyart.webp` | MenuShell (home) |
+| Main image of the home screen | `art/ui/gen/keyart.webp` | MenuShell (home) |
 | Deck behind the room (and under the live figure) | `art/ui/gen/deck.webp`, 1920 × 1080 | MenuShell (room), FigureStage |
 | Portrait of a figure (splash, 1536 × 2048) | `art/ui/gen/portraits/<id>.webp` | FigurePicker, RoomTeams, LoadingCard |
 | Face crop table | `art/characters/splash/faces.json` | `SPortrait` |
 | Stage painting of a figure | `art/ui/gen/stages/<id>.webp` | FigureStage |
-| Key art of a map | `art/ui/gen/loading/district.webp`, `art/ui/gen/loading/backstreet.webp` | LoadingScreen |
+| Main image of a map | `art/ui/gen/loading/district.webp`, `art/ui/gen/loading/backstreet.webp` | LoadingScreen |
 | Bezel | `art/ui/gen/bezel.webp` | in-match menu frame (Hud) |
 
 `<id>` is one of the ten figure ids, in this order everywhere a list of figures is drawn
@@ -220,7 +220,7 @@ room arrives or the client returns to the lobby (`C/lobby.ts:143, 163`). The ele
 ## MenuShell.cpp
 
 **Purpose.** The one screen of the menu: the hub at home, the room, and the drawer at the right over both. The hub
-lies on the key art: the top bar with the player's name and the four settings, the wordmark with the notices under
+lies on the key image: the top bar with the player's name and the four settings, the wordmark with the notices under
 it, three large cards (Quick match, With friends, Local network) and three small ones (Account, Scripts, Build
 orders). Every entry opens its panel in the drawer; the page under the drawer never moves. No browser reference:
 the browser's home (hero, play rail, shelf of tiles) is replaced by this hub; the parts it holds keep their
@@ -233,7 +233,7 @@ sections (LanRail, HomeTiles, Room and the panels).
 (ScriptsPanel).
 
 **Anchor and size.**
-- Page: the whole viewport. At home: fill `--menu-hero-ink`, the key art `art/ui/gen/keyart.webp` "cover",
+- Page: the whole viewport. At home: fill `--menu-hero-ink`, the key image `art/ui/gen/keyart.webp` "cover",
   anchored centre horizontally and at 30% from the top, under two shades: from the left (the hero's shade ink at
   0, its mid ink at 40%, transparent at 67%) and from the bottom (its bottom ink, transparent at 62%). In a room:
   the deck picture `art/ui/gen/deck.webp`, cover, anchored centre top, under linear-gradient(105deg, #071321d9,
@@ -273,7 +273,7 @@ sections (LanRail, HomeTiles, Room and the panels).
      ("Searching…" while `Home::searching`).
    - **With friends** (stage painting of lux): "Create room", 16 px after it the room code field (fills the
      row; hint "ABCD", at most 4 characters, shown upper case), 8 px after it "Join".
-   - **Local network** (the loading key art of District): "Host a game", 8 px after it "Find games".
+   - **Local network** (the loading key image of District): "Host a game", 8 px after it "Find games".
 7. **Small cards**, 12 px under the large ones: a row of three equal entry cards, gap 12 px: "Account", "Scripts",
    "Build orders". A card: padding 12 px 16 px, the title (15 px, weight 750, `--c-ink`), 8 px after it the note
    (12 px, `--c-ink-2`) and, for Scripts, its level badge. The entry whose panel the drawer shows is drawn current:
@@ -1114,7 +1114,7 @@ side's own progress to the client. Layer 120. Reference: `L/game/loading/loading
 `S/loading.ts`.
 
 **View fields.** `Frame::screen` (Loading), `Loading::phase`, `map`, `mode`, `seats`, `status`, `joiningLate`,
-`countdownEndsAt`; `Frame::map` (`MapInfo::id` for the key art), `Frame::world` (for the map picture),
+`countdownEndsAt`; `Frame::map` (`MapInfo::id` for the key image), `Frame::world` (for the map picture),
 `Frame::players`.
 
 **Anchor and size.** The whole viewport. A grid of three rows auto, 1fr, auto with gap 24 px; padding clamp(24 px,
@@ -1124,10 +1124,10 @@ side's own progress to the client. Layer 120. Reference: `L/game/loading/loading
 **Background, back to front.**
 1. radial-gradient(ellipse at 50% 0%, `--loading-glow`, transparent 60%) over linear-gradient(180deg, `--c-bg`,
    `--c-void`).
-2. The map's key art `art/ui/gen/loading/<map id>.webp` (district, backstreet), filling the viewport, "cover". It
+2. The map's key image `art/ui/gen/loading/<map id>.webp` (district, backstreet), filling the viewport, "cover". It
    is invisible until it is decoded and then fades in over 400 ms (`--ease`), so that half a picture is never
-   seen. A map without key art shows only the gradient.
-3. A darkening over the art: a vertical gradient of `--c-void` at 62% opacity at the top, 22% at 32% of the height,
+   seen. A map without key image shows only the gradient.
+3. A darkening over the image: a vertical gradient of `--c-void` at 62% opacity at the top, 22% at 32% of the height,
    40% at 68%, 88% at the bottom.
 
 **Structure.**
@@ -1227,10 +1227,10 @@ still up) his card is in the "late" state. When he becomes ready after the clock
 the server's current time with no countdown (`L/game/loading/matchLoader.ts:208-212`); `Loading::joiningLate` is
 this state.
 
-**States.** Phase Loading, Countdown, Go; own seat ready or not; key art decoded or not; board in row or column
+**States.** Phase Loading, Countdown, Go; own seat ready or not; key image decoded or not; board in row or column
 form.
 
-**Transitions.** Key art fade-in 400 ms. Nothing else; the screen appears and disappears at once.
+**Transitions.** Key image fade-in 400 ms. Nothing else; the screen appears and disappears at once.
 
 **Pointer and keyboard.** None; the screen takes no input and blocks input to what is under it.
 
@@ -1380,7 +1380,7 @@ queue).
   `--terminal-blue` for selection and the way in; `--c-warn` for connecting, reconnecting and late; `--c-bad` for
   errors and destructive buttons; `--c-ok` for online and ready.
 - States and what each shows; disabled rules of every button.
-- Durations: control colours 90 ms; loading key art fade 400 ms; loading bar 160 ms linear; loading portrait
+- Durations: control colours 90 ms; loading key image fade 400 ms; loading bar 160 ms linear; loading portrait
   dimming 240 ms. Everything else is instant.
 - Loading numbers: weights of the bar, 12 warm frames, 300 ms quiet, 15 s own stall, 100 ms step, 250 ms report
   spacing, 60 s server stall, 600 s cap, 3 s countdown.
@@ -1389,7 +1389,7 @@ queue).
 
 **Free** (may look better than the browser, UI.md section 1):
 - How surfaces are rendered: the metal of the cards, the drawer and the room boxes, the inner edge highlights, the
-  key art's shade, the glow of the countdown.
+  key image's shade, the glow of the countdown.
 - Hover sheen on cards, entries and figure tiles.
 - Sharper portraits and paintings; the live figure on the stage (lighting, shadow, idle motion) when `stage3d` is
   on.
@@ -1399,7 +1399,7 @@ queue).
   and the countdown.
 
 **Dropped against the browser** (no place in a native client): the room code in the address bar and joining from
-it; the passkey buttons and the "cannot use passkeys" error; the placeholder key art with its caption; the page of
+it; the passkey buttons and the "cannot use passkeys" error; the placeholder key image with its caption; the page of
 its own for the account ("Loading ...", "This server keeps no accounts. You play as a guest.").
 
 ## Not determinable
@@ -1408,7 +1408,7 @@ its own for the account ("Loading ...", "This server keeps no accounts. You play
   "This page is older than the server. Reload it." speaks of a page and of reloading).
 - not determinable from the code: the height of boxes whose height follows from their
   content and the font's metrics; the values given as "approximately" are sums of the rules.
-- not determinable from the code: the pixel sizes of `keyart.webp`, the stage paintings and the loading key art
+- not determinable from the code: the pixel sizes of `keyart.webp`, the stage paintings and the loading key image
   (the code scales them "cover"; only the portrait's 1536 × 2048 and the deck's 1920 × 1080 are stated).
 - not determinable from the code: what the panel shows while it waits for the system browser beyond the disabled
   button (no browser counterpart; UI.md names only the state `Account::signingIn`).

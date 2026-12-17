@@ -18,7 +18,7 @@ for l in open("tmp/tape/k.frames.jsonl"):
         take("shop", d)
         if s.get("phase") != "idle": take("shopBusy", d)
         if any(p.get("kind") != "empty" for p in s.get("sheet", {}).get("programSlots", [])): take("shopProgram", d)
-        # The rows' art (interface.ts sheetArt): a starter drawer open, and an equipped Program.
+        # The row images (interface.ts sheetArt): a starter drawer open, and an equipped Program.
         if any(p.get("kind") == "empty" and p.get("open") for p in s.get("sheet", {}).get("programSlots", [])): take("shopStarters", d)
         if any(p.get("kind") != "empty" for p in s.get("sheet", {}).get("programSlots", [])): take("shopEquipped", d)
     e = fr.get("editor")

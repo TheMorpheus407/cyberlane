@@ -302,7 +302,7 @@ async function main(): Promise<number> {
             await tab.waitFor(`document.querySelector('.figure-scene')?.dataset.stageMode === '3d'`, `${fig} room 3d`, 25000);
             await sleep(500);
           } else {
-            await tab.waitFor(`document.querySelector('.figure-scene img')?.naturalWidth > 0`, `${fig} room art`, 10000);
+            await tab.waitFor(`document.querySelector('.figure-scene img')?.naturalWidth > 0`, `${fig} room image`, 10000);
             await sleep(300);
           }
           await tab.eval("window.scrollTo(0, 0); document.querySelector('.lobby')?.scrollTo(0, 0);");
@@ -317,7 +317,7 @@ async function main(): Promise<number> {
             await tab.waitFor(`document.querySelector('.character-stage')?.dataset.stageMode === '3d'`, `${fig} shop 3d`, 25000);
             await sleep(500);
           } else {
-            await tab.waitFor(`document.querySelector('.character-stage img')?.naturalWidth > 0`, `${fig} shop art`, 10000);
+            await tab.waitFor(`document.querySelector('.character-stage img')?.naturalWidth > 0`, `${fig} shop image`, 10000);
             await sleep(300);
           }
           await shot(tab, join(OUT, `${fig}_shop_${variant}.png`));
@@ -366,7 +366,7 @@ async function main(): Promise<number> {
             await tab.waitFor(`document.querySelector('.result-stage')?.dataset.stageMode === '3d'`, `${fig} result 3d`, 25000);
             await sleep(500);
           } else {
-            await tab.waitFor(`document.querySelector('.result-stage img')?.naturalWidth > 0`, `${fig} result art`, 10000);
+            await tab.waitFor(`document.querySelector('.result-stage img')?.naturalWidth > 0`, `${fig} result image`, 10000);
             await sleep(300);
           }
           await shot(tab, join(OUT, `${fig}_result_${variant}.png`));

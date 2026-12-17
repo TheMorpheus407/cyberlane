@@ -1,4 +1,4 @@
-// VOLTY's effects as a kit for the effect manager (`heroFx/registry.ts`): sticker art in his sponsor's black, white and
+// VOLTY's effects as a kit for the effect manager (`heroFx/registry.ts`): sticker graphics in his sponsor's black, white and
 // pale lime, thrown from a foam can. Which of his modules draws which beat.
 import * as THREE from "three";
 import type { HeroFxKit } from "../heroFx/heroKit.ts";

@@ -105,7 +105,7 @@ void ProgramEditor::openProgram(base::Ref<sim::ProgramDef> def) {
   edit(def);
 }
 
-/** programs/visuals.ts ProgramVisuals.of, the icon's part: set, tile and tint of a Program's art. */
+/** programs/visuals.ts ProgramVisuals.of, the icon's part: set, tile and tint of a Program's icon. */
 base::Null<editor_detail::Json> ProgramEditor::iconOf(base::Ref<sim::ProgramDef> def) {
   const auto key = base::stringify(def);
   const auto hit = icons.get(key);

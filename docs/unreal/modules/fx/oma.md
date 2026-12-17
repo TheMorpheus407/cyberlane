@@ -10,7 +10,7 @@ wash of squared paper, most anticipation lights, half of the embers); cream `#f3
 half of the sparks, embers); brass `#ffcf8a` (the ferrule's sparks); shader cream, linear (1.0, 0.93, 0.80)
 drawn at × 2.5 (the "hot" parts: the compass arm, shock rings, the sight's centre, the level's bubble, the
 emblem). Black appears nowhere. **Kit registration** (`omaFx/omaKit.ts:12-54`): accent `#6fc0ff`; prep socket
-`cane_tip`; `replaces`: nothing; cut-in: art `art/vfx/gen/oma/cutin_oma.webp`, tag `OMA // FINAL INSPECTION`,
+`cane_tip`; `replaces`: nothing; cut-in: image `art/vfx/gen/oma/cutin_oma.webp`, tag `OMA // FINAL INSPECTION`,
 no accent, focus, fallback title or glyph set, so the interface's defaults apply (accent apricot `#ffb482`,
 title `OVERRIDE`, the turning spinner). **Shared layer that still draws for her** (`figureFx/oma.ts`): shot bolt
 style 7 (drafting needle with ruler ticks), length 1.95 m, width 0.36 m, wake 2.0 m long and 0.12 m half width,
@@ -517,7 +517,7 @@ v = `At` (the fallen).
 
 ## Fixed and free
 
-- `OmaKit.cpp`: fixed: accent, socket, empty `replaces`, cut-in art and tag, mote intervals, level height 1.4 m.
+- `OmaKit.cpp`: fixed: accent, socket, empty `replaces`, cut-in image and tag, mote intervals, level height 1.4 m.
   Free: nothing.
 - `OmaPools.cpp` and the three `.ush`: fixed: counts, orders, shapes, the constant line weight in metres
   (0.042 on sheets, 0.034 on marks, the stated widths on lines), every ring radius, tick count (72, 24, 60, 36,

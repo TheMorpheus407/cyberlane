@@ -87,7 +87,7 @@ export interface LoadingTeam {
 export interface LoadingScreen {
   /** False once the own client is ready and the server counts down or runs the clock. */
   visible: boolean;
-  /** The map's id, for its key art. */
+  /** The map's id, for its key image. */
   mapId: string;
   map: string;
   mode: string;

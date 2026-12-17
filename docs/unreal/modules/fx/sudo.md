@@ -28,7 +28,7 @@ spinners, (1.0, 0.95, 0.9) × 1.7 in seals, (1.0, 0.94, 0.92) in domes and colum
 spinner (1.0, 0.64, 0.08); the pink the stroke's light band leans to (1.0, 0.60, 0.80).
 
 **Kit registration** (`SudoKit.cpp`): `Accent` `#ffb482`; `PrepSocket` `spring_tail_end`; `Replaces` nothing;
-cut-in: art `art/vfx/gen/sudo/cutin_sudo.webp`, tag `SUDO // OVERRIDE`, accent not set (the interface's default,
+cut-in: image `art/vfx/gen/sudo/cutin_sudo.webp`, tag `SUDO // OVERRIDE`, accent not set (the interface's default,
 apricot `#ffb482`), focus not set (default `50% 40%`), glyph not set (default: the turning spinner, eight spokes
 in a 32-unit box from radius 7.5 to 13, width 3.2, round caps, clockwise from the top in colour and opacity
 `#ffffff` 1, `#ffb482` 1, `#ff7fb5` 1, `#ff4f9a` 1, `#ff4f9a` 0.72, `#ffb482` 0.56, `#ffffff` 0.45, `#ffb482`
@@ -834,7 +834,7 @@ distance), u its unit vector; ta = atan2(−u.x, −u.y) (toward the attacker); 
 
 ## Fixed and free
 
-- `SudoKit.cpp`: fixed: accent, prep socket, the empty replaces list, cut-in art and tag. Free: nothing.
+- `SudoKit.cpp`: fixed: accent, prep socket, the empty replaces list, cut-in image and tag. Free: nothing.
 - `SudoPools.cpp`: fixed: counts, draw order, every unit shape's formula and segment counts, the band positions,
   wipe and dissolve fractions, ring radii and line widths of the seals, segment and tick counts, the factors over
   figures, the cut of dome strokes toward the camera. Free: how a band is shaded inside its borders (soft edges,
@@ -865,14 +865,14 @@ distance), u its unit vector; ta = atan2(−u.x, −u.y) (toward the attacker); 
 
 ## Unsettled
 
-- Differences from the key art: the basic star has no warm panels; the crescent has no hairlines; the melee
+- Differences from the key image: the basic star has no warm panels; the crescent has no hairlines; the melee
   cleave arcs over the pair and combo step 2 is only mirrored; Q has no Mach rings and thin trails; the dash
   wake is short and slim with no field of speed lines; W's blades lack flame-like inner bands; E's dome is faint
   and its crater coarse; the ultimate's dome is about two thirds of the painted width with arches of similar
   weight; F's tether is thin and its brackets small; the Uplink ribbon is slim (ascending rings left out on
   purpose); the arrival is short; the take-hit arc is thin; the kill seal is flat; death has few rising
   fragments.
-- No key art exists for the teleport departure; it was built from the Uplink key art.
+- No key image exists for the teleport departure; it was built from the Uplink key image.
 - Real casting poses need clips; body pushes stand in for them.
 - Missing in the browser kit: crescent hairlines, a melee combo-2 shape of its own, a longer dash wake.
 - Road reflections and effect light on figures stay well below the paintings (free here).

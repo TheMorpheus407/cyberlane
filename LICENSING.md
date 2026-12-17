@@ -137,10 +137,10 @@ The following restriction applies to all assets.
 
 ### Credits
 
-Higgsfield approved the following wording for the game, the GitHub README and store pages, subject to the
+Higgsfield approved attribution in the game, the GitHub README and store pages, subject to the
 branding conditions below.
 
-> All art, 3D models, animations, music, sound effects and voices were generated with Higgsfield (higgsfield.ai)
+> All images, 3D models, animations, music, sound effects and voices were generated with Higgsfield (higgsfield.ai)
 
 ## Names and marks
 

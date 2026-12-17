@@ -298,7 +298,7 @@ export const GHOST_FRAG = /* glsl */ `
 
 /**
  * Layered Animated Ground Seal / Circuit Decal / Dash Chevron Track shader (Premultiplied Alpha).
- * Preserves 100% exact gameplay boundaries while matching the rich neon holographic seals across all key art targets:
+ * Preserves 100% exact gameplay boundaries while matching the rich neon holographic seals across all key image targets:
  *   0 = R Ultimate full intricate circuit seal + 3 embedded mini 8-segment spinners + key-paw glyphs
  *   1 = E Slam cracked electric fracture crater + glowing fiery 8-segment spinner core
  *   2 = W Cone sweeping holographic circuit sector slice with crisp double perimeter & fan ribs

@@ -170,7 +170,7 @@ export function plain(value: unknown): unknown {
 }
 
 /**
- * The art of every Program row the sheet draws (sheetControls.ts programArt, sheetRows.ts for the Uplink), by the
+ * The image for each Program row the sheet draws (sheetControls.ts programArt, sheetRows.ts for the Uplink), by the
  * row's key: the Program's visual as plain data. The sheet itself names a Program by its id only; the seam decides
  * between this tile and a dedicated shop tile as programArt does.
  */

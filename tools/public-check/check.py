@@ -21,7 +21,7 @@ import fnmatch, os, re, subprocess, sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 
-# Mirror the standalone artwork exclusions in .gitignore, even for forced additions and case variants.
+# Mirror the standalone logo exclusions in .gitignore, even for forced additions and case variants.
 STANDALONE_LOGO = re.compile(r"^art/models/operatives/volty/brand/|(?:^|/)higgsfield_(?:glyph|icon|logo)", re.I)
 
 # Paths that never belong here.

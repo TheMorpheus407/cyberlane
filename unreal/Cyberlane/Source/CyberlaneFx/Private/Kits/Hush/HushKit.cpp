@@ -14,7 +14,7 @@ CYBERLANE_REGISTER(Kit, Hush) {
   constexpr double Percent = 0.01;
   Kit.CutIn.Focus = FVector2D(50 * Percent, 17 * Percent);
   // FCyberlaneCutIn carries no glyph. The HUD sheet specifies the stationary five-flame
-  // artwork for the hush figure id, including the flame paths and candle rectangles.
+  // images for the hush figure id, including the flame paths and candle rectangles.
 
   // Seconds between Uplink motes, from the HushUplink.cpp section of the sheet.
   Kit.MoteInterval = [](float Progress, float Anticipation) {

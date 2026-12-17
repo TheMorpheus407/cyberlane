@@ -51,7 +51,7 @@ bool FCyberlaneVoltyKitTest::RunTest(const FString&) {
   TestEqual(TEXT("accent pale lime"), Kit->Accent.ToFColorSRGB().ToHex(), FColor::FromHex(TEXT("ecffa8")).ToHex());
   TestEqual(TEXT("the charge sits in the can's mouth"), Kit->PrepSocket, FName(TEXT("socket_hand_r")));
   TestEqual(TEXT("he replaces nothing of the shared effects"), Kit->Replaces.Num(), 0);
-  TestEqual(TEXT("the banner's art, below art/"), Kit->CutIn.Art, FString(TEXT("vfx/gen/volty/cutin_volty.webp")));
+  TestEqual(TEXT("the banner's image, below art/"), Kit->CutIn.Art, FString(TEXT("vfx/gen/volty/cutin_volty.webp")));
   TestEqual(TEXT("the banner's tag"), Kit->CutIn.Tag, FString(TEXT("VOLTY // POWERED BY HIGGSFIELD")));
   TestEqual(TEXT("the banner's accent is the sponsor's lime"), Kit->CutIn.Accent.ToFColorSRGB().ToHex(), FColor::FromHex(TEXT("D1FE17")).ToHex());
   if (TestTrue(TEXT("the kit paces his Uplink's fizz"), static_cast<bool>(Kit->MoteInterval))) {

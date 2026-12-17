@@ -56,9 +56,9 @@ A friend on the same machine joins with the room code (the address with `#CODE` 
 `?figures=0` (placeholder bodies instead of the figures),
 `?mute=1`, `?missing=<id>,...` (test: ask for these figures, sounds or world files under a wrong name).
 
-In the room, choose an Operative from ten illustrated cards with voice previews. Art comes from
+In the room, choose an Operative from ten illustrated cards with voice previews. Images come from
 `art/characters/splash/<id>.png`, with the existing bust as a fallback. The Operative panel and team strip use
-the same art with the face boxes in `art/characters/splash/faces.json`. The menu uses
+the same image with the face boxes in `art/characters/splash/faces.json`. The menu uses
 `art/characters/keyart.png` when present. The choice is remembered in `localStorage["cyberlane.figure.v1"]`
 and sent again on entering a room. Signed-in players can choose an Operative before searching in Matchmaking. Sound starts
 with the first click or key press on the page (browsers allow nothing earlier); volumes and mute are in the lobby
@@ -346,9 +346,9 @@ their public state and their last seen Integrity, dimmed.
   brighter, drawn on top). The pattern of an enemy zone or shot is known only when its owner is seen (the view
   withholds the Program id otherwise); then the shape and colour show with the neutral pattern.
 - **Shop** (P) opens as a floating character-sheet window over the running dimmed match while HUD edges stay visible.
-  Left: the Operative on its lit stage painting (static art by default across room, shop, and result screens, with live 3D close-LOD rendering behind `settings.stage3d` / `?stage3d=1`; scaling up on the stage as `Chassis size` rises, with a live radius and bonus Integrity badge), name and gold Credits readout with live change pulse. Right: generic lists built directly from
+  Left: the Operative on its lit stage painting (static images by default across room, shop, and result screens, with live 3D close-LOD rendering behind `settings.stage3d` / `?stage3d=1`; scaling up on the stage as `Chassis size` rises, with a live radius and bonus Integrity badge), name and gold Credits readout with live change pulse. Right: generic lists built directly from
   the core's shop catalogue (`docs/shop-catalogue.md`) and block registry without hardcoded block tables. Body groups
-  every stat dynamically as the catalogue groups it (all 23 stats including `Chassis size` with its inline trade-off, and dedicated art for the six combat and resource stats), with icon, level pips, current-to-next value,
+  every stat dynamically as the catalogue groups it (all 23 stats including `Chassis size` with its inline trade-off, and dedicated images for the six combat and resource stats), with icon, level pips, current-to-next value,
   price and `−`/`+` buttons. Programs list each slot with key cap, icon, level pips, price and `−`/`+` (`+` on an empty
   slot opens family-grouped starters; `−` on a base Program sells it); expanding a Program exposes Shape, Activation Mode
   and Hit Rule selectors with price differences or refunds, a `Recharge (N)` add/remove source list, expandable effect blocks (for both base and added effects such as `Damage over time`, `Slow`, `Shield`, `Heal`, `Reveal`) with their own mode chips, level rows, inline active scaling rows and per-value searchable `+ scaling (N)` lists grouped by Body category with currently contributing stats first, then by price, showing live core readouts (`"10 + 10% Weapon power = 18"`),
@@ -603,7 +603,7 @@ normal `.glb` URL. The browser handles the negotiated HTTP encoding; the loader'
 by these builds. Assets and their sidecars deploy together. The server README describes negotiation, MIME types,
 ETags, immutable caching, revalidation, ranges and proxy/CDN operation.
 
-Vite serves requested original art assets through that same handler with lazy compressed copies and revalidation.
+Vite serves requested original images through that same handler with lazy compressed copies and revalidation.
 Its transformed source modules still serve development/HMR needs. For production code-transfer measurements,
 build first and use `npm run build` followed by `npm start`, Vite preview or the measurement script below.
 
@@ -691,7 +691,7 @@ starts its run, attack and cast clips in those same frames (`test/figureAnim.tes
 
 ## The world as models
 
-The whole world is drawn from the art: the map is set from the world kit (`art/world/kit`, 42 parts), Node, Gate
+The whole world is drawn from the images: the map is set from the world kit (`art/world/kit`, 42 parts), Node, Gate
 and Core are the models of `art/models/structures` with their states, Drones and camp neutrals are unit models, and
 pickups are the kit's three tokens. The setting "World models" (Esc menu, `?world=0` off) switches all of it back to
 the graybox of M2; the Operatives stay their figures either way.
@@ -1210,7 +1210,7 @@ the field nine times per pixel instead of once, which the GPU time does not show
   Node has no lasting wreck effect beyond the model's clip.
 - Faces: at 52 degrees the game camera still looks down on the figures; expressions and most team lights on faces
   stay a few pixels. The portraits show what the models' faces are (HALO's is half covered by hair, HUSH looks down).
-- Interface: the lobby home is ordered but sparse (a wordmark, a panel, a strip of busts; no key art). The account
+- Interface: the lobby home is ordered but sparse (a wordmark, a panel, a strip of busts; no key image). The account
   panel's signed-in state was restyled without being rendered (it needs a passkey). The credit gain text lies over
   the left end of the Integrity bar for a moment.
 - There are no cast shadows, only contact shadows under units and structures.
