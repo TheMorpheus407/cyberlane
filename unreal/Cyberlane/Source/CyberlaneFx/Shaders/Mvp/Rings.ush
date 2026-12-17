@@ -1,0 +1,57 @@
+// MVP ring material from docs/unreal/modules/fx/mvp.md, Pools / MvpRings and Enamel.
+// Browser references in mvpFx/: mvpKit.ts, geometries.ts, shaders.ts and palette.ts.
+// MvpPools supplies the annulus and its UVs: u runs around the ring, v from inner to outer rim.
+#include "Seals.ush"
+
+float4 FxMvpRings(FCyberlaneFxPixel P)
+{
+    const float u = P.UV.x;
+    const float v = P.UV.y;
+    const float count = max(2.0, P.Extra.z);
+    const float share = clamp(P.Extra.x, 0.02, 1.0);
+    const float side = 2.0 * abs(u - 0.5);
+    const float reveal = smoothstep(0.0, 0.3, P.T);
+    const float wipe = P.Extra.w;
+    float window = side - share * (wipe == 2.0 ? reveal : 1.0);
+    if (wipe == 1.0)
+    {
+        window = max(window, 2.0 * (u - 0.5) + share - 2.0 * share * reveal);
+    }
+
+    const float cell = (u + P.Mode) * count;
+    const float cellU = frac(cell);
+    const float idx = floor(cell);
+    float d;
+    float tone;
+    if (P.Extra.y == 0.0) // Scalloped plates alternate brass and navy enamel.
+    {
+        const float scallop = 1.0 - 0.34 * pow(2.0 * abs(cellU - 0.5), 2.4);
+        d = 0.4 * max(v - 0.96 * scallop, 0.16 - v);
+        d = max(d, 0.3 * (0.04 - min(cellU, 1.0 - cellU)));
+        tone = frac(idx * 0.5) == 0.0 ? 0.3 + 0.55 * v : (v > 0.8 * scallop ? 0.8 : 0.05);
+    }
+    else if (P.Extra.y == 1.0) // Chime ticks bridge two fine rings.
+    {
+        const float tick = max(abs(cellU - 0.5) - 0.06, abs(v - 0.7) - 0.2);
+        d = 0.4 * min(min(abs(v - 0.93) - 0.035, abs(v - 0.5) - 0.02), tick);
+        tone = 0.85;
+    }
+    else // Toothed rim.
+    {
+        // One cell spans a full turn of the tooth cosine (two pi radians).
+        const float radiansPerTurn = 6.28318530718;
+        const float tooth = smoothstep(-0.15, 0.15, cos(radiansPerTurn * cellU));
+        d = 0.4 * max(v - lerp(0.68, 0.97, tooth), 0.4 - v);
+        tone = 0.25 + 0.5 * v + 0.15 * tooth;
+    }
+
+    const float fade = 1.0 - smoothstep(0.55, 1.0, P.T);
+    const float glowWidth = 0.02;
+    const float openFigure = 1.0 - max(P.OverBody, P.OverRing);
+
+    // The share of the circle and its wipe cut the ring off (the sheet's d = max(d, 0.5 window)): a clean end.
+    const float cutWidth = max(1.4 * fwidth(window), 0.002);
+    FMvpEnamel E = MvpEnamel(P, d, tone, glowWidth, fade, openFigure, 1.0 - smoothstep(-cutWidth, cutWidth, window));
+    // No clip: the project compiles every material as a ray tracing hit shader too, where a discard is not allowed.
+    return float4(E.Rgb, E.Alpha);
+}

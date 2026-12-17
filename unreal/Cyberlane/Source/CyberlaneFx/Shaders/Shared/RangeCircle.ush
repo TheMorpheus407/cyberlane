@@ -1,0 +1,2 @@
+#include "ClickMarker.ush"
+float4 FxSharedRangeCircle(FCyberlaneFxPixel P) { return FxSharedClickMarker(P); }

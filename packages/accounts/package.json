@@ -1,0 +1,14 @@
+{
+  "name": "@cyberlane/accounts",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Anonymous passkey accounts, ownership records, ratings and matchmaking for a Cyberlane server. One SQLite file, no outside service.",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "dependencies": {
+    "@cyberlane/protocol": "*",
+    "@simplewebauthn/server": "14.1.0"
+  }
+}

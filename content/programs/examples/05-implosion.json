@@ -1,0 +1,29 @@
+{
+  "recipe": 5,
+  "class": "Delayed area that damages everything inside and pulls it toward its centre",
+  "fidelity": "approximate",
+  "missing": ["wld.anchor and del.anchor: the area is placed by the cast instead of going off around an own object that other Programs move"],
+  "programs": [
+    {
+      "id": "implosion",
+      "name": "Implosion",
+      "root": {
+        "block": "act.active",
+        "charges": { "block": "act.charges", "max": 1, "sources": [{ "block": "rch.time", "seconds": 95 }] },
+        "cost": { "block": "res.cost", "bandwidth": 100 },
+        "do": [
+          {
+            "block": "del.circle",
+            "range": 9,
+            "radius": 4,
+            "delay": 0.5,
+            "effects": [
+              { "block": "dmg.direct", "amount": { "flat": 200, "compute": 0.8 } },
+              { "block": "cc.pull", "to": "origin", "distance": 4, "gap": 0.5, "speed": 20 }
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

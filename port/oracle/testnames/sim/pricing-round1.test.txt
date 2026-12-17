@@ -1,0 +1,18 @@
+burst: beyond burstFree points per fight a build pays creditsPerValue x fightsPerMinute x excess^2 / burstIntegrity
+burst: none up to burstFree points per fight, as for the flat cast on a unit of 140 every 8 s
+burst: absent for Programs that deal no damage (heal, stun); narrowing affects to drones never removes burst price
+burst: convex in the excess: the burst line follows the square of what lies beyond burstFree
+burst: computed on the build's sum: one hit of 300 costs what two Programs of 150 cost (plus one extra base fee), and each carries its share
+burst: a Program that scales with Compute pays none at low Compute and more than proportionally more at high Compute
+control chains: held seconds per fight up to chainFreeSeconds are free; beyond them the term grows with the square
+control chains: two short stuns in one build pay the surcharge that neither pays alone
+team cap: an area counts 1 + min(maxExtraTargets, team size - 1, area x unitDensity) Operatives
+team cap: a piercing shot costs in a duel what the shot that stops at the first Operative costs, more in a team, never beyond maxExtraTargets
+areaDrones: with areaDroneHits 0 an area is priced for the Drones it covers, as shipped (1) for one Drone's worth, never for more than the rule deals
+fireRateShare: a level of fire rate adds fireRateShare of what it would add at share 1; a weapon level at the regulation rate is unaffected
+del.attack cap: with few uses the Operative part is uncapped; beyond the attacks that land on Operatives it stops growing and the rest is priced on Drones
+del.attack cap: an empowered attack that does not touch Drones gets no Drone part
+wld.zone ground: a hostile zone on the ground that touches Operatives takes zoneGroundPerSecond x seconds x min(1.5, radius / 2)
+wld.zone ground: none for an aura, an always-on zone, or a zone for allies; narrowing affects to drones keeps full ground price
+wld.zone ground: below zoneThreat points for a whole stay it counts in proportion
+wld.zone ground: the threat is what one Operative takes, whatever the zone also does to Drones

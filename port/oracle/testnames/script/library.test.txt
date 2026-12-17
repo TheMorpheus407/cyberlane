@@ -1,0 +1,8 @@
+geometry
+programs: reading definitions
+targeting
+resources: charges and costs
+track: memory across windows
+lasthit: published numbers and flight
+shop: editing builds and comparing prices
+targeting and track: what each side could cast right now

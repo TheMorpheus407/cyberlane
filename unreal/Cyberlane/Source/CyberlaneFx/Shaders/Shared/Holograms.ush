@@ -1,0 +1,236 @@
+// The flat shapes on the road for Programs and aim (Runtime/Holograms.cpp): one quad per item, whose shape, outline,
+// ticks and pattern are a distance field here. Written from docs/unreal/modules/fx/shared.md, "Holograms.{h,cpp}"
+// (Shapes, Bolt, Colours and common factors, Composition, Patterns, The warning circle).
+// Browser reference: holoPatterns.ts:1-369, vfxWarningCircle.ts:1-30.
+// Not a pool: Holograms.cpp writes the instance floats itself, and the record's fields carry an item as follows.
+//   P.Mode       the kind: 0 line, 1 cone, 2 circle, 3 ring, 4 target, 5 range, 6 bolt, 7 shield
+//   P.Size.xy    the shape's point in map metres
+//   P.Accent     (look: 0 none, 1 kinetic, 2 tech, 3 override; the direction +u as x, y)
+//   P.Extra      (R: length or radius; W: half width or inner radius; H: head length or half angle; flags: 1 warn + 2 invalid)
+//   P.Team       the style's colour (linear)
+//   P.Intensity  opacity 0..1
+//   P.P1         progress 0..1, negative for none
+//   P.T          flash 0..1
+// Patterns are measured in map metres, outlines and ticks in screen pixels.
+
+// A line of half width `width` pixels around the distance d (metres); px = metres per pixel.
+float HoloStroke(float d, float width, float px) { return saturate(width + 0.5 - abs(d) / px); }
+float HoloInside(float d, float px) { return saturate(0.5 - d / px); }
+
+float HoloSegment(float2 p, float2 a, float2 b) {
+  float2 ab = b - a;
+  return length(p - a - ab * saturate(dot(p - a, ab) / dot(ab, ab)));
+}
+
+// Distance to the piece of the x axis between a and b.
+float HoloRadialTick(float2 p, float a, float b) { return length(float2(p.x - clamp(p.x, min(a, b), max(a, b)), p.y)); }
+
+float2 HoloRotateBack(float2 p, float angle) {
+  float2 axis = float2(cos(angle), sin(angle));
+  return float2(dot(p, axis), dot(p, float2(-axis.y, axis.x)));
+}
+
+float HoloNearestSpoke(float2 p, float count) {
+  float stepAngle = radians(360.0 / count);
+  return round(atan2(p.y, p.x) / stepAngle) * stepAngle;
+}
+
+void HoloOver(inout float4 acc, float3 colour, float alpha) {
+  alpha = saturate(alpha);
+  acc = float4(colour * alpha, alpha) + acc * (1.0 - alpha);
+}
+
+// A hash per cell; its numbers only decorrelate neighbouring cells (free).
+float HoloHash(float2 cell) {
+  float3 q = frac(cell.xyx * float3(0.1031, 0.1030, 0.0973));
+  q += dot(q, q.yzx + 33.33);
+  return frac((q.x + q.y) * q.z);
+}
+
+// The damage type's pattern, with its strength in the fill; `lit` is 1 on a lit honeycomb cell.
+float HoloPattern(int look, float2 map, float px, float t, out float lit) {
+  lit = 0.0;
+  if (look == 1) {
+    // kinetic: hatching along map (1, -1), one line every 0.36 m, drifting 0.35 spacings per second
+    float hatch = dot(map, normalize(float2(1.0, 1.0))) / 0.36 + 0.35 * t;
+    return 0.5 * HoloStroke((frac(hatch + 0.5) - 0.5) * 0.36, 0.75, px);
+  }
+  if (look == 2) {
+    // tech: honeycomb 0.5 m across the flats; 7 % of the cells lit, chosen anew twice a second
+    float2 lattice = float2(1.0, sqrt(3.0));
+    float2 grid = map / (0.5 * lattice);
+    float2 a = round(grid), b = floor(grid) + 0.5;
+    float2 da = (grid - a) * lattice, db = (grid - b) * lattice;
+    float2 id = dot(da, da) < dot(db, db) ? a : b;
+    float2 q = abs((grid - id) * lattice);
+    float edge = 0.5 * (0.5 - max(q.x, dot(q, lattice * 0.5)));
+    lit = HoloHash(id + floor(t * 2.0)) < 0.07 ? 1.0 : 0.0;
+    return 0.45 * HoloStroke(edge, 0.6, px);
+  }
+  if (look == 3) {
+    // override: interference blocks in rows 0.13 m high, on a clock of 7 steps per second
+    float clock = floor(t * 7.0);
+    float row = floor(map.y / 0.13);
+    float jump = HoloHash(float2(row, clock)) < 0.14 ? lerp(-0.45, 0.45, HoloHash(float2(clock, row))) : 0.0;
+    float width = lerp(0.22, 0.85, HoloHash(float2(row, 0.0)));
+    float2 id = float2(floor((map.x + jump) / width), row);
+    bool on = HoloHash(id) < 0.44;
+    if (HoloHash(id + float2(clock, 1.0)) < 0.07) on = !on;
+    bool clump = HoloHash(floor(map / float2(1.3, 0.62))) < 0.5;
+    float block = on && clump ? lerp(0.55, 1.0, HoloHash(id.yx)) : 0.0;
+    float spark = HoloHash(id.yx + float2(1.0, clock)) < 0.03 ? 0.8 : 0.0;
+    return 0.5 * max(block, spark);
+  }
+  // none: dots 0.6 m apart, every second row offset by half, each of radius 1.5 px
+  float2 grid = map / 0.6;
+  grid.x += frac(floor(grid.y) * 0.5);
+  return 0.55 * saturate(1.5 - length((frac(grid) - 0.5) * 0.6) / px);
+}
+
+float4 FxSharedHolograms(FCyberlaneFxPixel P) {
+  const float CentimetresPerMetre = 100.0;
+  const float Absent = 1e9;  // the distance of ticks a kind does not have
+  int kind = (int)(P.Mode + 0.5);
+  int look = (int)(P.Accent.x + 0.5);
+  float R = P.Extra.x, W = P.Extra.y, H = P.Extra.z;
+  int flags = (int)(P.Extra.w + 0.5);
+  bool warn = (flags & 1) != 0;
+  bool invalid = (flags & 2) != 0;
+  float opacity = P.Intensity;
+  float progress = P.P1;
+  float flash = P.T;
+  float clock = fmod(P.Time, 600.0);  // all animation wraps at 600 s
+
+  float2 map = P.World.xy / CentimetresPerMetre;
+  float px = max(0.0001, 0.5 * (length(ddx(map)) + length(ddy(map))));
+  float2 dir = P.Accent.yz;
+  float2 delta = map - P.Size.xy;
+  float2 p = float2(dot(delta, dir), dot(delta, float2(dir.y, -dir.x)));
+  float2 q = float2(p.x, abs(p.y));
+  float radius = length(p);
+  float d = radius - R;
+  float outline = abs(d);
+  float ticks = Absent;
+  float full = R, reached = radius;
+  float fill = 1.0, edgeGlow = 1.0, lineWidth = 1.0, rim = 0.0;
+
+  if (kind == 0) {
+    // line: a rectangle u 0..L, |v| <= w, whose last h metres taper to a point
+    d = max(max(-q.x, q.y - W), dot(q - float2(R, 0.0), normalize(float2(W, H))));
+    float mid = (R - H) * 0.5;
+    ticks = min(HoloRadialTick(q.yx, W + 0.10, W + 0.42), HoloRadialTick(float2(q.y, q.x - mid), W + 0.12, W + 0.40));
+    ticks = min(ticks, HoloRadialTick(float2(q.y, q.x - (R + 0.18)), 0.0, 0.3));
+    reached = p.x;
+  } else if (kind == 1) {
+    // cone: a sector around +u; H is its half angle
+    float2 normal = float2(-sin(H), cos(H));
+    d = max(d, dot(q, normal));
+    ticks = HoloRadialTick(q, R + 0.12, R + 0.42);
+    float2 middle = 0.5 * R * float2(normal.y, -normal.x);
+    ticks = min(ticks, HoloSegment(q, middle + 0.12 * normal, middle + 0.40 * normal));
+    if (H < radians(90.0)) ticks = min(ticks, HoloRadialTick(q, -0.14, -0.44));
+  } else if (kind == 2 || kind == 3) {
+    // circle and ring: four ticks outside on +-u and +-v
+    float2 axes = float2(max(abs(p.x), abs(p.y)), min(abs(p.x), abs(p.y)));
+    ticks = HoloRadialTick(axes, R + 0.12, R + 0.42);
+    if (kind == 3) {
+      d = max(d, W - radius);
+      if (W > 0.8) ticks = min(ticks, HoloRadialTick(axes, W - 0.12, W - 0.36));
+      full -= W;
+      reached -= W;
+    }
+  } else if (kind == 4) {
+    // target: four corner brackets that close with the progress, over a faint pattern disc
+    float side = (R + 0.32) * (1.0 + 0.8 * (progress < 0.0 ? 0.0 : 1.0 - progress)) + 0.035 * sin(5.0 * clock);
+    float leg = max(0.18, 0.4 * side);
+    float2 corner = abs(p) - side;
+    outline = min(HoloRadialTick(corner, -leg, 0.0), HoloRadialTick(corner.yx, -leg, 0.0));
+    d -= 0.14;
+    fill = 0.55;
+    edgeGlow = 0.0;
+    lineWidth = 1.45;
+  } else if (kind == 5) {
+    // range: a thin circle with twelve ticks inwards, every third longer, and a glow inside the edge
+    float angle = HoloNearestSpoke(p, 12.0);
+    bool major = abs(fmod(round(angle / radians(30.0)), 3.0)) < 0.5;
+    ticks = HoloRadialTick(HoloRotateBack(p, angle), R - 0.10, R - (major ? 0.55 : 0.30));
+    rim = d <= 0.0 ? 0.12 * (1.0 - smoothstep(0.0, 0.9, -d)) : 0.0;
+    fill = 0.0;
+  } else if (kind == 7) {
+    // shield: a hexagon of apothem R turning at 0.35 rad/s
+    float2 local = HoloRotateBack(p, 0.35 * clock);
+    float2 spoke = HoloRotateBack(local, HoloNearestSpoke(local, 6.0));
+    d = dot(float2(spoke.x, abs(spoke.y)), float2(cos(radians(30.0)), 0.5)) - R;
+    ticks = HoloRadialTick(spoke, 1.1547 * R + 0.08, 1.1547 * R + 0.30);
+    fill = 0.45;
+    edgeGlow = 2.0;
+  }
+  if (kind != 4) outline = abs(d);
+  if (kind >= 4) progress = -1.0;
+
+  float3 colour = invalid ? float3(0.30, 0.32, 0.36) : P.Team;
+  float pulse = warn ? 0.5 + 0.5 * sin(15.7 * clock) : 0.0;
+  float3 hot = lerp(colour, float3(1.0, 1.0, 1.0), saturate((warn ? 0.30 + 0.35 * pulse : 0.22) + 0.45 * flash));
+  float lineK = min(1.0, 1.5 * opacity);
+  bool warningCircle = kind == 2 && warn && progress >= 0.0 && flash <= 0.0;
+  float4 acc = float4(0.0, 0.0, 0.0, 0.0);
+
+  if (kind == 6) {
+    // bolt: the head at the origin, the tail R behind it; halo, plume and core
+    float k = saturate(1.0 + p.x / R);
+    float width = max(0.045, W * lerp(0.12, 0.55, k));
+    float2 jet = float2(max(0.0, p.x), p.y) / width;
+    float rho = dot(jet, jet);
+    HoloOver(acc, colour, 0.22 * exp(-rho) * k);
+    HoloOver(acc, colour, exp(-2.2 * rho) * k * k);
+    HoloOver(acc, hot, exp(-7.0 * rho) * k * k * k * k);
+    acc *= lineK;
+  } else {
+    float lit;
+    float pattern = HoloPattern(look, map, px, clock, lit);
+    float area = HoloInside(d, px);
+    float front = reached - full * max(0.0, progress);
+    float covered = HoloInside(max(d, front), px);
+    if (warningCircle) {
+      // An enemy's telegraph of a circle: quieter, without pulse, marching edges, halo or ticks.
+      HoloOver(acc, P.Team, area * (0.065 + 0.025 * HoloInside(front, px) + 0.03 * pattern) * opacity);
+      HoloOver(acc, P.Team, 0.48 * opacity * HoloStroke(front, 0.65, px) * area);
+      HoloOver(acc, float3(0.018, 0.022, 0.029), 0.75 * HoloStroke(d, 2.15, px));
+      HoloOver(acc, lerp(P.Team, float3(1.0, 1.0, 1.0), 0.39), HoloStroke(d, 1.0, px));
+      acc *= lineK;
+    } else {
+      // 1. warn: a dark halo outside the outline
+      if (warn && d >= 0.0) HoloOver(acc, float3(0.0, 0.0, 0.0), 0.5 * (1.0 - smoothstep(0.0, 0.45, d)));
+      // 2. the fill
+      if (invalid) pattern *= 0.5;
+      if (progress >= 0.0) pattern *= lerp(0.45, 1.0, covered);
+      float base = look == 0 ? 0.07 : 0.10;
+      float edge = 1.0 - smoothstep(0.0, 0.55, -d);
+      float body = (base + pattern + 0.14 * lit + 0.2 * edge * edgeGlow + 0.25 * flash) * area * fill;
+      if (warn) body *= 0.8 + 0.45 * pulse;
+      HoloOver(acc, colour, (body + rim) * opacity);
+      // 3. the reached part and its front
+      if (progress >= 0.0) {
+        HoloOver(acc, colour, (warn ? 0.30 + 0.12 * pulse : 0.22) * covered * opacity);
+        HoloOver(acc, hot, 0.95 * HoloStroke(front, 1.2, px) * area * lineK);
+      }
+      // 4. warn: edges marching inwards, 0.55 m apart at 1.3 m/s
+      if (warn && kind != 5) {
+        float band = (frac((-d - 1.3 * clock) / 0.55 + 0.5) - 0.5) * 0.55;
+        HoloOver(acc, hot, 0.55 * HoloStroke(band, 0.9, px) * (1.0 - smoothstep(0.15, 1.5, -d)) * area * lineK);
+      }
+      // 5. the outline: glow, line, white core, ticks. 7. invalid: dashed along map x + y.
+      float halfWidth = (warn ? 1.9 : 1.1) * lineWidth;
+      float dash = invalid && frac((map.x + map.y) / 0.5) >= 0.55 ? 0.3 : 1.0;
+      if (!invalid) HoloOver(acc, colour, exp(-outline / 0.14) * (warn ? 0.40 : 0.22) * lineK);
+      HoloOver(acc, hot, HoloStroke(outline, halfWidth, px) * dash * lineK);
+      if (!invalid) HoloOver(acc, float3(1.0, 1.0, 1.0), 0.8 * HoloStroke(outline, 0.36 * halfWidth, px) * lineK);
+      HoloOver(acc, hot, 0.8 * HoloStroke(ticks, warn ? 1.2 : 0.85, px) * lineK);
+      // 6. a flash's ripple leaving the outline
+      if (flash > 0.0 && d >= 0.0) HoloOver(acc, hot, flash * HoloStroke(outline - (1.0 - flash) * 0.7, 1.4, px));
+    }
+  }
+  if (invalid && !warningCircle) acc *= 0.75;
+  clip(acc.a - 0.004);
+  return acc;
+}

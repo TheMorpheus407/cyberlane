@@ -1,0 +1,29 @@
+{
+  "recipe": 21,
+  "class": "Hidden mines from an ammo pool: armed after a delay, each blasts the area around the enemy that steps on it",
+  "fidelity": "approximate",
+  "missing": ["vis.stealth and vis.true_sight: the mine is hidden by distance only", "wld.destructible: a mine cannot be shot"],
+  "programs": [
+    {
+      "id": "floorcharge",
+      "name": "Floor Charge",
+      "root": {
+        "block": "act.active",
+        "charges": { "block": "act.charges", "max": 3, "sources": [{ "block": "rch.time", "seconds": 20 }] },
+        "cost": { "block": "res.cost", "bandwidth": 40 },
+        "do": [
+          {
+            "block": "wld.trap",
+            "range": 4,
+            "radius": 1.5,
+            "arm": 1.5,
+            "seconds": 240,
+            "revealRange": 4,
+            "maxActive": 6,
+            "onTrigger": [{ "block": "del.nova", "radius": 3, "effects": [{ "block": "dmg.direct", "amount": { "flat": 180, "compute": 0.6 } }] }]
+          }
+        ]
+      }
+    }
+  ]
+}

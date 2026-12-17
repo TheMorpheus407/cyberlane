@@ -1,0 +1,5 @@
+// Lux road glyphs, from lux.md "Glyph look" and Fx.md §5.3.
+// luxFxManager.ts pairs the road quad from geometries.ts with glyphShader.ts.
+// Glyphs.ush owns all six modes, including the fade and the Extra.z figure window.
+#include "Glyphs.ush"
+float4 FxLuxFlatGlyphs(FCyberlaneFxPixel P) { return FxLuxGlyphs(P); }

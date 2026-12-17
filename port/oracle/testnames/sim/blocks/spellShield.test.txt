@@ -1,0 +1,2 @@
+def.spell_shield resolver: negates an entire hostile Program (damage + stun) and leaves basic attacks untouched
+def.spell_shield price: grows with blocked charges, duration, and armour

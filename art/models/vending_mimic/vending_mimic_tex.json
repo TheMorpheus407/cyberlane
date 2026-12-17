@@ -1,0 +1,51 @@
+{
+ "source_size": [
+  2048,
+  2048
+ ],
+ "size": 1024,
+ "k": 10,
+ "led_share_full": 0.010817766189575195,
+ "led_share_small": 0.015534400939941406,
+ "highlight_texels_reassigned": 137537,
+ "palette_hex": [
+  "#f9f0df",
+  "#2c2c2b",
+  "#5c6540",
+  "#31322f",
+  "#535d40",
+  "#44473a",
+  "#1f1f1e",
+  "#666660",
+  "#9c9687",
+  "#d4caba"
+ ],
+ "palette_share": [
+  0.2395,
+  0.1778,
+  0.1726,
+  0.1514,
+  0.0821,
+  0.0511,
+  0.0417,
+  0.032,
+  0.0272,
+  0.0246
+ ],
+ "params": {
+  "out_dir": "art/models/vending_mimic",
+  "name": "vending_mimic",
+  "size": 1024,
+  "k": 10,
+  "hue": [
+   285,
+   345
+  ],
+  "sat": 0.45,
+  "val": 0.45,
+  "island": 3,
+  "led_grow": 2,
+  "majority": 5,
+  "seed": 7
+ }
+}

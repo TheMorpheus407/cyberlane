@@ -1,0 +1,9 @@
+// Magpie's gear shader (magpie.md, Pools / MagpieGear and Scrap shader, Fx.md 5.3).
+// Browser references in magpieFx/: magpieKit.ts, geometries.ts, scrapShader.ts and palette.ts.
+// MagpiePools supplies the closed toothed mesh, its UVs, pool count and draw order.
+#include "Saw.ush"
+
+float4 FxMagpieGear(FCyberlaneFxPixel P)
+{
+    return FxMagpieSaw(P);
+}

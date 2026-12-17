@@ -1,0 +1,1387 @@
+{
+ "name": "sudo",
+ "conventions": "game axes: +Y up, +Z forward, +X her left, metres, soles at 0; every joint rests with an identity rotation",
+ "bones": [
+  {
+   "name": "root",
+   "parent": null,
+   "rest": [
+    0.0,
+    0.0,
+    -0.0
+   ]
+  },
+  {
+   "name": "socket_ground",
+   "parent": "root",
+   "rest": [
+    0.0,
+    0.0,
+    -0.0
+   ]
+  },
+  {
+   "name": "hips",
+   "parent": "root",
+   "rest": [
+    0.0,
+    0.965,
+    -0.012
+   ]
+  },
+  {
+   "name": "spine",
+   "parent": "hips",
+   "rest": [
+    0.0,
+    1.065,
+    -0.004
+   ]
+  },
+  {
+   "name": "chest",
+   "parent": "spine",
+   "rest": [
+    0.0,
+    1.165,
+    -0.0
+   ]
+  },
+  {
+   "name": "upperChest",
+   "parent": "chest",
+   "rest": [
+    0.0,
+    1.27,
+    -0.008
+   ]
+  },
+  {
+   "name": "neck",
+   "parent": "upperChest",
+   "rest": [
+    0.0,
+    1.398,
+    -0.026
+   ]
+  },
+  {
+   "name": "head",
+   "parent": "neck",
+   "rest": [
+    0.0,
+    1.468,
+    -0.014
+   ]
+  },
+  {
+   "name": "socket_head_top",
+   "parent": "head",
+   "rest": [
+    0.0,
+    1.75,
+    -0.03
+   ]
+  },
+  {
+   "name": "socket_back",
+   "parent": "upperChest",
+   "rest": [
+    0.0,
+    1.28,
+    -0.11
+   ]
+  },
+  {
+   "name": "socket_tail",
+   "parent": "spine",
+   "rest": [
+    0.0,
+    1.085,
+    -0.088
+   ]
+  },
+  {
+   "name": "lanyard",
+   "parent": "upperChest",
+   "rest": [
+    0.0,
+    1.2,
+    0.132
+   ]
+  },
+  {
+   "name": "lanyard_end",
+   "parent": "lanyard",
+   "rest": [
+    0.0,
+    1.08,
+    0.13
+   ]
+  },
+  {
+   "name": "spring_hood_1",
+   "parent": "upperChest",
+   "rest": [
+    0.0,
+    1.405,
+    -0.105
+   ]
+  },
+  {
+   "name": "spring_hood_end",
+   "parent": "spring_hood_1",
+   "rest": [
+    0.0,
+    1.3,
+    -0.15
+   ]
+  },
+  {
+   "name": "spring_bang_c_1",
+   "parent": "head",
+   "rest": [
+    0.0,
+    1.672,
+    0.098
+   ]
+  },
+  {
+   "name": "spring_bang_c_end",
+   "parent": "spring_bang_c_1",
+   "rest": [
+    0.0,
+    1.612,
+    0.106
+   ]
+  },
+  {
+   "name": "skirt_f",
+   "parent": "hips",
+   "rest": [
+    0.0,
+    0.995,
+    0.105
+   ]
+  },
+  {
+   "name": "skirt_f_end",
+   "parent": "skirt_f",
+   "rest": [
+    0.0,
+    0.85,
+    0.13
+   ]
+  },
+  {
+   "name": "skirt_b",
+   "parent": "hips",
+   "rest": [
+    0.0,
+    0.995,
+    -0.11
+   ]
+  },
+  {
+   "name": "skirt_b_end",
+   "parent": "skirt_b",
+   "rest": [
+    0.0,
+    0.85,
+    -0.165
+   ]
+  },
+  {
+   "name": "holster_clip",
+   "parent": "hips",
+   "rest": [
+    0.15,
+    0.985,
+    -0.0
+   ]
+  },
+  {
+   "name": "leftShoulder",
+   "parent": "upperChest",
+   "rest": [
+    0.045,
+    1.375,
+    -0.022
+   ]
+  },
+  {
+   "name": "socket_shoulder_l",
+   "parent": "leftShoulder",
+   "rest": [
+    0.15,
+    1.4,
+    -0.03
+   ]
+  },
+  {
+   "name": "leftUpperArm",
+   "parent": "leftShoulder",
+   "rest": [
+    0.15,
+    1.365,
+    -0.03
+   ]
+  },
+  {
+   "name": "leftUpperArmHalf",
+   "parent": "leftShoulder",
+   "rest": [
+    0.15,
+    1.365,
+    -0.03
+   ]
+  },
+  {
+   "name": "leftLowerArm",
+   "parent": "leftUpperArm",
+   "rest": [
+    0.249,
+    1.14,
+    -0.032
+   ]
+  },
+  {
+   "name": "leftLowerArmHalf",
+   "parent": "leftUpperArm",
+   "rest": [
+    0.249,
+    1.14,
+    -0.032
+   ]
+  },
+  {
+   "name": "leftHand",
+   "parent": "leftLowerArm",
+   "rest": [
+    0.336,
+    0.95,
+    0.02
+   ]
+  },
+  {
+   "name": "leftHandHalf",
+   "parent": "leftLowerArm",
+   "rest": [
+    0.336,
+    0.95,
+    0.02
+   ]
+  },
+  {
+   "name": "socket_hand_l",
+   "parent": "leftHand",
+   "rest": [
+    0.366,
+    0.885,
+    0.026
+   ]
+  },
+  {
+   "name": "leftFingers",
+   "parent": "leftHand",
+   "rest": [
+    0.386,
+    0.872,
+    0.012
+   ]
+  },
+  {
+   "name": "leftThumb",
+   "parent": "leftHand",
+   "rest": [
+    0.34,
+    0.918,
+    0.042
+   ]
+  },
+  {
+   "name": "leftThumbMid",
+   "parent": "leftThumb",
+   "rest": [
+    0.349,
+    0.88,
+    0.056
+   ]
+  },
+  {
+   "name": "leftThumbTip",
+   "parent": "leftThumbMid",
+   "rest": [
+    0.354,
+    0.852,
+    0.064
+   ]
+  },
+  {
+   "name": "leftIndex",
+   "parent": "leftFingers",
+   "rest": [
+    0.372,
+    0.872,
+    0.043
+   ]
+  },
+  {
+   "name": "leftIndexMid",
+   "parent": "leftIndex",
+   "rest": [
+    0.383,
+    0.838,
+    0.045
+   ]
+  },
+  {
+   "name": "leftIndexTip",
+   "parent": "leftIndexMid",
+   "rest": [
+    0.39,
+    0.815,
+    0.046
+   ]
+  },
+  {
+   "name": "leftMiddle",
+   "parent": "leftFingers",
+   "rest": [
+    0.385,
+    0.87,
+    0.02
+   ]
+  },
+  {
+   "name": "leftMiddleMid",
+   "parent": "leftMiddle",
+   "rest": [
+    0.4,
+    0.834,
+    0.019
+   ]
+  },
+  {
+   "name": "leftMiddleTip",
+   "parent": "leftMiddleMid",
+   "rest": [
+    0.409,
+    0.812,
+    0.018
+   ]
+  },
+  {
+   "name": "leftRing",
+   "parent": "leftFingers",
+   "rest": [
+    0.392,
+    0.872,
+    -0.0
+   ]
+  },
+  {
+   "name": "leftRingMid",
+   "parent": "leftRing",
+   "rest": [
+    0.405,
+    0.841,
+    -0.002
+   ]
+  },
+  {
+   "name": "leftRingTip",
+   "parent": "leftRingMid",
+   "rest": [
+    0.413,
+    0.822,
+    -0.004
+   ]
+  },
+  {
+   "name": "leftPinky",
+   "parent": "leftFingers",
+   "rest": [
+    0.394,
+    0.88,
+    -0.015
+   ]
+  },
+  {
+   "name": "leftPinkyMid",
+   "parent": "leftPinky",
+   "rest": [
+    0.406,
+    0.856,
+    -0.018
+   ]
+  },
+  {
+   "name": "leftPinkyTip",
+   "parent": "leftPinkyMid",
+   "rest": [
+    0.413,
+    0.841,
+    -0.02
+   ]
+  },
+  {
+   "name": "tablet",
+   "parent": "leftHand",
+   "rest": [
+    0.352,
+    0.9,
+    0.03
+   ]
+  },
+  {
+   "name": "leftUpperLeg",
+   "parent": "hips",
+   "rest": [
+    0.088,
+    0.935,
+    -0.002
+   ]
+  },
+  {
+   "name": "leftUpperLegHalf",
+   "parent": "hips",
+   "rest": [
+    0.088,
+    0.935,
+    -0.002
+   ]
+  },
+  {
+   "name": "leftLowerLeg",
+   "parent": "leftUpperLeg",
+   "rest": [
+    0.087,
+    0.5,
+    -0.02
+   ]
+  },
+  {
+   "name": "leftLowerLegHalf",
+   "parent": "leftUpperLeg",
+   "rest": [
+    0.087,
+    0.5,
+    -0.02
+   ]
+  },
+  {
+   "name": "leftFoot",
+   "parent": "leftLowerLeg",
+   "rest": [
+    0.093,
+    0.098,
+    -0.046
+   ]
+  },
+  {
+   "name": "leftToes",
+   "parent": "leftFoot",
+   "rest": [
+    0.097,
+    0.03,
+    0.085
+   ]
+  },
+  {
+   "name": "spring_hair_l_1",
+   "parent": "head",
+   "rest": [
+    0.112,
+    1.497,
+    -0.068
+   ]
+  },
+  {
+   "name": "spring_hair_l_2",
+   "parent": "spring_hair_l_1",
+   "rest": [
+    0.134,
+    1.462,
+    -0.066
+   ]
+  },
+  {
+   "name": "spring_hair_l_3",
+   "parent": "spring_hair_l_2",
+   "rest": [
+    0.134,
+    1.428,
+    -0.065
+   ]
+  },
+  {
+   "name": "spring_hair_l_end",
+   "parent": "spring_hair_l_3",
+   "rest": [
+    0.115,
+    1.395,
+    -0.06
+   ]
+  },
+  {
+   "name": "spring_bang_l_1",
+   "parent": "head",
+   "rest": [
+    0.055,
+    1.67,
+    0.092
+   ]
+  },
+  {
+   "name": "spring_bang_l_end",
+   "parent": "spring_bang_l_1",
+   "rest": [
+    0.058,
+    1.612,
+    0.1
+   ]
+  },
+  {
+   "name": "spring_lock_l_1",
+   "parent": "head",
+   "rest": [
+    0.073,
+    1.585,
+    0.066
+   ]
+  },
+  {
+   "name": "spring_lock_l_end",
+   "parent": "spring_lock_l_1",
+   "rest": [
+    0.068,
+    1.46,
+    0.04
+   ]
+  },
+  {
+   "name": "spring_ear_l_1",
+   "parent": "head",
+   "rest": [
+    0.125,
+    1.718,
+    -0.052
+   ]
+  },
+  {
+   "name": "spring_ear_l_end",
+   "parent": "spring_ear_l_1",
+   "rest": [
+    0.17,
+    1.775,
+    -0.054
+   ]
+  },
+  {
+   "name": "skirt_fl",
+   "parent": "hips",
+   "rest": [
+    0.095,
+    0.995,
+    0.082
+   ]
+  },
+  {
+   "name": "skirt_fl_end",
+   "parent": "skirt_fl",
+   "rest": [
+    0.135,
+    0.85,
+    0.11
+   ]
+  },
+  {
+   "name": "skirt_l",
+   "parent": "hips",
+   "rest": [
+    0.15,
+    0.995,
+    -0.008
+   ]
+  },
+  {
+   "name": "skirt_l_end",
+   "parent": "skirt_l",
+   "rest": [
+    0.215,
+    0.85,
+    -0.012
+   ]
+  },
+  {
+   "name": "skirt_bl",
+   "parent": "hips",
+   "rest": [
+    0.1,
+    0.995,
+    -0.09
+   ]
+  },
+  {
+   "name": "skirt_bl_end",
+   "parent": "skirt_bl",
+   "rest": [
+    0.145,
+    0.85,
+    -0.135
+   ]
+  },
+  {
+   "name": "rightShoulder",
+   "parent": "upperChest",
+   "rest": [
+    -0.045,
+    1.375,
+    -0.022
+   ]
+  },
+  {
+   "name": "rightUpperArm",
+   "parent": "rightShoulder",
+   "rest": [
+    -0.15,
+    1.365,
+    -0.03
+   ]
+  },
+  {
+   "name": "rightUpperArmHalf",
+   "parent": "rightShoulder",
+   "rest": [
+    -0.15,
+    1.365,
+    -0.03
+   ]
+  },
+  {
+   "name": "rightLowerArm",
+   "parent": "rightUpperArm",
+   "rest": [
+    -0.249,
+    1.14,
+    -0.032
+   ]
+  },
+  {
+   "name": "rightLowerArmHalf",
+   "parent": "rightUpperArm",
+   "rest": [
+    -0.249,
+    1.14,
+    -0.032
+   ]
+  },
+  {
+   "name": "rightHand",
+   "parent": "rightLowerArm",
+   "rest": [
+    -0.336,
+    0.95,
+    0.02
+   ]
+  },
+  {
+   "name": "rightHandHalf",
+   "parent": "rightLowerArm",
+   "rest": [
+    -0.336,
+    0.95,
+    0.02
+   ]
+  },
+  {
+   "name": "socket_hand_r",
+   "parent": "rightHand",
+   "rest": [
+    -0.366,
+    0.885,
+    0.026
+   ]
+  },
+  {
+   "name": "rightFingers",
+   "parent": "rightHand",
+   "rest": [
+    -0.386,
+    0.872,
+    0.012
+   ]
+  },
+  {
+   "name": "rightThumb",
+   "parent": "rightHand",
+   "rest": [
+    -0.34,
+    0.918,
+    0.042
+   ]
+  },
+  {
+   "name": "rightThumbMid",
+   "parent": "rightThumb",
+   "rest": [
+    -0.349,
+    0.88,
+    0.056
+   ]
+  },
+  {
+   "name": "rightThumbTip",
+   "parent": "rightThumbMid",
+   "rest": [
+    -0.354,
+    0.852,
+    0.064
+   ]
+  },
+  {
+   "name": "rightIndex",
+   "parent": "rightFingers",
+   "rest": [
+    -0.372,
+    0.872,
+    0.043
+   ]
+  },
+  {
+   "name": "rightIndexMid",
+   "parent": "rightIndex",
+   "rest": [
+    -0.383,
+    0.838,
+    0.045
+   ]
+  },
+  {
+   "name": "rightIndexTip",
+   "parent": "rightIndexMid",
+   "rest": [
+    -0.39,
+    0.815,
+    0.046
+   ]
+  },
+  {
+   "name": "rightMiddle",
+   "parent": "rightFingers",
+   "rest": [
+    -0.385,
+    0.87,
+    0.02
+   ]
+  },
+  {
+   "name": "rightMiddleMid",
+   "parent": "rightMiddle",
+   "rest": [
+    -0.4,
+    0.834,
+    0.019
+   ]
+  },
+  {
+   "name": "rightMiddleTip",
+   "parent": "rightMiddleMid",
+   "rest": [
+    -0.409,
+    0.812,
+    0.018
+   ]
+  },
+  {
+   "name": "rightRing",
+   "parent": "rightFingers",
+   "rest": [
+    -0.392,
+    0.872,
+    -0.0
+   ]
+  },
+  {
+   "name": "rightRingMid",
+   "parent": "rightRing",
+   "rest": [
+    -0.405,
+    0.841,
+    -0.002
+   ]
+  },
+  {
+   "name": "rightRingTip",
+   "parent": "rightRingMid",
+   "rest": [
+    -0.413,
+    0.822,
+    -0.004
+   ]
+  },
+  {
+   "name": "rightPinky",
+   "parent": "rightFingers",
+   "rest": [
+    -0.394,
+    0.88,
+    -0.015
+   ]
+  },
+  {
+   "name": "rightPinkyMid",
+   "parent": "rightPinky",
+   "rest": [
+    -0.406,
+    0.856,
+    -0.018
+   ]
+  },
+  {
+   "name": "rightPinkyTip",
+   "parent": "rightPinkyMid",
+   "rest": [
+    -0.413,
+    0.841,
+    -0.02
+   ]
+  },
+  {
+   "name": "rightUpperLeg",
+   "parent": "hips",
+   "rest": [
+    -0.088,
+    0.935,
+    -0.002
+   ]
+  },
+  {
+   "name": "rightUpperLegHalf",
+   "parent": "hips",
+   "rest": [
+    -0.088,
+    0.935,
+    -0.002
+   ]
+  },
+  {
+   "name": "rightLowerLeg",
+   "parent": "rightUpperLeg",
+   "rest": [
+    -0.087,
+    0.5,
+    -0.02
+   ]
+  },
+  {
+   "name": "rightLowerLegHalf",
+   "parent": "rightUpperLeg",
+   "rest": [
+    -0.087,
+    0.5,
+    -0.02
+   ]
+  },
+  {
+   "name": "rightFoot",
+   "parent": "rightLowerLeg",
+   "rest": [
+    -0.093,
+    0.098,
+    -0.046
+   ]
+  },
+  {
+   "name": "rightToes",
+   "parent": "rightFoot",
+   "rest": [
+    -0.097,
+    0.03,
+    0.085
+   ]
+  },
+  {
+   "name": "spring_hair_r_1",
+   "parent": "head",
+   "rest": [
+    -0.112,
+    1.497,
+    -0.068
+   ]
+  },
+  {
+   "name": "spring_hair_r_2",
+   "parent": "spring_hair_r_1",
+   "rest": [
+    -0.134,
+    1.462,
+    -0.066
+   ]
+  },
+  {
+   "name": "spring_hair_r_3",
+   "parent": "spring_hair_r_2",
+   "rest": [
+    -0.134,
+    1.428,
+    -0.065
+   ]
+  },
+  {
+   "name": "spring_hair_r_end",
+   "parent": "spring_hair_r_3",
+   "rest": [
+    -0.115,
+    1.395,
+    -0.06
+   ]
+  },
+  {
+   "name": "spring_bang_r_1",
+   "parent": "head",
+   "rest": [
+    -0.055,
+    1.67,
+    0.092
+   ]
+  },
+  {
+   "name": "spring_bang_r_end",
+   "parent": "spring_bang_r_1",
+   "rest": [
+    -0.058,
+    1.612,
+    0.1
+   ]
+  },
+  {
+   "name": "spring_lock_r_1",
+   "parent": "head",
+   "rest": [
+    -0.073,
+    1.585,
+    0.066
+   ]
+  },
+  {
+   "name": "spring_lock_r_end",
+   "parent": "spring_lock_r_1",
+   "rest": [
+    -0.068,
+    1.46,
+    0.04
+   ]
+  },
+  {
+   "name": "spring_ear_r_1",
+   "parent": "head",
+   "rest": [
+    -0.125,
+    1.718,
+    -0.052
+   ]
+  },
+  {
+   "name": "spring_ear_r_end",
+   "parent": "spring_ear_r_1",
+   "rest": [
+    -0.17,
+    1.775,
+    -0.054
+   ]
+  },
+  {
+   "name": "skirt_fr",
+   "parent": "hips",
+   "rest": [
+    -0.095,
+    0.995,
+    0.082
+   ]
+  },
+  {
+   "name": "skirt_fr_end",
+   "parent": "skirt_fr",
+   "rest": [
+    -0.135,
+    0.85,
+    0.11
+   ]
+  },
+  {
+   "name": "skirt_r",
+   "parent": "hips",
+   "rest": [
+    -0.15,
+    0.995,
+    -0.008
+   ]
+  },
+  {
+   "name": "skirt_r_end",
+   "parent": "skirt_r",
+   "rest": [
+    -0.215,
+    0.85,
+    -0.012
+   ]
+  },
+  {
+   "name": "skirt_br",
+   "parent": "hips",
+   "rest": [
+    -0.1,
+    0.995,
+    -0.09
+   ]
+  },
+  {
+   "name": "skirt_br_end",
+   "parent": "skirt_br",
+   "rest": [
+    -0.145,
+    0.85,
+    -0.135
+   ]
+  },
+  {
+   "name": "spring_tail_1",
+   "parent": "socket_tail",
+   "rest": [
+    0.0,
+    1.085,
+    -0.088
+   ]
+  },
+  {
+   "name": "spring_tail_2",
+   "parent": "spring_tail_1",
+   "rest": [
+    0.0,
+    1.10951,
+    -0.21057
+   ]
+  },
+  {
+   "name": "spring_tail_3",
+   "parent": "spring_tail_2",
+   "rest": [
+    0.0,
+    1.13402,
+    -0.33315
+   ]
+  },
+  {
+   "name": "spring_tail_4",
+   "parent": "spring_tail_3",
+   "rest": [
+    0.0,
+    1.15854,
+    -0.45572
+   ]
+  },
+  {
+   "name": "spring_tail_5",
+   "parent": "spring_tail_4",
+   "rest": [
+    0.0,
+    1.18305,
+    -0.57829
+   ]
+  },
+  {
+   "name": "spring_tail_6",
+   "parent": "spring_tail_5",
+   "rest": [
+    0.0,
+    1.20756,
+    -0.70087
+   ]
+  },
+  {
+   "name": "spring_tail_7",
+   "parent": "spring_tail_6",
+   "rest": [
+    0.0,
+    1.23207,
+    -0.82344
+   ]
+  },
+  {
+   "name": "spring_tail_8",
+   "parent": "spring_tail_7",
+   "rest": [
+    0.0,
+    1.25658,
+    -0.94601
+   ]
+  },
+  {
+   "name": "spring_tail_9",
+   "parent": "spring_tail_8",
+   "rest": [
+    0.0,
+    1.2811,
+    -1.06858
+   ]
+  },
+  {
+   "name": "spring_tail_10",
+   "parent": "spring_tail_9",
+   "rest": [
+    0.0,
+    1.30561,
+    -1.19116
+   ]
+  },
+  {
+   "name": "spring_tail_11",
+   "parent": "spring_tail_10",
+   "rest": [
+    0.0,
+    1.33012,
+    -1.31373
+   ]
+  },
+  {
+   "name": "spring_tail_12",
+   "parent": "spring_tail_11",
+   "rest": [
+    0.0,
+    1.35463,
+    -1.4363
+   ]
+  },
+  {
+   "name": "spring_tail_13",
+   "parent": "spring_tail_12",
+   "rest": [
+    0.0,
+    1.37915,
+    -1.55888
+   ]
+  },
+  {
+   "name": "spring_tail_14",
+   "parent": "spring_tail_13",
+   "rest": [
+    0.0,
+    1.40366,
+    -1.68145
+   ]
+  },
+  {
+   "name": "spring_tail_15",
+   "parent": "spring_tail_14",
+   "rest": [
+    0.0,
+    1.42817,
+    -1.80402
+   ]
+  },
+  {
+   "name": "spring_tail_16",
+   "parent": "spring_tail_15",
+   "rest": [
+    0.0,
+    1.45268,
+    -1.9266
+   ]
+  },
+  {
+   "name": "spring_tail_end",
+   "parent": "spring_tail_16",
+   "rest": [
+    0.0,
+    1.47719,
+    -2.04917
+   ]
+  },
+  {
+   "name": "tail_spinner",
+   "parent": "spring_tail_end",
+   "rest": [
+    0.0,
+    1.47719,
+    -2.04917
+   ]
+  }
+ ],
+ "height_m": 1.75,
+ "skull_top_m": 1.747,
+ "spring_chains": {
+  "tail": {
+   "bones": [
+    "spring_tail_1",
+    "spring_tail_2",
+    "spring_tail_3",
+    "spring_tail_4",
+    "spring_tail_5",
+    "spring_tail_6",
+    "spring_tail_7",
+    "spring_tail_8",
+    "spring_tail_9",
+    "spring_tail_10",
+    "spring_tail_11",
+    "spring_tail_12",
+    "spring_tail_13",
+    "spring_tail_14",
+    "spring_tail_15",
+    "spring_tail_16",
+    "spring_tail_end"
+   ],
+   "simulated": false
+  },
+  "hair_l": {
+   "bones": [
+    "spring_hair_l_1",
+    "spring_hair_l_2",
+    "spring_hair_l_3",
+    "spring_hair_l_end"
+   ],
+   "simulated": true
+  },
+  "hair_bang_l": {
+   "bones": [
+    "spring_bang_l_1",
+    "spring_bang_l_end"
+   ],
+   "simulated": true
+  },
+  "hair_lock_l": {
+   "bones": [
+    "spring_lock_l_1",
+    "spring_lock_l_end"
+   ],
+   "simulated": true
+  },
+  "hair_ear_l": {
+   "bones": [
+    "spring_ear_l_1",
+    "spring_ear_l_end"
+   ],
+   "simulated": true
+  },
+  "hair_r": {
+   "bones": [
+    "spring_hair_r_1",
+    "spring_hair_r_2",
+    "spring_hair_r_3",
+    "spring_hair_r_end"
+   ],
+   "simulated": true
+  },
+  "hair_bang_r": {
+   "bones": [
+    "spring_bang_r_1",
+    "spring_bang_r_end"
+   ],
+   "simulated": true
+  },
+  "hair_lock_r": {
+   "bones": [
+    "spring_lock_r_1",
+    "spring_lock_r_end"
+   ],
+   "simulated": true
+  },
+  "hair_ear_r": {
+   "bones": [
+    "spring_ear_r_1",
+    "spring_ear_r_end"
+   ],
+   "simulated": true
+  },
+  "hair_bang_c": {
+   "bones": [
+    "spring_bang_c_1",
+    "spring_bang_c_end"
+   ],
+   "simulated": true
+  },
+  "hair_hood": {
+   "bones": [
+    "spring_hood_1",
+    "spring_hood_end"
+   ],
+   "simulated": true
+  },
+  "lanyard": {
+   "bones": [
+    "lanyard",
+    "lanyard_end"
+   ],
+   "simulated": true
+  },
+  "skirt_f": {
+   "bones": [
+    "skirt_f",
+    "skirt_f_end"
+   ],
+   "simulated": true
+  },
+  "skirt_fl": {
+   "bones": [
+    "skirt_fl",
+    "skirt_fl_end"
+   ],
+   "simulated": true
+  },
+  "skirt_l": {
+   "bones": [
+    "skirt_l",
+    "skirt_l_end"
+   ],
+   "simulated": true
+  },
+  "skirt_bl": {
+   "bones": [
+    "skirt_bl",
+    "skirt_bl_end"
+   ],
+   "simulated": true
+  },
+  "skirt_b": {
+   "bones": [
+    "skirt_b",
+    "skirt_b_end"
+   ],
+   "simulated": true
+  },
+  "skirt_br": {
+   "bones": [
+    "skirt_br",
+    "skirt_br_end"
+   ],
+   "simulated": true
+  },
+  "skirt_r": {
+   "bones": [
+    "skirt_r",
+    "skirt_r_end"
+   ],
+   "simulated": true
+  },
+  "skirt_fr": {
+   "bones": [
+    "skirt_fr",
+    "skirt_fr_end"
+   ],
+   "simulated": true
+  }
+ },
+ "helpers": [
+  "leftUpperArmHalf",
+  "leftLowerArmHalf",
+  "leftHandHalf",
+  "leftUpperLegHalf",
+  "leftLowerLegHalf",
+  "rightUpperArmHalf",
+  "rightLowerArmHalf",
+  "rightHandHalf",
+  "rightUpperLegHalf",
+  "rightLowerLegHalf"
+ ]
+}

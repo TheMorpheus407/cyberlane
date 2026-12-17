@@ -1,0 +1,26 @@
+.first-program-guide:not([hidden]) {
+  display: flex;
+  align-items: center;
+  gap: var(--s-2);
+  width: max-content;
+  padding: var(--s-1) var(--s-3);
+  border-left-color: var(--c-gold);
+  color: var(--c-ink);
+  font: 650 clamp(var(--t-body), 1.5vh, var(--t-lead)) / 1.4 var(--font);
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+.first-program-guide > svg {
+  width: 1em;
+  height: 1em;
+  color: var(--c-gold);
+}
+
+.first-program-guide > kbd {
+  height: 1.5em;
+  min-width: 1.5em;
+  border-color: var(--c-accent-dim);
+  color: var(--c-accent);
+  font-size: .85em;
+}

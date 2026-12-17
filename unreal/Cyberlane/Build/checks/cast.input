@@ -1,0 +1,47 @@
+# The real client against a match server: buys Needle, binds the camera, walks to the lane's fight, attacks what
+# is under the pointer and casts Q at it; stills of the aim, the shot and the hit.
+0.0 wait home
+1.0 key Enter tap
+0.0 wait loading
+0.0 wait match
+0.5 key P tap
+1.0 key Enter tap
+1.5 key Down tap
+1.8 key Enter tap
+2.2 key P tap
+2.6 key Y tap
+3.0 beside 14 7
+3.2 key RightMouseButton tap
+6.0 beside 14 7
+6.2 key RightMouseButton tap
+9.0 beside 14 7
+9.2 key RightMouseButton tap
+12.0 beside 14 7
+12.2 key RightMouseButton tap
+15.0 beside 14 7
+15.2 key RightMouseButton tap
+18.0 beside 14 7
+18.2 key RightMouseButton tap
+21.0 beside 14 7
+21.2 key RightMouseButton tap
+24.0 beside 14 7
+24.2 key RightMouseButton tap
+27.0 key S tap
+27.3 beside 7 0
+27.5 key Q down
+28.2 say aiming
+28.3 shot aim
+28.5 key Q up
+28.7 shot cast
+29.0 shot cast-2
+29.5 beside 6 1
+29.7 key A tap
+29.9 key LeftMouseButton tap
+31.0 shot attack-0
+32.0 shot attack-1
+33.0 shot attack-2
+34.0 shot attack-3
+36.0 shot attack-4
+38.0 shot attack-5
+38.5 say after the attack
+39.0 quit

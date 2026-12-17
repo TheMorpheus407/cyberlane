@@ -1,0 +1,5 @@
+// Opal's Blade uses Plane's sector shading for both the cut and the mist blade.
+// Sheet: fx/opal.md, "OpalPlane" and "OpalBlade". OpalPools supplies the blade geometry.
+// Browser references: opalFx/pools.ts, opalFx/geometries.ts and opalFx/shaders.ts (OPAL_SECTOR_FRAG).
+#include "Plane.ush"
+float4 FxOpalBlade(FCyberlaneFxPixel P) { return FxOpalPlane(P); }

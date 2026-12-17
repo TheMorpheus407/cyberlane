@@ -1,0 +1,9 @@
+{
+  "name": "@cyberlane/protocol",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Messages between match server and client: types, validation of client input, snapshot deltas, JSON encoding.",
+  "exports": { ".": "./src/index.ts" },
+  "dependencies": { "@cyberlane/sim": "*" }
+}

@@ -1,0 +1,71 @@
+{
+ "source_size": [
+  2048,
+  2048
+ ],
+ "size": 1024,
+ "k": 16,
+ "led_share_full": 0.002238750457763672,
+ "led_share_small": 0.0032701492309570312,
+ "highlight_texels_reassigned": 75456,
+ "palette_hex": [
+  "#3f403e",
+  "#333333",
+  "#ea9a54",
+  "#fcfbf7",
+  "#f6d6c6",
+  "#494846",
+  "#ef964e",
+  "#d5894b",
+  "#807c77",
+  "#e2dfda",
+  "#b17444",
+  "#8e6341",
+  "#bab1aa",
+  "#e3af8a",
+  "#655240",
+  "#d83844"
+ ],
+ "palette_share": [
+  0.3372,
+  0.1302,
+  0.1186,
+  0.111,
+  0.0716,
+  0.0696,
+  0.0399,
+  0.0289,
+  0.0173,
+  0.0157,
+  0.0147,
+  0.0117,
+  0.0111,
+  0.0105,
+  0.0099,
+  0.002
+ ],
+ "params": {
+  "name": "sudo_body",
+  "size": 1024,
+  "k": 16,
+  "hue": [
+   285,
+   345
+  ],
+  "sat": 0.45,
+  "val": 0.45,
+  "island": 3,
+  "led_grow": 2,
+  "majority": 5,
+  "seed": 7,
+  "taint_hue": [
+   280,
+   345
+  ],
+  "palette": null,
+  "keep_colour": false,
+  "led_groups": null,
+  "max_src": 2048,
+  "led_off": false
+ }
+}

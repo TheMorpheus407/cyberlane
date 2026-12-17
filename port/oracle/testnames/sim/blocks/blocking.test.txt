@@ -1,0 +1,10 @@
+blocking: the default Wall is the Wall from before the ruling: it stops everyone's movement and no projectile
+blocking: a Wall that stops only the enemy team's movement lets its own team walk through
+blocking: a Wall that stops nobody's movement is walked through by both teams
+blocking: a Wall that stops everyone's projectiles stops the line shots of both teams; areas and basic attacks reach over it
+blocking: a Wall that stops only enemy projectiles lets its own team shoot through
+blocking: stopped projectiles wear a destructible segment, and basic attacks on a segment break it
+blocking: an Enclosure carries the same two properties
+blocking: prices rise from none over all to enemy for both properties, and an object that stops nothing is refused
+blocking: views tell every team what a field object stops
+blocking: a Portal's pads stop nothing and carry nobody before they are armed

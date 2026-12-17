@@ -1,0 +1,2 @@
+trg.on_damage_taken resolver: hits the attacker back with reflect damage and never loops between two thorns
+trg.on_damage_taken price: grows with reflected damage, sources and Plating scaling

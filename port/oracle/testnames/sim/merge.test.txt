@@ -1,0 +1,7 @@
+attackMove: walks to the point, takes the enemy that comes into range, walks on after it died, stands at the point in attack mode
+attackMove: at the click, the enemy in range nearest to the point; units before structures; never own Drones
+attackMove: a named target first; a refused target is reported and the attack-move goes on; move and stop end it
+attackMove: the same commands give the same state hashes
+lastHit: the killing blow on an enemy Drone tells its player which unit and how many Credits; a deny tells the denier
+vision in the view: the fog computed from the view by the core's rule matches what the core sees, unit by unit
+information: a stack's name is shown only with its owner (or to the owner's team)

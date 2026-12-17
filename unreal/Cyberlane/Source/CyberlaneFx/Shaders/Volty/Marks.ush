@@ -1,0 +1,104 @@
+// VOLTY's upright signs: the comic pop, fizz bubbles, his bolt as a sticker, the snapped pull-tab and the lobbed can
+// (docs/unreal/modules/fx/volty.md, "Pools", `volty:marks`). Browser reference: voltyFx/shaders.ts:335-402.
+// The sticker look is Sheets.ush's (namespace VoltySticker). The unit shape is Runtime/Shapes.h's Plane(2, 2),
+// tilted towards the match camera by VoltyFizz.cpp, so that its forward edge is the lower one on the screen.
+#include "Sheets.ush"
+
+namespace VoltyMarks
+{
+// p = (right, up) in -1..1 as the camera sees the sign; r and ang its polar form.
+
+// Hollow from the start: a white zigzag band with ink on both sides, so the body it lands on stays visible.
+FVoltyMasks Pop(float r, float ang, float age)
+{
+    FVoltyMasks m = (FVoltyMasks)0;
+    float spikes = 0.16 * VoltySticker::Zig(ang / VoltySticker::Tau * 9.0 + 0.25);
+    float size = 0.34 + 0.50 * VoltySticker::EaseOut(age * 2.2);
+    float edge = r - size * (1.0 + spikes);
+    float hole = r - size * (0.60 + 0.32 * smoothstep(0.0, 0.5, age)) * (1.0 + spikes * 0.6);
+    m.White = VoltySticker::Fill(edge) * (1.0 - VoltySticker::Fill(hole));
+    m.Team = VoltySticker::Line(edge, 0.035);
+    m.Ink = max(VoltySticker::Line(edge, 0.085), VoltySticker::Line(hole, 0.05));
+    m.Accent = VoltySticker::Line(hole + 0.07, 0.02);
+    m.Wash = (1.0 - smoothstep(0.0, 0.9, r)) * 0.22 * (1.0 - age);
+    return m;
+}
+// Nine bubbles that are born over the first 45 % of the life, rise and burst into a ring of six ticks.
+FVoltyMasks Bubbles(float2 p, float age, float seed)
+{
+    FVoltyMasks m = (FVoltyMasks)0;
+    for (int i = 0; i < 9; i++)
+    {
+        float fi = float(i) + seed * 7.3;
+        float born = VoltySticker::Hash(fi) * 0.45;
+        float t = saturate((age - born) / (1.0 - born));
+        float2 centre = float2((VoltySticker::Hash(fi + 1.3) - 0.5) * 1.5 + 0.08 * sin(t * 9.0 + fi), -0.85 + 1.6 * t * (0.6 + 0.4 * VoltySticker::Hash(fi + 2.9)));
+        float size = (0.07 + 0.11 * VoltySticker::Hash(fi + 4.1)) * (0.6 + 0.6 * t);
+        float alive = step(0.001, t) * step(t, 0.92);
+        float2 fromCentre = p - centre;
+        float d = length(fromCentre) - size;
+        m.Team = max(m.Team, VoltySticker::Line(d, 0.022) * alive);
+        m.White = max(m.White, VoltySticker::Fill(length(fromCentre - float2(-0.35, 0.35) * size) - size * 0.22) * alive);
+        float ticks = step(abs(frac(VoltySticker::AngleOf(fromCentre) / VoltySticker::Tau * 6.0) - 0.5), 0.2);
+        m.Accent = max(m.Accent, VoltySticker::Line(d - size * 0.5, 0.02) * step(0.92, t) * ticks);
+    }
+    return m;
+}
+// His bolt as a sticker; a held one (redrawn every frame) stands at full size instead of popping in.
+FVoltyMasks BoltSticker(float2 p, float r, float age, bool held)
+{
+    FVoltyMasks m = (FVoltyMasks)0;
+    float popped = held ? 1.0 : max(VoltySticker::PopIn(age * 3.2), 1e-3);
+    float bolt = VoltySticker::Bolt(p / (0.82 * popped)) * 0.82;
+    m.White = VoltySticker::Fill(bolt);
+    m.Team = VoltySticker::Line(bolt - 0.05, 0.035);
+    m.Ink = VoltySticker::Line(bolt - 0.02, 0.1);
+    m.Wash = (1.0 - smoothstep(0.0, 1.0, r)) * 0.18;
+    return m;
+}
+// The pull-tab snapping off: a ring on a stem, tumbling by nine radians over its life.
+FVoltyMasks Tab(float2 p, float age)
+{
+    FVoltyMasks m = (FVoltyMasks)0;
+    float2 q = VoltySticker::Turned(p, age * 9.0);
+    float ring = length(float2(q.x, (q.y - 0.3) * 0.75)) - 0.34;
+    float stem = VoltySticker::Segment(q, float2(0.0, -0.12), float2(0.0, -0.62)) - 0.12;
+    m.White = max(VoltySticker::Line(ring, 0.06), VoltySticker::Fill(stem));
+    m.Ink = max(VoltySticker::Line(ring, 0.13), VoltySticker::Line(stem, 0.07));
+    m.Team = VoltySticker::Line(stem, 0.03);
+    return m;
+}
+// A small can, upright, with his bolt on it.
+FVoltyMasks CanSticker(float2 p)
+{
+    FVoltyMasks m = (FVoltyMasks)0;
+    float can = VoltySticker::Can(p / 0.56) * 0.56;
+    float bolt = VoltySticker::Bolt((p - float2(0.0, -0.04)) / 0.3) * 0.3;
+    m.Accent = VoltySticker::Fill(can) * (1.0 - VoltySticker::Fill(bolt));
+    m.White = max(VoltySticker::Fill(bolt), VoltySticker::Line(abs(p.y + 0.02) - 0.34, 0.025) * VoltySticker::Fill(can));
+    m.Team = VoltySticker::Line(can, 0.03);
+    m.Ink = VoltySticker::Line(can, 0.08);
+    return m;
+}
+} // namespace VoltyMarks
+
+// Mode: 0 pop, 1 bubbles, 2 bolt (P1 1: held), 3 tab, 4 can. Extra.x seeds the bubbles.
+float4 FxVoltyMarks(FCyberlaneFxPixel P)
+{
+    // Fx.md 9, "VOLTY's marks stand the right way up": this line carries it and nothing else does. The browser read
+    // its picture with +y along the shape's forward, the lower edge of a tilted sign; here +y is the upper edge.
+    float2 p = float2(P.UV.x * 2.0 - 1.0, P.UV.y * 2.0 - 1.0);
+    float age = saturate(P.T);
+    int mode = int(P.Mode + 0.5);
+    float r = length(p);
+
+    FVoltyMasks m;
+    if (mode == 0) m = VoltyMarks::Pop(r, VoltySticker::AngleOf(p), age);
+    else if (mode == 1) m = VoltyMarks::Bubbles(p, age, P.Extra.x);
+    else if (mode == 2) m = VoltyMarks::BoltSticker(p, r, age, P.P1 > 0.5);
+    else if (mode == 3) m = VoltyMarks::Tab(p, age);
+    else m = VoltyMarks::CanSticker(p);
+
+    // A sign does not thin out over figures: it is small, hollow where it lands on a body, and gone in a moment.
+    return VoltySticker::Compose(P, m, 1.0);
+}

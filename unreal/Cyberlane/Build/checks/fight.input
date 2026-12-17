@@ -1,0 +1,95 @@
+# The real client against a match server: buys a Program, binds the camera, walks down the lane behind the bots
+# and takes a still every few seconds: what a fight shows (bars, numbers, shots).
+0.0 wait home
+1.0 key Enter tap
+0.0 wait loading
+0.0 wait match
+0.5 key P tap
+1.0 key Enter tap
+1.5 key Down tap
+1.8 key Enter tap
+2.2 key P tap
+2.6 key Y tap
+3.0 beside 14 7
+3.2 key RightMouseButton tap
+6.0 beside 14 7
+6.2 key RightMouseButton tap
+9.0 beside 14 7
+9.2 key RightMouseButton tap
+12.0 beside 14 7
+12.2 key RightMouseButton tap
+12.5 say walking
+12.6 shot walk-012
+15.0 beside 14 7
+15.2 key RightMouseButton tap
+18.0 beside 14 7
+18.2 key RightMouseButton tap
+21.0 beside 14 7
+21.2 key RightMouseButton tap
+24.0 beside 14 7
+24.2 key RightMouseButton tap
+24.5 say walking
+24.6 shot walk-024
+27.0 beside 14 7
+27.2 key RightMouseButton tap
+30.0 beside 14 7
+30.2 key RightMouseButton tap
+33.0 beside 14 7
+33.2 key RightMouseButton tap
+36.0 beside 14 7
+36.2 key RightMouseButton tap
+36.5 say walking
+36.6 shot walk-036
+39.0 beside 14 7
+39.2 key RightMouseButton tap
+42.0 beside 14 7
+42.2 key RightMouseButton tap
+45.0 beside 14 7
+45.2 key RightMouseButton tap
+48.0 beside 14 7
+48.2 key RightMouseButton tap
+48.5 say walking
+48.6 shot walk-048
+51.0 beside 14 7
+51.2 key RightMouseButton tap
+54.0 beside 14 7
+54.2 key RightMouseButton tap
+57.0 beside 14 7
+57.2 key RightMouseButton tap
+60.0 beside 14 7
+60.2 key RightMouseButton tap
+60.5 say walking
+60.6 shot walk-060
+63.0 beside 14 7
+63.2 key RightMouseButton tap
+66.0 beside 14 7
+66.2 key RightMouseButton tap
+69.0 beside 14 7
+69.2 key RightMouseButton tap
+72.0 beside 14 7
+72.2 key RightMouseButton tap
+72.5 say walking
+72.6 shot walk-072
+75.0 beside 14 7
+75.2 key RightMouseButton tap
+78.0 beside 14 7
+78.2 key RightMouseButton tap
+81.0 beside 14 7
+81.2 key RightMouseButton tap
+84.0 beside 14 7
+84.2 key RightMouseButton tap
+84.5 say walking
+84.6 shot walk-084
+87.0 beside 14 7
+87.2 key RightMouseButton tap
+90.0 beside 14 7
+90.2 key RightMouseButton tap
+93.0 beside 14 7
+93.2 key RightMouseButton tap
+96.0 beside 14 7
+96.2 key RightMouseButton tap
+96.5 say walking
+96.6 shot walk-096
+99.0 beside 14 7
+99.2 key RightMouseButton tap
+103.0 quit

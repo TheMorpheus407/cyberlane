@@ -1,0 +1,30 @@
+// A ring on the road around an objective: the Relay's capture circle in its holder's colour and the ring that fills
+// with a capture. docs/unreal/modules/fx/shared.md, "ObjectiveRings.cpp"; World.md 5.8 (the numbers).
+// Browser reference: objectiveLayer.ts:46-67 (ringFrag), 478-486.
+// Reads: UV (the square from -1 to 1 whose scale is the ring's outer radius), Team (the colour), Extra.x (the inner
+// radius as a share of the outer), Extra.y (the share filled, clockwise from north, 12 o'clock on the screen),
+// Extra.z (the opacity of the rest), Extra.w (the opacity of the filled part), P1 (dashes around it, 0 for none:
+// each dash is 55 % of its period, as the browser's).
+float4 FxSharedObjectiveRing(FCyberlaneFxPixel P)
+{
+    const float2 p = P.UV * 2.0 - 1.0;   // x east, y north (the flat square's V runs north)
+    const float r = length(p);
+    // One pixel measured in r; the floor keeps the divisions below defined.
+    const float pixel = max(fwidth(r), 1e-5);
+    const float rim = 1.0 - pixel;
+    float cover = saturate((rim - r) / pixel + 0.5) * saturate((r - P.Extra.x) / pixel + 0.5);
+    // The angle from north towards east, 0..1.
+    const float a = frac(atan2(p.x, p.y) / 6.2831853 + 1.0);
+    if (P.P1 > 0.5)
+    {
+        // The dash's edges are softened over a pixel along the circle (a pixel of arc at this radius, in dashes; the
+        // derivative of the angle itself would jump where it wraps at north).
+        const float along = frac(a * P.P1);
+        const float step = max(P.P1 * pixel / (6.2831853 * max(r, 1e-3)), 1e-4);
+        cover *= saturate((0.55 - along) / step + 0.5) * saturate(along / step + 0.5);
+    }
+    const float filled = P.Extra.y > 0.001 && a <= P.Extra.y ? 1.0 : 0.0;
+    const float alpha = cover * lerp(P.Extra.z, P.Extra.w, filled);
+    clip(alpha - 0.004);
+    return float4(P.Team * alpha, alpha);
+}

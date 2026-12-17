@@ -1,0 +1,324 @@
+# Where every file of the browser client goes: the decisions of the client's port (port/design/port-client.md),
+# read by port/client/sort.ts, which checks each one against what the file imports and uses.
+#
+# Columns, separated by tabs:  pattern  verdict  where  note
+#   pattern   a path below packages/client/ (src/... or test/...); `*` matches within a directory, `**` across.
+#             The most specific pattern wins (an exact path before a glob, a longer glob before a shorter one).
+#             Several rows with the same pattern are one decision: `lift` rows and one row for what is left.
+#   verdict   rule     translated file by file by the guide's rules; `where` empty = the mirrored path below
+#                      native/client/ (src/game/world/ goes to native/client/world/, as World.md section 2 says),
+#                      or the target stem below native/client/
+#             lift     some declarations are plain logic in a file that also draws: they are translated by rule
+#                      into their own file. `where` = `<target stem>: name, name, ...`. What they use of their own
+#                      file comes along by itself (sort.ts adds it and lists it).
+#             new      the file's logic is written anew in native/client, by hand from the design
+#                      (port/design/port-client.md); `where` = the new file(s) it goes into
+#             unreal   replaced by an Unreal module; `where` = the module (World, Figures, Fx, UI, Audio, Settings,
+#                      Game). sort.ts finds the design that names the file; a file no design names is a finding
+#             dropped  only the browser needed it; `note` says why
+#   note      the reason, in a few words
+#
+# A test file without a row of its own follows its subject: it is translated (rule) when it imports only client
+# files that are translated, and dropped with its subject otherwise (sort.ts decides and says so).
+
+# ---- The entry, the connection, the session
+src/main.ts	new	session/client, session/seamClient	the boot and the screen flow become Client::create and the session; the DOM boot is dropped
+src/lobby.ts	new	session/session	home, room, queue and the start of a match: the session's state machine
+src/net.ts	new	session/connection, session/netTransport	the connection's life: hello, token, reconnect, ping, command numbers
+src/assets.ts	dropped		URLs of files the page fetches; Unreal imports the files
+src/meshopt.d.ts	dropped		types of a WebAssembly decoder
+src/figureTable.ts	new	figureTable	the figures' display names, read from the table under art/ as JSON (its shape is the Figures module's)
+src/settings.ts	lift	settings: Settings, DEFAULT_SETTINGS	the settings and their defaults
+src/settings.ts	new	session/store	where they are kept: localStorage becomes a file in the user directory
+src/keybindings.ts	lift	keybindings: KeyBinding, Action, programDefaults, DEFAULT_BINDINGS, sameKey, bindable, assign, rebound, overridesOf, key, codeLabel	the bindings, their defaults, labels and conflicts
+src/keybindings.ts	new	session/store	loading and saving the bindings; key events are the drawing side's
+src/style.css	unreal	UI	page style
+src/**/*.css	unreal	UI	style sheets become Slate styles (ui/tokens.md)
+
+# ---- Account
+src/account/account.ts	new	session/account	the sign-in state and the hello's ticket
+src/account/api.ts	new	session/account	requests to the accounts service
+src/account/matchmaking.ts	rule		the queue's and party's texts
+src/account/panel.ts	unreal	UI	the account panel
+src/account/panel.ts	new	frame/screens	what the panel shows (screens.h Account) is filled by the screens' filler
+src/account/webauthn.ts	dropped		passkeys in the page; the game signs in through the system browser (UI.md section 4)
+src/account/demo.ts	dropped		a demo page of the accounts service
+
+# ---- Sound: the decisions are logic, playing them is the module's
+src/audio/*Model.ts	rule		pure decisions of the sound
+src/audio/soundMap.ts	rule		which sound for which event
+src/audio/voiceDirector.ts	rule		which voice line when
+src/audio/musicDirector.ts	rule		music state
+src/audio/pool.ts	rule		voice budget and stealing
+src/audio/speechChannel.ts	rule		one spoken line at a time
+src/audio/relayContest.ts	rule		the Relay's contest cue
+src/audio/matchEnd.ts	rule		stillFighting
+src/audio/matchBridge.ts	lift	audio/matchBridge: TIER1_SFX, TIER1_ANN	the sounds loaded first
+src/audio/matchBridge.ts	new	frame/audio	the match's sound decisions (events and frames to sounds, loops, lines, music) fill view::Audio
+src/audio/engine.ts	unreal	Audio	Web Audio graph
+src/audio/bank.ts	unreal	Audio	loading the sound files
+src/audio/musicPlayer.ts	unreal	Audio	playing the music stems
+src/audio/panel.ts	unreal	UI	the sound tile
+src/audio/cuesView.ts	unreal	UI	subtitles and edge cues drawn
+
+# ---- Menu
+src/menu/*Model.ts	rule		the menu's models
+src/menu/*.ts	unreal	UI	the menu's views (ui/menus.md)
+src/menu/stage3d.ts	unreal	UI	the 3D stage of the menu
+src/menu/stageLayout.ts	unreal	UI	layout of the 3D stage (presentation)
+src/menu/stagePoses.ts	unreal	UI	poses of the 3D stage (presentation)
+src/menu/voice.ts	unreal	Audio	a figure's voice sample in the menu
+
+# ---- Build orders
+src/presets/*.ts	rule		build orders: entries, library, order model, auto-buy, sharing
+src/presets/storage.ts	lift	presets/syncState: SyncState	the storage's state the menu shows
+src/presets/storage.ts	new	session/store	the library kept in the user directory instead of localStorage
+src/presets/matchAutoBuy.ts	new	match/match	auto-buy started with the match from the stored library
+src/presets/editorView.ts	unreal	UI	the build-order editor
+src/presets/menuPanel.ts	unreal	UI	the build-order tile
+src/presets/orderList.ts	unreal	UI	the list of entries
+src/presets/shareView.ts	unreal	UI	import and export (file and clipboard are the platform's)
+src/presets/referencePreview.ts	rule		the reference shop outside a match
+
+# ---- Programs
+src/programs/describe.ts	rule		tooltips and summaries of Programs
+src/programs/focus.ts	rule		what a Program is about
+src/programs/model.ts	rule		ProgramBook, ProgramInfo
+src/programs/visual.ts	rule		look of a Program by pattern
+src/programs/visuals.ts	unreal	UI	icons drawn
+src/programs/iconUrls.ts	unreal	UI	icon files and their tint
+
+# ---- Scripts
+src/scripts/*.ts	rule		levels, library, keys, hand order, overlay model
+src/scripts/runtime.ts	lift	scripts/runtimeView: RuntimeView, INSTRUCTION_LIMIT, SWITCHES, median	what the script chip shows of the runtime
+src/scripts/runtime.ts	new	match/scripts	the match's script on the native script host (no worker, no WebAssembly)
+src/scripts/session.ts	new	match/scripts	the script side of a match
+src/scripts/center.ts	unreal	UI	the scripts tile
+src/scripts/lobbyPanel.ts	unreal	UI	the scripts panel of the room
+src/scripts/hostApi.ts	dropped		the Web Worker's side of the script host
+src/scripts/worker.ts	dropped		the Web Worker's entry
+src/scripts/node-stub.d.ts	dropped		types for the bundler
+
+# ---- Shop and the Program editor: the models are rules, the forms are the interface's
+src/shop/*.ts	rule		the shop's and the editor's models
+src/shop/shop.ts	unreal	UI	the shop window
+src/shop/shop.ts	new	frame/shop	what it shows and does (checkout, access, auto-buy button) is the shop filler's
+src/shop/sheetView.ts	unreal	UI	the sheet's three panels
+src/shop/sheetView.ts	new	frame/shop	the rows of the panels (ShopRow) are built by the shop filler from sheetModel and its parts
+src/shop/sheetControls.ts	unreal	UI	controls of a row
+src/shop/sheetDrawers.ts	unreal	UI	drawers of a slot
+src/shop/sheetEffectRows.ts	unreal	UI	rows of an effect
+src/shop/sheetRows.ts	unreal	UI	rows drawn
+src/shop/sheetInspector.ts	unreal	UI	the inspector card
+src/shop/sheetIconUrls.ts	unreal	UI	icon files
+src/shop/sheetHold.ts	unreal	UI	press-and-hold repeat of a button
+src/shop/elements.ts	unreal	UI	DOM helpers
+src/shop/sellLockControl.ts	unreal	UI	the sell lock's button
+src/shop/editor.ts	unreal	UI	the advanced editor's form
+src/shop/editor.ts	new	frame/editor	the cards and settings the form shows (view::Editor) are the editor filler's
+src/shop/advancedEditor.ts	unreal	UI	the editor's frame
+src/shop/advancedEditor.ts	new	frame/editor	list, open, install
+
+# ---- The match: logic
+src/game/timeline.ts	rule		server time, view buffer, interpolation
+src/game/predict.ts	rule		prediction of the own Operative
+src/game/nav.ts	rule		paths for the prediction
+src/game/castPredict.ts	rule		prediction of the own casts
+src/game/castAim.ts	rule		aim and readiness of a cast
+src/game/castQueue.ts	rule		a targeted cast that walks into range
+src/game/actionGate.ts	rule		holding actions for an open cast
+src/game/orderGate.ts	rule		following the server's attack-move
+src/game/concealModel.ts	rule		concealment as shown
+src/game/contactIntegrity.ts	rule		integrity at contact
+src/game/contactViews.ts	rule		views at contact
+src/game/dashContact.ts	rule		contact times of strikes and dashes
+src/game/drawnSpeed.ts	rule		drawn speed
+src/game/fog.ts	rule		fog of war as seen
+src/game/objectives.ts	rule		objectives, camps, announcements
+src/game/combatNumbersModel.ts	rule		which numbers rise
+src/game/hitFeedbackModel.ts	rule		heavy hits and hit priority
+src/game/uplink.ts	rule		the Uplink's choice and channel
+src/game/uplinkState.ts	rule		Uplink transitions
+src/game/cameraFocus.ts	rule		relocations of the own Operative (the Relocation beat); the camera's glide is CyberlaneGame's
+src/game/vfxAttackFlight.ts	rule		AttackFlights: the own predicted basic attack
+src/game/vfxShotContacts.ts	rule		where a shot is drawn at contact
+src/game/vfxLastHitModel.ts	rule		the Drone reward of a last hit
+src/game/sudoFx/castShape.ts	rule		a Program's cast shape (ProgramLook)
+src/game/viewportModel.ts	unreal	Settings	resolution scaling
+src/game/game.ts	new	match/match, frame/frame	the match without drawing: messages, the clock, orders and casts, beats, the frame
+src/game/attackPredict.ts	new	match/match	the predicted basic attack without its meshes (its logic is AttackFlights)
+src/game/units.ts	unreal	Figures	units drawn
+src/game/units.ts	new	frame/frame	what a unit is doing (Action) and how it is shown (presence, travel) is decided for the view
+src/game/bars.ts	unreal	UI	bars drawn
+src/game/bars.ts	new	frame/bars	who shows a bar, its segments, the white band of recent loss
+src/game/hud.ts	unreal	UI	the HUD
+src/game/hud.ts	new	frame/hud	the HUD's models filled
+src/game/input.ts	unreal	Game	keys and pointer become intents
+src/game/pointer.ts	lift	game/point: Point	a point on the screen (the move guide's anchor)
+src/game/pointer.ts	unreal	Game	pointer lock
+src/game/virtualPointer.ts	unreal	Game	the captured pointer
+src/game/camera.ts	unreal	Game	the match camera
+src/game/viewport.ts	dropped		the canvas size
+src/game/fullscreen.ts	dropped		the page's fullscreen
+src/game/assetCache.ts	dropped		the browser's file cache
+src/game/glb.ts	dropped		glTF loading
+src/game/worldCheck.ts	dropped		a check of the browser's ground shaders against the grid
+src/game/combatFeedback.ts	unreal	UI	numbers drawn
+src/game/combatFeedback.ts	new	frame/hud	the numbers of the frame (CombatNumber) from combatNumbersModel
+src/game/combatNumbersView.ts	unreal	UI	numbers drawn
+src/game/combatNumberLayout.ts	unreal	UI	numbers placed on the screen
+src/game/plateLayout.ts	unreal	UI	plates placed on the screen
+src/game/statusMarks.ts	unreal	UI	status glyphs over units
+src/game/recap.ts	unreal	UI	the death recap drawn
+src/game/minimap.ts	unreal	UI	the minimap drawn
+src/game/actionbar.ts	unreal	UI	the action bar drawn
+src/game/scriptOverlayView.ts	unreal	UI	what a script draws
+src/game/effects.ts	unreal	Fx	markers and floating texts
+src/game/colors.ts	unreal	UI	colours by team
+src/game/vfx*.ts	unreal	Fx	effects
+src/game/vfxElimination.ts	unreal	Figures	the fall of a unit
+src/game/vfxFallPose.ts	unreal	Figures	the fall of a unit
+src/game/vfxFallenBody.ts	unreal	Figures	the fallen body
+src/game/vfxOpening*.ts	unreal	Fx	the opening effect
+src/game/holo*.ts	unreal	Fx	holograms of Programs
+src/game/holograms.ts	lift	game/holoShape: HoloShape, HoloStyle	the shapes a cast's prediction and aim produce
+src/game/holograms.ts	unreal	Fx	holograms drawn
+src/game/programFx.ts	unreal	Fx	Program effects
+src/game/programLaunch.ts	unreal	Fx	Program launch
+src/game/fxLights.ts	unreal	Fx	effect lights
+src/game/wallMarks.ts	unreal	Fx	marks on walls
+src/game/bodyContact.ts	unreal	Fx	contact flashes
+src/game/contactBeat.ts	unreal	Fx	contact flashes
+src/game/maceContact.ts	unreal	Fx	contact of a mace
+src/game/lineHandoff.ts	unreal	Fx	hand-off of a line
+src/game/fieldOpening.ts	unreal	Fx	field opening
+src/game/objectiveBurst.ts	unreal	Fx	objective bursts
+src/game/figure*.ts	unreal	Figures	figures
+src/game/figures.ts	unreal	Figures	figures drawn
+src/game/heroMaps.ts	unreal	Figures	hero texture maps
+src/game/heroRenderConfig.ts	unreal	Figures	hero shading table
+src/game/concealLook.ts	unreal	Figures	concealment drawn
+src/game/selfSilhouette.ts	unreal	Figures	silhouette through walls
+src/game/sharedSkeletons.ts	unreal	Figures	skeletons
+src/game/shownMatrices.ts	unreal	Figures	matrices
+src/game/spring*.ts	unreal	Figures	spring bones
+src/game/structureDirector.ts	unreal	Figures	structure animation
+src/game/structureModels.ts	unreal	Figures	structure models
+src/game/sudoAttackSync.ts	unreal	Figures	clip timing of attacks
+src/game/basicAttackSync.ts	unreal	Figures	clip timing of attacks
+src/game/omaTimingSync.ts	unreal	Figures	clip timing of casts
+src/game/unitAnim.ts	unreal	Figures	unit animation
+src/game/unitModels.ts	unreal	Figures	unit models
+src/game/toon.ts	unreal	Figures	toon shading
+src/game/portraitRender.ts	unreal	UI	portraits
+src/game/objectiveLayer.ts	unreal	World	objectives drawn
+src/game/mapmesh.ts	unreal	World	the graybox map
+src/game/world*.ts	unreal	World	the world drawn
+src/game/worldPlan.ts	rule	world/worldPlan	the layout's first stage (World.md section 2)
+
+# ---- HUD, guides, loading
+src/game/hud/*Model.ts	rule		the HUD's models
+src/game/hud/noticeClearance.ts	rule		notice clearance
+src/game/hud/*.ts	unreal	UI	the HUD's views (ui/hud.md)
+src/game/guide/*Model.ts	rule		the guides' models
+src/game/guide/laneGuidePlacement.ts	rule		where the lane guide stands
+src/game/guide/guideProgress.ts	new	session/store	which guides the player has done, kept in the user directory
+src/game/guide/*.ts	unreal	UI	the guides drawn
+src/game/loading/loadingModel.ts	rule		the loading screen's model
+src/game/loading/matchLoader.ts	new	session/session	loading progress sent, ready, countdown, the clock's anchor
+src/game/loading/*.ts	unreal	UI	the loading screen and the warm-up (ui/menus.md)
+
+# ---- Pictures only
+src/game/render/**	dropped		passes Unreal has (light, shadow, bloom, culling, reflections): README of the modules, "What Unreal has, is used"
+src/game/render/quality.ts	lift	game/render/quality: QualityPreference, WorldQuality	the quality tiers settings and the layout's level of detail name
+src/game/render/quality.ts	unreal	Settings	the tier chosen by hardware
+src/game/render/rendererInfo.ts	unreal	Settings	frame times for the graphics tile
+src/game/render/rendererProbe.ts	unreal	Settings	which renderer runs
+src/game/field/**	unreal	Fx	the Program field kit
+src/game/heroFx/**	unreal	Fx	hero kits
+src/game/figureFx/**	unreal	Fx	figure effects
+src/game/afkFx/**	unreal	Fx	kit AFK (fx/afk.md)
+src/game/haloFx/**	unreal	Fx	kit HALO (fx/halo.md)
+src/game/hushFx/**	unreal	Fx	kit HUSH (fx/hush.md)
+src/game/luxFx/**	unreal	Fx	kit LUX (fx/lux.md)
+src/game/magpieFx/**	unreal	Fx	kit MAGPIE (fx/magpie.md)
+src/game/mvpFx/**	unreal	Fx	kit MVP (fx/mvp.md)
+src/game/omaFx/**	unreal	Fx	kit OMA (fx/oma.md)
+src/game/opalFx/**	unreal	Fx	kit OPAL (fx/opal.md)
+src/game/sudoFx/**	unreal	Fx	kit SUDO (fx/sudo.md)
+src/game/voltyFx/**	unreal	Fx	kit VOLTY (fx/volty.md)
+src/game/sudoFx/cutIn.ts	unreal	UI	the ultimate's cut-in (hud.h CutIn)
+
+# ---- The world: the layout is logic (World.md section 2), drawing it is the module's
+src/game/world/**	unreal	World	the world drawn
+src/game/world/fields.ts	rule		World.md section 2
+src/game/world/contours.ts	rule		World.md section 2
+src/game/world/placements.ts	rule		World.md section 2
+src/game/world/solidFootprints.ts	rule		World.md section 2
+src/game/world/edgeStock.ts	rule		World.md section 2
+src/game/world/framePort.ts	rule		World.md section 2
+src/game/world/streetDressing.ts	rule		World.md section 2
+src/game/world/shopPlan.ts	rule		World.md section 2
+src/game/world/furniturePlan.ts	rule		World.md section 2
+src/game/world/lampSites.ts	rule		World.md section 2
+src/game/world/fixtures.ts	rule		World.md section 2
+src/game/world/exchangeGuides.ts	rule		World.md section 2
+src/game/world/accessPlan.ts	rule		World.md section 2
+src/game/world/yardSurfacePlan.ts	rule		World.md section 2
+src/game/world/streetPlan.ts	rule		World.md section 2
+src/game/world/enamelPlan.ts	rule		World.md section 2
+src/game/world/printFrame.ts	rule		World.md section 2
+src/game/world/floorClearance.ts	rule		World.md section 2
+src/game/world/filteredStock.ts	rule		World.md section 2
+src/game/world/drawnGround.ts	rule		World.md section 2
+src/game/world/overlook.ts	rule		World.md section 2
+src/game/world/structureLightPlan.ts	rule		World.md section 2
+src/game/world/foregroundBank.ts	rule		World.md section 2
+src/game/world/kitchenVents.ts	rule		World.md section 2
+src/game/world/random.ts	rule		World.md section 2
+src/game/world/streetSigns.ts	rule		World.md section 2
+src/game/world/buildings/*.ts	rule		World.md section 2
+src/game/world/buildings/detail.ts	rule		detail levels by quality (lodFiles.ts reads them; switching by distance is Nanite's)
+src/game/world/buildings/mesh.ts	unreal	World	building meshes
+src/game/world/buildings/streets.ts	unreal	World	street meshes
+src/game/world/buildings/foundations.ts	unreal	World	foundation meshes
+src/game/world/buildings/windowSockets.ts	unreal	World	window sockets of the meshes
+src/game/world/buildings/frontageSurvey.ts	dropped		a survey for tests of the TypeScript game
+src/game/world/buildings/windowCatalog.json	unreal	World	window data of the meshes
+src/game/world/plates/brushPlan.ts	rule		World.md section 2
+src/game/world/plates/curb.ts	rule		World.md section 2
+src/game/world/plates/commercial.ts	rule		World.md section 2
+src/game/world/plates/landmarks.ts	rule		World.md section 2
+src/game/world/plates/laneSection.ts	rule		World.md section 2
+src/game/world/kitDelivery.ts	rule		World.md section 2
+src/game/world/structureFootprint.ts	rule		World.md section 2
+src/game/world/groundAudit/inventory.ts	rule	world/layout	World.md section 2: becomes layout, which fills view::World
+src/game/world/groundAudit/*.ts	dropped		checks of the TypeScript game (World.md section 2)
+src/game/world/cityPlan.ts	rule		a test proxy (World.md section 2), translated because worldPlanStreets.test.ts checks the translated streets with it
+src/game/world/galleryPlan.ts	dropped		test proxy (World.md section 2)
+src/game/world/utilityPlan.ts	dropped		test proxy (World.md section 2)
+src/game/world/plates/arcade.ts	dropped		test proxy of plates/ (World.md section 2: seven test-only files)
+src/game/world/plates/concourse.ts	dropped		test proxy of plates/
+src/game/world/plates/exchanges.ts	dropped		test proxy of plates/
+src/game/world/plates/frontages.ts	dropped		test proxy of plates/
+src/game/world/plates/nodeShops.ts	dropped		test proxy of plates/
+src/game/world/plates/promenade.ts	dropped		test proxy of plates/
+src/game/world/plates/proxies.ts	lift	world/plates/proxies: Proxy	the Proxy type the plate rules place (curb, commercial, landmarks)
+src/game/world/plates/proxies.ts	dropped		the proxy volumes of the test-only plates
+src/game/world/solidSurvey.ts	rule		a survey that solidFootprints.test.ts checks the translated layout with
+src/game/world/pavingStock.ts	new	world/marks	the Core ring's and berths' numbers become Mark entries (World.md sections 2 and 5.4)
+src/game/world/pavingStock.ts	unreal	World	the paving drawn
+src/game/world/windowReflections.ts	new	world/lamps	lamp colours (lines 13-36) become Lamp entries (World.md sections 2 and 5.5)
+src/game/world/windowReflections.ts	unreal	World	window reflections baked (Unreal lights them)
+src/game/world/kitShader.ts	new	world/marks	the Core ring and berths (lines 252-268) become Mark entries (World.md section 2)
+src/game/world/nodeHalo.ts	new	world/marks	the hexes of Nodes and Gates become Mark entries (World.md section 2)
+src/game/world/atmosphere.ts	new	world/lamps	lamp colours become Lamp entries (World.md section 2)
+src/game/world/programs/objects.ts	unreal	Fx	Program objects drawn
+src/game/world/surfaces.ts	unreal	World	floor textures (World.md lists it as data; it holds only textures: finding)
+
+# ---- Tests whose subject is decided above but that need a row of their own
+test/fakeDom.ts	dropped		a stand-in DOM for tests of views
+test/lagLink.ts	rule		a link with delay for the prediction tests
+src/game/world/propFiles.ts	rule		the tier files of a prop (lodFiles.ts reads them)
+src/game/world/streetClearance.ts	rule		street pieces that step aside (streetDressing and streetSigns place with it)
+src/game/world/modelTier.ts	rule		the tier of a delivered model by quality (propFiles.ts reads it)

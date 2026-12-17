@@ -1,0 +1,229 @@
+{
+ "idle": {
+  "duration": 5.6,
+  "frames": 337,
+  "loop": true,
+  "markers": {},
+  "seam": {
+   "largest_step_deg": 1.38,
+   "wrap_step_deg": 0.17
+  }
+ },
+ "run": {
+  "duration": 0.75,
+  "frames": 46,
+  "loop": true,
+  "markers": {
+   "authored_speed_mps": 5.0
+  },
+  "seam": {
+   "largest_step_deg": 18.93,
+   "wrap_step_deg": 19.05
+  },
+  "foot_slip": {
+   "left": {
+    "slide_cm": 1.362,
+    "lift_cm": 0.0,
+    "frames": 12
+   },
+   "right": {
+    "slide_cm": 1.364,
+    "lift_cm": 0.743,
+    "frames": 11
+   }
+  }
+ },
+ "attack_ranged": {
+  "duration": 0.6667,
+  "frames": 41,
+  "loop": false,
+  "markers": {
+   "fire": 0.2
+  },
+  "strike_s": 0.2,
+  "strike_hand": [
+   -0.3,
+   1.47,
+   0.9
+  ]
+ },
+ "attack_ranged_2": {
+  "duration": 0.6667,
+  "frames": 41,
+  "loop": false,
+  "markers": {
+   "fire": 0.2
+  },
+  "strike_s": 0.2,
+  "strike_hand": [
+   -0.27,
+   1.36,
+   0.92
+  ]
+ },
+ "attack_ranged_3": {
+  "duration": 0.75,
+  "frames": 46,
+  "loop": false,
+  "markers": {
+   "fire": 0.2
+  },
+  "strike_s": 0.2,
+  "strike_hand": [
+   -0.16,
+   1.44,
+   0.92
+  ]
+ },
+ "attack_melee": {
+  "duration": 0.85,
+  "frames": 52,
+  "loop": false,
+  "markers": {
+   "hit": 0.25
+  },
+  "strike_s": 0.25,
+  "strike_hand": [
+   -0.3,
+   0.86,
+   0.7
+  ]
+ },
+ "attack_melee_2": {
+  "duration": 0.9,
+  "frames": 55,
+  "loop": false,
+  "markers": {
+   "hit": 0.25
+  },
+  "strike_s": 0.25,
+  "strike_hand": [
+   -0.07,
+   0.86,
+   0.74
+  ]
+ },
+ "cast_line": {
+  "duration": 0.8667,
+  "frames": 53,
+  "loop": false,
+  "markers": {
+   "cast": 0.32
+  }
+ },
+ "cast_cone": {
+  "duration": 0.8333,
+  "frames": 51,
+  "loop": false,
+  "markers": {
+   "cast": 0.3
+  }
+ },
+ "cast_point": {
+  "duration": 0.8667,
+  "frames": 53,
+  "loop": false,
+  "markers": {
+   "cast": 0.34
+  }
+ },
+ "cast_target": {
+  "duration": 0.8,
+  "frames": 49,
+  "loop": false,
+  "markers": {
+   "cast": 0.28
+  }
+ },
+ "cast_self": {
+  "duration": 0.9,
+  "frames": 55,
+  "loop": false,
+  "markers": {
+   "cast": 0.5
+  }
+ },
+ "dash": {
+  "duration": 0.4667,
+  "frames": 29,
+  "loop": false,
+  "markers": {
+   "go": 0.06,
+   "land": 0.3
+  }
+ },
+ "hit": {
+  "duration": 0.6,
+  "frames": 37,
+  "loop": false,
+  "markers": {
+   "peak": 0.3
+  }
+ },
+ "stun": {
+  "duration": 1.2,
+  "frames": 73,
+  "loop": true,
+  "markers": {},
+  "seam": {
+   "largest_step_deg": 8.96,
+   "wrap_step_deg": 0.79
+  }
+ },
+ "death": {
+  "duration": 2.2,
+  "frames": 133,
+  "loop": false,
+  "markers": {
+   "down": 1.2
+  }
+ },
+ "respawn": {
+  "duration": 1.8333,
+  "frames": 111,
+  "loop": false,
+  "markers": {}
+ },
+ "uplink": {
+  "duration": 1.6,
+  "frames": 97,
+  "loop": true,
+  "markers": {},
+  "seam": {
+   "largest_step_deg": 0.27,
+   "wrap_step_deg": 0.26
+  }
+ },
+ "uplink_depart": {
+  "duration": 0.4667,
+  "frames": 29,
+  "loop": false,
+  "markers": {
+   "snap": 0.18
+  }
+ },
+ "uplink_arrive": {
+  "duration": 0.7,
+  "frames": 43,
+  "loop": false,
+  "markers": {
+   "land": 0.14
+  }
+ },
+ "channel": {
+  "duration": 1.6,
+  "frames": 97,
+  "loop": true,
+  "markers": {},
+  "seam": {
+   "largest_step_deg": 0.18,
+   "wrap_step_deg": 0.18
+  }
+ },
+ "victory": {
+  "duration": 2.1,
+  "frames": 127,
+  "loop": false,
+  "markers": {}
+ }
+}

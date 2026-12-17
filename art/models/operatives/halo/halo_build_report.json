@@ -1,0 +1,110 @@
+{
+ "name": "halo",
+ "out": "art/models/operatives/halo/halo.glb",
+ "bytes": 2290760,
+ "body_tris": 29162,
+ "body_vertices": 17989,
+ "bones": 38,
+ "deform_bones": 31,
+ "props": [
+  {
+   "name": "halo_mic_pistol",
+   "kind": "glb",
+   "socket": "socket_hand_r",
+   "tris": 5914
+  }
+ ],
+ "clips": [
+  {
+   "name": "attack_melee",
+   "frames": 31,
+   "duration": 1.0,
+   "loop": false
+  },
+  {
+   "name": "attack_ranged",
+   "frames": 21,
+   "duration": 0.6667,
+   "loop": false
+  },
+  {
+   "name": "cast_line",
+   "frames": 27,
+   "duration": 0.8667,
+   "loop": false
+  },
+  {
+   "name": "cast_point",
+   "frames": 27,
+   "duration": 0.8667,
+   "loop": false
+  },
+  {
+   "name": "cast_self",
+   "frames": 28,
+   "duration": 0.9,
+   "loop": false
+  },
+  {
+   "name": "channel",
+   "frames": 49,
+   "duration": 1.6,
+   "loop": true
+  },
+  {
+   "name": "dash",
+   "frames": 15,
+   "duration": 0.4667,
+   "loop": false
+  },
+  {
+   "name": "death",
+   "frames": 67,
+   "duration": 2.2,
+   "loop": false
+  },
+  {
+   "name": "hit",
+   "frames": 19,
+   "duration": 0.6,
+   "loop": false
+  },
+  {
+   "name": "idle",
+   "frames": 57,
+   "duration": 1.8667,
+   "loop": true
+  },
+  {
+   "name": "respawn",
+   "frames": 56,
+   "duration": 1.8333,
+   "loop": false
+  },
+  {
+   "name": "run",
+   "frames": 22,
+   "duration": 0.7,
+   "loop": true
+  },
+  {
+   "name": "stun",
+   "frames": 37,
+   "duration": 1.2,
+   "loop": true
+  },
+  {
+   "name": "uplink",
+   "frames": 46,
+   "duration": 1.5,
+   "loop": true
+  },
+  {
+   "name": "victory",
+   "frames": 64,
+   "duration": 2.1,
+   "loop": false
+  }
+ ],
+ "legScale": 1.01071
+}

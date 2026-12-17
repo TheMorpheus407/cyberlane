@@ -1,0 +1,6654 @@
+{
+ "strong": [
+  {
+   "name": "g7-5",
+   "build": {
+    "name": "g7-5",
+    "idea": "found by the league's search",
+    "opening": [
+     {
+      "program": {
+       "id": "p1",
+       "name": "del.target_enemy(range 8, o)[dmg.direct(amount 1",
+       "root": {
+        "block": "act.active",
+        "charges": {
+         "block": "act.charges",
+         "max": 1,
+         "sources": [
+          {
+           "block": "rch.time",
+           "seconds": 8
+          }
+         ]
+        },
+        "cost": {
+         "block": "res.cost",
+         "bandwidth": 45
+        },
+        "do": [
+         {
+          "block": "del.target_enemy",
+          "range": 8,
+          "affects": [
+           "operative"
+          ],
+          "effects": [
+           {
+            "block": "dmg.direct",
+            "amount": {
+             "flat": 110,
+             "compute": 0.8
+            }
+           }
+          ]
+         }
+        ]
+       }
+      }
+     },
+     {
+      "augment": "integrity"
+     },
+     {
+      "program": {
+       "id": "p2",
+       "name": "del.target_enemy(range 6.75, o)[cc.stun(seconds ",
+       "root": {
+        "block": "act.active",
+        "charges": {
+         "block": "act.charges",
+         "max": 1,
+         "sources": [
+          {
+           "block": "rch.time",
+           "seconds": 12
+          }
+         ]
+        },
+        "cost": {
+         "block": "res.cost",
+         "bandwidth": 50
+        },
+        "do": [
+         {
+          "block": "del.target_enemy",
+          "range": 6.75,
+          "affects": [
+           "operative"
+          ],
+          "effects": [
+           {
+            "block": "cc.stun",
+            "seconds": 1
+           },
+           {
+            "block": "dmg.direct",
+            "amount": 40
+           }
+          ]
+         }
+        ]
+       }
+      }
+     },
+     {
+      "program": {
+       "id": "p3",
+       "name": "del.target_enemy(range 9.15, o)[dmg.direct(amoun",
+       "root": {
+        "block": "act.active",
+        "charges": {
+         "block": "act.charges",
+         "max": 1,
+         "sources": [
+          {
+           "block": "rch.time",
+           "seconds": 8
+          }
+         ]
+        },
+        "cost": {
+         "block": "res.cost",
+         "bandwidth": 45
+        },
+        "do": [
+         {
+          "block": "del.target_enemy",
+          "range": 9.15,
+          "affects": [
+           "operative"
+          ],
+          "effects": [
+           {
+            "block": "dmg.direct",
+            "amount": {
+             "flat": 110,
+             "compute": 0.8
+            }
+           }
+          ]
+         }
+        ]
+       }
+      }
+     },
+     {
+      "program": {
+       "id": "uplink",
+       "name": "Uplink",
+       "root": {
+        "block": "act.channel",
+        "seconds": 5,
+        "breaksOnDamage": true,
+        "charges": {
+         "block": "act.charges",
+         "max": 1,
+         "sources": [
+          {
+           "block": "rch.time",
+           "seconds": 40
+          }
+         ]
+        },
+        "onComplete": [
+         {
+          "block": "mob.teleport",
+          "to": "base"
+         }
+        ]
+       }
+      }
+     },
+     {
+      "program": {
+       "id": "p4",
+       "name": "del.target_enemy(range 8, o)[cc.stun(seconds 1),",
+       "root": {
+        "block": "act.active",
+        "charges": {
+         "block": "act.charges",
+         "max": 1,
+         "sources": [
+          {
+           "block": "rch.time",
+           "seconds": 16.65
+          }
+         ]
+        },
+        "cost": {
+         "block": "res.cost",
+         "bandwidth": 50
+        },
+        "do": [
+         {
+          "block": "del.target_enemy",
+          "range": 8,
+          "affects": [
+           "operative"
+          ],
+          "effects": [
+           {
+            "block": "cc.stun",
+            "seconds": 1
+           },
+           {
+            "block": "dmg.direct",
+            "amount": 40
+           }
+          ]
+         }
+        ]
+       }
+      }
+     },
+     {
+      "augment": "compute"
+     },
+     {
+      "augment": "bandwidth"
+     }
+    ],
+    "kit": [],
+    "plans": [
+     [
+      "compute",
+      "integrity",
+      "compute",
+      "weapon",
+      "plating",
+      "bandwidth"
+     ]
+    ],
+    "dodge": true,
+    "uplink": "uplink"
+   }
+  },
+  {
+   "name": "g7-20",
+   "build": {
+    "name": "g7-20",
+    "idea": "found by the league's search",
+    "opening": [
+     {
+      "program": {
+       "id": "p1",
+       "name": "del.target_enemy(range 8, o)[dmg.direct(amount 1",
+       "root": {
+        "block": "act.active",
+        "charges": {
+         "block": "act.charges",
+         "max": 2,
+         "sources": [
+          {
+           "block": "rch.time",
+           "seconds": 12
+          }
+         ]
+        },
+        "cost": {
+         "block": "res.cost",
+         "bandwidth": 45
+        },
+        "do": [
+         {
+          "block": "del.target_enemy",
+          "range": 8,
+          "affects": [
+           "operative"
+          ],
+          "effects": [
+           {
+            "block": "dmg.direct",
+            "amount": {
+             "flat": 110,
+             "compute": 0.8
+            }
+           }
+          ]
+         }
+        ]
+       }
+      }
+     },
+     {
+      "augment": "integrity"
+     },
+     {
+      "program": {
+       "id": "p2",
+       "name": "del.target_enemy(range 6.75, o)[cc.stun(seconds ",
+       "root": {
+        "block": "act.active",
+        "charges": {
+         "block": "act.charges",
+         "max": 1,
+         "sources": [
+          {
+           "block": "rch.time",
+           "seconds": 12
+          }
+         ]
+        },
+        "cost": {
+         "block": "res.cost",
+         "bandwidth": 50
+        },
+        "do": [
+         {
+          "block": "del.target_enemy",
+          "range": 6.75,
+          "affects": [
+           "operative"
+          ],
+          "effects": [
+           {
+            "block": "cc.stun",
+            "seconds": 1
+           },
+           {
+            "block": "dmg.direct",
+            "amount": 40
+           }
+          ]
+         }
+        ]
+       }
+      }
+     },
+     {
+      "program": {
+       "id": "p3",
+       "name": "del.target_enemy(range 9.15, o)[dmg.direct(amoun",
+       "root": {
+        "block": "act.active",
+        "charges": {
+         "block": "act.charges",
+         "max": 1,
+         "sources": [
+          {
+           "block": "rch.time",
+           "seconds": 8
+          }
+         ]
+        },
+        "cost": {
+         "block": "res.cost",
+         "bandwidth": 45
+        },
+        "do": [
+         {
+          "block": "del.target_enemy",
+          "range": 9.15,
+          "affects": [
+           "operative"
+          ],
+          "effects": [
+           {
+            "block": "dmg.direct",
+            "amount": {
+             "flat": 88,
+             "compute": 0.3
+            },
+            "type": "kinetic"
+           }
+          ]
+         }
+        ]
+       }
+      }
+     },
+     {
+      "program": {
+       "id": "uplink",
+       "name": "Uplink",
+       "root": {
+        "block": "act.channel",
+        "seconds": 5,
+        "breaksOnDamage": true,
+        "charges": {
+         "block": "act.charges",
+         "max": 1,
+         "sources": [
+          {
+           "block": "rch.time",
+           "seconds": 40
+          }
+         ]
+        },
+        "onComplete": [
+         {
+          "block": "mob.teleport",
+          "to": "base"
+         }
+        ]
+       }
+      }
+     },
+     {
+      "program": {
+       "id": "p4",
+       "name": "del.target_enemy(range 8, o)[cc.stun(seconds 1),",
+       "root": {
+        "block": "act.active",
+        "charges": {
+         "block": "act.charges",
+         "max": 1,
+         "sources": [
+          {
+           "block": "rch.time",
+           "seconds": 12
+          }
+         ]
+        },
+        "cost": {
+         "block": "res.cost",
+         "bandwidth": 50
+        },
+        "do": [
+         {
+          "block": "del.target_enemy",
+          "range": 8,
+          "affects": [
+           "operative"
+          ],
+          "effects": [
+           {
+            "block": "cc.stun",
+            "seconds": 1
+           },
+           {
+            "block": "dmg.direct",
+            "amount": 40
+           }
+          ]
+         }
+        ]
+       }
+      }
+     },
+     {
+      "augment": "compute"
+     },
+     {
+      "augment": "bandwidth"
+     }
+    ],
+    "kit": [],
+    "plans": [
+     [
+      "compute",
+      "integrity",
+      "compute",
+      "weapon",
+      "plating",
+      "bandwidth"
+     ]
+    ],
+    "dodge": true,
+    "uplink": "uplink"
+   }
+  },
+  {
+   "name": "g4-8",
+   "build": {
+    "name": "g4-8",
+    "idea": "found by the league's search",
+    "opening": [
+     {
+      "program": {
+       "id": "p1",
+       "name": "del.target_enemy(range 9.4, o)[cc.stun(seconds 0",
+       "root": {
+        "block": "act.active",
+        "charges": {
+         "block": "act.charges",
+         "max": 1,
+         "sources": [
+          {
+           "block": "rch.time",
+           "seconds": 8
+          }
+         ]
+        },
+        "cost": {
+         "block": "res.cost",
+         "bandwidth": 45
+        },
+        "do": [
+         {
+          "block": "del.target_enemy",
+          "range": 9.4,
+          "affects": [
+           "operative"
+          ],
+          "effects": [
+           {
+            "block": "cc.stun",
+            "seconds": 0.4
+           }
+          ]
+         }
+        ]
+       }
+      }
+     },
+     {
+      "program": {
+       "id": "uplink",
+       "name": "Uplink",
+       "root": {
+        "block": "act.channel",
+        "seconds": 5,
+        "breaksOnDamage": true,
+        "charges": {
+         "block": "act.charges",
+         "max": 1,
+         "sources": [
+          {
+           "block": "rch.time",
+           "seconds": 40
+          }
+         ]
+        },
+        "onComplete": [
+         {
+          "block": "mob.teleport",
+          "to": "base"
+         }
+        ]
+       }
+      }
+     },
+     {
+      "program": {
+       "id": "p2",
+       "name": "del.target_enemy(range 8, o)[cc.stun(seconds 1)]",
+       "root": {
+        "block": "act.active",
+        "charges": {
+         "block": "act.charges",
+         "max": 1,
+         "sources": [
+          {
+           "block": "rch.time",
+           "seconds": 12
+          }
+         ]
+        },
+        "cost": {
+         "block": "res.cost",
+         "bandwidth": 50
+        },
+        "do": [
+         {
+          "block": "del.target_enemy",
+          "range": 8,
+          "affects": [
+           "operative"
+          ],
+          "effects": [
+           {
+            "block": "cc.stun",
+            "seconds": 1
+           }
+          ]
+         }
+        ]
+       }
+      }
+     },
+     {
+      "augment": "compute"
+     },
+     {
+      "augment": "integrity"
+     }
+    ],
+    "kit": [],
+    "plans": [
+     [
+      "weapon",
+      "plating",
+      "plating",
+      "integrity",
+      "weapon",
+      "weapon"
+     ]
+    ],
+    "dodge": true,
+    "uplink": "uplink"
+   }
+  },
+  {
+   "name": "g4-20",
+   "build": {
+    "name": "g4-20",
+    "idea": "found by the league's search",
+    "opening": [
+     {
+      "program": {
+       "id": "p1",
+       "name": "del.target_enemy(range 8, o)[dmg.direct(amount 1",
+       "root": {
+        "block": "act.active",
+        "charges": {
+         "block": "act.charges",
+         "max": 1,
+         "sources": [
+          {
+           "block": "rch.time",
+           "seconds": 8
+          }
+         ]
+        },
+        "cost": {
+         "block": "res.cost",
+         "bandwidth": 45
+        },
+        "do": [
+         {
+          "block": "del.target_enemy",
+          "range": 8,
+          "affects": [
+           "operative"
+          ],
+          "effects": [
+           {
+            "block": "dmg.direct",
+            "amount": {
+             "flat": 110,
+             "compute": 0.8
+            }
+           }
+          ]
+         }
+        ]
+       }
+      }
+     },
+     {
+      "program": {
+       "id": "uplink",
+       "name": "Uplink",
+       "root": {
+        "block": "act.channel",
+        "seconds": 5,
+        "breaksOnDamage": true,
+        "charges": {
+         "block": "act.charges",
+         "max": 1,
+         "sources": [
+          {
+           "block": "rch.time",
+           "seconds": 40
+          }
+         ]
+        },
+        "onComplete": [
+         {
+          "block": "mob.teleport",
+          "to": "base"
+         }
+        ]
+       }
+      }
+     },
+     {
+      "program": {
+       "id": "p2",
+       "name": "del.target_enemy(range 8, o)[dmg.direct(amount 4",
+       "root": {
+        "block": "act.active",
+        "charges": {
+         "block": "act.charges",
+         "max": 1,
+         "sources": [
+          {
+           "block": "rch.time",
+           "seconds": 12
+          }
+         ]
+        },
+        "cost": {
+         "block": "res.cost",
+         "bandwidth": 50
+        },
+        "do": [
+         {
+          "block": "del.target_enemy",
+          "range": 8,
+          "affects": [
+           "operative"
+          ],
+          "effects": [
+           {
+            "block": "dmg.direct",
+            "amount": 40
+           }
+          ]
+         }
+        ]
+       }
+      }
+     },
+     {
+      "augment": "compute"
+     },
+     {
+      "augment": "integrity"
+     },
+     {
+      "program": {
+       "id": "p3",
+       "name": "del.target_enemy(range 9.4, o)[dmg.direct(amount",
+       "root": {
+        "block": "act.active",
+        "charges": {
+         "block": "act.charges",
+         "max": 2,
+         "sources": [
+          {
+           "block": "rch.time",
+           "seconds": 8
+          }
+         ]
+        },
+        "cost": {
+         "block": "res.cost",
+         "bandwidth": 45
+        },
+        "do": [
+         {
+          "block": "del.target_enemy",
+          "range": 9.4,
+          "affects": [
+           "operative"
+          ],
+          "effects": [
+           {
+            "block": "dmg.direct",
+            "amount": {
+             "flat": 110,
+             "compute": 0.8
+            }
+           }
+          ]
+         }
+        ]
+       }
+      }
+     },
+     {
+      "program": {
+       "id": "p4",
+       "name": "del.target_enemy(range 8, o)[cc.stun(seconds 1)]",
+       "root": {
+        "block": "act.active",
+        "charges": {
+         "block": "act.charges",
+         "max": 1,
+         "sources": [
+          {
+           "block": "rch.time",
+           "seconds": 12
+          }
+         ]
+        },
+        "cost": {
+         "block": "res.cost",
+         "bandwidth": 50
+        },
+        "do": [
+         {
+          "block": "del.target_enemy",
+          "range": 8,
+          "affects": [
+           "operative"
+          ],
+          "effects": [
+           {
+            "block": "cc.stun",
+            "seconds": 1
+           }
+          ]
+         }
+        ]
+       }
+      }
+     },
+     {
+      "augment": "compute"
+     },
+     {
+      "augment": "integrity"
+     }
+    ],
+    "kit": [],
+    "plans": [
+     [
+      "compute",
+      "integrity",
+      "compute",
+      "weapon",
+      "plating",
+      "bandwidth"
+     ]
+    ],
+    "dodge": true,
+    "uplink": "uplink"
+   }
+  },
+  {
+   "name": "g6-22",
+   "build": {
+    "name": "g6-22",
+    "idea": "found by the league's search",
+    "opening": [
+     {
+      "program": {
+       "id": "p1",
+       "name": "del.target_enemy(range 9.4, o)[cc.stun(seconds 0",
+       "root": {
+        "block": "act.active",
+        "charges": {
+         "block": "act.charges",
+         "max": 1,
+         "sources": [
+          {
+           "block": "rch.time",
+           "seconds": 8.75
+          }
+         ]
+        },
+        "cost": {
+         "block": "res.cost",
+         "bandwidth": 45
+        },
+        "do": [
+         {
+          "block": "del.target_enemy",
+          "range": 9.4,
+          "affects": [
+           "operative"
+          ],
+          "effects": [
+           {
+            "block": "cc.stun",
+            "seconds": 0.4
+           }
+          ]
+         }
+        ]
+       }
+      }
+     },
+     {
+      "program": {
+       "id": "uplink",
+       "name": "Uplink",
+       "root": {
+        "block": "act.channel",
+        "seconds": 5,
+        "breaksOnDamage": true,
+        "charges": {
+         "block": "act.charges",
+         "max": 1,
+         "sources": [
+          {
+           "block": "rch.time",
+           "seconds": 40
+          }
+         ]
+        },
+        "onComplete": [
+         {
+          "block": "mob.teleport",
+          "to": "base"
+         }
+        ]
+       }
+      }
+     },
+     {
+      "program": {
+       "id": "p2",
+       "name": "del.target_enemy(range 8, o)[cc.stun(seconds 1)]",
+       "root": {
+        "block": "act.active",
+        "charges": {
+         "block": "act.charges",
+         "max": 1,
+         "sources": [
+          {
+           "block": "rch.time",
+           "seconds": 12
+          }
+         ]
+        },
+        "cost": {
+         "block": "res.cost",
+         "bandwidth": 50
+        },
+        "do": [
+         {
+          "block": "del.target_enemy",
+          "range": 8,
+          "affects": [
+           "operative"
+          ],
+          "effects": [
+           {
+            "block": "cc.stun",
+            "seconds": 1
+           }
+          ]
+         }
+        ]
+       }
+      }
+     },
+     {
+      "augment": "compute"
+     },
+     {
+      "augment": "integrity"
+     },
+     {
+      "augment": "compute"
+     },
+     {
+      "program": {
+       "id": "p3",
+       "name": "del.target_enemy(range 8, o)[dmg.direct(amount 1",
+       "root": {
+        "block": "act.active",
+        "charges": {
+         "block": "act.charges",
+         "max": 1,
+         "sources": [
+          {
+           "block": "rch.time",
+           "seconds": 8
+          }
+         ]
+        },
+        "cost": {
+         "block": "res.cost",
+         "bandwidth": 45
+        },
+        "do": [
+         {
+          "block": "del.target_enemy",
+          "range": 8,
+          "affects": [
+           "operative"
+          ],
+          "effects": [
+           {
+            "block": "dmg.direct",
+            "amount": {
+             "flat": 110,
+             "compute": 0.8
+            }
+           }
+          ]
+         }
+        ]
+       }
+      }
+     },
+     {
+      "program": {
+       "id": "p4",
+       "name": "del.target_enemy(range 8, o)[cc.stun(seconds 1),",
+       "root": {
+        "block": "act.active",
+        "charges": {
+         "block": "act.charges",
+         "max": 1,
+         "sources": [
+          {
+           "block": "rch.time",
+           "seconds": 12
+          }
+         ]
+        },
+        "cost": {
+         "block": "res.cost",
+         "bandwidth": 50
+        },
+        "do": [
+         {
+          "block": "del.target_enemy",
+          "range": 8,
+          "affects": [
+           "operative"
+          ],
+          "effects": [
+           {
+            "block": "cc.stun",
+            "seconds": 1
+           },
+           {
+            "block": "dmg.direct",
+            "amount": 40
+           }
+          ]
+         }
+        ]
+       }
+      }
+     },
+     {
+      "augment": "compute"
+     },
+     {
+      "augment": "bandwidth"
+     }
+    ],
+    "kit": [],
+    "plans": [
+     [
+      "weapon",
+      "plating",
+      "plating",
+      "integrity",
+      "weapon",
+      "weapon"
+     ]
+    ],
+    "dodge": true,
+    "uplink": "uplink"
+   }
+  },
+  {
+   "name": "g7-23",
+   "build": {
+    "name": "g7-23",
+    "idea": "found by the league's search",
+    "opening": [
+     {
+      "program": {
+       "id": "p1",
+       "name": "del.target_enemy(range 9.4, o)[cc.stun(seconds 0",
+       "root": {
+        "block": "act.active",
+        "charges": {
+         "block": "act.charges",
+         "max": 1,
+         "sources": [
+          {
+           "block": "rch.time",
+           "seconds": 8.75
+          }
+         ]
+        },
+        "cost": {
+         "block": "res.cost",
+         "bandwidth": 45
+        },
+        "do": [
+         {
+          "block": "del.target_enemy",
+          "range": 9.4,
+          "affects": [
+           "operative"
+          ],
+          "effects": [
+           {
+            "block": "cc.stun",
+            "seconds": 0.4
+           }
+          ]
+         }
+        ]
+       }
+      }
+     },
+     {
+      "program": {
+       "id": "uplink",
+       "name": "Uplink",
+       "root": {
+        "block": "act.channel",
+        "seconds": 5,
+        "breaksOnDamage": true,
+        "charges": {
+         "block": "act.charges",
+         "max": 1,
+         "sources": [
+          {
+           "block": "rch.time",
+           "seconds": 40
+          }
+         ]
+        },
+        "onComplete": [
+         {
+          "block": "mob.teleport",
+          "to": "base"
+         }
+        ]
+       }
+      }
+     },
+     {
+      "program": {
+       "id": "p2",
+       "name": "del.target_enemy(range 8, o)[cc.stun(seconds 1)]",
+       "root": {
+        "block": "act.active",
+        "charges": {
+         "block": "act.charges",
+         "max": 1,
+         "sources": [
+          {
+           "block": "rch.time",
+           "seconds": 12
+          }
+         ]
+        },
+        "cost": {
+         "block": "res.cost",
+         "bandwidth": 50
+        },
+        "do": [
+         {
+          "block": "del.target_enemy",
+          "range": 8,
+          "affects": [
+           "operative"
+          ],
+          "effects": [
+           {
+            "block": "cc.stun",
+            "seconds": 1
+           }
+          ]
+         }
+        ]
+       }
+      }
+     },
+     {
+      "augment": "compute"
+     },
+     {
+      "augment": "compute"
+     },
+     {
+      "augment": "integrity"
+     },
+     {
+      "program": {
+       "id": "p3",
+       "name": "del.target_enemy(range 8, o)[dmg.direct(amount 1",
+       "root": {
+        "block": "act.active",
+        "charges": {
+         "block": "act.charges",
+         "max": 1,
+         "sources": [
+          {
+           "block": "rch.time",
+           "seconds": 8
+          }
+         ]
+        },
+        "cost": {
+         "block": "res.cost",
+         "bandwidth": 45
+        },
+        "do": [
+         {
+          "block": "del.target_enemy",
+          "range": 8,
+          "affects": [
+           "operative"
+          ],
+          "effects": [
+           {
+            "block": "dmg.direct",
+            "amount": {
+             "flat": 110,
+             "compute": 0.8
+            }
+           }
+          ]
+         }
+        ]
+       }
+      }
+     },
+     {
+      "program": {
+       "id": "p4",
+       "name": "del.target_enemy(range 8, o)[cc.stun(seconds 1),",
+       "root": {
+        "block": "act.active",
+        "charges": {
+         "block": "act.charges",
+         "max": 1,
+         "sources": [
+          {
+           "block": "rch.time",
+           "seconds": 12
+          }
+         ]
+        },
+        "cost": {
+         "block": "res.cost",
+         "bandwidth": 50
+        },
+        "do": [
+         {
+          "block": "del.target_enemy",
+          "range": 8,
+          "affects": [
+           "operative"
+          ],
+          "effects": [
+           {
+            "block": "cc.stun",
+            "seconds": 1
+           },
+           {
+            "block": "dmg.direct",
+            "amount": 40
+           }
+          ]
+         }
+        ]
+       }
+      }
+     },
+     {
+      "augment": "compute"
+     },
+     {
+      "augment": "bandwidth"
+     }
+    ],
+    "kit": [],
+    "plans": [
+     [
+      "weapon",
+      "plating",
+      "plating",
+      "integrity",
+      "weapon",
+      "weapon"
+     ]
+    ],
+    "dodge": true,
+    "uplink": "uplink"
+   }
+  },
+  {
+   "name": "g5-14",
+   "build": {
+    "name": "g5-14",
+    "idea": "found by the league's search",
+    "opening": [
+     {
+      "program": {
+       "id": "p1",
+       "name": "del.target_enemy(range 9.4, o)[cc.stun(seconds 0",
+       "root": {
+        "block": "act.active",
+        "charges": {
+         "block": "act.charges",
+         "max": 1,
+         "sources": [
+          {
+           "block": "rch.time",
+           "seconds": 8.75
+          }
+         ]
+        },
+        "cost": {
+         "block": "res.cost",
+         "bandwidth": 45
+        },
+        "do": [
+         {
+          "block": "del.target_enemy",
+          "range": 9.4,
+          "affects": [
+           "operative"
+          ],
+          "effects": [
+           {
+            "block": "cc.stun",
+            "seconds": 0.4
+           }
+          ]
+         }
+        ]
+       }
+      }
+     },
+     {
+      "program": {
+       "id": "uplink",
+       "name": "Uplink",
+       "root": {
+        "block": "act.channel",
+        "seconds": 5,
+        "breaksOnDamage": true,
+        "charges": {
+         "block": "act.charges",
+         "max": 1,
+         "sources": [
+          {
+           "block": "rch.time",
+           "seconds": 40
+          }
+         ]
+        },
+        "onComplete": [
+         {
+          "block": "mob.teleport",
+          "to": "base"
+         }
+        ]
+       }
+      }
+     },
+     {
+      "program": {
+       "id": "p2",
+       "name": "del.target_enemy(range 8, o)[cc.stun(seconds 1)]",
+       "root": {
+        "block": "act.active",
+        "charges": {
+         "block": "act.charges",
+         "max": 1,
+         "sources": [
+          {
+           "block": "rch.time",
+           "seconds": 12
+          }
+         ]
+        },
+        "cost": {
+         "block": "res.cost",
+         "bandwidth": 50
+        },
+        "do": [
+         {
+          "block": "del.target_enemy",
+          "range": 8,
+          "affects": [
+           "operative"
+          ],
+          "effects": [
+           {
+            "block": "cc.stun",
+            "seconds": 1
+           }
+          ]
+         }
+        ]
+       }
+      }
+     },
+     {
+      "augment": "compute"
+     },
+     {
+      "augment": "integrity"
+     }
+    ],
+    "kit": [],
+    "plans": [
+     [
+      "weapon",
+      "plating",
+      "plating",
+      "integrity",
+      "weapon",
+      "weapon"
+     ]
+    ],
+    "dodge": true,
+    "uplink": "uplink"
+   }
+  },
+  {
+   "name": "g6-25",
+   "build": {
+    "name": "g6-25",
+    "idea": "found by the league's search",
+    "opening": [
+     {
+      "program": {
+       "id": "p1",
+       "name": "del.target_enemy(range 8, o)[dmg.direct(amount 1",
+       "root": {
+        "block": "act.active",
+        "charges": {
+         "block": "act.charges",
+         "max": 1,
+         "sources": [
+          {
+           "block": "rch.time",
+           "seconds": 8
+          }
+         ]
+        },
+        "cost": {
+         "block": "res.cost",
+         "bandwidth": 45
+        },
+        "do": [
+         {
+          "block": "del.target_enemy",
+          "range": 8,
+          "affects": [
+           "operative"
+          ],
+          "effects": [
+           {
+            "block": "dmg.direct",
+            "amount": {
+             "flat": 110,
+             "compute": 0.8
+            }
+           }
+          ]
+         }
+        ]
+       }
+      }
+     },
+     {
+      "program": {
+       "id": "p2",
+       "name": "del.target_enemy(range 9.4, o)[dmg.direct(amount",
+       "root": {
+        "block": "act.active",
+        "charges": {
+         "block": "act.charges",
+         "max": 1,
+         "sources": [
+          {
+           "block": "rch.time",
+           "seconds": 8
+          }
+         ]
+        },
+        "cost": {
+         "block": "res.cost",
+         "bandwidth": 45
+        },
+        "do": [
+         {
+          "block": "del.target_enemy",
+          "range": 9.4,
+          "affects": [
+           "operative"
+          ],
+          "effects": [
+           {
+            "block": "dmg.direct",
+            "amount": {
+             "flat": 110,
+             "compute": 0.8
+            }
+           }
+          ]
+         }
+        ]
+       }
+      }
+     },
+     {
+      "program": {
+       "id": "uplink",
+       "name": "Uplink",
+       "root": {
+        "block": "act.channel",
+        "seconds": 5,
+        "breaksOnDamage": true,
+        "charges": {
+         "block": "act.charges",
+         "max": 1,
+         "sources": [
+          {
+           "block": "rch.time",
+           "seconds": 40
+          }
+         ]
+        },
+        "onComplete": [
+         {
+          "block": "mob.teleport",
+          "to": "base"
+         }
+        ]
+       }
+      }
+     },
+     {
+      "program": {
+       "id": "p3",
+       "name": "del.target_enemy(range 8, o)[cc.stun(seconds 1.3",
+       "root": {
+        "block": "act.active",
+        "charges": {
+         "block": "act.charges",
+         "max": 1,
+         "sources": [
+          {
+           "block": "rch.time",
+           "seconds": 9.75
+          }
+         ]
+        },
+        "cost": {
+         "block": "res.cost",
+         "bandwidth": 50
+        },
+        "do": [
+         {
+          "block": "del.target_enemy",
+          "range": 8,
+          "affects": [
+           "operative"
+          ],
+          "effects": [
+           {
+            "block": "cc.stun",
+            "seconds": 1.35
+           }
+          ]
+         }
+        ]
+       }
+      }
+     },
+     {
+      "augment": "compute"
+     },
+     {
+      "augment": "integrity"
+     }
+    ],
+    "kit": [],
+    "plans": [
+     [
+      "integrity",
+      "integrity",
+      "compute",
+      "weapon",
+      "plating",
+      "bandwidth"
+     ]
+    ],
+    "dodge": true,
+    "uplink": "uplink"
+   }
+  },
+  {
+   "name": "g4-29",
+   "build": {
+    "name": "g4-29",
+    "idea": "found by the league's search",
+    "opening": [
+     {
+      "program": {
+       "id": "p1",
+       "name": "del.target_enemy(range 8, o)[dmg.direct(amount 1",
+       "root": {
+        "block": "act.active",
+        "charges": {
+         "block": "act.charges",
+         "max": 1,
+         "sources": [
+          {
+           "block": "rch.time",
+           "seconds": 8
+          }
+         ]
+        },
+        "cost": {
+         "block": "res.cost",
+         "bandwidth": 45
+        },
+        "do": [
+         {
+          "block": "del.target_enemy",
+          "range": 8,
+          "affects": [
+           "operative"
+          ],
+          "effects": [
+           {
+            "block": "dmg.direct",
+            "amount": {
+             "flat": 110,
+             "compute": 0.8
+            }
+           }
+          ]
+         }
+        ]
+       }
+      }
+     },
+     {
+      "augment": "integrity"
+     },
+     {
+      "program": {
+       "id": "p2",
+       "name": "del.target_enemy(range 6.75, o)[cc.stun(seconds ",
+       "root": {
+        "block": "act.active",
+        "charges": {
+         "block": "act.charges",
+         "max": 1,
+         "sources": [
+          {
+           "block": "rch.time",
+           "seconds": 12
+          }
+         ]
+        },
+        "cost": {
+         "block": "res.cost",
+         "bandwidth": 50
+        },
+        "do": [
+         {
+          "block": "del.target_enemy",
+          "range": 6.75,
+          "affects": [
+           "operative"
+          ],
+          "effects": [
+           {
+            "block": "cc.stun",
+            "seconds": 1
+           },
+           {
+            "block": "dmg.direct",
+            "amount": 40
+           }
+          ]
+         }
+        ]
+       }
+      }
+     },
+     {
+      "program": {
+       "id": "p3",
+       "name": "del.target_enemy(range 9.15, o)[dmg.direct(amoun",
+       "root": {
+        "block": "act.active",
+        "charges": {
+         "block": "act.charges",
+         "max": 1,
+         "sources": [
+          {
+           "block": "rch.time",
+           "seconds": 8
+          }
+         ]
+        },
+        "cost": {
+         "block": "res.cost",
+         "bandwidth": 45
+        },
+        "do": [
+         {
+          "block": "del.target_enemy",
+          "range": 9.15,
+          "affects": [
+           "operative"
+          ],
+          "effects": [
+           {
+            "block": "dmg.direct",
+            "amount": {
+             "flat": 110,
+             "compute": 0.8
+            }
+           }
+          ]
+         }
+        ]
+       }
+      }
+     },
+     {
+      "program": {
+       "id": "uplink",
+       "name": "Uplink",
+       "root": {
+        "block": "act.channel",
+        "seconds": 5,
+        "breaksOnDamage": true,
+        "charges": {
+         "block": "act.charges",
+         "max": 1,
+         "sources": [
+          {
+           "block": "rch.time",
+           "seconds": 40
+          }
+         ]
+        },
+        "onComplete": [
+         {
+          "block": "mob.teleport",
+          "to": "base"
+         }
+        ]
+       }
+      }
+     },
+     {
+      "program": {
+       "id": "p4",
+       "name": "del.target_enemy(range 8, o)[cc.stun(seconds 1),",
+       "root": {
+        "block": "act.active",
+        "charges": {
+         "block": "act.charges",
+         "max": 1,
+         "sources": [
+          {
+           "block": "rch.time",
+           "seconds": 12
+          }
+         ]
+        },
+        "cost": {
+         "block": "res.cost",
+         "bandwidth": 50
+        },
+        "do": [
+         {
+          "block": "del.target_enemy",
+          "range": 8,
+          "affects": [
+           "operative"
+          ],
+          "effects": [
+           {
+            "block": "cc.stun",
+            "seconds": 1
+           },
+           {
+            "block": "dmg.direct",
+            "amount": 40
+           }
+          ]
+         }
+        ]
+       }
+      }
+     },
+     {
+      "augment": "compute"
+     },
+     {
+      "augment": "bandwidth"
+     }
+    ],
+    "kit": [],
+    "plans": [
+     [
+      "compute",
+      "integrity",
+      "compute",
+      "weapon",
+      "plating",
+      "bandwidth"
+     ]
+    ],
+    "dodge": true,
+    "uplink": "uplink"
+   }
+  },
+  {
+   "name": "g6-4",
+   "build": {
+    "name": "g6-4",
+    "idea": "found by the league's search",
+    "opening": [
+     {
+      "program": {
+       "id": "p1",
+       "name": "del.target_enemy(range 8, o)[dmg.direct(amount 1",
+       "root": {
+        "block": "act.active",
+        "charges": {
+         "block": "act.charges",
+         "max": 1,
+         "sources": [
+          {
+           "block": "rch.time",
+           "seconds": 8
+          }
+         ]
+        },
+        "cost": {
+         "block": "res.cost",
+         "bandwidth": 42.95
+        },
+        "do": [
+         {
+          "block": "del.target_enemy",
+          "range": 8,
+          "affects": [
+           "operative"
+          ],
+          "effects": [
+           {
+            "block": "dmg.direct",
+            "amount": {
+             "flat": 153,
+             "compute": 0.8
+            }
+           }
+          ]
+         }
+        ]
+       }
+      }
+     },
+     {
+      "program": {
+       "id": "p2",
+       "name": "del.target_enemy(range 9.4, o)[dmg.direct(amount",
+       "root": {
+        "block": "act.active",
+        "charges": {
+         "block": "act.charges",
+         "max": 1,
+         "sources": [
+          {
+           "block": "rch.time",
+           "seconds": 8
+          }
+         ]
+        },
+        "cost": {
+         "block": "res.cost",
+         "bandwidth": 45
+        },
+        "do": [
+         {
+          "block": "del.target_enemy",
+          "range": 9.4,
+          "affects": [
+           "operative"
+          ],
+          "effects": [
+           {
+            "block": "dmg.direct",
+            "amount": {
+             "flat": 110,
+             "compute": 0.8
+            }
+           }
+          ]
+         }
+        ]
+       }
+      }
+     },
+     {
+      "program": {
+       "id": "uplink",
+       "name": "Uplink",
+       "root": {
+        "block": "act.channel",
+        "seconds": 5,
+        "breaksOnDamage": true,
+        "charges": {
+         "block": "act.charges",
+         "max": 1,
+         "sources": [
+          {
+           "block": "rch.time",
+           "seconds": 40
+          }
+         ]
+        },
+        "onComplete": [
+         {
+          "block": "mob.teleport",
+          "to": "base"
+         }
+        ]
+       }
+      }
+     },
+     {
+      "program": {
+       "id": "p3",
+       "name": "del.target_enemy(range 8, o)[cc.stun(seconds 1)]",
+       "root": {
+        "block": "act.active",
+        "charges": {
+         "block": "act.charges",
+         "max": 1,
+         "sources": [
+          {
+           "block": "rch.time",
+           "seconds": 9.75
+          }
+         ]
+        },
+        "cost": {
+         "block": "res.cost",
+         "bandwidth": 50
+        },
+        "do": [
+         {
+          "block": "del.target_enemy",
+          "range": 8,
+          "affects": [
+           "operative"
+          ],
+          "effects": [
+           {
+            "block": "cc.stun",
+            "seconds": 1
+           }
+          ]
+         }
+        ]
+       }
+      }
+     },
+     {
+      "augment": "compute"
+     },
+     {
+      "augment": "integrity"
+     }
+    ],
+    "kit": [],
+    "plans": [
+     [
+      "compute",
+      "integrity",
+      "compute",
+      "weapon",
+      "plating",
+      "bandwidth"
+     ]
+    ],
+    "dodge": true,
+    "uplink": "uplink"
+   }
+  },
+  {
+   "name": "g7-19",
+   "build": {
+    "name": "g7-19",
+    "idea": "found by the league's search",
+    "opening": [
+     {
+      "program": {
+       "id": "p1",
+       "name": "del.target_enemy(range 8, o)[dmg.direct(amount 1",
+       "root": {
+        "block": "act.active",
+        "charges": {
+         "block": "act.charges",
+         "max": 1,
+         "sources": [
+          {
+           "block": "rch.time",
+           "seconds": 8
+          }
+         ]
+        },
+        "cost": {
+         "block": "res.cost",
+         "bandwidth": 45
+        },
+        "do": [
+         {
+          "block": "del.target_enemy",
+          "range": 8,
+          "affects": [
+           "operative"
+          ],
+          "effects": [
+           {
+            "block": "dmg.direct",
+            "amount": {
+             "flat": 110,
+             "compute": 0.8
+            }
+           }
+          ]
+         }
+        ]
+       }
+      }
+     },
+     {
+      "program": {
+       "id": "p2",
+       "name": "del.target_enemy(range 9.4, o)[dmg.direct(amount",
+       "root": {
+        "block": "act.active",
+        "charges": {
+         "block": "act.charges",
+         "max": 1,
+         "sources": [
+          {
+           "block": "rch.time",
+           "seconds": 8
+          }
+         ]
+        },
+        "cost": {
+         "block": "res.cost",
+         "bandwidth": 45
+        },
+        "do": [
+         {
+          "block": "del.target_enemy",
+          "range": 9.4,
+          "affects": [
+           "operative"
+          ],
+          "effects": [
+           {
+            "block": "dmg.direct",
+            "amount": {
+             "flat": 110,
+             "compute": 0.8
+            }
+           }
+          ]
+         }
+        ]
+       }
+      }
+     },
+     {
+      "program": {
+       "id": "uplink",
+       "name": "Uplink",
+       "root": {
+        "block": "act.channel",
+        "seconds": 5,
+        "breaksOnDamage": true,
+        "charges": {
+         "block": "act.charges",
+         "max": 1,
+         "sources": [
+          {
+           "block": "rch.time",
+           "seconds": 40
+          }
+         ]
+        },
+        "onComplete": [
+         {
+          "block": "mob.teleport",
+          "to": "base"
+         }
+        ]
+       }
+      }
+     },
+     {
+      "augment": "compute"
+     },
+     {
+      "program": {
+       "id": "p3",
+       "name": "del.target_enemy(range 8, o)[cc.stun(seconds 1.3",
+       "root": {
+        "block": "act.active",
+        "charges": {
+         "block": "act.charges",
+         "max": 1,
+         "sources": [
+          {
+           "block": "rch.time",
+           "seconds": 9.75
+          }
+         ]
+        },
+        "cost": {
+         "block": "res.cost",
+         "bandwidth": 50
+        },
+        "do": [
+         {
+          "block": "del.target_enemy",
+          "range": 8,
+          "affects": [
+           "operative"
+          ],
+          "effects": [
+           {
+            "block": "cc.stun",
+            "seconds": 1.35
+           }
+          ]
+         }
+        ]
+       }
+      }
+     },
+     {
+      "augment": "integrity"
+     }
+    ],
+    "kit": [],
+    "plans": [
+     [
+      "integrity",
+      "integrity",
+      "compute",
+      "weapon",
+      "plating",
+      "bandwidth"
+     ]
+    ],
+    "dodge": true,
+    "uplink": "uplink"
+   }
+  },
+  {
+   "name": "g6-27",
+   "build": {
+    "name": "g6-27",
+    "idea": "found by the league's search",
+    "opening": [
+     {
+      "program": {
+       "id": "p1",
+       "name": "del.target_enemy(range 8, o)[dmg.direct(amount 1",
+       "root": {
+        "block": "act.active",
+        "charges": {
+         "block": "act.charges",
+         "max": 2,
+         "sources": [
+          {
+           "block": "rch.time",
+           "seconds": 12
+          }
+         ]
+        },
+        "cost": {
+         "block": "res.cost",
+         "bandwidth": 45
+        },
+        "do": [
+         {
+          "block": "del.target_enemy",
+          "range": 8,
+          "affects": [
+           "operative"
+          ],
+          "effects": [
+           {
+            "block": "dmg.direct",
+            "amount": {
+             "flat": 110,
+             "compute": 0.8
+            }
+           }
+          ]
+         }
+        ]
+       }
+      }
+     },
+     {
+      "augment": "integrity"
+     },
+     {
+      "program": {
+       "id": "p2",
+       "name": "del.target_enemy(range 6.75, o)[cc.stun(seconds ",
+       "root": {
+        "block": "act.active",
+        "charges": {
+         "block": "act.charges",
+         "max": 1,
+         "sources": [
+          {
+           "block": "rch.time",
+           "seconds": 12
+          }
+         ]
+        },
+        "cost": {
+         "block": "res.cost",
+         "bandwidth": 50
+        },
+        "do": [
+         {
+          "block": "del.target_enemy",
+          "range": 6.75,
+          "affects": [
+           "operative"
+          ],
+          "effects": [
+           {
+            "block": "cc.stun",
+            "seconds": 1
+           },
+           {
+            "block": "dmg.direct",
+            "amount": 40
+           }
+          ]
+         }
+        ]
+       }
+      }
+     },
+     {
+      "program": {
+       "id": "p3",
+       "name": "del.target_enemy(range 9.15, o)[dmg.direct(amoun",
+       "root": {
+        "block": "act.active",
+        "charges": {
+         "block": "act.charges",
+         "max": 1,
+         "sources": [
+          {
+           "block": "rch.time",
+           "seconds": 8
+          }
+         ]
+        },
+        "cost": {
+         "block": "res.cost",
+         "bandwidth": 45
+        },
+        "do": [
+         {
+          "block": "del.target_enemy",
+          "range": 9.15,
+          "affects": [
+           "operative"
+          ],
+          "effects": [
+           {
+            "block": "dmg.direct",
+            "amount": {
+             "flat": 110,
+             "compute": 0.8
+            }
+           }
+          ]
+         }
+        ]
+       }
+      }
+     },
+     {
+      "program": {
+       "id": "uplink",
+       "name": "Uplink",
+       "root": {
+        "block": "act.channel",
+        "seconds": 5,
+        "breaksOnDamage": true,
+        "charges": {
+         "block": "act.charges",
+         "max": 1,
+         "sources": [
+          {
+           "block": "rch.time",
+           "seconds": 40
+          }
+         ]
+        },
+        "onComplete": [
+         {
+          "block": "mob.teleport",
+          "to": "base"
+         }
+        ]
+       }
+      }
+     },
+     {
+      "program": {
+       "id": "p4",
+       "name": "del.target_enemy(range 8, o)[cc.stun(seconds 1),",
+       "root": {
+        "block": "act.active",
+        "charges": {
+         "block": "act.charges",
+         "max": 1,
+         "sources": [
+          {
+           "block": "rch.time",
+           "seconds": 12
+          }
+         ]
+        },
+        "cost": {
+         "block": "res.cost",
+         "bandwidth": 50
+        },
+        "do": [
+         {
+          "block": "del.target_enemy",
+          "range": 8,
+          "affects": [
+           "operative"
+          ],
+          "effects": [
+           {
+            "block": "cc.stun",
+            "seconds": 1
+           },
+           {
+            "block": "dmg.direct",
+            "amount": 40
+           }
+          ]
+         }
+        ]
+       }
+      }
+     },
+     {
+      "augment": "compute"
+     },
+     {
+      "augment": "bandwidth"
+     }
+    ],
+    "kit": [],
+    "plans": [
+     [
+      "compute",
+      "integrity",
+      "compute",
+      "weapon",
+      "plating",
+      "bandwidth"
+     ]
+    ],
+    "dodge": true,
+    "uplink": "uplink"
+   }
+  },
+  {
+   "name": "g3-13",
+   "build": {
+    "name": "g3-13",
+    "idea": "found by the league's search",
+    "opening": [
+     {
+      "program": {
+       "id": "p1",
+       "name": "del.target_enemy(range 8, o)[dmg.direct(amount 1",
+       "root": {
+        "block": "act.active",
+        "charges": {
+         "block": "act.charges",
+         "max": 1,
+         "sources": [
+          {
+           "block": "rch.time",
+           "seconds": 8
+          }
+         ]
+        },
+        "cost": {
+         "block": "res.cost",
+         "bandwidth": 45
+        },
+        "do": [
+         {
+          "block": "del.target_enemy",
+          "range": 8,
+          "affects": [
+           "operative"
+          ],
+          "effects": [
+           {
+            "block": "dmg.direct",
+            "amount": {
+             "flat": 110,
+             "compute": 0.8
+            }
+           }
+          ]
+         }
+        ]
+       }
+      }
+     },
+     {
+      "augment": "integrity"
+     },
+     {
+      "program": {
+       "id": "p2",
+       "name": "del.target_enemy(range 6.75, o)[cc.stun(seconds ",
+       "root": {
+        "block": "act.active",
+        "charges": {
+         "block": "act.charges",
+         "max": 1,
+         "sources": [
+          {
+           "block": "rch.time",
+           "seconds": 12
+          }
+         ]
+        },
+        "cost": {
+         "block": "res.cost",
+         "bandwidth": 50
+        },
+        "do": [
+         {
+          "block": "del.target_enemy",
+          "range": 6.75,
+          "affects": [
+           "operative"
+          ],
+          "effects": [
+           {
+            "block": "cc.stun",
+            "seconds": 1
+           },
+           {
+            "block": "dmg.direct",
+            "amount": 40
+           }
+          ]
+         }
+        ]
+       }
+      }
+     },
+     {
+      "program": {
+       "id": "p3",
+       "name": "del.target_enemy(range 8, o)[dmg.direct(amount 1",
+       "root": {
+        "block": "act.active",
+        "charges": {
+         "block": "act.charges",
+         "max": 1,
+         "sources": [
+          {
+           "block": "rch.time",
+           "seconds": 8
+          }
+         ]
+        },
+        "cost": {
+         "block": "res.cost",
+         "bandwidth": 45
+        },
+        "do": [
+         {
+          "block": "del.target_enemy",
+          "range": 8,
+          "affects": [
+           "operative"
+          ],
+          "effects": [
+           {
+            "block": "dmg.direct",
+            "amount": {
+             "flat": 110,
+             "compute": 0.8
+            }
+           }
+          ]
+         }
+        ]
+       }
+      }
+     },
+     {
+      "program": {
+       "id": "uplink",
+       "name": "Uplink",
+       "root": {
+        "block": "act.channel",
+        "seconds": 5,
+        "breaksOnDamage": true,
+        "charges": {
+         "block": "act.charges",
+         "max": 1,
+         "sources": [
+          {
+           "block": "rch.time",
+           "seconds": 40
+          }
+         ]
+        },
+        "onComplete": [
+         {
+          "block": "mob.teleport",
+          "to": "base"
+         }
+        ]
+       }
+      }
+     },
+     {
+      "program": {
+       "id": "p4",
+       "name": "del.target_enemy(range 8, o)[cc.stun(seconds 1),",
+       "root": {
+        "block": "act.active",
+        "charges": {
+         "block": "act.charges",
+         "max": 1,
+         "sources": [
+          {
+           "block": "rch.time",
+           "seconds": 12
+          }
+         ]
+        },
+        "cost": {
+         "block": "res.cost",
+         "bandwidth": 50
+        },
+        "do": [
+         {
+          "block": "del.target_enemy",
+          "range": 8,
+          "affects": [
+           "operative"
+          ],
+          "effects": [
+           {
+            "block": "cc.stun",
+            "seconds": 1
+           },
+           {
+            "block": "dmg.direct",
+            "amount": 40
+           }
+          ]
+         }
+        ]
+       }
+      }
+     },
+     {
+      "augment": "compute"
+     },
+     {
+      "augment": "integrity"
+     }
+    ],
+    "kit": [],
+    "plans": [
+     [
+      "compute",
+      "integrity",
+      "compute",
+      "weapon",
+      "plating",
+      "bandwidth"
+     ]
+    ],
+    "dodge": true,
+    "uplink": "uplink"
+   }
+  },
+  {
+   "name": "g6-30",
+   "build": {
+    "name": "g6-30",
+    "idea": "found by the league's search",
+    "opening": [
+     {
+      "program": {
+       "id": "p1",
+       "name": "del.target_enemy(range 9.4, o)[cc.stun(seconds 0",
+       "root": {
+        "block": "act.active",
+        "charges": {
+         "block": "act.charges",
+         "max": 1,
+         "sources": [
+          {
+           "block": "rch.time",
+           "seconds": 8.75
+          }
+         ]
+        },
+        "cost": {
+         "block": "res.cost",
+         "bandwidth": 45
+        },
+        "do": [
+         {
+          "block": "del.target_enemy",
+          "range": 9.4,
+          "affects": [
+           "operative"
+          ],
+          "effects": [
+           {
+            "block": "cc.stun",
+            "seconds": 0.4
+           }
+          ]
+         }
+        ]
+       }
+      }
+     },
+     {
+      "program": {
+       "id": "uplink",
+       "name": "Uplink",
+       "root": {
+        "block": "act.channel",
+        "seconds": 5,
+        "breaksOnDamage": true,
+        "charges": {
+         "block": "act.charges",
+         "max": 1,
+         "sources": [
+          {
+           "block": "rch.time",
+           "seconds": 40
+          }
+         ]
+        },
+        "onComplete": [
+         {
+          "block": "mob.teleport",
+          "to": "base"
+         }
+        ]
+       }
+      }
+     },
+     {
+      "program": {
+       "id": "p2",
+       "name": "del.target_enemy(range 9.4, o)[dmg.direct(amount",
+       "root": {
+        "block": "act.active",
+        "charges": {
+         "block": "act.charges",
+         "max": 1,
+         "sources": [
+          {
+           "block": "rch.time",
+           "seconds": 8
+          }
+         ]
+        },
+        "cost": {
+         "block": "res.cost",
+         "bandwidth": 45
+        },
+        "do": [
+         {
+          "block": "del.target_enemy",
+          "range": 9.4,
+          "affects": [
+           "operative"
+          ],
+          "effects": [
+           {
+            "block": "dmg.direct",
+            "amount": {
+             "flat": 110,
+             "compute": 0.8
+            }
+           }
+          ]
+         }
+        ]
+       }
+      }
+     },
+     {
+      "program": {
+       "id": "p3",
+       "name": "del.target_enemy(range 8, o)[cc.stun(seconds 1)]",
+       "root": {
+        "block": "act.active",
+        "charges": {
+         "block": "act.charges",
+         "max": 1,
+         "sources": [
+          {
+           "block": "rch.time",
+           "seconds": 9.75
+          }
+         ]
+        },
+        "cost": {
+         "block": "res.cost",
+         "bandwidth": 50
+        },
+        "do": [
+         {
+          "block": "del.target_enemy",
+          "range": 8,
+          "affects": [
+           "operative"
+          ],
+          "effects": [
+           {
+            "block": "cc.stun",
+            "seconds": 1
+           }
+          ]
+         }
+        ]
+       }
+      }
+     },
+     {
+      "program": {
+       "id": "p4",
+       "root": {
+        "block": "act.active",
+        "charges": {
+         "block": "act.charges",
+         "max": 1,
+         "sources": [
+          {
+           "block": "rch.time",
+           "seconds": 15.5
+          }
+         ]
+        },
+        "do": [
+         {
+          "block": "def.shield",
+          "amount": {
+           "flat": 80,
+           "maxIntegrity": 0.05
+          },
+          "seconds": 3
+         }
+        ]
+       },
+       "name": "def.shield(amount 80+0.05I, seconds 3) | time(se"
+      }
+     },
+     {
+      "augment": "compute"
+     },
+     {
+      "augment": "integrity"
+     }
+    ],
+    "kit": [],
+    "plans": [
+     [
+      "weapon",
+      "plating",
+      "plating",
+      "integrity",
+      "weapon",
+      "weapon"
+     ]
+    ],
+    "dodge": true,
+    "uplink": "uplink"
+   }
+  },
+  {
+   "name": "g4-22",
+   "build": {
+    "name": "g4-22",
+    "idea": "found by the league's search",
+    "opening": [
+     {
+      "program": {
+       "id": "p1",
+       "name": "del.target_enemy(range 8, o)[dmg.direct(amount 1",
+       "root": {
+        "block": "act.active",
+        "charges": {
+         "block": "act.charges",
+         "max": 1,
+         "sources": [
+          {
+           "block": "rch.time",
+           "seconds": 8
+          }
+         ]
+        },
+        "cost": {
+         "block": "res.cost",
+         "bandwidth": 45
+        },
+        "do": [
+         {
+          "block": "del.target_enemy",
+          "range": 8,
+          "affects": [
+           "operative"
+          ],
+          "effects": [
+           {
+            "block": "dmg.direct",
+            "amount": {
+             "flat": 110,
+             "compute": 0.8
+            }
+           }
+          ]
+         }
+        ]
+       }
+      }
+     },
+     {
+      "program": {
+       "id": "p2",
+       "name": "del.target_enemy(range 9.4, o)[dmg.direct(amount",
+       "root": {
+        "block": "act.active",
+        "charges": {
+         "block": "act.charges",
+         "max": 1,
+         "sources": [
+          {
+           "block": "rch.time",
+           "seconds": 8
+          }
+         ]
+        },
+        "cost": {
+         "block": "res.cost",
+         "bandwidth": 45
+        },
+        "do": [
+         {
+          "block": "del.target_enemy",
+          "range": 9.4,
+          "affects": [
+           "operative"
+          ],
+          "effects": [
+           {
+            "block": "dmg.direct",
+            "amount": {
+             "flat": 110,
+             "compute": 0.8
+            }
+           }
+          ]
+         }
+        ]
+       }
+      }
+     },
+     {
+      "program": {
+       "id": "uplink",
+       "name": "Uplink",
+       "root": {
+        "block": "act.channel",
+        "seconds": 5,
+        "breaksOnDamage": true,
+        "charges": {
+         "block": "act.charges",
+         "max": 1,
+         "sources": [
+          {
+           "block": "rch.time",
+           "seconds": 40
+          }
+         ]
+        },
+        "onComplete": [
+         {
+          "block": "mob.teleport",
+          "to": "base"
+         }
+        ]
+       }
+      }
+     },
+     {
+      "program": {
+       "id": "p3",
+       "name": "del.target_enemy(range 8, o)[cc.stun(seconds 1)]",
+       "root": {
+        "block": "act.active",
+        "charges": {
+         "block": "act.charges",
+         "max": 1,
+         "sources": [
+          {
+           "block": "rch.time",
+           "seconds": 10.9
+          }
+         ]
+        },
+        "cost": {
+         "block": "res.cost",
+         "bandwidth": 50
+        },
+        "do": [
+         {
+          "block": "del.target_enemy",
+          "range": 8,
+          "affects": [
+           "operative"
+          ],
+          "effects": [
+           {
+            "block": "cc.stun",
+            "seconds": 1
+           }
+          ]
+         }
+        ]
+       }
+      }
+     },
+     {
+      "augment": "compute"
+     },
+     {
+      "augment": "integrity"
+     },
+     {
+      "augment": "fireRate"
+     }
+    ],
+    "kit": [],
+    "plans": [
+     [
+      "compute",
+      "integrity",
+      "compute",
+      "weapon",
+      "plating",
+      "bandwidth"
+     ]
+    ],
+    "dodge": true,
+    "uplink": "uplink"
+   }
+  },
+  {
+   "name": "g7-10",
+   "build": {
+    "name": "g7-10",
+    "idea": "found by the league's search",
+    "opening": [
+     {
+      "program": {
+       "id": "p1",
+       "name": "del.target_enemy(range 8, o)[dmg.direct(amount 1",
+       "root": {
+        "block": "act.active",
+        "charges": {
+         "block": "act.charges",
+         "max": 1,
+         "sources": [
+          {
+           "block": "rch.time",
+           "seconds": 8
+          }
+         ]
+        },
+        "cost": {
+         "block": "res.cost",
+         "bandwidth": 45
+        },
+        "do": [
+         {
+          "block": "del.target_enemy",
+          "range": 8,
+          "affects": [
+           "operative"
+          ],
+          "effects": [
+           {
+            "block": "dmg.direct",
+            "amount": {
+             "flat": 110,
+             "compute": 0.8
+            }
+           }
+          ]
+         }
+        ]
+       }
+      }
+     },
+     {
+      "program": {
+       "id": "uplink",
+       "name": "Uplink",
+       "root": {
+        "block": "act.channel",
+        "seconds": 5,
+        "breaksOnDamage": true,
+        "charges": {
+         "block": "act.charges",
+         "max": 1,
+         "sources": [
+          {
+           "block": "rch.time",
+           "seconds": 40
+          }
+         ]
+        },
+        "onComplete": [
+         {
+          "block": "mob.teleport",
+          "to": "base"
+         }
+        ]
+       }
+      }
+     },
+     {
+      "program": {
+       "id": "p2",
+       "name": "del.target_enemy(range 8, o)[dmg.direct(amount 4",
+       "root": {
+        "block": "act.active",
+        "charges": {
+         "block": "act.charges",
+         "max": 1,
+         "sources": [
+          {
+           "block": "rch.time",
+           "seconds": 12
+          }
+         ]
+        },
+        "cost": {
+         "block": "res.cost",
+         "bandwidth": 50
+        },
+        "do": [
+         {
+          "block": "del.target_enemy",
+          "range": 8,
+          "affects": [
+           "operative"
+          ],
+          "effects": [
+           {
+            "block": "dmg.direct",
+            "amount": 40
+           }
+          ]
+         }
+        ]
+       }
+      }
+     },
+     {
+      "augment": "compute"
+     },
+     {
+      "augment": "integrity"
+     },
+     {
+      "program": {
+       "id": "p3",
+       "name": "del.target_enemy(range 9.4, o)[dmg.direct(amount",
+       "root": {
+        "block": "act.active",
+        "charges": {
+         "block": "act.charges",
+         "max": 2,
+         "sources": [
+          {
+           "block": "rch.time",
+           "seconds": 8
+          }
+         ]
+        },
+        "cost": {
+         "block": "res.cost",
+         "bandwidth": 45
+        },
+        "do": [
+         {
+          "block": "del.target_enemy",
+          "range": 9.4,
+          "affects": [
+           "operative"
+          ],
+          "effects": [
+           {
+            "block": "dmg.direct",
+            "amount": {
+             "flat": 110,
+             "compute": 0.8
+            }
+           }
+          ]
+         }
+        ]
+       }
+      }
+     },
+     {
+      "program": {
+       "id": "p4",
+       "name": "del.target_enemy(range 8, o)[cc.stun(seconds 1)]",
+       "root": {
+        "block": "act.active",
+        "charges": {
+         "block": "act.charges",
+         "max": 1,
+         "sources": [
+          {
+           "block": "rch.time",
+           "seconds": 12
+          }
+         ]
+        },
+        "cost": {
+         "block": "res.cost",
+         "bandwidth": 50
+        },
+        "do": [
+         {
+          "block": "del.target_enemy",
+          "range": 8,
+          "affects": [
+           "operative"
+          ],
+          "effects": [
+           {
+            "block": "cc.stun",
+            "seconds": 1
+           }
+          ]
+         }
+        ]
+       }
+      }
+     },
+     {
+      "augment": "compute"
+     },
+     {
+      "augment": "compute"
+     },
+     {
+      "augment": "integrity"
+     }
+    ],
+    "kit": [],
+    "plans": [
+     [
+      "compute",
+      "integrity",
+      "compute",
+      "weapon",
+      "plating",
+      "bandwidth"
+     ]
+    ],
+    "dodge": true,
+    "uplink": "uplink"
+   }
+  },
+  {
+   "name": "g3-9",
+   "build": {
+    "name": "g3-9",
+    "idea": "found by the league's search",
+    "opening": [
+     {
+      "program": {
+       "id": "p1",
+       "name": "del.target_enemy(range 8, o)[dmg.direct(amount 1",
+       "root": {
+        "block": "act.active",
+        "charges": {
+         "block": "act.charges",
+         "max": 1,
+         "sources": [
+          {
+           "block": "rch.time",
+           "seconds": 8
+          }
+         ]
+        },
+        "cost": {
+         "block": "res.cost",
+         "bandwidth": 45
+        },
+        "do": [
+         {
+          "block": "del.target_enemy",
+          "range": 8,
+          "affects": [
+           "operative"
+          ],
+          "effects": [
+           {
+            "block": "dmg.direct",
+            "amount": {
+             "flat": 110,
+             "compute": 0.8
+            }
+           }
+          ]
+         }
+        ]
+       }
+      }
+     },
+     {
+      "program": {
+       "id": "p2",
+       "name": "del.target_enemy(range 9.4, o)[dmg.direct(amount",
+       "root": {
+        "block": "act.active",
+        "charges": {
+         "block": "act.charges",
+         "max": 1,
+         "sources": [
+          {
+           "block": "rch.time",
+           "seconds": 8
+          }
+         ]
+        },
+        "cost": {
+         "block": "res.cost",
+         "bandwidth": 45
+        },
+        "do": [
+         {
+          "block": "del.target_enemy",
+          "range": 9.4,
+          "affects": [
+           "operative"
+          ],
+          "effects": [
+           {
+            "block": "dmg.direct",
+            "amount": {
+             "flat": 110,
+             "compute": 0.8
+            }
+           }
+          ]
+         }
+        ]
+       }
+      }
+     },
+     {
+      "program": {
+       "id": "uplink",
+       "name": "Uplink",
+       "root": {
+        "block": "act.channel",
+        "seconds": 5,
+        "breaksOnDamage": true,
+        "charges": {
+         "block": "act.charges",
+         "max": 1,
+         "sources": [
+          {
+           "block": "rch.time",
+           "seconds": 40
+          }
+         ]
+        },
+        "onComplete": [
+         {
+          "block": "mob.teleport",
+          "to": "base"
+         }
+        ]
+       }
+      }
+     },
+     {
+      "program": {
+       "id": "p3",
+       "name": "del.target_enemy(range 8, o)[cc.stun(seconds 1)]",
+       "root": {
+        "block": "act.active",
+        "charges": {
+         "block": "act.charges",
+         "max": 1,
+         "sources": [
+          {
+           "block": "rch.time",
+           "seconds": 9.75
+          }
+         ]
+        },
+        "cost": {
+         "block": "res.cost",
+         "bandwidth": 50
+        },
+        "do": [
+         {
+          "block": "del.target_enemy",
+          "range": 8,
+          "affects": [
+           "operative"
+          ],
+          "effects": [
+           {
+            "block": "cc.stun",
+            "seconds": 1
+           }
+          ]
+         }
+        ]
+       }
+      }
+     },
+     {
+      "augment": "compute"
+     },
+     {
+      "augment": "integrity"
+     }
+    ],
+    "kit": [],
+    "plans": [
+     [
+      "compute",
+      "integrity",
+      "compute",
+      "weapon",
+      "plating",
+      "bandwidth"
+     ]
+    ],
+    "dodge": true,
+    "uplink": "uplink"
+   }
+  },
+  {
+   "name": "g7-14",
+   "build": {
+    "name": "g7-14",
+    "idea": "found by the league's search",
+    "opening": [
+     {
+      "program": {
+       "id": "p1",
+       "name": "del.target_enemy(range 9.4, o)[cc.stun(seconds 0",
+       "root": {
+        "block": "act.active",
+        "charges": {
+         "block": "act.charges",
+         "max": 1,
+         "sources": [
+          {
+           "block": "rch.time",
+           "seconds": 8.75
+          }
+         ]
+        },
+        "cost": {
+         "block": "res.cost",
+         "bandwidth": 45
+        },
+        "do": [
+         {
+          "block": "del.target_enemy",
+          "range": 9.4,
+          "affects": [
+           "operative"
+          ],
+          "effects": [
+           {
+            "block": "cc.stun",
+            "seconds": 0.4
+           }
+          ]
+         }
+        ]
+       }
+      }
+     },
+     {
+      "program": {
+       "id": "uplink",
+       "name": "Uplink",
+       "root": {
+        "block": "act.channel",
+        "seconds": 5,
+        "breaksOnDamage": true,
+        "charges": {
+         "block": "act.charges",
+         "max": 1,
+         "sources": [
+          {
+           "block": "rch.time",
+           "seconds": 40
+          }
+         ]
+        },
+        "onComplete": [
+         {
+          "block": "mob.teleport",
+          "to": "base"
+         }
+        ]
+       }
+      }
+     },
+     {
+      "program": {
+       "id": "p2",
+       "name": "del.target_enemy(range 8, o)[cc.stun(seconds 1)]",
+       "root": {
+        "block": "act.active",
+        "charges": {
+         "block": "act.charges",
+         "max": 1,
+         "sources": [
+          {
+           "block": "rch.time",
+           "seconds": 17.25
+          }
+         ]
+        },
+        "cost": {
+         "block": "res.cost",
+         "bandwidth": 50
+        },
+        "do": [
+         {
+          "block": "del.target_enemy",
+          "range": 8,
+          "affects": [
+           "operative"
+          ],
+          "effects": [
+           {
+            "block": "cc.stun",
+            "seconds": 1
+           }
+          ]
+         }
+        ]
+       }
+      }
+     },
+     {
+      "augment": "compute"
+     },
+     {
+      "augment": "integrity"
+     }
+    ],
+    "kit": [],
+    "plans": [
+     [
+      "weapon",
+      "plating",
+      "plating",
+      "integrity",
+      "weapon",
+      "weapon"
+     ]
+    ],
+    "dodge": true,
+    "uplink": "uplink"
+   }
+  },
+  {
+   "name": "g7-21",
+   "build": {
+    "name": "g7-21",
+    "idea": "found by the league's search",
+    "opening": [
+     {
+      "program": {
+       "id": "p1",
+       "name": "del.target_enemy(range 8, o)[dmg.direct(amount 1",
+       "root": {
+        "block": "act.active",
+        "charges": {
+         "block": "act.charges",
+         "max": 1,
+         "sources": [
+          {
+           "block": "rch.time",
+           "seconds": 8
+          }
+         ]
+        },
+        "cost": {
+         "block": "res.cost",
+         "bandwidth": 45
+        },
+        "do": [
+         {
+          "block": "del.target_enemy",
+          "range": 8,
+          "affects": [
+           "operative"
+          ],
+          "effects": [
+           {
+            "block": "dmg.direct",
+            "amount": {
+             "flat": 110,
+             "compute": 0.8
+            }
+           }
+          ]
+         }
+        ]
+       }
+      }
+     },
+     {
+      "augment": "integrity"
+     },
+     {
+      "program": {
+       "id": "p2",
+       "name": "del.target_enemy(range 6.75, o)[cc.stun(seconds ",
+       "root": {
+        "block": "act.active",
+        "charges": {
+         "block": "act.charges",
+         "max": 1,
+         "sources": [
+          {
+           "block": "rch.time",
+           "seconds": 12
+          }
+         ]
+        },
+        "cost": {
+         "block": "res.cost",
+         "bandwidth": 50
+        },
+        "do": [
+         {
+          "block": "del.target_enemy",
+          "range": 6.75,
+          "affects": [
+           "operative"
+          ],
+          "effects": [
+           {
+            "block": "cc.stun",
+            "seconds": 1
+           },
+           {
+            "block": "dmg.direct",
+            "amount": 40
+           }
+          ]
+         }
+        ]
+       }
+      }
+     },
+     {
+      "program": {
+       "id": "p3",
+       "name": "del.target_enemy(range 9.15, o)[dmg.direct(amoun",
+       "root": {
+        "block": "act.active",
+        "charges": {
+         "block": "act.charges",
+         "max": 1,
+         "sources": [
+          {
+           "block": "rch.time",
+           "seconds": 8
+          }
+         ]
+        },
+        "cost": {
+         "block": "res.cost",
+         "bandwidth": 45
+        },
+        "do": [
+         {
+          "block": "del.target_enemy",
+          "range": 9.15,
+          "affects": [
+           "operative"
+          ],
+          "effects": [
+           {
+            "block": "dmg.direct",
+            "amount": {
+             "flat": 110,
+             "compute": 0.8
+            }
+           }
+          ]
+         }
+        ]
+       }
+      }
+     },
+     {
+      "program": {
+       "id": "uplink",
+       "name": "Uplink",
+       "root": {
+        "block": "act.channel",
+        "seconds": 5,
+        "breaksOnDamage": true,
+        "charges": {
+         "block": "act.charges",
+         "max": 1,
+         "sources": [
+          {
+           "block": "rch.time",
+           "seconds": 40
+          }
+         ]
+        },
+        "onComplete": [
+         {
+          "block": "mob.teleport",
+          "to": "base"
+         }
+        ]
+       }
+      }
+     },
+     {
+      "program": {
+       "id": "p4",
+       "name": "del.target_enemy(range 8, o)[cc.stun(seconds 1),",
+       "root": {
+        "block": "act.active",
+        "charges": {
+         "block": "act.charges",
+         "max": 1,
+         "sources": [
+          {
+           "block": "rch.time",
+           "seconds": 12
+          }
+         ]
+        },
+        "cost": {
+         "block": "res.cost",
+         "bandwidth": 59.45
+        },
+        "do": [
+         {
+          "block": "del.target_enemy",
+          "range": 8,
+          "affects": [
+           "operative"
+          ],
+          "effects": [
+           {
+            "block": "cc.stun",
+            "seconds": 1
+           },
+           {
+            "block": "dmg.direct",
+            "amount": 40
+           }
+          ]
+         }
+        ]
+       }
+      }
+     },
+     {
+      "augment": "compute"
+     },
+     {
+      "augment": "bandwidth"
+     }
+    ],
+    "kit": [],
+    "plans": [
+     [
+      "compute",
+      "integrity",
+      "compute",
+      "weapon",
+      "plating",
+      "bandwidth"
+     ]
+    ],
+    "dodge": true,
+    "uplink": "uplink"
+   }
+  },
+  {
+   "name": "g6-21",
+   "build": {
+    "name": "g6-21",
+    "idea": "found by the league's search",
+    "opening": [
+     {
+      "program": {
+       "id": "p1",
+       "name": "del.target_enemy(range 8, o)[dmg.direct(amount 1",
+       "root": {
+        "block": "act.active",
+        "charges": {
+         "block": "act.charges",
+         "max": 1,
+         "sources": [
+          {
+           "block": "rch.time",
+           "seconds": 8
+          }
+         ]
+        },
+        "cost": {
+         "block": "res.cost",
+         "bandwidth": 45
+        },
+        "do": [
+         {
+          "block": "del.target_enemy",
+          "range": 8,
+          "affects": [
+           "operative"
+          ],
+          "effects": [
+           {
+            "block": "dmg.direct",
+            "amount": {
+             "flat": 110,
+             "compute": 0.8
+            }
+           }
+          ]
+         }
+        ]
+       }
+      }
+     },
+     {
+      "program": {
+       "id": "p2",
+       "name": "del.target_enemy(range 9.4, o)[dmg.direct(amount",
+       "root": {
+        "block": "act.active",
+        "charges": {
+         "block": "act.charges",
+         "max": 1,
+         "sources": [
+          {
+           "block": "rch.time",
+           "seconds": 8
+          }
+         ]
+        },
+        "cost": {
+         "block": "res.cost",
+         "bandwidth": 45
+        },
+        "do": [
+         {
+          "block": "del.target_enemy",
+          "range": 9.4,
+          "affects": [
+           "operative"
+          ],
+          "effects": [
+           {
+            "block": "dmg.direct",
+            "amount": {
+             "flat": 110,
+             "compute": 0.8
+            }
+           }
+          ]
+         }
+        ]
+       }
+      }
+     },
+     {
+      "program": {
+       "id": "uplink",
+       "name": "Uplink",
+       "root": {
+        "block": "act.channel",
+        "seconds": 5,
+        "breaksOnDamage": true,
+        "charges": {
+         "block": "act.charges",
+         "max": 1,
+         "sources": [
+          {
+           "block": "rch.time",
+           "seconds": 40
+          }
+         ]
+        },
+        "onComplete": [
+         {
+          "block": "mob.teleport",
+          "to": "base"
+         }
+        ]
+       }
+      }
+     },
+     {
+      "augment": "fireRate"
+     },
+     {
+      "augment": "compute"
+     },
+     {
+      "augment": "integrity"
+     },
+     {
+      "program": {
+       "id": "p3",
+       "name": "del.target_enemy(range 8, o)[cc.stun(seconds 1)]",
+       "root": {
+        "block": "act.active",
+        "charges": {
+         "block": "act.charges",
+         "max": 1,
+         "sources": [
+          {
+           "block": "rch.time",
+           "seconds": 10.9
+          }
+         ]
+        },
+        "cost": {
+         "block": "res.cost",
+         "bandwidth": 50
+        },
+        "do": [
+         {
+          "block": "del.target_enemy",
+          "range": 8,
+          "affects": [
+           "operative"
+          ],
+          "effects": [
+           {
+            "block": "cc.stun",
+            "seconds": 1
+           }
+          ]
+         }
+        ]
+       }
+      }
+     }
+    ],
+    "kit": [],
+    "plans": [
+     [
+      "compute",
+      "integrity",
+      "compute",
+      "weapon",
+      "plating",
+      "bandwidth"
+     ]
+    ],
+    "dodge": true,
+    "uplink": "uplink"
+   }
+  }
+ ],
+ "weak": [
+  {
+   "name": "g7-38",
+   "build": {
+    "name": "g7-38",
+    "idea": "found by the league's search",
+    "opening": [
+     {
+      "program": {
+       "id": "p1",
+       "root": {
+        "block": "act.active",
+        "charges": {
+         "block": "act.charges",
+         "max": 1,
+         "sources": [
+          {
+           "block": "rch.time",
+           "seconds": 8.5
+          }
+         ]
+        },
+        "do": [
+         {
+          "block": "del.circle",
+          "range": 6.5,
+          "radius": 3.2,
+          "delay": 0.5,
+          "affects": [
+           "operative",
+           "drone",
+           "neutral"
+          ],
+          "effects": [
+           {
+            "block": "st.debuff",
+            "stat": "weaponPower",
+            "amount": 20,
+            "seconds": 2.5
+           },
+           {
+            "block": "cc.knockback",
+            "distance": 5
+           }
+          ]
+         }
+        ]
+       },
+       "name": "del.circle(range 6.5, radius 3.2, delay 0.5, odn"
+      }
+     },
+     {
+      "program": {
+       "id": "uplink",
+       "name": "Uplink",
+       "root": {
+        "block": "act.channel",
+        "seconds": 5,
+        "breaksOnDamage": true,
+        "charges": {
+         "block": "act.charges",
+         "max": 1,
+         "sources": [
+          {
+           "block": "rch.time",
+           "seconds": 40
+          }
+         ]
+        },
+        "onComplete": [
+         {
+          "block": "mob.teleport",
+          "to": "base"
+         }
+        ]
+       }
+      }
+     },
+     {
+      "augment": "plating"
+     },
+     {
+      "augment": "bandwidth"
+     },
+     {
+      "program": {
+       "id": "p2",
+       "root": {
+        "block": "act.channel",
+        "seconds": 1.5,
+        "interval": 0.5,
+        "charges": {
+         "block": "act.charges",
+         "max": 3,
+         "sources": [
+          {
+           "block": "rch.time",
+           "seconds": 72
+          },
+          {
+           "block": "rch.last_hit",
+           "count": 3,
+           "classes": [
+            "enemyDrone"
+           ]
+          }
+         ]
+        },
+        "onTick": [
+         {
+          "block": "del.target_enemy",
+          "range": 4.5,
+          "affects": [
+           "drone",
+           "neutral",
+           "structure"
+          ],
+          "effects": [
+           {
+            "block": "dmg.direct",
+            "amount": {
+             "flat": 39,
+             "compute": 0.9
+            },
+            "type": "tech"
+           }
+          ]
+         }
+        ],
+        "cost": {
+         "block": "res.cost",
+         "bandwidth": 30
+        }
+       },
+       "name": "channel: del.target_enemy(range 4.5, dns)[dmg.di"
+      }
+     },
+     {
+      "augment": "compute"
+     }
+    ],
+    "kit": [],
+    "plans": [
+     [
+      "weapon",
+      "plating",
+      "compute",
+      "weapon",
+      "weapon"
+     ]
+    ],
+    "dodge": true,
+    "uplink": "uplink"
+   }
+  },
+  {
+   "name": "g0-24",
+   "build": {
+    "name": "g0-24",
+    "idea": "found by the league's search",
+    "opening": [
+     {
+      "program": {
+       "id": "p1",
+       "root": {
+        "block": "act.passive",
+        "trigger": {
+         "block": "trg.on_attack_hit",
+         "every": 4,
+         "affects": [
+          "operative",
+          "drone",
+          "neutral"
+         ],
+         "effects": [
+          {
+           "block": "cc.slow",
+           "pct": 0.15,
+           "seconds": 2
+          }
+         ]
+        }
+       },
+       "name": "passive: trg.on_attack_hit(every 4, odn)[cc.slow"
+      }
+     },
+     {
+      "program": {
+       "id": "uplink",
+       "name": "Uplink",
+       "root": {
+        "block": "act.channel",
+        "seconds": 5,
+        "breaksOnDamage": true,
+        "charges": {
+         "block": "act.charges",
+         "max": 1,
+         "sources": [
+          {
+           "block": "rch.time",
+           "seconds": 40
+          }
+         ]
+        },
+        "onComplete": [
+         {
+          "block": "mob.teleport",
+          "to": "base"
+         }
+        ]
+       }
+      }
+     },
+     {
+      "program": {
+       "id": "p2",
+       "root": {
+        "block": "act.passive",
+        "trigger": {
+         "block": "trg.on_attack_hit",
+         "every": 1,
+         "affects": [
+          "operative",
+          "drone",
+          "neutral"
+         ],
+         "effects": [
+          {
+           "block": "cc.slow",
+           "pct": 0.35,
+           "seconds": 1.8
+          }
+         ]
+        }
+       },
+       "name": "passive: trg.on_attack_hit(every 1, odn)[cc.slow"
+      }
+     },
+     {
+      "program": {
+       "id": "p3",
+       "root": {
+        "block": "act.passive",
+        "standing": [
+         {
+          "block": "wld.zone",
+          "radius": 4.5,
+          "interval": 1,
+          "follow": true,
+          "affects": [
+           "operative",
+           "drone",
+           "neutral"
+          ],
+          "effects": [
+           {
+            "block": "dmg.direct",
+            "amount": 6
+           }
+          ]
+         }
+        ]
+       },
+       "name": "passive: wld.zone(radius 4.5, interval 1, odn)[d"
+      }
+     }
+    ],
+    "kit": [],
+    "plans": [
+     [
+      "bandwidth",
+      "integrity",
+      "integrity",
+      "integrity"
+     ]
+    ],
+    "dodge": true,
+    "uplink": "uplink"
+   }
+  },
+  {
+   "name": "g7-34",
+   "build": {
+    "name": "g7-34",
+    "idea": "found by the league's search",
+    "opening": [
+     {
+      "program": {
+       "id": "p1",
+       "root": {
+        "block": "act.passive",
+        "standing": [
+         {
+          "block": "st.buff",
+          "stat": "regen",
+          "amount": 8
+         }
+        ]
+       },
+       "name": "passive: st.buff(stat regen, amount 8)"
+      }
+     },
+     {
+      "program": {
+       "id": "uplink",
+       "name": "Uplink",
+       "root": {
+        "block": "act.channel",
+        "seconds": 5,
+        "breaksOnDamage": true,
+        "charges": {
+         "block": "act.charges",
+         "max": 1,
+         "sources": [
+          {
+           "block": "rch.time",
+           "seconds": 40
+          }
+         ]
+        },
+        "onComplete": [
+         {
+          "block": "mob.teleport",
+          "to": "base"
+         }
+        ]
+       }
+      }
+     },
+     {
+      "augment": "plating"
+     },
+     {
+      "program": {
+       "id": "p2",
+       "root": {
+        "block": "act.active",
+        "charges": {
+         "block": "act.charges",
+         "max": 1,
+         "sources": [
+          {
+           "block": "rch.time",
+           "seconds": 15.5
+          }
+         ]
+        },
+        "do": [
+         {
+          "block": "del.line",
+          "range": 19,
+          "width": 1,
+          "speed": 25,
+          "affects": [
+           "operative"
+          ],
+          "onHit": [
+           {
+            "block": "dmg.direct",
+            "amount": {
+             "flat": 28,
+             "compute": 0.7
+            },
+            "type": "tech"
+           }
+          ]
+         }
+        ],
+        "cost": {
+         "block": "res.cost",
+         "energy": 25
+        }
+       },
+       "name": "del.line(range 19, width 1, speed 25, o)[dmg.dir"
+      }
+     },
+     {
+      "augment": "bandwidth"
+     }
+    ],
+    "kit": [],
+    "plans": [
+     [
+      "mobility",
+      "compute",
+      "integrity",
+      "firewall",
+      "bandwidth"
+     ]
+    ],
+    "dodge": true,
+    "uplink": "uplink"
+   }
+  },
+  {
+   "name": "g0-14",
+   "build": {
+    "name": "g0-14",
+    "idea": "found by the league's search",
+    "opening": [
+     {
+      "program": {
+       "id": "p1",
+       "root": {
+        "block": "act.active",
+        "charges": {
+         "block": "act.charges",
+         "max": 2,
+         "sources": [
+          {
+           "block": "rch.time",
+           "seconds": 10
+          }
+         ]
+        },
+        "do": [
+         {
+          "block": "st.buff",
+          "stat": "weaponPower",
+          "amount": 23,
+          "seconds": 5
+         }
+        ],
+        "cost": {
+         "block": "res.cost",
+         "bandwidth": 15
+        }
+       },
+       "name": "st.buff(stat weaponPower, amount 23, seconds 5) "
+      }
+     },
+     {
+      "program": {
+       "id": "uplink",
+       "name": "Uplink",
+       "root": {
+        "block": "act.channel",
+        "seconds": 5,
+        "breaksOnDamage": true,
+        "charges": {
+         "block": "act.charges",
+         "max": 1,
+         "sources": [
+          {
+           "block": "rch.time",
+           "seconds": 40
+          }
+         ]
+        },
+        "onComplete": [
+         {
+          "block": "mob.teleport",
+          "to": "base"
+         }
+        ]
+       }
+      }
+     },
+     {
+      "program": {
+       "id": "p2",
+       "root": {
+        "block": "act.active",
+        "charges": {
+         "block": "act.charges",
+         "max": 2,
+         "sources": [
+          {
+           "block": "rch.time",
+           "seconds": 8
+          }
+         ]
+        },
+        "do": [
+         {
+          "block": "del.nova",
+          "radius": 4.5,
+          "affects": [
+           "operative",
+           "drone",
+           "neutral"
+          ],
+          "effects": [
+           {
+            "block": "cc.slow",
+            "pct": 0.3,
+            "seconds": 2.2
+           },
+           {
+            "block": "dmg.direct",
+            "amount": 160,
+            "type": "kinetic"
+           }
+          ]
+         }
+        ],
+        "cost": {
+         "block": "res.cost",
+         "integrity": 80
+        },
+        "castTime": 0.6
+       },
+       "proc": 0.5,
+       "name": "del.nova(radius 4.5, odn)[cc.slow(pct 0.3, secon"
+      }
+     },
+     {
+      "augment": "compute"
+     }
+    ],
+    "kit": [],
+    "plans": [
+     [
+      "integrity",
+      "bandwidth",
+      "compute",
+      "plating"
+     ]
+    ],
+    "dodge": true,
+    "uplink": "uplink"
+   }
+  },
+  {
+   "name": "g3-39",
+   "build": {
+    "name": "g3-39",
+    "idea": "found by the league's search",
+    "opening": [
+     {
+      "program": {
+       "id": "p1",
+       "root": {
+        "block": "act.passive",
+        "standing": [
+         {
+          "block": "wld.zone",
+          "radius": 4,
+          "interval": 1,
+          "follow": true,
+          "affects": [
+           "operative"
+          ],
+          "effects": [
+           {
+            "block": "dmg.direct",
+            "amount": 10
+           }
+          ]
+         }
+        ]
+       },
+       "name": "passive: wld.zone(radius 4, interval 1, o)[dmg.d"
+      }
+     },
+     {
+      "program": {
+       "id": "uplink",
+       "name": "Uplink",
+       "root": {
+        "block": "act.channel",
+        "seconds": 5,
+        "breaksOnDamage": true,
+        "charges": {
+         "block": "act.charges",
+         "max": 1,
+         "sources": [
+          {
+           "block": "rch.time",
+           "seconds": 40
+          }
+         ]
+        },
+        "onComplete": [
+         {
+          "block": "mob.teleport",
+          "to": "base"
+         }
+        ]
+       }
+      }
+     },
+     {
+      "augment": "plating"
+     },
+     {
+      "augment": "integrity"
+     },
+     {
+      "program": {
+       "id": "p2",
+       "root": {
+        "block": "act.active",
+        "charges": {
+         "block": "act.charges",
+         "max": 1,
+         "sources": [
+          {
+           "block": "rch.time",
+           "seconds": 18
+          }
+         ]
+        },
+        "do": [
+         {
+          "block": "del.nova",
+          "radius": 3,
+          "affects": [
+           "operative",
+           "drone",
+           "neutral",
+           "structure"
+          ],
+          "effects": [
+           {
+            "block": "st.debuff",
+            "stat": "firewall",
+            "amount": 40,
+            "seconds": 2
+           }
+          ]
+         },
+         {
+          "block": "del.self",
+          "effects": [
+           {
+            "block": "cc.slow",
+            "pct": 0.45,
+            "seconds": 1.5
+           }
+          ]
+         }
+        ]
+       },
+       "name": "del.nova(radius 3, odns)[st.debuff(stat firewall"
+      }
+     },
+     {
+      "augment": "compute"
+     },
+     {
+      "augment": "plating"
+     }
+    ],
+    "kit": [],
+    "plans": [
+     [
+      "firewall",
+      "integrity",
+      "plating",
+      "fireRate",
+      "mobility"
+     ]
+    ],
+    "dodge": true,
+    "uplink": "uplink"
+   }
+  },
+  {
+   "name": "g5-34",
+   "build": {
+    "name": "g5-34",
+    "idea": "found by the league's search",
+    "opening": [
+     {
+      "program": {
+       "id": "p1",
+       "root": {
+        "block": "act.active",
+        "charges": {
+         "block": "act.charges",
+         "max": 2,
+         "sources": [
+          {
+           "block": "rch.time",
+           "seconds": 57.5
+          },
+          {
+           "block": "rch.hit",
+           "count": 6,
+           "classes": [
+            "enemyOperative",
+            "enemyDrone"
+           ],
+           "with": "any"
+          }
+         ]
+        },
+        "do": [
+         {
+          "block": "def.shield",
+          "amount": 205,
+          "seconds": 2.5
+         }
+        ],
+        "cost": {
+         "block": "res.cost",
+         "bandwidth": 40
+        }
+       },
+       "name": "def.shield(amount 205, seconds 2.5) | 2x time(se"
+      }
+     },
+     {
+      "augment": "compute"
+     },
+     {
+      "augment": "compute"
+     },
+     {
+      "program": {
+       "id": "p2",
+       "root": {
+        "block": "act.active",
+        "charges": {
+         "block": "act.charges",
+         "max": 1,
+         "sources": [
+          {
+           "block": "rch.time",
+           "seconds": 15
+          }
+         ]
+        },
+        "do": [
+         {
+          "block": "st.buff",
+          "stat": "plating",
+          "amount": 42,
+          "seconds": 4.5
+         },
+         {
+          "block": "def.shield",
+          "amount": 70,
+          "seconds": 3.5
+         }
+        ],
+        "cost": {
+         "block": "res.cost",
+         "bandwidth": 25
+        }
+       },
+       "name": "st.buff(stat plating, amount 42, seconds 4.5), d"
+      }
+     },
+     {
+      "augment": "compute"
+     },
+     {
+      "program": {
+       "id": "p3",
+       "root": {
+        "block": "act.passive",
+        "trigger": {
+         "block": "trg.on_attack_hit",
+         "every": 1,
+         "affects": [
+          "operative",
+          "drone",
+          "neutral"
+         ],
+         "effects": [
+          {
+           "block": "dmg.direct",
+           "amount": 5,
+           "type": "override"
+          }
+         ]
+        }
+       },
+       "name": "passive: trg.on_attack_hit(every 1, odn)[dmg.dir"
+      }
+     }
+    ],
+    "kit": [],
+    "plans": [
+     [
+      "compute",
+      "fireRate",
+      "mobility",
+      "compute"
+     ]
+    ],
+    "dodge": true,
+    "uplink": null
+   }
+  },
+  {
+   "name": "g4-38",
+   "build": {
+    "name": "g4-38",
+    "idea": "found by the league's search",
+    "opening": [
+     {
+      "program": {
+       "id": "p1",
+       "root": {
+        "block": "act.active",
+        "charges": {
+         "block": "act.charges",
+         "max": 1,
+         "sources": [
+          {
+           "block": "rch.hit",
+           "count": 8,
+           "classes": [
+            "enemyOperative",
+            "enemyDrone"
+           ],
+           "with": "any"
+          }
+         ]
+        },
+        "do": [
+         {
+          "block": "del.target_enemy",
+          "range": 4,
+          "affects": [
+           "operative",
+           "drone",
+           "neutral",
+           "structure"
+          ],
+          "effects": [
+           {
+            "block": "cc.root",
+            "seconds": 0.8
+           },
+           {
+            "block": "dmg.direct",
+            "amount": {
+             "flat": 63,
+             "compute": 0.9
+            },
+            "type": "tech"
+           }
+          ]
+         },
+         {
+          "block": "cd.reduce",
+          "scope": "others",
+          "seconds": 2
+         }
+        ],
+        "cost": {
+         "block": "res.cost",
+         "bandwidth": 25
+        }
+       },
+       "name": "del.target_enemy(range 4, odns)[cc.root(seconds "
+      }
+     },
+     {
+      "program": {
+       "id": "uplink",
+       "name": "Uplink",
+       "root": {
+        "block": "act.channel",
+        "seconds": 5,
+        "breaksOnDamage": true,
+        "charges": {
+         "block": "act.charges",
+         "max": 1,
+         "sources": [
+          {
+           "block": "rch.time",
+           "seconds": 40
+          }
+         ]
+        },
+        "onComplete": [
+         {
+          "block": "mob.teleport",
+          "to": "base"
+         }
+        ]
+       }
+      }
+     },
+     {
+      "augment": "integrity"
+     },
+     {
+      "augment": "weapon"
+     }
+    ],
+    "kit": [],
+    "plans": [
+     [
+      "plating",
+      "integrity",
+      "firewall",
+      "compute",
+      "compute"
+     ]
+    ],
+    "dodge": true,
+    "uplink": "uplink"
+   }
+  },
+  {
+   "name": "g1-35",
+   "build": {
+    "name": "g1-35",
+    "idea": "found by the league's search",
+    "opening": [
+     {
+      "program": {
+       "id": "p1",
+       "root": {
+        "block": "act.active",
+        "charges": {
+         "block": "act.charges",
+         "max": 1,
+         "sources": [
+          {
+           "block": "rch.last_hit",
+           "count": 1,
+           "classes": [
+            "enemyDrone"
+           ]
+          }
+         ]
+        },
+        "do": [
+         {
+          "block": "mob.blink",
+          "distance": 7.5
+         }
+        ],
+        "cost": {
+         "block": "res.cost",
+         "bandwidth": 70
+        }
+       },
+       "name": "mob.blink(distance 7.5) | last_hit(count 1, enem"
+      }
+     },
+     {
+      "program": {
+       "id": "uplink",
+       "name": "Uplink",
+       "root": {
+        "block": "act.channel",
+        "seconds": 5,
+        "breaksOnDamage": true,
+        "charges": {
+         "block": "act.charges",
+         "max": 1,
+         "sources": [
+          {
+           "block": "rch.time",
+           "seconds": 40
+          }
+         ]
+        },
+        "onComplete": [
+         {
+          "block": "mob.teleport",
+          "to": "base"
+         }
+        ]
+       }
+      }
+     },
+     {
+      "augment": "compute"
+     }
+    ],
+    "kit": [],
+    "plans": [
+     [
+      "compute",
+      "fireRate",
+      "weapon",
+      "compute",
+      "fireRate"
+     ]
+    ],
+    "dodge": true,
+    "uplink": "uplink"
+   }
+  },
+  {
+   "name": "g0-22",
+   "build": {
+    "name": "g0-22",
+    "idea": "found by the league's search",
+    "opening": [
+     {
+      "program": {
+       "id": "p1",
+       "root": {
+        "block": "act.active",
+        "charges": {
+         "block": "act.charges",
+         "max": 2,
+         "sources": [
+          {
+           "block": "rch.time",
+           "seconds": 49
+          }
+         ]
+        },
+        "do": [
+         {
+          "block": "del.line",
+          "range": 12,
+          "width": 1.3,
+          "speed": 37,
+          "affects": [
+           "operative",
+           "drone",
+           "neutral"
+          ],
+          "onHit": [
+           {
+            "block": "dmg.direct",
+            "amount": {
+             "flat": 39,
+             "maxIntegrity": 0.04
+            },
+            "type": "kinetic",
+            "pctOf": "current",
+            "pct": 0.04
+           }
+          ]
+         }
+        ],
+        "cost": {
+         "block": "res.cost",
+         "energy": 35
+        }
+       },
+       "proc": 1,
+       "name": "del.line(range 12, width 1.3, speed 37, odn)[dmg"
+      }
+     },
+     {
+      "program": {
+       "id": "uplink",
+       "name": "Uplink",
+       "root": {
+        "block": "act.channel",
+        "seconds": 5,
+        "breaksOnDamage": true,
+        "charges": {
+         "block": "act.charges",
+         "max": 1,
+         "sources": [
+          {
+           "block": "rch.time",
+           "seconds": 40
+          }
+         ]
+        },
+        "onComplete": [
+         {
+          "block": "mob.teleport",
+          "to": "base"
+         }
+        ]
+       }
+      }
+     },
+     {
+      "augment": "firewall"
+     },
+     {
+      "augment": "integrity"
+     }
+    ],
+    "kit": [],
+    "plans": [
+     [
+      "integrity",
+      "firewall",
+      "compute",
+      "fireRate",
+      "firewall"
+     ]
+    ],
+    "dodge": true,
+    "uplink": "uplink"
+   }
+  },
+  {
+   "name": "g3-33",
+   "build": {
+    "name": "g3-33",
+    "idea": "found by the league's search",
+    "opening": [
+     {
+      "program": {
+       "id": "p1",
+       "root": {
+        "block": "act.active",
+        "charges": {
+         "block": "act.charges",
+         "max": 1,
+         "sources": [
+          {
+           "block": "rch.time",
+           "seconds": 21.5
+          }
+         ]
+        },
+        "do": [
+         {
+          "block": "mob.dash",
+          "distance": 6,
+          "speed": 33,
+          "toward": "aim"
+         }
+        ],
+        "cost": {
+         "block": "res.cost",
+         "bandwidth": 15
+        }
+       },
+       "name": "mob.dash(distance 6, speed 33) | time(seconds 21"
+      }
+     },
+     {
+      "augment": "bandwidth"
+     },
+     {
+      "program": {
+       "id": "p2",
+       "root": {
+        "block": "act.active",
+        "charges": {
+         "block": "act.charges",
+         "max": 1,
+         "sources": [
+          {
+           "block": "rch.distance",
+           "metres": 70
+          }
+         ]
+        },
+        "do": [
+         {
+          "block": "mob.blink",
+          "distance": 5
+         }
+        ],
+        "cost": {
+         "block": "res.cost",
+         "bandwidth": 30
+        }
+       },
+       "name": "mob.blink(distance 5) | distance(metres 70) | co"
+      }
+     },
+     {
+      "augment": "mobility"
+     },
+     {
+      "program": {
+       "id": "p3",
+       "root": {
+        "block": "act.active",
+        "charges": {
+         "block": "act.charges",
+         "max": 3,
+         "sources": [
+          {
+           "block": "rch.time",
+           "seconds": 13.5
+          }
+         ]
+        },
+        "do": [
+         {
+          "block": "del.circle",
+          "range": 9,
+          "radius": 2.1,
+          "affects": [
+           "operative",
+           "drone",
+           "neutral"
+          ],
+          "atPoint": [
+           {
+            "block": "wld.trap",
+            "range": 0,
+            "radius": 1.5,
+            "revealRange": 0,
+            "affects": [
+             "operative"
+            ],
+            "onTrigger": [
+             {
+              "block": "cnd.hp",
+              "below": 0.4,
+              "then": [
+               {
+                "block": "dmg.direct",
+                "amount": 145,
+                "type": "tech"
+               }
+              ],
+              "else": [
+               {
+                "block": "dmg.direct",
+                "amount": 30
+               }
+              ]
+             },
+             {
+              "block": "dmg.dot",
+              "amount": 41,
+              "seconds": 3
+             }
+            ]
+           }
+          ]
+         }
+        ],
+        "cost": {
+         "block": "res.cost",
+         "energy": 35
+        }
+       },
+       "name": "del.circle(range 9, radius 2.1, odn)[wld.trap(ra"
+      }
+     },
+     {
+      "augment": "plating"
+     },
+     {
+      "augment": "firewall"
+     }
+    ],
+    "kit": [],
+    "plans": [
+     [
+      "compute",
+      "firewall",
+      "compute",
+      "plating",
+      "compute",
+      "integrity"
+     ]
+    ],
+    "dodge": true,
+    "uplink": null
+   }
+  },
+  {
+   "name": "g2-37",
+   "build": {
+    "name": "g2-37",
+    "idea": "found by the league's search",
+    "opening": [
+     {
+      "program": {
+       "id": "p1",
+       "root": {
+        "block": "act.active",
+        "charges": {
+         "block": "act.charges",
+         "max": 3,
+         "sources": [
+          {
+           "block": "rch.last_hit",
+           "count": 4,
+           "classes": [
+            "enemyDrone"
+           ]
+          }
+         ]
+        },
+        "do": [
+         {
+          "block": "del.line",
+          "range": 19,
+          "width": 0.8,
+          "speed": 27,
+          "affects": [
+           "operative",
+           "drone",
+           "neutral"
+          ],
+          "onHit": [
+           {
+            "block": "cc.stun",
+            "seconds": 1.2
+           }
+          ]
+         }
+        ],
+        "castTime": 0.5
+       },
+       "proc": 1,
+       "name": "del.line(range 19, width 0.8, speed 27, odn)[cc."
+      }
+     },
+     {
+      "program": {
+       "id": "uplink",
+       "name": "Uplink",
+       "root": {
+        "block": "act.channel",
+        "seconds": 5,
+        "breaksOnDamage": true,
+        "charges": {
+         "block": "act.charges",
+         "max": 1,
+         "sources": [
+          {
+           "block": "rch.time",
+           "seconds": 40
+          }
+         ]
+        },
+        "onComplete": [
+         {
+          "block": "mob.teleport",
+          "to": "base"
+         }
+        ]
+       }
+      }
+     },
+     {
+      "augment": "integrity"
+     }
+    ],
+    "kit": [],
+    "plans": [
+     [
+      "compute",
+      "firewall",
+      "compute",
+      "integrity"
+     ]
+    ],
+    "dodge": true,
+    "uplink": "uplink"
+   }
+  },
+  {
+   "name": "g7-40",
+   "build": {
+    "name": "g7-40",
+    "idea": "found by the league's search",
+    "opening": [
+     {
+      "program": {
+       "id": "p1",
+       "root": {
+        "block": "act.active",
+        "charges": {
+         "block": "act.charges",
+         "max": 1,
+         "sources": [
+          {
+           "block": "rch.last_hit",
+           "count": 2,
+           "classes": [
+            "enemyDrone"
+           ]
+          }
+         ]
+        },
+        "do": [
+         {
+          "block": "del.nova",
+          "radius": 3.5,
+          "affects": [
+           "drone",
+           "neutral",
+           "structure"
+          ],
+          "effects": [
+           {
+            "block": "dmg.direct",
+            "amount": 130,
+            "type": "override"
+           },
+           {
+            "block": "cc.airborne",
+            "seconds": 1.1
+           }
+          ]
+         }
+        ],
+        "cost": {
+         "block": "res.cost",
+         "bandwidth": 50
+        }
+       },
+       "name": "del.nova(radius 3.5, dns)[dmg.direct(amount 130,"
+      }
+     },
+     {
+      "augment": "firewall"
+     },
+     {
+      "augment": "compute"
+     },
+     {
+      "program": {
+       "id": "p2",
+       "root": {
+        "block": "act.active",
+        "charges": {
+         "block": "act.charges",
+         "max": 1,
+         "sources": [
+          {
+           "block": "rch.time",
+           "seconds": 27.5
+          }
+         ]
+        },
+        "do": [
+         {
+          "block": "def.shield",
+          "amount": {
+           "flat": 50,
+           "maxIntegrity": 0.09
+          },
+          "seconds": 2
+         }
+        ],
+        "cost": {
+         "block": "res.cost",
+         "bandwidth": 60
+        }
+       },
+       "name": "def.shield(amount 50+0.09I, seconds 2) | time(se"
+      }
+     },
+     {
+      "program": {
+       "id": "p3",
+       "root": {
+        "block": "act.active",
+        "charges": {
+         "block": "act.charges",
+         "max": 1,
+         "sources": [
+          {
+           "block": "rch.time",
+           "seconds": 64.5
+          },
+          {
+           "block": "rch.hit",
+           "count": 2,
+           "classes": [
+            "enemyOperative",
+            "enemyDrone"
+           ],
+           "with": "any"
+          }
+         ]
+        },
+        "do": [
+         {
+          "block": "st.buff",
+          "stat": "regen",
+          "amount": 9,
+          "seconds": 8
+         }
+        ]
+       },
+       "name": "st.buff(stat regen, amount 9, seconds 8) | time("
+      }
+     },
+     {
+      "augment": "compute"
+     },
+     {
+      "augment": "fireRate"
+     },
+     {
+      "program": {
+       "id": "p4",
+       "root": {
+        "block": "act.active",
+        "charges": {
+         "block": "act.charges",
+         "max": 1,
+         "sources": [
+          {
+           "block": "rch.damage_taken",
+           "amount": 280,
+           "classes": [
+            "enemyOperative"
+           ]
+          }
+         ]
+        },
+        "do": [
+         {
+          "block": "del.cone",
+          "range": 6.5,
+          "angle": 60,
+          "affects": [
+           "operative",
+           "drone",
+           "neutral"
+          ],
+          "effects": [
+           {
+            "block": "cc.knockback",
+            "distance": 5.5
+           },
+           {
+            "block": "cc.slow",
+            "pct": 0.45,
+            "seconds": 2.7
+           },
+           {
+            "block": "dmg.direct",
+            "amount": 95,
+            "type": "override"
+           }
+          ]
+         }
+        ],
+        "castTime": 0.7
+       },
+       "name": "del.cone(range 6.5, angle 60, odn)[cc.knockback("
+      }
+     },
+     {
+      "augment": "firewall"
+     }
+    ],
+    "kit": [],
+    "plans": [
+     [
+      "plating",
+      "integrity",
+      "mobility",
+      "mobility"
+     ]
+    ],
+    "dodge": true,
+    "uplink": null
+   }
+  },
+  {
+   "name": "g0-34",
+   "build": {
+    "name": "g0-34",
+    "idea": "found by the league's search",
+    "opening": [
+     {
+      "program": {
+       "id": "p1",
+       "root": {
+        "block": "act.active",
+        "charges": {
+         "block": "act.charges",
+         "max": 2,
+         "sources": [
+          {
+           "block": "rch.time",
+           "seconds": 23.5
+          }
+         ]
+        },
+        "do": [
+         {
+          "block": "mob.blink",
+          "distance": 5.5
+         }
+        ],
+        "cost": {
+         "block": "res.cost",
+         "bandwidth": 60
+        }
+       },
+       "name": "mob.blink(distance 5.5) | 2x time(seconds 23.5) "
+      }
+     },
+     {
+      "program": {
+       "id": "uplink",
+       "name": "Uplink",
+       "root": {
+        "block": "act.channel",
+        "seconds": 5,
+        "breaksOnDamage": true,
+        "charges": {
+         "block": "act.charges",
+         "max": 1,
+         "sources": [
+          {
+           "block": "rch.time",
+           "seconds": 40
+          }
+         ]
+        },
+        "onComplete": [
+         {
+          "block": "mob.teleport",
+          "to": "base"
+         }
+        ]
+       }
+      }
+     },
+     {
+      "augment": "weapon"
+     },
+     {
+      "augment": "integrity"
+     },
+     {
+      "program": {
+       "id": "p2",
+       "root": {
+        "block": "act.active",
+        "charges": {
+         "block": "act.charges",
+         "max": 2,
+         "sources": [
+          {
+           "block": "rch.time",
+           "seconds": 4.5
+          }
+         ]
+        },
+        "do": [
+         {
+          "block": "st.buff",
+          "stat": "plating",
+          "amount": 42,
+          "seconds": 7.5
+         }
+        ],
+        "cost": {
+         "block": "res.cost",
+         "integrity": 30
+        }
+       },
+       "name": "st.buff(stat plating, amount 42, seconds 7.5) | "
+      }
+     },
+     {
+      "augment": "weapon"
+     },
+     {
+      "augment": "integrity"
+     },
+     {
+      "program": {
+       "id": "p3",
+       "root": {
+        "block": "act.passive",
+        "standing": [
+         {
+          "block": "wld.zone",
+          "radius": 3.5,
+          "interval": 1,
+          "follow": true,
+          "affects": [
+           "operative",
+           "drone",
+           "neutral",
+           "structure"
+          ],
+          "effects": [
+           {
+            "block": "dmg.direct",
+            "amount": 12
+           }
+          ]
+         }
+        ]
+       },
+       "name": "passive: wld.zone(radius 3.5, interval 1, odns)["
+      }
+     },
+     {
+      "augment": "integrity"
+     },
+     {
+      "augment": "mobility"
+     },
+     {
+      "program": {
+       "id": "p4",
+       "root": {
+        "block": "act.active",
+        "charges": {
+         "block": "act.charges",
+         "max": 1,
+         "sources": [
+          {
+           "block": "rch.takedown",
+           "count": 1
+          }
+         ]
+        },
+        "do": [
+         {
+          "block": "del.line",
+          "range": 15.5,
+          "width": 1.8,
+          "speed": 30,
+          "affects": [
+           "operative",
+           "drone",
+           "neutral"
+          ],
+          "onHit": [
+           {
+            "block": "dmg.direct",
+            "amount": {
+             "flat": 93,
+             "weaponPower": 0.7
+            },
+            "type": "tech"
+           }
+          ],
+          "hit": {
+           "block": "hit.pierce",
+           "max": 3,
+           "falloff": 0.75
+          }
+         },
+         {
+          "block": "def.heal",
+          "amount": 90,
+          "seconds": 4
+         }
+        ],
+        "cost": {
+         "block": "res.cost",
+         "bandwidth": 50
+        }
+       },
+       "proc": 1,
+       "name": "del.line(range 15.5, width 1.8, speed 30, odn)[d"
+      }
+     },
+     {
+      "augment": "fireRate"
+     },
+     {
+      "augment": "integrity"
+     }
+    ],
+    "kit": [],
+    "plans": [
+     [
+      "bandwidth",
+      "mobility",
+      "plating",
+      "fireRate",
+      "bandwidth",
+      "firewall"
+     ]
+    ],
+    "dodge": true,
+    "uplink": "uplink"
+   }
+  },
+  {
+   "name": "g4-39",
+   "build": {
+    "name": "g4-39",
+    "idea": "found by the league's search",
+    "opening": [
+     {
+      "program": {
+       "id": "p1",
+       "root": {
+        "block": "act.active",
+        "charges": {
+         "block": "act.charges",
+         "max": 1,
+         "sources": [
+          {
+           "block": "rch.time",
+           "seconds": 9.5
+          }
+         ]
+        },
+        "do": [
+         {
+          "block": "del.line",
+          "range": 14,
+          "width": 1.8,
+          "speed": 18,
+          "affects": [
+           "operative",
+           "drone",
+           "neutral"
+          ],
+          "onHit": [
+           {
+            "block": "dmg.dot",
+            "amount": 14,
+            "seconds": 4
+           },
+           {
+            "block": "dmg.direct",
+            "amount": {
+             "flat": 59,
+             "compute": 0.3
+            },
+            "type": "tech"
+           }
+          ]
+         },
+         {
+          "block": "mob.dash",
+          "distance": 9,
+          "speed": 38,
+          "toward": "aim"
+         }
+        ],
+        "cost": {
+         "block": "res.cost",
+         "bandwidth": 70
+        }
+       },
+       "name": "del.line(range 14, width 1.8, speed 18, odn)[dmg"
+      }
+     },
+     {
+      "augment": "integrity"
+     },
+     {
+      "program": {
+       "id": "p2",
+       "root": {
+        "block": "act.toggle",
+        "charges": {
+         "block": "act.charges",
+         "max": 1,
+         "sources": [
+          {
+           "block": "rch.time",
+           "seconds": 4
+          }
+         ]
+        },
+        "upkeep": {
+         "block": "res.cost",
+         "energy": 8
+        },
+        "while": [
+         {
+          "block": "st.buff",
+          "stat": "weaponPower",
+          "amount": 37
+         }
+        ]
+       },
+       "name": "toggle: res.cost(energy 8); st.buff(stat weaponP"
+      }
+     },
+     {
+      "augment": "plating"
+     },
+     {
+      "augment": "compute"
+     }
+    ],
+    "kit": [],
+    "plans": [
+     [
+      "plating",
+      "plating",
+      "integrity",
+      "compute",
+      "integrity"
+     ]
+    ],
+    "dodge": true,
+    "uplink": null
+   }
+  },
+  {
+   "name": "g0-25",
+   "build": {
+    "name": "g0-25",
+    "idea": "found by the league's search",
+    "opening": [
+     {
+      "program": {
+       "id": "p1",
+       "root": {
+        "block": "act.active",
+        "charges": {
+         "block": "act.charges",
+         "max": 3,
+         "sources": [
+          {
+           "block": "rch.time",
+           "seconds": 9
+          }
+         ]
+        },
+        "do": [
+         {
+          "block": "del.nova",
+          "radius": 4.5,
+          "affects": [
+           "operative",
+           "drone",
+           "neutral"
+          ],
+          "effects": [
+           {
+            "block": "cc.pull",
+            "distance": 8.5
+           }
+          ]
+         }
+        ]
+       },
+       "name": "del.nova(radius 4.5, odn)[cc.pull(distance 8.5)]"
+      }
+     },
+     {
+      "program": {
+       "id": "uplink",
+       "name": "Uplink",
+       "root": {
+        "block": "act.channel",
+        "seconds": 5,
+        "breaksOnDamage": true,
+        "charges": {
+         "block": "act.charges",
+         "max": 1,
+         "sources": [
+          {
+           "block": "rch.time",
+           "seconds": 40
+          }
+         ]
+        },
+        "onComplete": [
+         {
+          "block": "mob.teleport",
+          "to": "base"
+         }
+        ]
+       }
+      }
+     },
+     {
+      "augment": "compute"
+     },
+     {
+      "augment": "mobility"
+     },
+     {
+      "program": {
+       "id": "p2",
+       "root": {
+        "block": "act.active",
+        "charges": {
+         "block": "act.charges",
+         "max": 1,
+         "sources": [
+          {
+           "block": "rch.last_hit",
+           "count": 3,
+           "classes": [
+            "enemyDrone"
+           ]
+          }
+         ]
+        },
+        "do": [
+         {
+          "block": "del.circle",
+          "range": 10.5,
+          "radius": 4,
+          "delay": 0.6,
+          "affects": [
+           "drone",
+           "neutral",
+           "structure"
+          ],
+          "atPoint": [
+           {
+            "block": "wld.zone",
+            "radius": 4,
+            "seconds": 6,
+            "interval": 0.5,
+            "affects": [
+             "drone",
+             "neutral",
+             "structure"
+            ],
+            "effects": [
+             {
+              "block": "dmg.direct",
+              "amount": 10
+             },
+             {
+              "block": "cc.slow",
+              "pct": 0.5,
+              "seconds": 0.75
+             }
+            ]
+           }
+          ]
+         }
+        ],
+        "cost": {
+         "block": "res.cost",
+         "bandwidth": 35
+        }
+       },
+       "name": "del.circle(range 10.5, radius 4, delay 0.6, dns)"
+      }
+     },
+     {
+      "augment": "firewall"
+     }
+    ],
+    "kit": [],
+    "plans": [
+     [
+      "compute",
+      "weapon",
+      "mobility",
+      "integrity",
+      "firewall",
+      "weapon"
+     ]
+    ],
+    "dodge": true,
+    "uplink": "uplink"
+   }
+  },
+  {
+   "name": "g0-17",
+   "build": {
+    "name": "g0-17",
+    "idea": "found by the league's search",
+    "opening": [
+     {
+      "program": {
+       "id": "p1",
+       "root": {
+        "block": "act.active",
+        "charges": {
+         "block": "act.charges",
+         "max": 1,
+         "sources": [
+          {
+           "block": "rch.time",
+           "seconds": 23
+          }
+         ]
+        },
+        "do": [
+         {
+          "block": "del.circle",
+          "range": 8,
+          "radius": 3,
+          "delay": 0,
+          "affects": [
+           "operative",
+           "drone",
+           "neutral",
+           "structure"
+          ],
+          "atPoint": [
+           {
+            "block": "wld.zone",
+            "radius": 3,
+            "seconds": 3.5,
+            "interval": 0.5,
+            "affects": [
+             "operative",
+             "drone",
+             "neutral",
+             "structure"
+            ],
+            "effects": [
+             {
+              "block": "dmg.direct",
+              "amount": {
+               "flat": 12,
+               "weaponPower": 0.5
+              }
+             }
+            ]
+           }
+          ]
+         }
+        ],
+        "cost": {
+         "block": "res.cost",
+         "bandwidth": 45
+        }
+       },
+       "name": "del.circle(range 8, radius 3, delay 0, odns)[wld"
+      }
+     },
+     {
+      "program": {
+       "id": "p2",
+       "root": {
+        "block": "act.channel",
+        "seconds": 2,
+        "interval": 0.5,
+        "charges": {
+         "block": "act.charges",
+         "max": 1,
+         "sources": [
+          {
+           "block": "rch.last_hit",
+           "count": 3,
+           "classes": [
+            "enemyDrone"
+           ]
+          }
+         ]
+        },
+        "onTick": [
+         {
+          "block": "del.line",
+          "range": 10,
+          "width": 1.7,
+          "speed": 14,
+          "affects": [
+           "operative",
+           "drone",
+           "neutral"
+          ],
+          "onHit": [
+           {
+            "block": "dmg.direct",
+            "amount": {
+             "flat": 30,
+             "weaponPower": 0.9
+            },
+            "type": "tech"
+           }
+          ],
+          "hit": {
+           "block": "hit.pierce",
+           "max": 3,
+           "falloff": 0.75
+          }
+         }
+        ]
+       },
+       "name": "channel: del.line(range 10, width 1.7, speed 14,"
+      }
+     }
+    ],
+    "kit": [],
+    "plans": [
+     [
+      "compute",
+      "bandwidth",
+      "firewall",
+      "fireRate",
+      "plating"
+     ]
+    ],
+    "dodge": true,
+    "uplink": null
+   }
+  },
+  {
+   "name": "g4-34",
+   "build": {
+    "name": "g4-34",
+    "idea": "found by the league's search",
+    "opening": [
+     {
+      "program": {
+       "id": "p1",
+       "root": {
+        "block": "act.active",
+        "charges": {
+         "block": "act.charges",
+         "max": 1,
+         "sources": [
+          {
+           "block": "rch.time",
+           "seconds": 37
+          }
+         ]
+        },
+        "do": [
+         {
+          "block": "del.nova",
+          "radius": 3,
+          "affects": [
+           "operative",
+           "drone",
+           "neutral"
+          ],
+          "effects": [
+           {
+            "block": "dmg.direct",
+            "amount": {
+             "flat": 90,
+             "weaponPower": 1.1
+            },
+            "type": "kinetic"
+           },
+           {
+            "block": "cc.root",
+            "seconds": 2.3
+           }
+          ]
+         }
+        ],
+        "cost": {
+         "block": "res.cost",
+         "bandwidth": 75
+        },
+        "castTime": 0.3
+       },
+       "name": "del.nova(radius 3, odn)[dmg.direct(amount 90+1.1"
+      }
+     }
+    ],
+    "kit": [],
+    "plans": [
+     [
+      "firewall",
+      "firewall",
+      "integrity",
+      "integrity",
+      "weapon",
+      "integrity"
+     ]
+    ],
+    "dodge": true,
+    "uplink": null
+   }
+  },
+  {
+   "name": "g5-40",
+   "build": {
+    "name": "g5-40",
+    "idea": "found by the league's search",
+    "opening": [
+     {
+      "program": {
+       "id": "p1",
+       "root": {
+        "block": "act.channel",
+        "seconds": 2,
+        "interval": 0.5,
+        "charges": {
+         "block": "act.charges",
+         "max": 1,
+         "sources": [
+          {
+           "block": "rch.distance",
+           "metres": 95
+          }
+         ]
+        },
+        "onTick": [
+         {
+          "block": "del.target_enemy",
+          "range": 10.5,
+          "affects": [
+           "operative",
+           "drone",
+           "neutral",
+           "structure"
+          ],
+          "effects": [
+           {
+            "block": "dmg.direct",
+            "amount": 65,
+            "type": "tech"
+           }
+          ],
+          "speed": 21
+         }
+        ],
+        "cost": {
+         "block": "res.cost",
+         "bandwidth": 15
+        }
+       },
+       "name": "channel: del.target_enemy(range 10.5, odns, spee"
+      }
+     },
+     {
+      "augment": "mobility"
+     },
+     {
+      "augment": "bandwidth"
+     },
+     {
+      "program": {
+       "id": "p2",
+       "root": {
+        "block": "act.passive",
+        "trigger": {
+         "block": "trg.on_attack_hit",
+         "every": 1,
+         "affects": [
+          "operative",
+          "drone",
+          "neutral"
+         ],
+         "effects": [
+          {
+           "block": "dmg.direct",
+           "amount": {
+            "flat": 7,
+            "compute": 0.8
+           },
+           "type": "override"
+          }
+         ]
+        }
+       },
+       "name": "passive: trg.on_attack_hit(every 1, odn)[dmg.dir"
+      }
+     },
+     {
+      "augment": "integrity"
+     },
+     {
+      "program": {
+       "id": "p3",
+       "root": {
+        "block": "act.active",
+        "charges": {
+         "block": "act.charges",
+         "max": 3,
+         "sources": [
+          {
+           "block": "rch.damage_taken",
+           "amount": 310,
+           "classes": [
+            "enemyOperative"
+           ]
+          }
+         ]
+        },
+        "do": [
+         {
+          "block": "del.target_enemy",
+          "range": 7,
+          "affects": [
+           "operative",
+           "drone",
+           "neutral"
+          ],
+          "effects": [
+           {
+            "block": "cc.pull",
+            "distance": 4.5
+           }
+          ]
+         }
+        ]
+       },
+       "proc": 1,
+       "name": "del.target_enemy(range 7, odn)[cc.pull(distance "
+      }
+     }
+    ],
+    "kit": [],
+    "plans": [
+     [
+      "fireRate",
+      "weapon",
+      "weapon",
+      "compute",
+      "compute"
+     ]
+    ],
+    "dodge": true,
+    "uplink": null
+   }
+  },
+  {
+   "name": "g0-20",
+   "build": {
+    "name": "g0-20",
+    "idea": "found by the league's search",
+    "opening": [
+     {
+      "program": {
+       "id": "p1",
+       "root": {
+        "block": "act.active",
+        "charges": {
+         "block": "act.charges",
+         "max": 3,
+         "sources": [
+          {
+           "block": "rch.time",
+           "seconds": 40
+          }
+         ]
+        },
+        "do": [
+         {
+          "block": "del.line_area",
+          "range": 8.5,
+          "width": 2,
+          "affects": [
+           "operative",
+           "drone",
+           "neutral",
+           "structure"
+          ],
+          "effects": [
+           {
+            "block": "dmg.execute",
+            "threshold": 0.19
+           },
+           {
+            "block": "dmg.dot",
+            "amount": 37,
+            "seconds": 4
+           }
+          ]
+         }
+        ],
+        "cost": {
+         "block": "res.cost",
+         "energy": 35
+        }
+       },
+       "proc": 0.5,
+       "name": "del.line_area(range 8.5, width 2, odns)[dmg.exec"
+      }
+     },
+     {
+      "program": {
+       "id": "uplink",
+       "name": "Uplink",
+       "root": {
+        "block": "act.channel",
+        "seconds": 5,
+        "breaksOnDamage": true,
+        "charges": {
+         "block": "act.charges",
+         "max": 1,
+         "sources": [
+          {
+           "block": "rch.time",
+           "seconds": 40
+          }
+         ]
+        },
+        "onComplete": [
+         {
+          "block": "mob.teleport",
+          "to": "base"
+         }
+        ]
+       }
+      }
+     },
+     {
+      "augment": "compute"
+     },
+     {
+      "augment": "weapon"
+     },
+     {
+      "program": {
+       "id": "p2",
+       "root": {
+        "block": "act.toggle",
+        "charges": {
+         "block": "act.charges",
+         "max": 1,
+         "sources": [
+          {
+           "block": "rch.time",
+           "seconds": 4
+          }
+         ]
+        },
+        "upkeep": {
+         "block": "res.cost",
+         "energy": 10
+        },
+        "while": [
+         {
+          "block": "st.buff",
+          "stat": "plating",
+          "amount": 38
+         }
+        ]
+       },
+       "name": "toggle: res.cost(energy 10); st.buff(stat platin"
+      }
+     },
+     {
+      "augment": "bandwidth"
+     },
+     {
+      "augment": "mobility"
+     },
+     {
+      "program": {
+       "id": "p3",
+       "root": {
+        "block": "act.active",
+        "charges": {
+         "block": "act.charges",
+         "max": 1,
+         "sources": [
+          {
+           "block": "rch.time",
+           "seconds": 26.5
+          }
+         ]
+        },
+        "do": [
+         {
+          "block": "def.shield",
+          "amount": {
+           "flat": 85,
+           "maxIntegrity": 0.15
+          },
+          "seconds": 3.5
+         },
+         {
+          "block": "del.self",
+          "effects": [
+           {
+            "block": "cc.root",
+            "seconds": 0.5
+           }
+          ]
+         }
+        ],
+        "cost": {
+         "block": "res.cost",
+         "bandwidth": 30
+        }
+       },
+       "name": "def.shield(amount 85+0.15I, seconds 3.5), del.se"
+      }
+     },
+     {
+      "augment": "weapon"
+     }
+    ],
+    "kit": [],
+    "plans": [
+     [
+      "fireRate",
+      "mobility",
+      "compute",
+      "bandwidth"
+     ]
+    ],
+    "dodge": true,
+    "uplink": "uplink"
+   }
+  },
+  {
+   "name": "g0-16",
+   "build": {
+    "name": "g0-16",
+    "idea": "found by the league's search",
+    "opening": [
+     {
+      "program": {
+       "id": "p1",
+       "root": {
+        "block": "act.active",
+        "charges": {
+         "block": "act.charges",
+         "max": 3,
+         "sources": [
+          {
+           "block": "rch.time",
+           "seconds": 4.5
+          }
+         ]
+        },
+        "do": [
+         {
+          "block": "def.shield",
+          "amount": {
+           "flat": 100,
+           "maxIntegrity": 0.11
+          },
+          "seconds": 4.5
+         }
+        ]
+       },
+       "name": "def.shield(amount 100+0.11I, seconds 4.5) | 3x t"
+      }
+     },
+     {
+      "program": {
+       "id": "uplink",
+       "name": "Uplink",
+       "root": {
+        "block": "act.channel",
+        "seconds": 5,
+        "breaksOnDamage": true,
+        "charges": {
+         "block": "act.charges",
+         "max": 1,
+         "sources": [
+          {
+           "block": "rch.time",
+           "seconds": 40
+          }
+         ]
+        },
+        "onComplete": [
+         {
+          "block": "mob.teleport",
+          "to": "base"
+         }
+        ]
+       }
+      }
+     },
+     {
+      "augment": "mobility"
+     },
+     {
+      "augment": "fireRate"
+     },
+     {
+      "program": {
+       "id": "p2",
+       "root": {
+        "block": "act.active",
+        "charges": {
+         "block": "act.charges",
+         "max": 1,
+         "sources": [
+          {
+           "block": "rch.time",
+           "seconds": 8
+          }
+         ]
+        },
+        "do": [
+         {
+          "block": "del.target_enemy",
+          "range": 6.5,
+          "affects": [
+           "operative"
+          ],
+          "effects": [
+           {
+            "block": "dmg.direct",
+            "amount": {
+             "flat": 84,
+             "compute": 0.5
+            },
+            "type": "override",
+            "pctOf": "current",
+            "pct": 0.05
+           }
+          ]
+         }
+        ]
+       },
+       "name": "del.target_enemy(range 6.5, o)[dmg.direct(amount"
+      }
+     },
+     {
+      "program": {
+       "id": "p3",
+       "root": {
+        "block": "act.passive",
+        "trigger": {
+         "block": "trg.on_attack_hit",
+         "every": 3,
+         "affects": [
+          "operative",
+          "drone",
+          "neutral"
+         ],
+         "effects": [
+          {
+           "block": "dmg.direct",
+           "amount": 40,
+           "type": "tech"
+          }
+         ]
+        }
+       },
+       "name": "passive: trg.on_attack_hit(every 3, odn)[dmg.dir"
+      }
+     },
+     {
+      "augment": "fireRate"
+     },
+     {
+      "augment": "compute"
+     },
+     {
+      "program": {
+       "id": "p4",
+       "root": {
+        "block": "act.active",
+        "charges": {
+         "block": "act.charges",
+         "max": 3,
+         "sources": [
+          {
+           "block": "rch.damage_taken",
+           "amount": 350,
+           "classes": [
+            "enemyOperative"
+           ]
+          }
+         ]
+        },
+        "do": [
+         {
+          "block": "del.target_enemy",
+          "range": 11.5,
+          "affects": [
+           "operative",
+           "drone",
+           "neutral"
+          ],
+          "effects": [
+           {
+            "block": "dmg.direct",
+            "amount": {
+             "flat": 84,
+             "compute": 0.2
+            },
+            "type": "kinetic"
+           }
+          ],
+          "speed": 23
+         }
+        ],
+        "castTime": 0.5
+       },
+       "name": "del.target_enemy(range 11.5, odn, speed 23)[dmg."
+      }
+     }
+    ],
+    "kit": [],
+    "plans": [
+     [
+      "firewall",
+      "mobility",
+      "weapon",
+      "mobility",
+      "compute"
+     ]
+    ],
+    "dodge": true,
+    "uplink": "uplink"
+   }
+  }
+ ]
+}

@@ -1,0 +1,54 @@
+// MVP's enamelled gears on the pool's unit quad. See fx/mvp.md, Pools / Enamel and MvpGears.
+// Browser references in mvpFx/: mvpKit.ts, geometries.ts, shaders.ts and palette.ts.
+// MvpPools owns the quad, instance count and draw order.
+#include "Seals.ush"
+
+float4 FxMvpGears(FCyberlaneFxPixel P)
+{
+    const float Tau = 6.28318530718; // One revolution in radians (2π in MvpGears).
+    float2 QuadPosition = 2.0 * P.UV - 1.0;
+    float Radius = length(QuadPosition);
+
+    float Teeth = max(3.0, P.Extra.x);
+    float Travel = P.Time * P.Extra.z;
+    float Stepped = floor(Travel) + smoothstep(0.0, 0.22, frac(Travel));
+    float ToothAngle = Tau / Teeth;
+    float Phase = P.Mode + (P.Extra.w >= 0.5 ? Stepped : Travel) * ToothAngle;
+    float Angle = Phase + (Radius > 0.0 ? atan2(QuadPosition.y, QuadPosition.x) : 0.0);
+
+    int Style = (int)round(P.Extra.y);
+    float DistanceToMetal;
+    float Tone;
+    if (Style < 2)
+    {
+        float Tooth = smoothstep(-0.18, 0.18, cos(Angle * Teeth));
+        float Outer = lerp(0.70, 0.86, Tooth);
+        float Inner = Style == 1 ? 0.50 : 0.56;
+        DistanceToMetal = max(Radius - Outer, Inner - Radius);
+        Tone = 0.2 + 0.6 * smoothstep(Inner, Outer, Radius) + 0.15 * Tooth;
+
+        if (Style == 1)
+        {
+            // The absolute half-wave repeats five times around the hub.
+            float Spoke = abs(sin(2.5 * Angle)) * Radius - 0.055;
+            float Hub = min(abs(Radius - 0.15) - 0.06, max(Spoke, Radius - 0.52));
+            DistanceToMetal = min(DistanceToMetal, Hub);
+            Tone = Radius < 0.5 ? 0.45 : Tone;
+        }
+    }
+    else
+    {
+        float LocalAngle = (frac(Angle / ToothAngle) - 0.5) * ToothAngle;
+        float2 PinOffset = Radius * float2(cos(LocalAngle), sin(LocalAngle)) - float2(0.76, 0.0);
+        DistanceToMetal = min(length(PinOffset) - 0.06, abs(Radius - 0.76) - 0.008);
+        Tone = 0.85;
+    }
+
+    float Fade = (1.0 - smoothstep(0.62, 1.0, P.T)) * smoothstep(0.0, 0.06, P.T + 0.03);
+    float GlowWidth = Style == 2 ? 0.012 : 0.035;
+    float OpenBody = 1.0 - P.OverBody;
+
+    FMvpEnamel E = MvpEnamel(P, DistanceToMetal, Tone, GlowWidth, Fade, OpenBody, 1.0);
+    // No clip: the project compiles every material as a ray tracing hit shader too, where a discard is not allowed.
+    return float4(E.Rgb, E.Alpha) * step(Radius, 1.0);
+}

@@ -1,0 +1,27 @@
+{
+  "name": "@cyberlane/client",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Browser client: three.js graybox scene, HTML HUD and lobby, input, prediction and interpolation.",
+  "scripts": {
+    "dev": "node scripts/dev.ts",
+    "build": "vite build",
+    "smoke": "node scripts/smoke.ts",
+    "smoke:scripts": "node scripts/smoke-scripts.ts"
+  },
+  "dependencies": {
+    "@cyberlane/botclient": "*",
+    "@cyberlane/protocol": "*",
+    "@cyberlane/script-host": "*",
+    "@cyberlane/sim": "*",
+    "three": "^0.187.0"
+  },
+  "devDependencies": {
+    "@cyberlane/server": "*",
+    "@types/three": "^0.187.0",
+    "@types/ws": "^8.18.2",
+    "vite": "^8.3.6",
+    "ws": "^8.22.2"
+  }
+}

@@ -1,0 +1,299 @@
+{
+ "name": "hush",
+ "source": "the joints Higgsfield delivered, plus sockets",
+ "conventions": "game axes: +Y up, +Z forward, +X his left, metres, soles at 0; every joint rests with an identity rotation",
+ "bones": [
+  {
+   "name": "root",
+   "parent": null,
+   "rest": [
+    0.0,
+    0.0,
+    -0.0
+   ]
+  },
+  {
+   "name": "hips",
+   "parent": "root",
+   "rest": [
+    0.00493,
+    1.27363,
+    0.00971
+   ]
+  },
+  {
+   "name": "spine",
+   "parent": "hips",
+   "rest": [
+    0.00412,
+    1.43418,
+    -0.0072
+   ]
+  },
+  {
+   "name": "chest",
+   "parent": "spine",
+   "rest": [
+    0.0033,
+    1.59473,
+    -0.02411
+   ]
+  },
+  {
+   "name": "upperChest",
+   "parent": "chest",
+   "rest": [
+    0.00246,
+    1.76015,
+    -0.04153
+   ]
+  },
+  {
+   "name": "neck",
+   "parent": "upperChest",
+   "rest": [
+    0.00108,
+    1.87726,
+    -0.05386
+   ]
+  },
+  {
+   "name": "head",
+   "parent": "neck",
+   "rest": [
+    0.0,
+    1.96866,
+    -0.06348
+   ]
+  },
+  {
+   "name": "headEnd",
+   "parent": "head",
+   "rest": [
+    0.02514,
+    2.17981,
+    -0.02007
+   ]
+  },
+  {
+   "name": "headFront",
+   "parent": "head",
+   "rest": [
+    0.0,
+    1.96866,
+    0.23786
+   ]
+  },
+  {
+   "name": "leftShoulder",
+   "parent": "upperChest",
+   "rest": [
+    0.06692,
+    1.80799,
+    -0.04663
+   ]
+  },
+  {
+   "name": "leftUpperArm",
+   "parent": "leftShoulder",
+   "rest": [
+    0.33028,
+    1.80799,
+    -0.04755
+   ]
+  },
+  {
+   "name": "leftLowerArm",
+   "parent": "leftUpperArm",
+   "rest": [
+    0.45845,
+    1.44321,
+    -0.04867
+   ]
+  },
+  {
+   "name": "leftHand",
+   "parent": "leftLowerArm",
+   "rest": [
+    0.55211,
+    1.11292,
+    0.06784
+   ]
+  },
+  {
+   "name": "rightShoulder",
+   "parent": "upperChest",
+   "rest": [
+    -0.06716,
+    1.81292,
+    -0.04702
+   ]
+  },
+  {
+   "name": "rightUpperArm",
+   "parent": "rightShoulder",
+   "rest": [
+    -0.34014,
+    1.81292,
+    -0.04789
+   ]
+  },
+  {
+   "name": "rightLowerArm",
+   "parent": "rightUpperArm",
+   "rest": [
+    -0.4831,
+    1.43828,
+    -0.04876
+   ]
+  },
+  {
+   "name": "rightHand",
+   "parent": "rightLowerArm",
+   "rest": [
+    -0.5669,
+    1.11292,
+    0.07689
+   ]
+  },
+  {
+   "name": "leftUpperLeg",
+   "parent": "hips",
+   "rest": [
+    0.14021,
+    1.1498,
+    0.00971
+   ]
+  },
+  {
+   "name": "leftLowerLeg",
+   "parent": "leftUpperLeg",
+   "rest": [
+    0.20211,
+    0.65447,
+    0.09585
+   ]
+  },
+  {
+   "name": "leftFoot",
+   "parent": "leftLowerLeg",
+   "rest": [
+    0.2169,
+    0.21574,
+    0.10233
+   ]
+  },
+  {
+   "name": "leftToes",
+   "parent": "leftFoot",
+   "rest": [
+    0.26874,
+    0.0773,
+    0.18101
+   ]
+  },
+  {
+   "name": "rightUpperLeg",
+   "parent": "hips",
+   "rest": [
+    -0.14866,
+    1.14782,
+    0.00971
+   ]
+  },
+  {
+   "name": "rightLowerLeg",
+   "parent": "rightUpperLeg",
+   "rest": [
+    -0.22183,
+    0.64461,
+    0.09585
+   ]
+  },
+  {
+   "name": "rightFoot",
+   "parent": "rightLowerLeg",
+   "rest": [
+    -0.23662,
+    0.20588,
+    0.09044
+   ]
+  },
+  {
+   "name": "rightToes",
+   "parent": "rightFoot",
+   "rest": [
+    -0.28221,
+    0.07826,
+    0.17566
+   ]
+  },
+  {
+   "name": "socket_ground",
+   "parent": "root",
+   "rest": [
+    0.0,
+    0.0,
+    -0.0
+   ]
+  },
+  {
+   "name": "socket_head_top",
+   "parent": "head",
+   "rest": [
+    0.0,
+    2.285,
+    -0.06348
+   ]
+  },
+  {
+   "name": "socket_back",
+   "parent": "upperChest",
+   "rest": [
+    0.00246,
+    1.66015,
+    -0.30153
+   ]
+  },
+  {
+   "name": "socket_shoulder_l",
+   "parent": "leftShoulder",
+   "rest": [
+    0.33028,
+    1.90799,
+    -0.04755
+   ]
+  },
+  {
+   "name": "socket_hand_l",
+   "parent": "leftHand",
+   "rest": [
+    0.58828,
+    0.98538,
+    0.11283
+   ]
+  },
+  {
+   "name": "socket_hand_r",
+   "parent": "rightHand",
+   "rest": [
+    -0.59961,
+    0.98593,
+    0.12593
+   ]
+  },
+  {
+   "name": "socket_emitter",
+   "parent": "rightLowerArm",
+   "rest": [
+    -0.66989,
+    1.14013,
+    0.06638
+   ]
+  }
+ ],
+ "height_m": 2.285,
+ "skull_top_m": 2.285,
+ "spring_chains": {},
+ "helpers": []
+}

@@ -1,0 +1,82 @@
+/* Scripts: the section in the lobby and the room, the editor, and the panel of the match view.
+   Values from ui/tokens.css, shared pieces from ui/components.css. */
+
+/* Levels share one scale wherever they show: grey (hand), blue, amber, violet (everything). Never a team colour.
+   The label keeps its case: tests read it as written. */
+.script-level { display: inline-flex; align-items: center; height: 18px; padding: 0 6px; font-size: 11px; font-weight: 700; letter-spacing: 0.04em; border: 1px solid var(--c-line-strong); color: var(--c-ink-2); white-space: nowrap; vertical-align: 1px; }
+.script-level[data-level="human"] { border-color: var(--c-ink-3); color: var(--c-ink-2); }
+.script-level[data-level="base"] { border-color: var(--c-bw); color: var(--c-tech); }
+.script-level[data-level="noMovement"] { border-color: var(--c-warn); color: var(--c-warn); }
+.script-level[data-level="full"] { border-color: var(--c-en); color: var(--c-override); }
+
+/* ---- lobby and room ---- */
+.scripts-summary { display: flex; gap: var(--s-2); align-items: center; }
+.scripts-summary-title { font-size: var(--t-micro); font-weight: 700; letter-spacing: var(--track-label); text-transform: uppercase; color: var(--c-ink-3); }
+.scripts-summary-choice { font-size: var(--t-small); font-weight: 600; color: var(--c-ink); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.scripts-body { padding: var(--s-3); display: flex; flex-direction: column; gap: var(--s-2); font-size: var(--t-small); }
+.scripts-body:empty { display: none; }
+.script-room { display: flex; align-items: center; gap: var(--s-2); flex-wrap: wrap; }
+.script-room-text { color: var(--c-ink-2); }
+.script-about > summary { min-height: 24px; }
+.script-about[open] { display: flex; flex-direction: column; gap: var(--s-1); }
+.script-honest { color: var(--c-ink-2); border-left: 2px solid var(--c-line-strong); padding-left: var(--s-2); }
+.script-note { color: var(--c-tech); }
+.script-note.bad, .script-refusal { color: var(--c-bad); }
+.script-refusal { font-weight: 600; border: 1px solid rgba(255, 107, 107, 0.45); padding: var(--s-2); background: var(--c-bad-wash); }
+.script-fits { color: var(--c-ok); }
+.script-dim { color: var(--c-ink-2); }
+/* The chosen package: the one block with weight. */
+.script-chosen, .script-locked { border: 1px solid var(--c-line-strong); padding: var(--s-2) var(--s-3); display: flex; flex-direction: column; gap: var(--s-1); background: var(--c-bg); box-shadow: inset 2px 0 0 var(--c-accent); }
+.script-locked { box-shadow: inset 2px 0 0 var(--c-warn); }
+.script-locked-title { font-size: var(--t-micro); font-weight: 700; color: var(--c-warn); letter-spacing: var(--track-label); text-transform: uppercase; }
+.script-chosen-row { display: flex; gap: var(--s-2); align-items: baseline; flex-wrap: wrap; }
+.script-chosen-label { font-size: var(--t-micro); font-weight: 700; letter-spacing: var(--track-label); text-transform: uppercase; color: var(--c-ink-3); }
+.script-name { font-weight: 700; color: var(--c-ink); }
+.script-chosen .script-name, .script-locked .script-name { font-size: var(--t-body); }
+.script-desc { color: var(--c-ink-2); }
+.script-manifest { display: grid; grid-template-columns: auto 1fr; gap: 1px var(--s-3); font-size: 11px; }
+.script-fact-key { color: var(--c-ink-3); }
+.script-fact-value { overflow-wrap: anywhere; color: var(--c-ink-2); }
+.script-hash { font-family: var(--font-mono); font-size: var(--t-micro); color: var(--c-ink-2); user-select: text; overflow-wrap: anywhere; }
+.script-hash.short { color: var(--c-ink-3); }
+/* The list: a row per package. Use on the left, name and level, one line of description, the actions on the right. */
+.script-list { display: flex; flex-direction: column; max-height: 300px; overflow-y: auto; border: 1px solid var(--c-line); }
+.script-group { position: sticky; top: 0; z-index: 1; padding: 5px var(--s-2) 4px; background: var(--c-raised); border-top: 1px solid var(--c-line); border-bottom: 1px solid var(--c-line); color: var(--c-ink-2); font-size: var(--t-micro); font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; }
+.script-row { display: flex; gap: var(--s-2); align-items: center; min-height: 40px; padding: var(--s-1) var(--s-2); border-top: 1px solid var(--c-line); }
+.script-row:first-child, .script-group + .script-row { border-top: 0; }
+.script-row:hover { background: var(--c-raised); }
+.script-row.chosen { background: var(--c-accent-wash); box-shadow: inset 2px 0 0 var(--c-accent); }
+.script-row-text { flex: 1; min-width: 0; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0 var(--s-2); align-items: baseline; }
+.script-row-text > .script-name { margin-right: var(--s-2); }
+.script-row-head { display: flex; gap: var(--s-2); align-items: baseline; min-width: 0; overflow: hidden; white-space: nowrap; }
+.script-takes { font-size: 11px; color: var(--c-ink-3); overflow: hidden; text-overflow: ellipsis; }
+.script-row .script-desc { grid-column: 1 / -1; grid-row: 2; font-size: 11px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.script-row .script-hash.short { grid-column: 2; grid-row: 1; }
+.script-use { width: 58px; flex: none; }
+.script-use:disabled { color: var(--c-accent); border-color: transparent; }
+.script-row-buttons { display: flex; gap: 2px; flex: none; opacity: 0.75; }
+.script-row:hover .script-row-buttons, .script-row-buttons:focus-within { opacity: 1; }
+.script-actions { display: flex; gap: var(--s-2); flex-wrap: wrap; }
+
+.script-editor { border: 1px solid var(--c-line-strong); padding: var(--s-3); display: flex; flex-direction: column; gap: var(--s-2); background: var(--c-bg); }
+.script-editor-head { display: flex; align-items: center; }
+.script-editor-title { font-weight: 700; font-size: var(--t-body); flex: 1; }
+.script-editor-fields { display: grid; grid-template-columns: 1fr 1fr; gap: var(--s-2) var(--s-3); }
+.script-field { display: flex; flex-direction: column; gap: var(--s-1); font-size: var(--t-micro); font-weight: 700; letter-spacing: var(--track-label); text-transform: uppercase; color: var(--c-ink-3); }
+.script-field input, .script-field select { width: 100%; letter-spacing: 0; text-transform: none; font-weight: 400; }
+.script-tabs { display: flex; gap: 0; flex-wrap: wrap; align-items: center; border-bottom: 1px solid var(--c-line); }
+.script-tab { min-height: 26px; padding: 0 var(--s-2); background: transparent; border: 0; border-bottom: 2px solid transparent; color: var(--c-ink-2); font-size: 11px; font-family: var(--font-mono); }
+.script-tab.current { color: var(--c-ink); border-bottom-color: var(--c-accent); }
+.script-tab.error { color: var(--c-bad); border-bottom-color: var(--c-bad); }
+.script-module-name { width: 150px; min-height: var(--h-control-sm); font-size: 11px; margin-left: var(--s-2); }
+.script-module-add, .script-module-remove { min-height: var(--h-control-sm); padding: 0 var(--s-2); font-size: 11px; margin-left: var(--s-1); }
+.script-editor-area { display: flex; height: 280px; border: 1px solid var(--c-line); background: var(--c-void); overflow: hidden; }
+.script-gutter, .script-editor-text { margin: 0; font-family: var(--font-mono); font-size: 13px; line-height: 18px; padding: 6px 0; }
+.script-gutter { width: 44px; flex: none; text-align: right; color: var(--c-ink-3); background: var(--c-bg); border-right: 1px solid var(--c-line); overflow: hidden; user-select: none; }
+.script-line-no { display: inline-block; width: 100%; padding-right: var(--s-2); }
+.script-line-no.error { background: #7a1f2b; color: #fff; font-weight: 700; }
+.script-editor-text { flex: 1; min-height: 0; border: 0; resize: none; background: transparent; color: var(--c-ink); padding: 6px var(--s-2); outline: none; white-space: pre; overflow: auto; tab-size: 2; user-select: text; }
+.script-status { min-height: 16px; color: var(--c-ink-2); overflow-wrap: anywhere; }
+.script-status[data-kind="bad"] { color: var(--c-bad); font-weight: 600; }
+.script-status[data-kind="ok"] { color: var(--c-ok); }
+.script-editor-actions { display: flex; gap: var(--s-2); }

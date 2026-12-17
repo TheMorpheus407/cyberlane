@@ -1,0 +1,17 @@
+{
+  "name": "bot-baseline",
+  "version": "1.0.0",
+  "description": "No Programs: Augments, last hits, denies and orbwalking. The yardstick for the others.",
+  "api": 1,
+  "automation": "full",
+  "main": "main.lua",
+  "modules": [
+    "common/pilot.lua",
+    "common/lane.lua",
+    "common/jungle.lua",
+    "common/objectives.lua",
+    "common/home.lua",
+    "common/tactics.lua",
+    "common/orders.lua"
+  ]
+}

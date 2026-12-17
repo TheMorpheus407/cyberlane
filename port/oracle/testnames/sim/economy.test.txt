@@ -1,0 +1,16 @@
+economy: start Credits and passive income of exactly 3 per second
+economy: last hits pay by Drone type; kills by Drones pay nobody
+economy: a denied Drone pays the nearest enemy Operative 40 %, and nobody if none is near
+economy: kill 300 to the killer, 150 shared among those who helped in the last 10 s
+economy: help older than the assist window does not count
+economy: a kill by a tower or Drone goes to the player who last damaged the victim
+shop: the price is P(E) over the whole build and a transaction costs the difference
+shop: purchases only in the own base or while dead
+shop: a transaction is checked as a whole and booked as a whole
+shop: every Augment changes its stat; a smaller build refunds sellRefund times the drop
+shop: upgraded vision reaches beyond the regulation 14 m through the spatial vision search
+shop: attackRange, projectileSpeed, vision and regeneration price monotonically with expected synergies
+shop: sending the same transaction twice costs once
+respawn: delay grows with match time up to the cap
+respawn: a dead Operative returns at its spawn point with full Integrity and keeps its purchases
+base: fast regeneration inside the own base, slow outside

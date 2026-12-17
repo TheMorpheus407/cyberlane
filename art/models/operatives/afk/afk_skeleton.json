@@ -1,0 +1,321 @@
+{
+ "name": "afk",
+ "source": "Meshy 7 Ultra rigging (Higgsfield job 0367e868-e65d-4430-9328-f20c1450131e)",
+ "bones": [
+  {
+   "name": "root",
+   "parent": null,
+   "rest": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "name": "hips",
+   "parent": "root",
+   "rest": [
+    0.0,
+    1.07751,
+    0.05123
+   ]
+  },
+  {
+   "name": "spine",
+   "parent": "hips",
+   "rest": [
+    0.00339,
+    1.17883,
+    0.04967
+   ]
+  },
+  {
+   "name": "chest",
+   "parent": "spine",
+   "rest": [
+    0.00678,
+    1.28016,
+    0.04811
+   ]
+  },
+  {
+   "name": "upperChest",
+   "parent": "chest",
+   "rest": [
+    0.01027,
+    1.38456,
+    0.04651
+   ]
+  },
+  {
+   "name": "neck",
+   "parent": "upperChest",
+   "rest": [
+    0.01507,
+    1.45226,
+    0.04006
+   ]
+  },
+  {
+   "name": "head",
+   "parent": "neck",
+   "rest": [
+    0.02053,
+    1.52924,
+    0.02069
+   ]
+  },
+  {
+   "name": "leftShoulder",
+   "parent": "upperChest",
+   "rest": [
+    0.05395,
+    1.40359,
+    0.04781
+   ]
+  },
+  {
+   "name": "leftUpperArm",
+   "parent": "leftShoulder",
+   "rest": [
+    0.20945,
+    1.40359,
+    0.00499
+   ]
+  },
+  {
+   "name": "leftLowerArm",
+   "parent": "leftUpperArm",
+   "rest": [
+    0.33677,
+    1.22289,
+    0.04362
+   ]
+  },
+  {
+   "name": "leftHand",
+   "parent": "leftLowerArm",
+   "rest": [
+    0.52568,
+    1.07915,
+    0.0951
+   ]
+  },
+  {
+   "name": "rightShoulder",
+   "parent": "upperChest",
+   "rest": [
+    -0.02408,
+    1.39949,
+    0.04499
+   ]
+  },
+  {
+   "name": "rightUpperArm",
+   "parent": "rightShoulder",
+   "rest": [
+    -0.1807,
+    1.39949,
+    -0.02406
+   ]
+  },
+  {
+   "name": "rightLowerArm",
+   "parent": "rightUpperArm",
+   "rest": [
+    -0.32855,
+    1.22289,
+    -0.00549
+   ]
+  },
+  {
+   "name": "rightHand",
+   "parent": "rightLowerArm",
+   "rest": [
+    -0.50926,
+    1.07504,
+    0.06203
+   ]
+  },
+  {
+   "name": "leftUpperLeg",
+   "parent": "hips",
+   "rest": [
+    0.08362,
+    0.9727,
+    0.05123
+   ]
+  },
+  {
+   "name": "leftLowerLeg",
+   "parent": "leftUpperLeg",
+   "rest": [
+    0.1191,
+    0.55346,
+    0.07838
+   ]
+  },
+  {
+   "name": "leftFoot",
+   "parent": "leftLowerLeg",
+   "rest": [
+    0.14785,
+    0.17563,
+    0.04193
+   ]
+  },
+  {
+   "name": "leftToes",
+   "parent": "leftFoot",
+   "rest": [
+    0.18491,
+    0.04668,
+    0.13887
+   ]
+  },
+  {
+   "name": "rightUpperLeg",
+   "parent": "hips",
+   "rest": [
+    -0.09699,
+    0.97516,
+    0.05123
+   ]
+  },
+  {
+   "name": "rightLowerLeg",
+   "parent": "rightUpperLeg",
+   "rest": [
+    -0.13964,
+    0.56578,
+    0.07668
+   ]
+  },
+  {
+   "name": "rightFoot",
+   "parent": "rightLowerLeg",
+   "rest": [
+    -0.16324,
+    0.17417,
+    0.05332
+   ]
+  },
+  {
+   "name": "rightToes",
+   "parent": "rightFoot",
+   "rest": [
+    -0.20608,
+    0.04377,
+    0.14678
+   ]
+  },
+  {
+   "name": "head_end",
+   "parent": "head",
+   "rest": [
+    0.02975,
+    1.78013,
+    0.03822
+   ]
+  },
+  {
+   "name": "headfront",
+   "parent": "head",
+   "rest": [
+    0.02053,
+    1.52924,
+    0.28149
+   ]
+  }
+ ],
+ "sockets": [
+  {
+   "name": "socket_hand_r",
+   "rest": [
+    -0.55252,
+    1.04043,
+    0.08799
+   ]
+  },
+  {
+   "name": "socket_hand_l",
+   "rest": [
+    0.56895,
+    1.04454,
+    0.12106
+   ]
+  },
+  {
+   "name": "socket_shoulder_l",
+   "rest": [
+    0.20945,
+    1.40359,
+    0.00499
+   ]
+  },
+  {
+   "name": "socket_head_top",
+   "rest": [
+    0.02053,
+    1.835,
+    0.02069
+   ]
+  },
+  {
+   "name": "socket_back",
+   "rest": [
+    0.01027,
+    1.38456,
+    -0.15349
+   ]
+  },
+  {
+   "name": "socket_tail",
+   "rest": [
+    0.0,
+    1.07751,
+    -0.08877
+   ]
+  },
+  {
+   "name": "socket_ground",
+   "rest": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "name": "socket_muzzle",
+   "rest": [
+    -0.48798,
+    1.79608,
+    0.36731
+   ]
+  },
+  {
+   "name": "socket_screen",
+   "rest": [
+    0.58393,
+    1.76414,
+    0.3257
+   ]
+  }
+ ],
+ "arm_mounts": {
+  "gun": [
+   -0.19459,
+   1.56082,
+   -0.25527
+  ],
+  "screen": [
+   0.28788,
+   1.51625,
+   -0.17035
+  ]
+ },
+ "scale_applied": 0.8653,
+ "height_m": 1.835,
+ "legLength": 0.80384,
+ "hipHeight": 1.07751
+}

@@ -1,0 +1,23 @@
+// The well of a portal: a dark surface with a two-armed spiral in the team's colour, turning at 1.15 rad/s and
+// brighter toward the rim. docs/unreal/modules/fx/shared.md, "FieldObjects.cpp" ("Pillar and portal coat"); Fx.md 5.3.
+// Browser reference: world/programs/coat.ts:79-83, 101-103.
+// Reads: Local.xy (the model's own metres from its axis: the shape is the model's well, Shared/FieldObjects.cpp),
+// Team, Time, Facing.
+float4 FxSharedPortalWell(FCyberlaneFxPixel P)
+{
+    const float2 fromAxis = P.Local.xy;
+    const float rho = length(fromAxis);
+    // On the axis the angle has no value; the spiral's light is times rho there, so any angle serves.
+    const float angle = rho > 1e-4 ? atan2(fromAxis.y, fromAxis.x) : 0.0;
+    const float spiral = 0.5 + 0.5 * cos(24.0 * rho - 2.0 * angle - 2.3 * P.Time);
+    // spiral^6, of a value in 0..1.
+    const float squared = spiral * spiral;
+    const float arms = squared * squared * squared;
+    float3 colour = float3(0.014, 0.027, 0.055) + P.Team * (0.035 + 0.32 * arms * rho);
+    // The coat's dark edge where the surface is seen edge-on.
+    colour *= lerp(0.45, 1.0, smoothstep(0.025, 0.11, P.Facing));
+    // Free: the browser's well ended inside the portal's frame; alone on the road its rim is softened over its last
+    // 1.5 cm, inside the 32 sides of the shape (their inner radius is 0.829 m).
+    const float alpha = 1.0 - smoothstep(0.813, 0.828, rho);
+    return float4(colour * alpha, alpha);
+}

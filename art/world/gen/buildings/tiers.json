@@ -1,0 +1,1202 @@
+{
+ "bao": {
+  "ultra": {
+   "bytes": 27263384,
+   "triangles": 290337,
+   "basePixels": 2048,
+   "textureMemoryBytes": 89478484,
+   "geometryMemoryBytes": 13742316
+  },
+  "high": {
+   "bytes": 2487472,
+   "triangles": 14385,
+   "basePixels": 3072,
+   "textureMemoryBytes": 67458389,
+   "geometryMemoryBytes": 974190
+  },
+  "medium": {
+   "bytes": 583968,
+   "triangles": 4846,
+   "basePixels": 896,
+   "textureMemoryBytes": 5701631,
+   "geometryMemoryBytes": 344956
+  },
+  "low": {
+   "bytes": 245716,
+   "triangles": 2070,
+   "basePixels": 512,
+   "textureMemoryBytes": 1747626,
+   "geometryMemoryBytes": 158020
+  }
+ },
+ "bao-arcade": {
+  "ultra": {
+   "bytes": 28612988,
+   "triangles": 293178,
+   "basePixels": 2048,
+   "textureMemoryBytes": 89478484,
+   "geometryMemoryBytes": 14668536
+  },
+  "high": {
+   "bytes": 2722952,
+   "triangles": 14213,
+   "basePixels": 3072,
+   "textureMemoryBytes": 67458389,
+   "geometryMemoryBytes": 1016038
+  },
+  "medium": {
+   "bytes": 616544,
+   "triangles": 4769,
+   "basePixels": 896,
+   "textureMemoryBytes": 5701631,
+   "geometryMemoryBytes": 374334
+  },
+  "low": {
+   "bytes": 237896,
+   "triangles": 2044,
+   "basePixels": 512,
+   "textureMemoryBytes": 1747626,
+   "geometryMemoryBytes": 156144
+  }
+ },
+ "bao-corner": {
+  "ultra": {
+   "bytes": 27618608,
+   "triangles": 455201,
+   "basePixels": 4096,
+   "textureMemoryBytes": 357913940,
+   "geometryMemoryBytes": 14389132
+  },
+  "high": {
+   "bytes": 2080756,
+   "triangles": 14129,
+   "basePixels": 2048,
+   "textureMemoryBytes": 32505855,
+   "geometryMemoryBytes": 1059054
+  },
+  "medium": {
+   "bytes": 611996,
+   "triangles": 4764,
+   "basePixels": 896,
+   "textureMemoryBytes": 5701631,
+   "geometryMemoryBytes": 374464
+  },
+  "low": {
+   "bytes": 248436,
+   "triangles": 2059,
+   "basePixels": 512,
+   "textureMemoryBytes": 1747626,
+   "geometryMemoryBytes": 159594
+  }
+ },
+ "brass-walkup": {
+  "ultra": {
+   "bytes": 29770148,
+   "triangles": 297450,
+   "basePixels": 2048,
+   "textureMemoryBytes": 89478484,
+   "geometryMemoryBytes": 15190872
+  },
+  "high": {
+   "bytes": 2853940,
+   "triangles": 14117,
+   "basePixels": 3072,
+   "textureMemoryBytes": 67458389,
+   "geometryMemoryBytes": 1065702
+  },
+  "medium": {
+   "bytes": 639812,
+   "triangles": 4730,
+   "basePixels": 896,
+   "textureMemoryBytes": 5701631,
+   "geometryMemoryBytes": 363220
+  },
+  "low": {
+   "bytes": 265648,
+   "triangles": 2044,
+   "basePixels": 512,
+   "textureMemoryBytes": 1747626,
+   "geometryMemoryBytes": 166064
+  }
+ },
+ "canteen-window": {
+  "ultra": {
+   "bytes": 28767980,
+   "triangles": 292754,
+   "basePixels": 2048,
+   "textureMemoryBytes": 89478484,
+   "geometryMemoryBytes": 13882648
+  },
+  "high": {
+   "bytes": 2127964,
+   "triangles": 14300,
+   "basePixels": 2048,
+   "textureMemoryBytes": 32505855,
+   "geometryMemoryBytes": 981080
+  },
+  "medium": {
+   "bytes": 633552,
+   "triangles": 4861,
+   "basePixels": 896,
+   "textureMemoryBytes": 5701631,
+   "geometryMemoryBytes": 352206
+  },
+  "low": {
+   "bytes": 256700,
+   "triangles": 2056,
+   "basePixels": 512,
+   "textureMemoryBytes": 1747626,
+   "geometryMemoryBytes": 153296
+  }
+ },
+ "charge": {
+  "ultra": {
+   "bytes": 26309664,
+   "triangles": 281009,
+   "basePixels": 2048,
+   "textureMemoryBytes": 89478484,
+   "geometryMemoryBytes": 13432780
+  },
+  "high": {
+   "bytes": 2421564,
+   "triangles": 14349,
+   "basePixels": 3072,
+   "textureMemoryBytes": 67458389,
+   "geometryMemoryBytes": 962574
+  },
+  "medium": {
+   "bytes": 540660,
+   "triangles": 4855,
+   "basePixels": 896,
+   "textureMemoryBytes": 5701631,
+   "geometryMemoryBytes": 329170
+  },
+  "low": {
+   "bytes": 220244,
+   "triangles": 2081,
+   "basePixels": 512,
+   "textureMemoryBytes": 1747626,
+   "geometryMemoryBytes": 141366
+  }
+ },
+ "charging-rack": {
+  "ultra": {
+   "bytes": 28548616,
+   "triangles": 293540,
+   "basePixels": 2048,
+   "textureMemoryBytes": 89478484,
+   "geometryMemoryBytes": 14638832
+  },
+  "high": {
+   "bytes": 2097456,
+   "triangles": 14394,
+   "basePixels": 2048,
+   "textureMemoryBytes": 32505855,
+   "geometryMemoryBytes": 1021804
+  },
+  "medium": {
+   "bytes": 647160,
+   "triangles": 4784,
+   "basePixels": 896,
+   "textureMemoryBytes": 5701631,
+   "geometryMemoryBytes": 395664
+  },
+  "low": {
+   "bytes": 253440,
+   "triangles": 1936,
+   "basePixels": 512,
+   "textureMemoryBytes": 1747626,
+   "geometryMemoryBytes": 162576
+  }
+ },
+ "cooler-booth": {
+  "ultra": {
+   "bytes": 28061988,
+   "triangles": 288529,
+   "basePixels": 2048,
+   "textureMemoryBytes": 89478484,
+   "geometryMemoryBytes": 14071564
+  },
+  "high": {
+   "bytes": 2059472,
+   "triangles": 14321,
+   "basePixels": 2048,
+   "textureMemoryBytes": 32505855,
+   "geometryMemoryBytes": 1025686
+  },
+  "medium": {
+   "bytes": 606216,
+   "triangles": 4853,
+   "basePixels": 896,
+   "textureMemoryBytes": 5701631,
+   "geometryMemoryBytes": 367598
+  },
+  "low": {
+   "bytes": 247472,
+   "triangles": 2069,
+   "basePixels": 512,
+   "textureMemoryBytes": 1747626,
+   "geometryMemoryBytes": 159174
+  }
+ },
+ "corner-house": {
+  "ultra": {
+   "bytes": 25997976,
+   "triangles": 441661,
+   "basePixels": 4096,
+   "textureMemoryBytes": 357913940,
+   "geometryMemoryBytes": 14654940
+  },
+  "high": {
+   "bytes": 1678728,
+   "triangles": 13877,
+   "basePixels": 1536,
+   "textureMemoryBytes": 20272469,
+   "geometryMemoryBytes": 1043662
+  },
+  "medium": {
+   "bytes": 567020,
+   "triangles": 4672,
+   "basePixels": 896,
+   "textureMemoryBytes": 5701631,
+   "geometryMemoryBytes": 352672
+  },
+  "low": {
+   "bytes": 241728,
+   "triangles": 2075,
+   "basePixels": 512,
+   "textureMemoryBytes": 1747626,
+   "geometryMemoryBytes": 156170
+  }
+ },
+ "courtyard": {
+  "ultra": {
+   "bytes": 36396812,
+   "triangles": 287398,
+   "basePixels": 2048,
+   "textureMemoryBytes": 89478484,
+   "geometryMemoryBytes": 21137128
+  },
+  "high": {
+   "bytes": 2977032,
+   "triangles": 13232,
+   "basePixels": 3072,
+   "textureMemoryBytes": 67458389,
+   "geometryMemoryBytes": 1056552
+  },
+  "medium": {
+   "bytes": 649616,
+   "triangles": 4447,
+   "basePixels": 896,
+   "textureMemoryBytes": 5701631,
+   "geometryMemoryBytes": 373562
+  },
+  "low": {
+   "bytes": 247372,
+   "triangles": 1791,
+   "basePixels": 512,
+   "textureMemoryBytes": 1747626,
+   "geometryMemoryBytes": 155746
+  }
+ },
+ "courtyard-west": {
+  "ultra": {
+   "bytes": 23683820,
+   "triangles": 430590,
+   "basePixels": 4096,
+   "textureMemoryBytes": 357913940,
+   "geometryMemoryBytes": 13477480
+  },
+  "high": {
+   "bytes": 1556868,
+   "triangles": 14407,
+   "basePixels": 1024,
+   "textureMemoryBytes": 11534335,
+   "geometryMemoryBytes": 1052682
+  },
+  "medium": {
+   "bytes": 554796,
+   "triangles": 4830,
+   "basePixels": 896,
+   "textureMemoryBytes": 5701631,
+   "geometryMemoryBytes": 358740
+  },
+  "low": {
+   "bytes": 247480,
+   "triangles": 2098,
+   "basePixels": 512,
+   "textureMemoryBytes": 1747626,
+   "geometryMemoryBytes": 158788
+  }
+ },
+ "credence": {
+  "ultra": {
+   "bytes": 28422620,
+   "triangles": 284285,
+   "basePixels": 2048,
+   "textureMemoryBytes": 89478484,
+   "geometryMemoryBytes": 14801148
+  },
+  "high": {
+   "bytes": 2756532,
+   "triangles": 14215,
+   "basePixels": 3072,
+   "textureMemoryBytes": 67458389,
+   "geometryMemoryBytes": 1052610
+  },
+  "medium": {
+   "bytes": 567788,
+   "triangles": 4726,
+   "basePixels": 896,
+   "textureMemoryBytes": 5701631,
+   "geometryMemoryBytes": 327836
+  },
+  "low": {
+   "bytes": 226208,
+   "triangles": 2058,
+   "basePixels": 512,
+   "textureMemoryBytes": 1747626,
+   "geometryMemoryBytes": 139508
+  }
+ },
+ "credence-bourse": {
+  "ultra": {
+   "bytes": 27775052,
+   "triangles": 448033,
+   "basePixels": 4096,
+   "textureMemoryBytes": 357913940,
+   "geometryMemoryBytes": 13568652
+  },
+  "high": {
+   "bytes": 2126000,
+   "triangles": 14433,
+   "basePixels": 2048,
+   "textureMemoryBytes": 32505855,
+   "geometryMemoryBytes": 1025438
+  },
+  "medium": {
+   "bytes": 627900,
+   "triangles": 4946,
+   "basePixels": 896,
+   "textureMemoryBytes": 5701631,
+   "geometryMemoryBytes": 363556
+  },
+  "low": {
+   "bytes": 272556,
+   "triangles": 2139,
+   "basePixels": 512,
+   "textureMemoryBytes": 1747626,
+   "geometryMemoryBytes": 162234
+  }
+ },
+ "credence-gallery": {
+  "ultra": {
+   "bytes": 31956688,
+   "triangles": 287416,
+   "basePixels": 2048,
+   "textureMemoryBytes": 95070888,
+   "geometryMemoryBytes": 17037076
+  },
+  "high": {
+   "bytes": 2953324,
+   "triangles": 14041,
+   "basePixels": 3072,
+   "textureMemoryBytes": 73050793,
+   "geometryMemoryBytes": 1041614
+  },
+  "medium": {
+   "bytes": 609608,
+   "triangles": 4721,
+   "basePixels": 896,
+   "textureMemoryBytes": 11294035,
+   "geometryMemoryBytes": 317774
+  },
+  "low": {
+   "bytes": 260600,
+   "triangles": 2086,
+   "basePixels": 512,
+   "textureMemoryBytes": 7340030,
+   "geometryMemoryBytes": 141924
+  }
+ },
+ "demolition-jib": {
+  "ultra": {
+   "bytes": 29263456,
+   "triangles": 297740,
+   "basePixels": 2048,
+   "textureMemoryBytes": 89478484,
+   "geometryMemoryBytes": 14801104
+  },
+  "high": {
+   "bytes": 2818660,
+   "triangles": 14250,
+   "basePixels": 3072,
+   "textureMemoryBytes": 67458389,
+   "geometryMemoryBytes": 992940
+  },
+  "medium": {
+   "bytes": 609392,
+   "triangles": 4737,
+   "basePixels": 896,
+   "textureMemoryBytes": 5701631,
+   "geometryMemoryBytes": 353902
+  },
+  "low": {
+   "bytes": 251740,
+   "triangles": 1991,
+   "basePixels": 512,
+   "textureMemoryBytes": 1747626,
+   "geometryMemoryBytes": 157986
+  }
+ },
+ "holdfast": {
+  "ultra": {
+   "bytes": 31106424,
+   "triangles": 293029,
+   "basePixels": 2048,
+   "textureMemoryBytes": 89478484,
+   "geometryMemoryBytes": 16316220
+  },
+  "high": {
+   "bytes": 2799484,
+   "triangles": 14132,
+   "basePixels": 3072,
+   "textureMemoryBytes": 67458389,
+   "geometryMemoryBytes": 1070432
+  },
+  "medium": {
+   "bytes": 616316,
+   "triangles": 4581,
+   "basePixels": 896,
+   "textureMemoryBytes": 5701631,
+   "geometryMemoryBytes": 374326
+  },
+  "low": {
+   "bytes": 245332,
+   "triangles": 1928,
+   "basePixels": 512,
+   "textureMemoryBytes": 1747626,
+   "geometryMemoryBytes": 156208
+  }
+ },
+ "kestrel": {
+  "ultra": {
+   "bytes": 26732908,
+   "triangles": 285868,
+   "basePixels": 2048,
+   "textureMemoryBytes": 89478484,
+   "geometryMemoryBytes": 13422672
+  },
+  "high": {
+   "bytes": 2539620,
+   "triangles": 14346,
+   "basePixels": 3072,
+   "textureMemoryBytes": 67458389,
+   "geometryMemoryBytes": 965276
+  },
+  "medium": {
+   "bytes": 634176,
+   "triangles": 4906,
+   "basePixels": 896,
+   "textureMemoryBytes": 5701631,
+   "geometryMemoryBytes": 385156
+  },
+  "low": {
+   "bytes": 239372,
+   "triangles": 2093,
+   "basePixels": 512,
+   "textureMemoryBytes": 1747626,
+   "geometryMemoryBytes": 157998
+  }
+ },
+ "kestrel-garage": {
+  "ultra": {
+   "bytes": 25742096,
+   "triangles": 442756,
+   "basePixels": 4096,
+   "textureMemoryBytes": 357913940,
+   "geometryMemoryBytes": 14099696
+  },
+  "high": {
+   "bytes": 1948360,
+   "triangles": 13929,
+   "basePixels": 2048,
+   "textureMemoryBytes": 32505855,
+   "geometryMemoryBytes": 984134
+  },
+  "medium": {
+   "bytes": 544748,
+   "triangles": 4674,
+   "basePixels": 896,
+   "textureMemoryBytes": 5701631,
+   "geometryMemoryBytes": 333804
+  },
+  "low": {
+   "bytes": 232568,
+   "triangles": 1986,
+   "basePixels": 512,
+   "textureMemoryBytes": 1747626,
+   "geometryMemoryBytes": 143636
+  }
+ },
+ "kiosk": {
+  "ultra": {
+   "bytes": 29666344,
+   "triangles": 293776,
+   "basePixels": 2048,
+   "textureMemoryBytes": 89478484,
+   "geometryMemoryBytes": 14809600
+  },
+  "high": {
+   "bytes": 2441880,
+   "triangles": 14265,
+   "basePixels": 2048,
+   "textureMemoryBytes": 32505855,
+   "geometryMemoryBytes": 1136790
+  },
+  "medium": {
+   "bytes": 703160,
+   "triangles": 4668,
+   "basePixels": 896,
+   "textureMemoryBytes": 5701631,
+   "geometryMemoryBytes": 395968
+  },
+  "low": {
+   "bytes": 280620,
+   "triangles": 2005,
+   "basePixels": 512,
+   "textureMemoryBytes": 1747626,
+   "geometryMemoryBytes": 173470
+  }
+ },
+ "laundry-roof": {
+  "ultra": {
+   "bytes": 28105820,
+   "triangles": 283533,
+   "basePixels": 2048,
+   "textureMemoryBytes": 89478484,
+   "geometryMemoryBytes": 14837564
+  },
+  "high": {
+   "bytes": 2568208,
+   "triangles": 14270,
+   "basePixels": 3072,
+   "textureMemoryBytes": 67458389,
+   "geometryMemoryBytes": 986140
+  },
+  "medium": {
+   "bytes": 549640,
+   "triangles": 4712,
+   "basePixels": 896,
+   "textureMemoryBytes": 5701631,
+   "geometryMemoryBytes": 331912
+  },
+  "low": {
+   "bytes": 221952,
+   "triangles": 2013,
+   "basePixels": 512,
+   "textureMemoryBytes": 1747626,
+   "geometryMemoryBytes": 143158
+  }
+ },
+ "longwave": {
+  "ultra": {
+   "bytes": 28247240,
+   "triangles": 284896,
+   "basePixels": 2048,
+   "textureMemoryBytes": 89478484,
+   "geometryMemoryBytes": 14106720
+  },
+  "high": {
+   "bytes": 2703252,
+   "triangles": 14353,
+   "basePixels": 3072,
+   "textureMemoryBytes": 67458389,
+   "geometryMemoryBytes": 1011278
+  },
+  "medium": {
+   "bytes": 563532,
+   "triangles": 4764,
+   "basePixels": 896,
+   "textureMemoryBytes": 5701631,
+   "geometryMemoryBytes": 332344
+  },
+  "low": {
+   "bytes": 220144,
+   "triangles": 2054,
+   "basePixels": 512,
+   "textureMemoryBytes": 1747626,
+   "geometryMemoryBytes": 133284
+  }
+ },
+ "longwave-arcade": {
+  "ultra": {
+   "bytes": 26979260,
+   "triangles": 276781,
+   "basePixels": 2048,
+   "textureMemoryBytes": 94598484,
+   "geometryMemoryBytes": 14986672
+  },
+  "high": {
+   "bytes": 2255244,
+   "triangles": 14080,
+   "basePixels": 3072,
+   "textureMemoryBytes": 72578389,
+   "geometryMemoryBytes": 949088
+  },
+  "medium": {
+   "bytes": 521388,
+   "triangles": 4750,
+   "basePixels": 896,
+   "textureMemoryBytes": 10821631,
+   "geometryMemoryBytes": 317828
+  },
+  "low": {
+   "bytes": 236452,
+   "triangles": 2044,
+   "basePixels": 512,
+   "textureMemoryBytes": 6867626,
+   "geometryMemoryBytes": 141712
+  }
+ },
+ "market-hall": {
+  "ultra": {
+   "bytes": 30180404,
+   "triangles": 290837,
+   "basePixels": 2048,
+   "textureMemoryBytes": 89478484,
+   "geometryMemoryBytes": 14330140
+  },
+  "high": {
+   "bytes": 3065144,
+   "triangles": 14339,
+   "basePixels": 3072,
+   "textureMemoryBytes": 67458389,
+   "geometryMemoryBytes": 1011474
+  },
+  "medium": {
+   "bytes": 662020,
+   "triangles": 4939,
+   "basePixels": 896,
+   "textureMemoryBytes": 5701631,
+   "geometryMemoryBytes": 359274
+  },
+  "low": {
+   "bytes": 270412,
+   "triangles": 2169,
+   "basePixels": 512,
+   "textureMemoryBytes": 1747626,
+   "geometryMemoryBytes": 156094
+  }
+ },
+ "meter-room": {
+  "ultra": {
+   "bytes": 24228088,
+   "triangles": 298198,
+   "basePixels": 2048,
+   "textureMemoryBytes": 89478484,
+   "geometryMemoryBytes": 11529000
+  },
+  "high": {
+   "bytes": 1684364,
+   "triangles": 14478,
+   "basePixels": 2048,
+   "textureMemoryBytes": 32505855,
+   "geometryMemoryBytes": 832268
+  },
+  "medium": {
+   "bytes": 532852,
+   "triangles": 4974,
+   "basePixels": 896,
+   "textureMemoryBytes": 5701631,
+   "geometryMemoryBytes": 318524
+  },
+  "low": {
+   "bytes": 225400,
+   "triangles": 2170,
+   "basePixels": 512,
+   "textureMemoryBytes": 1747626,
+   "geometryMemoryBytes": 145020
+  }
+ },
+ "overvolt": {
+  "ultra": {
+   "bytes": 27243296,
+   "triangles": 287040,
+   "basePixels": 2048,
+   "textureMemoryBytes": 89478484,
+   "geometryMemoryBytes": 15249248
+  },
+  "high": {
+   "bytes": 2554412,
+   "triangles": 13725,
+   "basePixels": 3072,
+   "textureMemoryBytes": 67458389,
+   "geometryMemoryBytes": 1139550
+  },
+  "medium": {
+   "bytes": 541636,
+   "triangles": 4293,
+   "basePixels": 896,
+   "textureMemoryBytes": 5701631,
+   "geometryMemoryBytes": 364558
+  },
+  "low": {
+   "bytes": 210392,
+   "triangles": 1944,
+   "basePixels": 512,
+   "textureMemoryBytes": 1747626,
+   "geometryMemoryBytes": 149944
+  }
+ },
+ "parcel-window": {
+  "ultra": {
+   "bytes": 29055632,
+   "triangles": 287482,
+   "basePixels": 2048,
+   "textureMemoryBytes": 89478484,
+   "geometryMemoryBytes": 13926712
+  },
+  "high": {
+   "bytes": 2126812,
+   "triangles": 14417,
+   "basePixels": 2048,
+   "textureMemoryBytes": 32505855,
+   "geometryMemoryBytes": 941222
+  },
+  "medium": {
+   "bytes": 622780,
+   "triangles": 4900,
+   "basePixels": 896,
+   "textureMemoryBytes": 5701631,
+   "geometryMemoryBytes": 336880
+  },
+  "low": {
+   "bytes": 227212,
+   "triangles": 2146,
+   "basePixels": 512,
+   "textureMemoryBytes": 1747626,
+   "geometryMemoryBytes": 125316
+  }
+ },
+ "parts-locker": {
+  "ultra": {
+   "bytes": 26209584,
+   "triangles": 253896,
+   "basePixels": 2048,
+   "textureMemoryBytes": 89478484,
+   "geometryMemoryBytes": 13302752
+  },
+  "high": {
+   "bytes": 1814124,
+   "triangles": 13966,
+   "basePixels": 2048,
+   "textureMemoryBytes": 32505855,
+   "geometryMemoryBytes": 963636
+  },
+  "medium": {
+   "bytes": 538960,
+   "triangles": 4682,
+   "basePixels": 896,
+   "textureMemoryBytes": 5701631,
+   "geometryMemoryBytes": 342252
+  },
+  "low": {
+   "bytes": 221028,
+   "triangles": 1958,
+   "basePixels": 512,
+   "textureMemoryBytes": 1747626,
+   "geometryMemoryBytes": 155668
+  }
+ },
+ "rail-terrace": {
+  "ultra": {
+   "bytes": 39203360,
+   "triangles": 303775,
+   "basePixels": 2048,
+   "textureMemoryBytes": 89478484,
+   "geometryMemoryBytes": 23002964
+  },
+  "high": {
+   "bytes": 3028812,
+   "triangles": 12596,
+   "basePixels": 3072,
+   "textureMemoryBytes": 67458389,
+   "geometryMemoryBytes": 1032216
+  },
+  "medium": {
+   "bytes": 636908,
+   "triangles": 3908,
+   "basePixels": 896,
+   "textureMemoryBytes": 5701631,
+   "geometryMemoryBytes": 345008
+  },
+  "low": {
+   "bytes": 321952,
+   "triangles": 2290,
+   "basePixels": 512,
+   "textureMemoryBytes": 1747626,
+   "geometryMemoryBytes": 225860
+  }
+ },
+ "relay-array": {
+  "ultra": {
+   "bytes": 26686884,
+   "triangles": 295715,
+   "basePixels": 2048,
+   "textureMemoryBytes": 89478484,
+   "geometryMemoryBytes": 14627332
+  },
+  "high": {
+   "bytes": 2616732,
+   "triangles": 14167,
+   "basePixels": 3072,
+   "textureMemoryBytes": 67458389,
+   "geometryMemoryBytes": 1036242
+  },
+  "medium": {
+   "bytes": 576976,
+   "triangles": 4765,
+   "basePixels": 896,
+   "textureMemoryBytes": 5701631,
+   "geometryMemoryBytes": 360630
+  },
+  "low": {
+   "bytes": 242256,
+   "triangles": 2002,
+   "basePixels": 512,
+   "textureMemoryBytes": 1747626,
+   "geometryMemoryBytes": 157532
+  }
+ },
+ "salvage-winch": {
+  "ultra": {
+   "bytes": 24295060,
+   "triangles": 449433,
+   "basePixels": 4096,
+   "textureMemoryBytes": 357913940,
+   "geometryMemoryBytes": 13688140
+  },
+  "high": {
+   "bytes": 881208,
+   "triangles": 7686,
+   "basePixels": 768,
+   "textureMemoryBytes": 3670015,
+   "geometryMemoryBytes": 586076
+  },
+  "medium": {
+   "bytes": 459536,
+   "triangles": 3725,
+   "basePixels": 512,
+   "textureMemoryBytes": 1922388,
+   "geometryMemoryBytes": 292310
+  },
+  "low": {
+   "bytes": 241692,
+   "triangles": 1723,
+   "basePixels": 384,
+   "textureMemoryBytes": 961194,
+   "geometryMemoryBytes": 141458
+  }
+ },
+ "service-row": {
+  "ultra": {
+   "bytes": 30136444,
+   "triangles": 289699,
+   "basePixels": 2048,
+   "textureMemoryBytes": 89478484,
+   "geometryMemoryBytes": 15569956
+  },
+  "high": {
+   "bytes": 2922200,
+   "triangles": 14109,
+   "basePixels": 3072,
+   "textureMemoryBytes": 67458389,
+   "geometryMemoryBytes": 1018054
+  },
+  "medium": {
+   "bytes": 614300,
+   "triangles": 4733,
+   "basePixels": 896,
+   "textureMemoryBytes": 5701631,
+   "geometryMemoryBytes": 334958
+  },
+  "low": {
+   "bytes": 234964,
+   "triangles": 2023,
+   "basePixels": 512,
+   "textureMemoryBytes": 1747626,
+   "geometryMemoryBytes": 136818
+  }
+ },
+ "spotless": {
+  "ultra": {
+   "bytes": 27462840,
+   "triangles": 281893,
+   "basePixels": 2048,
+   "textureMemoryBytes": 89478484,
+   "geometryMemoryBytes": 13050780
+  },
+  "high": {
+   "bytes": 2735760,
+   "triangles": 14389,
+   "basePixels": 3072,
+   "textureMemoryBytes": 67458389,
+   "geometryMemoryBytes": 976614
+  },
+  "medium": {
+   "bytes": 622852,
+   "triangles": 4805,
+   "basePixels": 896,
+   "textureMemoryBytes": 5701631,
+   "geometryMemoryBytes": 341870
+  },
+  "low": {
+   "bytes": 236608,
+   "triangles": 2081,
+   "basePixels": 512,
+   "textureMemoryBytes": 1747626,
+   "geometryMemoryBytes": 139726
+  }
+ },
+ "stair-hall": {
+  "ultra": {
+   "bytes": 26203656,
+   "triangles": 292881,
+   "basePixels": 2048,
+   "textureMemoryBytes": 89478484,
+   "geometryMemoryBytes": 12345772
+  },
+  "high": {
+   "bytes": 1897640,
+   "triangles": 14471,
+   "basePixels": 2048,
+   "textureMemoryBytes": 32505855,
+   "geometryMemoryBytes": 890706
+  },
+  "medium": {
+   "bytes": 571152,
+   "triangles": 4958,
+   "basePixels": 896,
+   "textureMemoryBytes": 5701631,
+   "geometryMemoryBytes": 324788
+  },
+  "low": {
+   "bytes": 235788,
+   "triangles": 2170,
+   "basePixels": 512,
+   "textureMemoryBytes": 1747626,
+   "geometryMemoryBytes": 140700
+  }
+ },
+ "substation": {
+  "ultra": {
+   "bytes": 27801168,
+   "triangles": 279178,
+   "basePixels": 2048,
+   "textureMemoryBytes": 89478484,
+   "geometryMemoryBytes": 14057880
+  },
+  "high": {
+   "bytes": 2480424,
+   "triangles": 14416,
+   "basePixels": 3072,
+   "textureMemoryBytes": 67458389,
+   "geometryMemoryBytes": 968856
+  },
+  "medium": {
+   "bytes": 559884,
+   "triangles": 4927,
+   "basePixels": 896,
+   "textureMemoryBytes": 5701631,
+   "geometryMemoryBytes": 333722
+  },
+  "low": {
+   "bytes": 212464,
+   "triangles": 2102,
+   "basePixels": 512,
+   "textureMemoryBytes": 1747626,
+   "geometryMemoryBytes": 142892
+  }
+ },
+ "tenement": {
+  "ultra": {
+   "bytes": 22458884,
+   "triangles": 430076,
+   "basePixels": 4096,
+   "textureMemoryBytes": 357913940,
+   "geometryMemoryBytes": 13972112
+  },
+  "high": {
+   "bytes": 1568328,
+   "triangles": 14268,
+   "basePixels": 1536,
+   "textureMemoryBytes": 20272469,
+   "geometryMemoryBytes": 1052168
+  },
+  "medium": {
+   "bytes": 507612,
+   "triangles": 4801,
+   "basePixels": 896,
+   "textureMemoryBytes": 5701631,
+   "geometryMemoryBytes": 357806
+  },
+  "low": {
+   "bytes": 217248,
+   "triangles": 2058,
+   "basePixels": 512,
+   "textureMemoryBytes": 1747626,
+   "geometryMemoryBytes": 156708
+  }
+ },
+ "trades-house": {
+  "ultra": {
+   "bytes": 26149156,
+   "triangles": 290014,
+   "basePixels": 2048,
+   "textureMemoryBytes": 89478484,
+   "geometryMemoryBytes": 13441288
+  },
+  "high": {
+   "bytes": 2557732,
+   "triangles": 14324,
+   "basePixels": 3072,
+   "textureMemoryBytes": 67458389,
+   "geometryMemoryBytes": 977784
+  },
+  "medium": {
+   "bytes": 577172,
+   "triangles": 4851,
+   "basePixels": 896,
+   "textureMemoryBytes": 5701631,
+   "geometryMemoryBytes": 348066
+  },
+  "low": {
+   "bytes": 221504,
+   "triangles": 2087,
+   "basePixels": 512,
+   "textureMemoryBytes": 1747626,
+   "geometryMemoryBytes": 141562
+  }
+ },
+ "transit-booth": {
+  "ultra": {
+   "bytes": 28134648,
+   "triangles": 286819,
+   "basePixels": 2048,
+   "textureMemoryBytes": 89478484,
+   "geometryMemoryBytes": 13443140
+  },
+  "high": {
+   "bytes": 2122964,
+   "triangles": 14459,
+   "basePixels": 2048,
+   "textureMemoryBytes": 32505855,
+   "geometryMemoryBytes": 940634
+  },
+  "medium": {
+   "bytes": 645072,
+   "triangles": 4953,
+   "basePixels": 896,
+   "textureMemoryBytes": 5701631,
+   "geometryMemoryBytes": 362038
+  },
+  "low": {
+   "bytes": 270220,
+   "triangles": 2156,
+   "basePixels": 512,
+   "textureMemoryBytes": 1747626,
+   "geometryMemoryBytes": 160336
+  }
+ },
+ "vendor-bank": {
+  "ultra": {
+   "bytes": 26913068,
+   "triangles": 288614,
+   "basePixels": 2048,
+   "textureMemoryBytes": 89478484,
+   "geometryMemoryBytes": 12568264
+  },
+  "high": {
+   "bytes": 2488616,
+   "triangles": 14423,
+   "basePixels": 3072,
+   "textureMemoryBytes": 67458389,
+   "geometryMemoryBytes": 893218
+  },
+  "medium": {
+   "bytes": 539992,
+   "triangles": 4915,
+   "basePixels": 896,
+   "textureMemoryBytes": 5701631,
+   "geometryMemoryBytes": 294210
+  },
+  "low": {
+   "bytes": 226112,
+   "triangles": 2137,
+   "basePixels": 512,
+   "textureMemoryBytes": 1747626,
+   "geometryMemoryBytes": 135182
+  }
+ },
+ "wash-line": {
+  "ultra": {
+   "bytes": 21908308,
+   "triangles": 430131,
+   "basePixels": 4096,
+   "textureMemoryBytes": 357913940,
+   "geometryMemoryBytes": 13407748
+  },
+  "high": {
+   "bytes": 852680,
+   "triangles": 7618,
+   "basePixels": 768,
+   "textureMemoryBytes": 3670015,
+   "geometryMemoryBytes": 563748
+  },
+  "medium": {
+   "bytes": 445628,
+   "triangles": 3658,
+   "basePixels": 512,
+   "textureMemoryBytes": 1922388,
+   "geometryMemoryBytes": 275628
+  },
+  "low": {
+   "bytes": 221836,
+   "triangles": 1689,
+   "basePixels": 384,
+   "textureMemoryBytes": 961194,
+   "geometryMemoryBytes": 137214
+  }
+ },
+ "wash-terrace": {
+  "ultra": {
+   "bytes": 26541312,
+   "triangles": 458045,
+   "basePixels": 4096,
+   "textureMemoryBytes": 357913940,
+   "geometryMemoryBytes": 15442300
+  },
+  "high": {
+   "bytes": 2051424,
+   "triangles": 13600,
+   "basePixels": 2048,
+   "textureMemoryBytes": 32505855,
+   "geometryMemoryBytes": 1091120
+  },
+  "medium": {
+   "bytes": 558292,
+   "triangles": 4393,
+   "basePixels": 896,
+   "textureMemoryBytes": 5701631,
+   "geometryMemoryBytes": 352158
+  },
+  "low": {
+   "bytes": 246188,
+   "triangles": 1953,
+   "basePixels": 512,
+   "textureMemoryBytes": 1747626,
+   "geometryMemoryBytes": 157838
+  }
+ }
+}

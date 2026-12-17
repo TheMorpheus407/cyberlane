@@ -1,0 +1,2 @@
+def.stasis resolver: blocks all damage, disjoints in-flight homing projectiles, and freezes the holder
+def.stasis price: rises with duration and armour

@@ -1,0 +1,2 @@
+def.invulnerable resolver: blocks all damage including executes while still allowing CC
+def.invulnerable price: dearer than stasis and scales with duration and offence

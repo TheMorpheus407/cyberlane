@@ -1,0 +1,15 @@
+# The pointer through the engine's own input path, at 3840 x 2560 and interface scale 2 (a screen scaled by 2): Play in the
+# main menu, the Shop button of the HUD, a slot's plus (the starter list opens), a stat's plus (a purchase).
+#   RESX=3840 RESY=2560 remote.sh play <scene> none <out> Build/checks/click.input -- -CyberlaneServer=... -CyberlaneUiScale=2
+0.0 wait home
+2.0 click 500 1124
+0.0 wait loading
+0.0 wait match
+2.0 click 3486 94
+3.0 shot shop-by-click
+3.2 click 3394 614
+4.2 shot slot-plus
+4.5 click 2282 1312
+5.5 shot stat-plus
+6.0 say after the clicks
+6.2 quit

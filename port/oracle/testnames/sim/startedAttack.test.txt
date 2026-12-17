@@ -1,0 +1,4 @@
+started attack: a target that walks out of range during the wind-up is still hit, and the Operative stands until the release
+started attack: a target that leaves range before the wind-up begins is followed, not attacked
+started attack: the player's own move order ends it unreleased, and a lost target ends it
+started attack: the cadence against a target in range stays one attack per cooldown

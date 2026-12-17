@@ -1,0 +1,14 @@
+# The modules of native/ and what each one builds on, in build order. Read by native/CMakeLists.txt and by
+# port/check.sh. A module is the directory native/<name>; its tests are native/tests/<name>.
+# Dependencies point one way (docs/unreal/architecture.md, section 2); a module lists all it uses, also indirectly.
+base:
+sim: base
+protocol: base sim
+net: base
+bots: base sim protocol
+script: base sim protocol net bots
+league: base sim protocol net script bots
+server: base sim protocol net script bots league
+client: base sim protocol net bots script
+# The client and the server together (native/tests/live): no sources of its own.
+live: base sim protocol net script bots league server client

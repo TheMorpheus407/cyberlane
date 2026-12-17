@@ -1,0 +1,134 @@
+{
+ "bench": {
+  "ultra": {
+   "bytes": 21461136,
+   "triangles": 311299,
+   "basePixels": 2048
+  },
+  "high": {
+   "bytes": 8712112,
+   "triangles": 77823,
+   "basePixels": 2048
+  },
+  "medium": {
+   "bytes": 1767776,
+   "triangles": 24902,
+   "basePixels": 1024
+  },
+  "low": {
+   "bytes": 684600,
+   "triangles": 7782,
+   "basePixels": 512
+  }
+ },
+ "market-hauler": {
+  "ultra": {
+   "bytes": 25964852,
+   "triangles": 303939,
+   "basePixels": 2048
+  },
+  "high": {
+   "bytes": 11374444,
+   "triangles": 75977,
+   "basePixels": 2048
+  },
+  "medium": {
+   "bytes": 2437068,
+   "triangles": 24307,
+   "basePixels": 1024
+  },
+  "low": {
+   "bytes": 852216,
+   "triangles": 7591,
+   "basePixels": 512
+  }
+ },
+ "planter": {
+  "ultra": {
+   "bytes": 41412428,
+   "triangles": 286078,
+   "basePixels": 2048
+  },
+  "high": {
+   "bytes": 35149356,
+   "triangles": 286078,
+   "basePixels": 2048
+  },
+  "medium": {
+   "bytes": 24543516,
+   "triangles": 286078,
+   "basePixels": 1024
+  },
+  "low": {
+   "bytes": 23481516,
+   "triangles": 286078,
+   "basePixels": 512
+  }
+ },
+ "planter-hazel": {
+  "ultra": {
+   "bytes": 39699228,
+   "triangles": 287669,
+   "basePixels": 2048
+  },
+  "high": {
+   "bytes": 32588448,
+   "triangles": 287669,
+   "basePixels": 2048
+  },
+  "medium": {
+   "bytes": 23156432,
+   "triangles": 287669,
+   "basePixels": 1024
+  },
+  "low": {
+   "bytes": 22208160,
+   "triangles": 287669,
+   "basePixels": 512
+  }
+ },
+ "planter-rain": {
+  "ultra": {
+   "bytes": 32220040,
+   "triangles": 308625,
+   "basePixels": 2048
+  },
+  "high": {
+   "bytes": 18133840,
+   "triangles": 154259,
+   "basePixels": 2048
+  },
+  "medium": {
+   "bytes": 4871072,
+   "triangles": 49301,
+   "basePixels": 1024
+  },
+  "low": {
+   "bytes": 2934608,
+   "triangles": 30779,
+   "basePixels": 512
+  }
+ },
+ "service-truck": {
+  "ultra": {
+   "bytes": 23883308,
+   "triangles": 298851,
+   "basePixels": 2048
+  },
+  "high": {
+   "bytes": 10437308,
+   "triangles": 74691,
+   "basePixels": 2048
+  },
+  "medium": {
+   "bytes": 2319320,
+   "triangles": 23886,
+   "basePixels": 1024
+  },
+  "low": {
+   "bytes": 838508,
+   "triangles": 7449,
+   "basePixels": 512
+  }
+ }
+}

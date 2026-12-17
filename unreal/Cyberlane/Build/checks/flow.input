@@ -1,0 +1,17 @@
+# The flow of screens with the stand-in client: menu, loading with the common start, match, the menu over it, result, menu.
+0.0 wait home
+1.0 shot home
+1.5 key Enter tap
+0.0 wait loading
+0.4 shot loading
+0.0 wait match
+2.0 shot match
+2.5 key Escape tap
+3.0 shot menu
+3.2 key Escape tap
+3.5 leave
+0.0 wait result
+0.5 shot result
+1.0 key Enter tap
+0.0 wait home
+0.5 quit

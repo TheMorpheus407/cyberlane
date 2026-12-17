@@ -1,0 +1,3 @@
+# Platform code of native/server: the log file and the random source.
+server/matchlog.cpp
+server/random.cpp

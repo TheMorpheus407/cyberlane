@@ -1,0 +1,4 @@
+register: every implemented block has a resolver test and a price test that name it
+register: block ids follow the survey's axes, and every block documents its parameters with domains
+register: tier 1 of the survey is complete, and the register lists the rest with its state
+register: the recharge sources cover every source the spec names, each with the five target classes where they apply

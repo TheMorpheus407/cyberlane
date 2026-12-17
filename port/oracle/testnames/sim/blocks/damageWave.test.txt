@@ -1,0 +1,9 @@
+hit.bounce resolver: ricochets from first target to nearest unhit target with falloff
+hit.bounce price: grows with bounces, bounceRange and falloff
+hit.stick resolver: attaches onEnd to moving target, detonates at live position, and can be cleansed
+hit.stick price: shorter fuse costs more than longer fuse
+dmg.echo resolver: records post-mitigation damage during window, detonates on expiry, and ignores cleanse-removed marks
+dmg.echo price: scales with pct, flat, duration, team source, Override type, and Weapon synergy
+st.heal_reduction resolver: cuts heals, lifesteal and natural regen while leaving base regen uncut
+st.heal_reduction price: grows with pct and duration
+catalogue mode-switches reach Override true damage, % target Integrity modes, bounce/stick and stack consume

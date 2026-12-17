@@ -1,0 +1,269 @@
+#!/usr/bin/env bash
+# Cyberlane: a match against bots on this machine. Starts the match server with its bots, then the game full screen on
+# the main screen at that screen's own size; when the game closes, the server is stopped as well.
+# Delivered by unreal/Cyberlane/Build/ship/ship.sh together with the game; docs/unreal/shipping.md describes it.
+#
+# Everything it does goes to ~/.local/state/cyberlane/launcher.log (the server's output to server.log beside it,
+# the game's own log to ~/.config/Epic/Cyberlane/Saved/Logs/Cyberlane.log).
+# For a test from a terminal: CYBERLANE_SERVER=typescript|native|none, CYBERLANE_SCENE=<name of Scenes/*.json>,
+# CYBERLANE_DRY=1 (print what would start, start nothing).
+set -uo pipefail
+
+# The match server. native: the C++ server delivered with the game in Server/. typescript: the browser game's server
+# from a checkout of it (CYBERLANE_TS_PLAY; the wire format is the same), the fallback. This is the one line to change.
+SERVER=native
+
+HERE=$(cd "$(dirname "$(readlink -f "$0")")" && pwd)
+# Local knowledge of this machine, when there is any: KEY=value lines in ~/.config/cyberlane/machines.env
+# (CYBERLANE_FHS: the FHS environment a NixOS machine starts the game in; CYBERLANE_TS_PLAY). The environment wins.
+CONF=${XDG_CONFIG_HOME:-$HOME/.config}/cyberlane/machines.env
+if [ -f "$CONF" ]; then
+  while IFS= read -r line || [ -n "$line" ]; do
+    case "$line" in CYBERLANE_FHS=*|CYBERLANE_TS_PLAY=*) key=${line%%=*}; [ -n "${!key+x}" ] || export "$key=${line#*=}";; esac
+  done <"$CONF"
+fi
+SERVER=${CYBERLANE_SERVER:-$SERVER}
+TS_PLAY=${CYBERLANE_TS_PLAY:-$HOME/Games/cyberlane-typescript}
+STATE=${XDG_STATE_HOME:-$HOME/.local/state}/cyberlane
+# The packaged game keeps its Saved folder (logs, settings) beside itself.
+GAME_SAVED=$HERE/Game/Cyberlane/Saved
+mkdir -p "$STATE"
+if [ -z "${CYBERLANE_DRY:-}" ]; then exec >>"$STATE/launcher.log" 2>&1; fi
+echo "=== $(date -Is) launcher in $HERE (server: $SERVER)"
+
+ship_value() { sed -n "s/^ *\"$1\": *\"\{0,1\}\([^\",]*\)\"\{0,1\},\{0,1\}$/\1/p" "$HERE/ship.json" | head -1; }
+
+notify() {  # a desktop notification, so that a start from the menu never fails silently
+  [ -n "${CYBERLANE_OFFSCREEN:-}" ] && return 0
+  busctl --user call org.freedesktop.Notifications /org/freedesktop/Notifications org.freedesktop.Notifications \
+    Notify susssasa{sv}i Cyberlane 0 applications-games "$1" "$2" 0 0 12000 >/dev/null 2>&1 || true
+}
+fail() {
+  echo "launcher: $*"
+  notify "Cyberlane startet nicht" "$* (Protokoll: $STATE/launcher.log)"
+  exit 1
+}
+
+# ---- one game at a time, and never while a delivery replaces this directory -----------------------------------------
+# ship.sh takes this lock exclusively while it swaps the directory, and refuses to deliver while it is held shared.
+exec 9>>"$HERE.lock"
+flock -s -n 9 || fail "Gerade wird eine neue Fassung eingespielt. In einer Minute noch einmal starten."
+if [ -s "$STATE/game.pid" ] && kill -0 "$(cat "$STATE/game.pid")" 2>/dev/null; then
+  fail "Cyberlane läuft schon (Prozess $(cat "$STATE/game.pid"))."
+fi
+
+# ---- the player's settings and keys outlive a delivery ------------------------------------------------------------
+# The game writes its settings (Saved/Config: quality levels, window, sound) and the client's (Saved/User/client.json:
+# keys, camera, combat display) below its own folder, which every delivery replaces. They are kept in the user's data
+# directory instead; the game's two folders are links to it. Whatever a folder held before the first link (the
+# delivery that was installed then, or ship.sh's carried copy) becomes the kept one.
+DATA=${XDG_DATA_HOME:-$HOME/.local/share}/cyberlane
+mkdir -p "$DATA" "$GAME_SAVED"
+for part in Config User; do
+  link=$GAME_SAVED/$part
+  [ -L "$link" ] && continue
+  if [ ! -e "$DATA/$part" ] && [ -d "$link" ]; then
+    mv "$link" "$DATA/$part" && echo "settings: $part carried over into $DATA"
+  else
+    rm -rf "$link"
+  fi
+  mkdir -p "$DATA/$part"
+  ln -s "$DATA/$part" "$link"
+done
+
+# ---- what this machine needs to run a Linux game ------------------------------------------------------------------
+# NixOS has no shared libraries in the usual places: the game runs in an FHS environment, the one CYBERLANE_FHS
+# names (for example the one the machine's Unreal Engine setup uses) or else the system's steam-run.
+RUN=()
+if [ -e /etc/NIXOS ]; then
+  for fhs in "${CYBERLANE_FHS:-}" "$(command -v steam-run 2>/dev/null)"; do
+    if [ -n "$fhs" ] && [ -x "$fhs" ]; then
+      case "$fhs" in *steam-run) RUN=("$fhs");; *) RUN=("$fhs" -c 'exec "$0" "$@"');; esac
+      break
+    fi
+  done
+  [ ${#RUN[@]} -gt 0 ] || fail "Keine FHS-Umgebung gefunden (CYBERLANE_FHS oder steam-run)."
+fi
+
+# ---- compiled shaders --------------------------------------------------------------------------------------------
+# The graphics driver keeps the pipelines it compiled for the game in a cache of the game's own, which every delivery's
+# proof run fills before a player starts: the first start is as smooth as any later one. The driver's shared cache
+# (~/.cache/nvidia) is full and would evict them. NVIDIA reads the __GL_ variables also for Vulkan, Mesa its own.
+SHADER_CACHE=${XDG_CACHE_HOME:-$HOME/.cache}/cyberlane/shaders
+mkdir -p "$SHADER_CACHE"
+export __GL_SHADER_DISK_CACHE=1 __GL_SHADER_DISK_CACHE_PATH="$SHADER_CACHE" __GL_SHADER_DISK_CACHE_SIZE=10737418240 \
+  __GL_SHADER_DISK_CACHE_SKIP_CLEANUP=1 MESA_SHADER_CACHE_DIR="$SHADER_CACHE" MESA_SHADER_CACHE_MAX_SIZE=10G
+
+# ---- the window: full screen on the main screen, unless the player chose otherwise ---------------------------------
+# The game keeps the player's window mode and resolution (CyberlaneSettings; menu tile "Graphics") in its settings
+# file, which is $DATA/Config/Linux/GameUserSettings.ini through the link above.
+saved() { sed -n "/^\[Cyberlane\]/,/^\[/s/^$1=//Ip" "$GAME_SAVED/Config/Linux/GameUserSettings.ini" 2>/dev/null | head -1 | tr 'A-Z' 'a-z'; }
+MODE=$(saved display.mode)
+# A game before the store's version 2 wrote its default `borderless` there although nobody chose it; the game reads
+# that as no choice, and so does the launcher (Store.cpp).
+[ "$MODE" = borderless ] && [ -z "$(saved StoreVersion)" ] && MODE=
+# The game draws through X11 (XWayland): there it gets the screen's real pixels (KDE lets X11 programs scale
+# themselves) and the window can be placed on the primary screen. Under Wayland directly, Unreal 5.8 would draw at
+# the scaled size (1920 x 1280 on a 3840 x 2560 screen at 200 %) and could not choose the screen.
+SCREEN=()
+if [ "$MODE" = windowed ]; then
+  echo "display mode windowed: the game places its window itself"
+elif command -v xrandr >/dev/null && [ -n "${DISPLAY:-}" ]; then
+  read -r W H X Y NAME < <(xrandr --listmonitors 2>/dev/null | awk '$2 ~ /\*/ { split($3, g, /[x+\/]/); n = $2; sub(/^[+*]+/, "", n); print g[1], g[3], g[5], g[6], n; exit }')
+  if [ -n "${W:-}" ]; then
+    # Full screen at the screen's own size, placed on it first. On Linux the engine draws both of its full-screen
+    # modes as a full-screen window of the desktop's size (SDL's desktop full screen, no change of the screen's mode),
+    # but only its full-screen start (`f`) asks the window manager after the window is mapped; its windowed full-screen
+    # start (`wf`) asks before, and KWin then maximizes the new window with its title bar (measured with KWin 6.8
+    # under XWayland). So a borderless choice starts the same way, and the game's
+    # setting keeps its mode. A resolution the player chose for full screen is handed on, as the player's own
+    # record would.
+    # -NoLoadingScreen: the engine's movie player (the game shows no movie; its loading screen is its own) would open
+    # the window early and black, and KWin showed it framed for about 4 s until the engine asked for full screen;
+    # without it the window comes with the engine's start and is full screen 0.3 to 1.5 s after it appears.
+    RES=${W}x${H}
+    case "$MODE" in fullscreen) case "$(saved display.resolution)" in [0-9]*x[0-9]*) RES=$(saved display.resolution);; esac;; esac
+    SCREEN=(-Res="${RES}f" -ForceRes -WinX="$X" -WinY="$Y" -NoLoadingScreen)
+    echo "main screen: $NAME ${W}x${H} at $X,$Y; display mode ${MODE:-fullscreen (default)}: full screen there at $RES"
+  fi
+fi
+if [ ${#SCREEN[@]} -eq 0 ] && [ "$MODE" != windowed ]; then
+  echo "main screen: not found by xrandr; the game makes its window from its own settings"
+fi
+
+# ---- the interface's size ------------------------------------------------------------------------------------------
+# Through X11 the game gets the screen's real pixels and no word of the desktop's scaling, so the interface would be
+# drawn at half its size on a screen the desktop scales by two. The launcher reads the main screen's scale from the
+# desktop (KDE: kscreen-doctor; else the X resources' Xft.dpi) and hands it to the game. CYBERLANE_UI_SCALE=1.5
+# before the start overrides it.
+UI_SCALE=${CYBERLANE_UI_SCALE:-}
+if [ -z "$UI_SCALE" ] && command -v kscreen-doctor >/dev/null; then
+  # The primary output (priority 1): X11 and the desktop do not always give a screen the same name.
+  UI_SCALE=$(kscreen-doctor -o 2>/dev/null | sed 's/\x1b\[[0-9;]*m//g' | awk '$1 == "Output:" { on = 0 } $1 == "priority" && $2 == 1 { on = 1 } on && $1 == "Scale:" { print $2; exit }')
+fi
+if [ -z "$UI_SCALE" ] && command -v xrdb >/dev/null && [ -n "${DISPLAY:-}" ]; then
+  UI_SCALE=$(xrdb -query 2>/dev/null | awk '$1 == "Xft.dpi:" { printf "%.2f", $2 / 96; exit }')
+fi
+case "$UI_SCALE" in ''|*[!0-9.]*) UI_SCALE=1;; esac
+echo "interface scale: $UI_SCALE"
+SCREEN+=(-CyberlaneUiScale="$UI_SCALE")
+# CYBERLANE_STANDIN=1 before the start: the plain stand-in interface with its keyboard shop in place of the designed HUD and shop.
+[ -n "${CYBERLANE_STANDIN:-}" ] && SCREEN+=(-CyberlaneStandIn)
+
+# ---- graphics settings ---------------------------------------------------------------------------------------------
+# The game chooses its quality level by the hardware at its first start and keeps the player's choices
+# (CyberlaneSettings; menu tile "Graphics"). The launcher sets nothing; arguments given to it reach the game
+# (cyberlane -CyberlaneSetting=display.scale=67 for one start).
+EXEC=("$@")
+
+# ---- the match server ---------------------------------------------------------------------------------------------
+port_free() { ! ss -Hltn "sport = :$1" 2>/dev/null | grep -q .; }
+PORT=8787
+while ! port_free "$PORT"; do PORT=$((PORT + 1)); [ "$PORT" -lt 8830 ] || fail "Kein freier Port für den Matchserver."; done
+
+SERVER_CMD=()
+case "$SERVER" in
+  typescript)
+    [ -f "$TS_PLAY/packages/server/src/main.ts" ] || fail "Der Matchserver fehlt: $TS_PLAY/packages/server/src/main.ts"
+    NODE=$(command -v node || echo /run/current-system/sw/bin/node)
+    SERVER_CMD=("$NODE" "$TS_PLAY/packages/server/src/main.ts" --port "$PORT" --host 127.0.0.1 --log-dir "$STATE/matches")
+    theirs=$(sed -n 's/^export const PROTOCOL_VERSION = \([0-9]*\);.*/\1/p' "$TS_PLAY/packages/protocol/src/messages.ts")
+    ours=$(ship_value protocol)
+    [ "$theirs" = "$ours" ] || echo "warning: the stand-in server speaks protocol ${theirs:-?}, the game was built for ${ours:-?}"
+    ;;
+  native)
+    [ -x "$HERE/Server/cyberlane-server" ] || fail "Der C++-Matchserver ist nicht mitgeliefert (Server/cyberlane-server)."
+    # It reads the game's content (maps, balance, Programs) where the game's own client reads it.
+    export CL_CONTENT="$HERE/Game/Cyberlane/Content/Data/content"
+    [ -f "$CL_CONTENT/balance.json" ] || fail "Der Spielinhalt fehlt: $CL_CONTENT"
+    SERVER_CMD=("${RUN[@]}" "$HERE/Server/cyberlane-server" --port "$PORT" --host 127.0.0.1 --log-dir "$STATE/matches")
+    ;;
+  none) ;;
+  *) fail "Unbekannter Server: $SERVER" ;;
+esac
+
+SCENE='{map}'
+[ -n "${CYBERLANE_SCENE:-}" ] && SCENE=$CYBERLANE_SCENE
+# A recorded match delivered with the game is played by the game's stand-in client until the real one connects.
+REPLAY=()
+[ -f "$HERE/Replays/default.replay.jsonl" ] && REPLAY=(-CyberlaneReplay="$HERE/Replays/default.replay.jsonl")
+# CYBERLANE_OFFSCREEN=1: a start without a window and without the speakers, for checks (the picture is drawn
+# offscreen at 3840 x 2560, the sound goes to $STATE/offscreen-sound.raw, no notification is shown).
+VIDEO=(-sdlvideodriver=x11)
+if [ -n "${CYBERLANE_OFFSCREEN:-}" ]; then
+  VIDEO=()
+  SCREEN=(-RenderOffscreen -windowed -ResX=3840 -ResY=2560 -ForceRes -CyberlaneUiScale="$UI_SCALE")
+  unset DISPLAY WAYLAND_DISPLAY
+  export SDL_VIDEODRIVER=offscreen SDL_AUDIODRIVER=disk SDL_AUDIO_DRIVER=disk
+  export SDL_DISKAUDIOFILE="$STATE/offscreen-sound.raw" SDL_AUDIO_DISK_OUTPUT_FILE="$STATE/offscreen-sound.raw"
+fi
+# A game in the local network (menu: "Host a game"): the game itself starts the delivered match server a second time,
+# listening on every interface (TCP 8777, announced on UDP 8777), and ends it when the host leaves. The server above,
+# for matches against bots, stays on 127.0.0.1. The hosted server writes to $STATE/lan-server.log and lan-matches/.
+# CYBERLANE_LAN_PORT=<n> before the start: another port than 8777 for hosting and for the list of games (every player
+# of a game needs the same one; a guest can also type it behind the host's address).
+LAN=()
+[ -x "$HERE/Server/cyberlane-server" ] && LAN=(-CyberlaneLanServer="$HERE/Server/cyberlane-server" -CyberlaneLanLog="$STATE")
+case "${CYBERLANE_LAN_PORT:-}" in ''|*[!0-9]*) ;; *) LAN+=(-CyberlaneLanPort="$CYBERLANE_LAN_PORT");; esac
+GAME=("${RUN[@]}" "$HERE/Game/Cyberlane.sh" "${VIDEO[@]}" "${SCREEN[@]}"
+      -CyberlaneScene="$HERE/Scenes/$SCENE.json" -CyberlaneServer="ws://127.0.0.1:$PORT/ws" "${LAN[@]}" "${REPLAY[@]}" "${EXEC[@]}")
+
+if [ -n "${CYBERLANE_DRY:-}" ]; then
+  printf 'server:'; printf ' %q' "${SERVER_CMD[@]}"; echo
+  printf 'game:  '; printf ' %q' "${GAME[@]}"; echo
+  exit 0
+fi
+
+SERVER_PID=""
+stop_server() {
+  [ -n "$SERVER_PID" ] || return 0
+  kill -TERM -- "-$SERVER_PID" 2>/dev/null
+  for _ in 1 2 3 4 5 6 7 8 9 10; do kill -0 "$SERVER_PID" 2>/dev/null || break; sleep 0.5; done
+  kill -KILL -- "-$SERVER_PID" 2>/dev/null
+  echo "server stopped"
+  SERVER_PID=""
+}
+GAME_PID=""
+# When the game ends, the server goes; when the launcher itself is stopped (logout, a signal), the game goes too.
+trap '[ -n "$GAME_PID" ] && kill -TERM "$GAME_PID" 2>/dev/null; stop_server; rm -f "$STATE/game.pid"' EXIT
+trap 'exit 130' INT TERM HUP
+
+if [ ${#SERVER_CMD[@]} -gt 0 ]; then
+  echo "=== $(date -Is) port $PORT" >>"$STATE/server.log"
+  setsid "${SERVER_CMD[@]}" >>"$STATE/server.log" 2>&1 9>&- &
+  SERVER_PID=$!
+  for _ in $(seq 1 60); do
+    port_free "$PORT" || break
+    kill -0 "$SERVER_PID" 2>/dev/null || fail "Der Matchserver ist beim Start beendet: $(tail -3 "$STATE/server.log" | tr '\n' ' ')"
+    sleep 0.25
+  done
+  port_free "$PORT" && fail "Der Matchserver antwortet nicht auf Port $PORT."
+  echo "server up on ws://127.0.0.1:$PORT/ws (process $SERVER_PID)"
+fi
+
+printf 'game:'; printf ' %q' "${GAME[@]}"; echo
+# A graphics device the driver takes away ends the game at once (seen at a match's start and in the menu while other
+# programs load the card); the engine then writes "VkResult=-4" or its crash handler's lines. A game that ended so
+# is started once more; a second fault is reported like any other. A game that ends normally, or that was killed
+# from outside without a crash, is not started again.
+crashed() { grep -aqsE 'VkResult=-4|VK_ERROR_DEVICE_LOST|DeviceLost|GPU crashed|device (was |has been )?lost|Signal [0-9]+ caught|appError called|Critical error|Unhandled Exception' "$GAME_SAVED/Logs/Cyberlane.log"; }
+for attempt in 1 2; do
+  "${GAME[@]}" &
+  GAME_PID=$!
+  echo "$GAME_PID" >"$STATE/game.pid"
+  wait "$GAME_PID"
+  rc=$?
+  GAME_PID=""
+  echo "=== $(date -Is) game ended ($rc)"
+  if [ "$rc" != 0 ] && [ "$attempt" = 1 ] && crashed; then
+    cp "$GAME_SAVED/Logs/Cyberlane.log" "$STATE/crash-$(date +%Y%m%d-%H%M%S).log" 2>/dev/null
+    echo "=== the game crashed ($(grep -aoE -m1 'VkResult=-4|Signal [0-9]+ caught|appError called|Unhandled Exception: [A-Z]+' "$GAME_SAVED/Logs/Cyberlane.log")); it starts once more (log kept in $STATE)"
+    notify "Cyberlane startet neu" "Das Spiel ist abgestürzt (Grafikkarte); es startet einmal neu."
+    continue
+  fi
+  break
+done
+if [ "$rc" != 0 ]; then
+  notify "Cyberlane wurde mit Fehler $rc beendet" "Spielprotokoll: $GAME_SAVED/Logs/Cyberlane.log"
+fi
+exit "$rc"

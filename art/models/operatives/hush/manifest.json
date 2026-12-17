@@ -1,0 +1,23 @@
+{
+ "id": "hush",
+ "handle": "HUSH",
+ "team_light": "the lens bar over his eyes with five round lights",
+ "description": "an enormous upright man (2.29 m): a short boxy oxblood vestment coat with a bone-white stole of candle flames, black trousers, heavy boots, massive hydraulic forearms (the emitter with its light slit in the right, hospital wristbands on the left), a shaved head with bone-white plates, the confessional-grille respirator and the lens bar of five team lights; the right forearm is his weapon",
+ "sources": {
+  "figure": [
+   "figure_rig: the whole figure with its maps, its skeleton and its skin weights, one Meshy 7 Ultra order with rigging (job 4869e3f7, 2026-11-23)"
+  ],
+  "cranes": [
+   "the paper cranes: generated part of the earlier model (cranes_hush-tripo-tri, 2026-11-22), carried rigidly by the hips"
+  ]
+ },
+ "budgets": {
+  "match": {
+   "file": "hush.glb",
+   "triangles": 41010,
+   "joints": 32
+  }
+ },
+ "skeleton": "hush_skeleton.json",
+ "clips": "clips/clips.json"
+}

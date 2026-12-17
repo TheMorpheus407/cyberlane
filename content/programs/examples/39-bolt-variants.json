@@ -1,0 +1,84 @@
+{
+  "recipe": 39,
+  "class": "One basic bolt and its variants: homing, piercing with a burn, an icy blast on impact, and a heavy single hit",
+  "fidelity": "approximate",
+  "missing": ["hit.multi: the variant that splits into three bolts", "a per-target limit on how often the blast may stun (once per 5 s per enemy)"],
+  "programs": [
+    {
+      "id": "bolt",
+      "name": "Bolt",
+      "root": {
+        "block": "act.active",
+        "charges": { "block": "act.charges", "max": 1, "sources": [{ "block": "rch.time", "seconds": 1 }] },
+        "cost": { "block": "res.cost", "bandwidth": 8 },
+        "do": [{ "block": "del.line", "range": 12, "width": 0.8, "speed": 24, "onHit": [{ "block": "dmg.direct", "amount": { "flat": 20, "weaponPower": 0.5 } }] }]
+      }
+    },
+    {
+      "id": "boltseeker",
+      "name": "Seeker Bolt",
+      "root": {
+        "block": "act.active",
+        "charges": { "block": "act.charges", "max": 1, "sources": [{ "block": "rch.time", "seconds": 1 }] },
+        "cost": { "block": "res.cost", "bandwidth": 8 },
+        "do": [{ "block": "del.target_enemy", "range": 12, "speed": 24, "effects": [{ "block": "dmg.direct", "amount": { "flat": 20, "weaponPower": 0.5 } }] }]
+      }
+    },
+    {
+      "id": "boltburn",
+      "name": "Burning Bolt",
+      "root": {
+        "block": "act.active",
+        "charges": { "block": "act.charges", "max": 1, "sources": [{ "block": "rch.time", "seconds": 1 }] },
+        "cost": { "block": "res.cost", "bandwidth": 8 },
+        "do": [
+          {
+            "block": "del.line",
+            "range": 12,
+            "width": 0.8,
+            "speed": 24,
+            "hit": { "block": "hit.pierce", "max": 8 },
+            "onHit": [
+              { "block": "dmg.direct", "amount": { "flat": 20, "weaponPower": 0.5 } },
+              { "block": "dmg.dot", "amount": { "flat": 5, "weaponPower": 0.1 }, "seconds": 3 }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "boltfrost",
+      "name": "Frost Bolt",
+      "root": {
+        "block": "act.active",
+        "charges": { "block": "act.charges", "max": 1, "sources": [{ "block": "rch.time", "seconds": 1 }] },
+        "cost": { "block": "res.cost", "bandwidth": 8 },
+        "do": [
+          {
+            "block": "del.line",
+            "range": 12,
+            "width": 0.8,
+            "speed": 24,
+            "onHit": [
+              {
+                "block": "del.nova",
+                "radius": 1.5,
+                "effects": [{ "block": "dmg.direct", "amount": { "flat": 14, "weaponPower": 0.35 } }, { "block": "cc.stun", "seconds": 1 }]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "boltheavy",
+      "name": "Heavy Bolt",
+      "root": {
+        "block": "act.active",
+        "charges": { "block": "act.charges", "max": 1, "sources": [{ "block": "rch.time", "seconds": 1 }] },
+        "cost": { "block": "res.cost", "bandwidth": 8 },
+        "do": [{ "block": "del.line", "range": 12, "width": 0.8, "speed": 24, "onHit": [{ "block": "dmg.direct", "amount": { "flat": 28, "weaponPower": 0.7 } }] }]
+      }
+    }
+  ]
+}

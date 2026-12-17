@@ -1,0 +1,3 @@
+buyable.md §1: all 23 Augments match balance.json bounds, increments, and live standing/runtime stats
+buyable.md §2–§11: all 132 blocks match BLOCKS 1-to-1 with accurate parameter ranges and counterplay
+buyable.md §12 & §13: all 18 passives, 48 active starters (66 total), and partial block status match engine exactly

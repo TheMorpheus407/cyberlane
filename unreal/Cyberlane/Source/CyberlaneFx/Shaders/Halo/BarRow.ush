@@ -1,0 +1,9 @@
+// Halo's straight equaliser row (halo.md, Pools / HaloBarRow and HaloBars, Fx.md 5.3).
+// Browser references in haloFx/: draw.ts, geometries.ts, shaders.ts and stageShaders.ts.
+// The row mesh supplies indexed bar UVs. The kit passes its bar count in P1 and selects the mound in Extra.y.
+#include "Bars.ush"
+
+float4 FxHaloBarRow(FCyberlaneFxPixel P)
+{
+    return FxHaloBars(P);
+}

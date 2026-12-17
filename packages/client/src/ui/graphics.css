@@ -1,0 +1,16 @@
+/* Graphics status in the settings and the notice for a picture drawn on the CPU. */
+.gfx-status {
+  display: grid; grid-template-columns: auto minmax(0, 1fr); gap: var(--s-1) var(--s-3);
+  margin: 0; max-width: 560px; font-size: var(--t-small);
+}
+.gfx-name { color: var(--c-ink-2); }
+.gfx-value { margin: 0; color: var(--c-ink); font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+.gfx-value.is-software { color: var(--c-warn); font-weight: 700; }
+
+.gfx-notice {
+  display: grid; gap: var(--s-2); padding: var(--s-3); margin-bottom: var(--s-3);
+  border: 1px solid var(--c-warn); font-size: var(--t-small); color: var(--c-ink);
+}
+.gfx-notice-title { color: var(--c-warn); font-size: var(--t-body); }
+.gfx-notice-steps { margin: 0; padding-left: var(--s-4); display: grid; gap: var(--s-1); color: var(--c-ink-2); }
+.gfx-notice-close { justify-self: start; }

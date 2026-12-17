@@ -1,0 +1,24 @@
+{
+ "quay-lantern": {
+  "ultra": {
+   "bytes": 22129828,
+   "triangles": 298353,
+   "basePixels": 2048
+  },
+  "high": {
+   "bytes": 7212624,
+   "triangles": 74587,
+   "basePixels": 2048
+  },
+  "medium": {
+   "bytes": 1335620,
+   "triangles": 23867,
+   "basePixels": 1024
+  },
+  "low": {
+   "bytes": 467880,
+   "triangles": 7457,
+   "basePixels": 512
+  }
+ }
+}

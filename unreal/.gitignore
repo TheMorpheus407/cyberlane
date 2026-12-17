@@ -1,0 +1,8 @@
+# Built or imported on the machine that runs Unreal (the build machine); reproducible from the scripts.
+Cyberlane/Binaries/
+Cyberlane/Intermediate/
+Cyberlane/Saved/
+Cyberlane/DerivedDataCache/
+Cyberlane/Content/*
+!Cyberlane/Content/Data/
+Cyberlane/Source/*/Private/Generated/

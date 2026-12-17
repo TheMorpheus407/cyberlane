@@ -1,0 +1,51 @@
+{
+ "source_size": [
+  2048,
+  2048
+ ],
+ "size": 1024,
+ "k": 10,
+ "led_share_full": 0.00827169418334961,
+ "led_share_small": 0.013927459716796875,
+ "highlight_texels_reassigned": 294984,
+ "palette_hex": [
+  "#3f3f3d",
+  "#333332",
+  "#f4e6cd",
+  "#52514a",
+  "#262626",
+  "#616b4e",
+  "#797468",
+  "#555c46",
+  "#d3c8b2",
+  "#a9a090"
+ ],
+ "palette_share": [
+  0.1858,
+  0.185,
+  0.1599,
+  0.0936,
+  0.0899,
+  0.0845,
+  0.0689,
+  0.0584,
+  0.0378,
+  0.0362
+ ],
+ "params": {
+  "out_dir": "art/models/wrecker_mech",
+  "name": "wrecker_mech",
+  "size": 1024,
+  "k": 10,
+  "hue": [
+   285,
+   345
+  ],
+  "sat": 0.45,
+  "val": 0.45,
+  "island": 3,
+  "led_grow": 2,
+  "majority": 5,
+  "seed": 7
+ }
+}

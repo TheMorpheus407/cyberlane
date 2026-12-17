@@ -1,0 +1,16 @@
+wld.turret resolver: deploys stationary turret that attacks visible enemies and respects maxActive
+wld.turret price: grows with damage, fire rate, integrity, attackRange and maxActive
+wld.pet resolver: summons mobile combat pet that chases and attacks enemy
+wld.pet price: grows with damage, integrity, speed and maxActive
+wld.clone resolver: attacks at damageShare and takes amplified damageTakenMul
+wld.clone price: grows with damageShare and lowers when damageTakenMul is higher
+wld.wall resolver: blocks walking units and breaks when destructible integrity reaches 0
+wld.wall price: grows with width and duration, discounts when destructible
+wld.enclosure resolver: rings target point with blocking wall pillars
+wld.enclosure price: grows with duration and radius
+wld.pickup resolver: orb collected on touch heals Operative and vanishes
+wld.pickup price: self/ally pickup costs more than open-to-any pickup
+wld.smoke resolver: blocks enemy line of sight across cloud with byte-identical fog view
+wld.smoke price: grows with radius and duration
+ter.brush resolver: hides unit standing inside temporary cover patch from outside enemies
+ter.brush price: grows with radius, lifetime and maxActive

@@ -1,0 +1,6 @@
+concealment: in cover with the enemy outside the patch, the own view says hidden and the enemy sees nothing
+concealment: an attack from cover shows the attacker for the reveal time, then cover hides it again
+concealment: a cast from cover shows the caster through its wind-up and the reveal time; the Uplink does not
+concealment: allies see the flag on a hidden ally, the enemy's views never carry it
+concealment: stealth hides away from any cover, and the stealth cast itself does not count as exposed
+concealment, scripted on Backstreet: walking in and out of brush with an enemy near and far, then an attack from it

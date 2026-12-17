@@ -1,0 +1,5839 @@
+{
+  "version": 1,
+  "stats": {
+    "weapon": {
+      "label": "Weapon power",
+      "unit": "",
+      "group": "offence",
+      "description": "Raises basic-attack Kinetic damage and fuels Weapon-scaling Programs.",
+      "counterplay": "Plating, damage reduction, blind, disarm, evasion, or reactive damage-taken Daemons."
+    },
+    "fireRate": {
+      "label": "Fire rate",
+      "unit": "/s",
+      "group": "offence",
+      "description": "Increases basic attacks per second and raises on-hit Daemon trigger cadence.",
+      "counterplay": "Fire-rate debuffs, blind, disarm, evasion, or kiting out of attack range."
+    },
+    "attackRange": {
+      "label": "Attack range",
+      "unit": "m",
+      "group": "offence",
+      "description": "Extends basic-attack reach from hull edge to target edge.",
+      "counterplay": "Gap closers (dash, blink, grapple), projectile barriers, or ambush from cover."
+    },
+    "projectileSpeed": {
+      "label": "Projectile speed",
+      "unit": "m/s",
+      "group": "offence",
+      "description": "Speeds up ranged basic-attack shots so hits and last hits land sooner.",
+      "counterplay": "Evasion, untargetability, or blind."
+    },
+    "critChance": {
+      "label": "Critical strike",
+      "unit": "%",
+      "group": "offence",
+      "description": "Triggers deterministic 1.75x critical strikes on basic attacks against Operatives, Drones, and neutrals.",
+      "counterplay": "Plating, damage reduction, blind, disarm, evasion, or reactive damage-taken Daemons."
+    },
+    "lifesteal": {
+      "label": "Lifesteal",
+      "unit": "%",
+      "group": "offence",
+      "description": "Restores Integrity from post-mitigation damage dealt (100% basic attacks, 50% direct Programs/Daemons, 33% DoTs, halved against Drones).",
+      "counterplay": "Heal reduction cuts lifesteal healing; burst, Plating, Firewall, or evasion deny drain."
+    },
+    "kineticPen": {
+      "label": "Plating penetration",
+      "unit": "%",
+      "group": "offence",
+      "description": "Ignores a percentage of enemy Plating on basic attacks and Kinetic Programs.",
+      "counterplay": "Stack Integrity, shields, damage reduction, or untargetability rather than Plating alone."
+    },
+    "techPen": {
+      "label": "Firewall penetration",
+      "unit": "%",
+      "group": "offence",
+      "description": "Ignores a percentage of enemy Firewall on Tech Programs and damage over time.",
+      "counterplay": "Stack Integrity, shields, spell shields, or dodge deliveries rather than Firewall alone."
+    },
+    "integrity": {
+      "label": "Integrity",
+      "unit": "",
+      "group": "defence",
+      "description": "Raises maximum Integrity and fuels Integrity-scaling Programs.",
+      "counterplay": "% max, current, or missing Integrity damage, executes, and sustained DPS."
+    },
+    "integrityRegen": {
+      "label": "Integrity regen",
+      "unit": "/s",
+      "group": "defence",
+      "description": "Passively restores Integrity every second outside base fountain regeneration.",
+      "counterplay": "Heal reduction and burst damage."
+    },
+    "plating": {
+      "label": "Plating",
+      "unit": "",
+      "group": "defence",
+      "description": "Reduces incoming Kinetic damage and fuels Plating-scaling Programs.",
+      "counterplay": "Tech damage, Override (true) damage, and Plating penetration."
+    },
+    "firewall": {
+      "label": "Firewall",
+      "unit": "",
+      "group": "defence",
+      "description": "Reduces incoming Tech damage and fuels Firewall-scaling Programs.",
+      "counterplay": "Kinetic damage, Override (true) damage, and Firewall penetration."
+    },
+    "chassis": {
+      "label": "Chassis size",
+      "unit": "m",
+      "group": "defence",
+      "description": "Grows hit radius (+0.05 m/lv): grants +40 Integrity/lv, hull reach on attacks and body-centred Programs, heavy body-blocking, and displacement resistance.",
+      "counterplay": "Wider hitbox is easier to hit with skillshots and areas; % max Integrity damage punishes the extra health.",
+      "tradeOff": "+40 Integrity & hull reach per level; wider hitbox is easier to hit."
+    },
+    "resilience": {
+      "label": "Control resilience",
+      "unit": "%",
+      "group": "defence",
+      "description": "Shortens durations of reducible crowd control (slow, root, stun, silence, fear, charm, blind, disarm, sleep, taunt, redirect, polymorph, ground, break).",
+      "counterplay": "Knock-ups, Suppress, knockbacks, pulls, and pure damage ignore Control resilience."
+    },
+    "healPower": {
+      "label": "Heal & shield power",
+      "unit": "%",
+      "group": "defence",
+      "description": "Amplifies outgoing Integrity restored by heal Programs and shield strength from shield Programs.",
+      "counterplay": "Heal reduction counters heals; burst and shield-breaking pressure punish cooldown windows."
+    },
+    "mobility": {
+      "label": "Move speed",
+      "unit": "m/s",
+      "group": "utility",
+      "description": "Raises walking speed across the map for dodging, spacing, and rotations.",
+      "counterplay": "Slows, roots, stuns, walls, cages, and targeted deliveries."
+    },
+    "vision": {
+      "label": "Vision range",
+      "unit": "m",
+      "group": "utility",
+      "description": "Expands your Operative's sight radius across lanes and alleys.",
+      "counterplay": "Cover patches, walls, smoke clouds, stealth, and camouflage still block normal vision."
+    },
+    "compute": {
+      "label": "Compute",
+      "unit": "",
+      "group": "resources",
+      "description": "Scaling stat powering Tech and utility Programs.",
+      "counterplay": "Firewall, spell shields, silence, and dodging skillshots."
+    },
+    "bandwidth": {
+      "label": "Bandwidth",
+      "unit": "",
+      "group": "resources",
+      "description": "Raises maximum Bandwidth pool for casting Bandwidth-costing Programs.",
+      "counterplay": "Sustained pressure drains the pool if paired with low regeneration."
+    },
+    "bandwidthRegen": {
+      "label": "Bandwidth regen",
+      "unit": "/s",
+      "group": "resources",
+      "description": "Raises passive Bandwidth regeneration per second.",
+      "counterplay": "Burst kills end fights before prolonged regeneration pays off."
+    },
+    "energy": {
+      "label": "Energy",
+      "unit": "",
+      "group": "resources",
+      "description": "Raises maximum Energy pool for fast-cycle Energy-costing Programs.",
+      "counterplay": "Punish windows immediately after heavy Energy spend."
+    },
+    "energyRegen": {
+      "label": "Energy regen",
+      "unit": "/s",
+      "group": "resources",
+      "description": "Raises passive Energy regeneration per second.",
+      "counterplay": "Hard control or burst before multiple Energy cycles resolve."
+    },
+    "rechargeHaste": {
+      "label": "Recharge haste",
+      "unit": "%",
+      "group": "resources",
+      "description": "Accelerates all recharge sources on every equipped Program for faster charge cycling.",
+      "counterplay": "Silence, stun, and burst punish casts before repeated cycles compound."
+    }
+  },
+  "amountSteps": {
+    "flat": {
+      "step": 15,
+      "dotStep": 5,
+      "label": "Base"
+    },
+    "weaponPower": {
+      "step": 0.1,
+      "label": "Weapon power scaling"
+    },
+    "fireRate": {
+      "step": 5,
+      "dotStep": 2,
+      "label": "Fire rate scaling"
+    },
+    "attackRange": {
+      "step": 1,
+      "dotStep": 0.5,
+      "label": "Attack range scaling"
+    },
+    "projectileSpeed": {
+      "step": 0.2,
+      "dotStep": 0.1,
+      "label": "Projectile speed scaling"
+    },
+    "critChance": {
+      "step": 0.5,
+      "dotStep": 0.2,
+      "label": "Critical strike scaling"
+    },
+    "lifesteal": {
+      "step": 1,
+      "dotStep": 0.5,
+      "label": "Lifesteal scaling"
+    },
+    "kineticPen": {
+      "step": 0.5,
+      "dotStep": 0.2,
+      "label": "Plating penetration scaling"
+    },
+    "techPen": {
+      "step": 0.5,
+      "dotStep": 0.2,
+      "label": "Firewall penetration scaling"
+    },
+    "maxIntegrity": {
+      "step": 0.02,
+      "label": "Max integrity scaling"
+    },
+    "regen": {
+      "step": 1,
+      "dotStep": 0.5,
+      "label": "Integrity regen scaling"
+    },
+    "plating": {
+      "step": 0.1,
+      "label": "Plating scaling"
+    },
+    "firewall": {
+      "step": 0.1,
+      "label": "Firewall scaling"
+    },
+    "radius": {
+      "step": 10,
+      "dotStep": 5,
+      "label": "Chassis size scaling"
+    },
+    "resilience": {
+      "step": 0.5,
+      "dotStep": 0.2,
+      "label": "Control resilience scaling"
+    },
+    "healPower": {
+      "step": 0.5,
+      "dotStep": 0.2,
+      "label": "Heal & shield power scaling"
+    },
+    "moveSpeed": {
+      "step": 2,
+      "dotStep": 1,
+      "label": "Move speed scaling"
+    },
+    "visionRange": {
+      "step": 0.5,
+      "dotStep": 0.2,
+      "label": "Vision range scaling"
+    },
+    "compute": {
+      "step": 0.1,
+      "label": "Compute scaling"
+    },
+    "bandwidth": {
+      "step": 0.02,
+      "dotStep": 0.01,
+      "label": "Bandwidth scaling"
+    },
+    "bandwidthRegen": {
+      "step": 1,
+      "dotStep": 0.5,
+      "label": "Bandwidth regen scaling"
+    },
+    "energy": {
+      "step": 0.05,
+      "dotStep": 0.02,
+      "label": "Energy scaling"
+    },
+    "energyRegen": {
+      "step": 0.5,
+      "dotStep": 0.2,
+      "label": "Energy regen scaling"
+    },
+    "rechargeHaste": {
+      "step": 0.5,
+      "dotStep": 0.2,
+      "label": "Recharge haste scaling"
+    },
+    "perStack": {
+      "step": 10,
+      "label": "Per-stack bonus"
+    },
+    "perMetre": {
+      "step": 1,
+      "label": "Per-metre bonus"
+    }
+  },
+  "statParamSteps": {
+    "weaponPower": 10,
+    "compute": 10,
+    "plating": 5,
+    "firewall": 5,
+    "fireRate": 0.05,
+    "regen": 1
+  },
+  "procStep": 0.1,
+  "paramSteps": {
+    "act.active.castTime": {
+      "step": 0.05,
+      "invert": true,
+      "label": "Cast time"
+    },
+    "act.channel.seconds": {
+      "step": 0.5,
+      "label": "Channel length"
+    },
+    "act.channel.interval": {
+      "step": 0.25,
+      "invert": true,
+      "label": "Tick interval"
+    },
+    "act.charges.max": {
+      "step": 1,
+      "label": "Charges"
+    },
+    "act.recast.window": {
+      "step": 1,
+      "label": "Recast window"
+    },
+    "res.cost.integrity": {
+      "step": 10,
+      "invert": true,
+      "label": "Integrity cost"
+    },
+    "res.cost.bandwidth": {
+      "step": 5,
+      "invert": true,
+      "label": "Bandwidth cost"
+    },
+    "res.cost.energy": {
+      "step": 15,
+      "invert": true,
+      "label": "Energy cost"
+    },
+    "res.cost.credits": {
+      "step": 10,
+      "invert": true,
+      "label": "Credits per use"
+    },
+    "rch.time.seconds": {
+      "step": 1,
+      "invert": true,
+      "label": "Recharge"
+    },
+    "rch.hit.count": {
+      "step": 1,
+      "invert": true,
+      "label": "Hits per charge"
+    },
+    "rch.last_hit.count": {
+      "step": 1,
+      "invert": true,
+      "label": "Last hits per charge"
+    },
+    "rch.takedown.count": {
+      "step": 1,
+      "invert": true,
+      "label": "Takedowns per charge"
+    },
+    "rch.damage_taken.amount": {
+      "step": 50,
+      "invert": true,
+      "label": "Damage taken per charge"
+    },
+    "rch.distance.metres": {
+      "step": 10,
+      "invert": true,
+      "label": "Distance per charge"
+    },
+    "rch.still.seconds": {
+      "step": 1,
+      "invert": true,
+      "label": "Still time per charge"
+    },
+    "rch.cover.seconds": {
+      "step": 1,
+      "invert": true,
+      "label": "Cover time per charge"
+    },
+    "rch.catch.count": {
+      "step": 1,
+      "invert": true,
+      "label": "Catches per charge"
+    },
+    "del.target_enemy.range": {
+      "step": 1,
+      "label": "Range"
+    },
+    "del.target_enemy.speed": {
+      "step": 10,
+      "zeroIsMax": true,
+      "zeroLabel": "Instant",
+      "label": "Missile speed"
+    },
+    "del.target_ally.range": {
+      "step": 1,
+      "label": "Range"
+    },
+    "del.line.range": {
+      "step": 1,
+      "label": "Range"
+    },
+    "del.line.width": {
+      "step": 0.5,
+      "label": "Width"
+    },
+    "del.line.speed": {
+      "step": 4,
+      "label": "Speed"
+    },
+    "del.line_area.range": {
+      "step": 1,
+      "label": "Range"
+    },
+    "del.line_area.width": {
+      "step": 0.5,
+      "label": "Width"
+    },
+    "del.cone.range": {
+      "step": 1,
+      "label": "Range"
+    },
+    "del.cone.angle": {
+      "step": 15,
+      "label": "Angle"
+    },
+    "del.circle.range": {
+      "step": 1,
+      "label": "Range"
+    },
+    "del.circle.radius": {
+      "step": 0.5,
+      "label": "Radius"
+    },
+    "del.circle.delay": {
+      "step": 0.25,
+      "invert": true,
+      "label": "Delay"
+    },
+    "del.nova.radius": {
+      "step": 0.5,
+      "label": "Radius"
+    },
+    "del.attack.count": {
+      "step": 1,
+      "label": "Empowered attacks"
+    },
+    "del.attack.window": {
+      "step": 1,
+      "label": "Window"
+    },
+    "del.delay.seconds": {
+      "step": 0.25,
+      "invert": true,
+      "label": "Delay"
+    },
+    "del.delay.repeat": {
+      "step": 1,
+      "label": "Runs"
+    },
+    "del.delay.interval": {
+      "step": 0.25,
+      "invert": true,
+      "label": "Interval"
+    },
+    "del.split.count": {
+      "step": 1,
+      "label": "Extra targets"
+    },
+    "del.split.spread": {
+      "step": 1,
+      "label": "Spread radius"
+    },
+    "del.split.share": {
+      "step": 0.1,
+      "label": "Damage share"
+    },
+    "del.split.speed": {
+      "step": 10,
+      "zeroIsMax": true,
+      "zeroLabel": "Instant",
+      "label": "Bolt speed"
+    },
+    "del.chain.jumps": {
+      "step": 1,
+      "label": "Jumps"
+    },
+    "del.chain.jumpRange": {
+      "step": 1,
+      "label": "Jump range"
+    },
+    "del.chain.falloff": {
+      "step": 0.1,
+      "label": "Bounce retention"
+    },
+    "del.chain.delay": {
+      "step": 0.1,
+      "invert": true,
+      "label": "Jump delay"
+    },
+    "hit.pierce.max": {
+      "step": 1,
+      "label": "Targets"
+    },
+    "hit.pierce.falloff": {
+      "step": 0.1,
+      "label": "Pierce retention"
+    },
+    "hit.return.max": {
+      "step": 1,
+      "label": "Targets per leg"
+    },
+    "hit.return.factor": {
+      "step": 0.1,
+      "label": "Return multiplier"
+    },
+    "hit.bounce.bounces": {
+      "step": 1,
+      "label": "Bounces"
+    },
+    "hit.bounce.bounceRange": {
+      "step": 1,
+      "label": "Bounce range"
+    },
+    "hit.bounce.falloff": {
+      "step": 0.1,
+      "label": "Bounce retention"
+    },
+    "hit.stick.delay": {
+      "step": 0.5,
+      "invert": true,
+      "label": "Fuse delay"
+    },
+    "dmg.direct.pct": {
+      "step": 0.02,
+      "label": "Target % Integrity"
+    },
+    "dmg.direct.pctCap": {
+      "step": 50,
+      "label": "Non-operative cap"
+    },
+    "dmg.dot.seconds": {
+      "step": 0.5,
+      "label": "Duration"
+    },
+    "dmg.dot.interval": {
+      "step": 0.25,
+      "invert": true,
+      "label": "Tick interval"
+    },
+    "dmg.dot.pct": {
+      "step": 0.01,
+      "label": "Target % Integrity/s"
+    },
+    "dmg.dot.pctCap": {
+      "step": 20,
+      "label": "Non-operative cap/s"
+    },
+    "dmg.execute.threshold": {
+      "step": 0.02,
+      "label": "Execute threshold"
+    },
+    "dmg.echo.seconds": {
+      "step": 0.5,
+      "label": "Echo window"
+    },
+    "dmg.echo.pct": {
+      "step": 0.05,
+      "label": "Echo share"
+    },
+    "dmg.echo.flat": {
+      "step": 15,
+      "label": "Echo base damage"
+    },
+    "cc.slow.pct": {
+      "step": 0.05,
+      "label": "Slow"
+    },
+    "cc.slow.seconds": {
+      "step": 0.5,
+      "label": "Slow duration"
+    },
+    "cc.stun.seconds": {
+      "step": 0.25,
+      "label": "Stun duration"
+    },
+    "cc.stun.perMetre": {
+      "step": 0.05,
+      "label": "Stun per metre"
+    },
+    "cc.stun.maxSeconds": {
+      "step": 0.5,
+      "label": "Max stun"
+    },
+    "cc.root.seconds": {
+      "step": 0.25,
+      "label": "Root duration"
+    },
+    "cc.silence.seconds": {
+      "step": 0.25,
+      "label": "Silence duration"
+    },
+    "cc.airborne.seconds": {
+      "step": 0.25,
+      "label": "Knock-up duration"
+    },
+    "cc.knockback.distance": {
+      "step": 1,
+      "label": "Knockback distance"
+    },
+    "cc.knockback.speed": {
+      "step": 4,
+      "invert": true,
+      "label": "Knockback speed"
+    },
+    "cc.pull.distance": {
+      "step": 1,
+      "label": "Pull distance"
+    },
+    "cc.pull.speed": {
+      "step": 4,
+      "invert": true,
+      "label": "Pull speed"
+    },
+    "cc.pull.gap": {
+      "step": 0.5,
+      "invert": true,
+      "label": "Stop gap"
+    },
+    "cc.taunt.seconds": {
+      "step": 0.25,
+      "label": "Taunt duration"
+    },
+    "cc.forced_attack.seconds": {
+      "step": 0.25,
+      "label": "Redirect duration"
+    },
+    "cc.forced_attack.radius": {
+      "step": 1,
+      "label": "Ally search radius"
+    },
+    "frm.copy.budget": {
+      "step": 50,
+      "label": "Prepaid copy budget"
+    },
+    "frm.copy.seconds": {
+      "step": 2,
+      "label": "Copy hold window"
+    },
+    "msc.neutral_interaction.seconds": {
+      "step": 1,
+      "label": "Control duration"
+    },
+    "cc.fear.seconds": {
+      "step": 0.25,
+      "label": "Fear duration"
+    },
+    "cc.fear.slowPct": {
+      "step": 0.05,
+      "label": "Fear slow"
+    },
+    "cc.charm.seconds": {
+      "step": 0.25,
+      "label": "Charm duration"
+    },
+    "cc.charm.slowPct": {
+      "step": 0.05,
+      "label": "Charm slow"
+    },
+    "cc.blind.seconds": {
+      "step": 0.5,
+      "label": "Blind duration"
+    },
+    "cc.disarm.seconds": {
+      "step": 0.5,
+      "label": "Disarm duration"
+    },
+    "cc.sleep.seconds": {
+      "step": 0.5,
+      "label": "Sleep duration"
+    },
+    "cc.suppress.seconds": {
+      "step": 0.25,
+      "label": "Suppress duration"
+    },
+    "cc.ground.seconds": {
+      "step": 0.5,
+      "label": "Ground duration"
+    },
+    "cc.tether.seconds": {
+      "step": 0.25,
+      "invert": true,
+      "label": "Tether fuse"
+    },
+    "cc.tether.breakRange": {
+      "step": 1,
+      "label": "Break range"
+    },
+    "cc.polymorph.seconds": {
+      "step": 0.25,
+      "label": "Polymorph duration"
+    },
+    "cc.polymorph.slowPct": {
+      "step": 0.05,
+      "label": "Polymorph slow"
+    },
+    "cc.break.seconds": {
+      "step": 0.5,
+      "label": "Break duration"
+    },
+    "cc.time_stop.range": {
+      "step": 1,
+      "label": "Dome range"
+    },
+    "cc.time_stop.radius": {
+      "step": 0.5,
+      "label": "Dome radius"
+    },
+    "cc.time_stop.seconds": {
+      "step": 0.5,
+      "label": "Dome duration"
+    },
+    "cc.banish.seconds": {
+      "step": 0.5,
+      "label": "Banish duration"
+    },
+    "def.heal.seconds": {
+      "step": 0.5,
+      "invert": true,
+      "label": "Heal spread"
+    },
+    "def.shield.seconds": {
+      "step": 0.5,
+      "label": "Shield duration"
+    },
+    "def.lifesteal.pct": {
+      "step": 0.05,
+      "label": "Life drain"
+    },
+    "def.lifesteal.seconds": {
+      "step": 1,
+      "label": "Life drain duration"
+    },
+    "def.spell_shield.charges": {
+      "step": 1,
+      "label": "Blocked casts"
+    },
+    "def.spell_shield.seconds": {
+      "step": 1,
+      "label": "Spell shield duration"
+    },
+    "def.cleanse.immuneSeconds": {
+      "step": 0.5,
+      "label": "CC immunity"
+    },
+    "def.stasis.seconds": {
+      "step": 0.5,
+      "label": "Stasis duration"
+    },
+    "def.invulnerable.seconds": {
+      "step": 0.25,
+      "label": "Invulnerable duration"
+    },
+    "def.untargetable.seconds": {
+      "step": 0.25,
+      "label": "Untargetable duration"
+    },
+    "def.damage_reduction.pct": {
+      "step": 0.05,
+      "label": "Damage reduction"
+    },
+    "def.damage_reduction.flat": {
+      "step": 10,
+      "label": "Flat reduction"
+    },
+    "def.damage_reduction.seconds": {
+      "step": 0.5,
+      "label": "Reduction duration"
+    },
+    "def.health_floor.minPct": {
+      "step": 0.05,
+      "label": "Integrity floor"
+    },
+    "def.health_floor.seconds": {
+      "step": 0.5,
+      "label": "Floor duration"
+    },
+    "def.evasion.seconds": {
+      "step": 0.5,
+      "label": "Evasion duration"
+    },
+    "def.evasion.hits": {
+      "step": 1,
+      "zeroIsMax": true,
+      "zeroLabel": "All attacks",
+      "label": "Attacks blocked"
+    },
+    "def.projectile_block.range": {
+      "step": 1,
+      "label": "Placement range"
+    },
+    "def.projectile_block.radius": {
+      "step": 0.5,
+      "label": "Barrier radius"
+    },
+    "def.projectile_block.seconds": {
+      "step": 0.5,
+      "label": "Barrier duration"
+    },
+    "def.projectile_block.integrity": {
+      "step": 200,
+      "zeroIsMax": true,
+      "zeroLabel": "Indestructible",
+      "label": "Barrier Integrity"
+    },
+    "def.revive.seconds": {
+      "step": 1,
+      "label": "Revive window"
+    },
+    "def.revive.delay": {
+      "step": 0.5,
+      "invert": true,
+      "label": "Revive stasis"
+    },
+    "def.revive.hpPct": {
+      "step": 0.05,
+      "label": "Revive Integrity"
+    },
+    "def.rewind.seconds": {
+      "step": 0.5,
+      "label": "Rewind horizon"
+    },
+    "st.buff.amount": {
+      "step": 10,
+      "label": "Stat bonus"
+    },
+    "st.buff.perStack": {
+      "step": 5,
+      "label": "Bonus per stack"
+    },
+    "st.buff.seconds": {
+      "step": 1,
+      "label": "Buff duration"
+    },
+    "st.debuff.amount": {
+      "step": 5,
+      "label": "Stat shred"
+    },
+    "st.debuff.perStack": {
+      "step": 5,
+      "label": "Shred per stack"
+    },
+    "st.debuff.seconds": {
+      "step": 1,
+      "label": "Debuff duration"
+    },
+    "st.boost.amount": {
+      "step": 0.1,
+      "label": "Boost share"
+    },
+    "st.boost.seconds": {
+      "step": 1,
+      "label": "Boost duration"
+    },
+    "st.vulnerable.pct": {
+      "step": 0.05,
+      "label": "Vulnerability"
+    },
+    "st.vulnerable.seconds": {
+      "step": 0.5,
+      "label": "Vulnerable duration"
+    },
+    "st.heal_reduction.pct": {
+      "step": 0.05,
+      "label": "Heal reduction"
+    },
+    "st.heal_reduction.seconds": {
+      "step": 0.5,
+      "label": "Heal cut duration"
+    },
+    "st.steal.pct": {
+      "step": 0.05,
+      "label": "Steal share"
+    },
+    "st.steal.flat": {
+      "step": 5,
+      "label": "Flat steal"
+    },
+    "st.steal.seconds": {
+      "step": 1,
+      "label": "Steal duration"
+    },
+    "frm.stance.gainAmount": {
+      "step": 10,
+      "label": "Stance gain"
+    },
+    "frm.stance.tradeAmount": {
+      "step": 10,
+      "invert": true,
+      "label": "Stance trade-off"
+    },
+    "frm.stance.seconds": {
+      "step": 1,
+      "label": "Stance duration"
+    },
+    "vis.reveal.seconds": {
+      "step": 1,
+      "label": "Reveal duration"
+    },
+    "vis.stealth.seconds": {
+      "step": 0.5,
+      "label": "Stealth duration"
+    },
+    "vis.camouflage.seconds": {
+      "step": 2,
+      "label": "Camouflage duration"
+    },
+    "vis.camouflage.detectRadius": {
+      "step": 1,
+      "invert": true,
+      "label": "Detection radius"
+    },
+    "vis.true_sight.radius": {
+      "step": 2,
+      "label": "True-sight radius"
+    },
+    "vis.true_sight.seconds": {
+      "step": 1,
+      "label": "True-sight duration"
+    },
+    "vis.disguise.seconds": {
+      "step": 2,
+      "label": "Disguise duration"
+    },
+    "vis.remote_view.range": {
+      "step": 2,
+      "label": "Placement range"
+    },
+    "vis.remote_view.vision": {
+      "step": 2,
+      "label": "Eye vision"
+    },
+    "vis.remote_view.seconds": {
+      "step": 4,
+      "label": "Eye lifetime"
+    },
+    "vis.remote_view.integrity": {
+      "step": 40,
+      "label": "Eye Integrity"
+    },
+    "vis.remote_view.maxActive": {
+      "step": 1,
+      "label": "Max eyes"
+    },
+    "mob.dash.distance": {
+      "step": 1,
+      "label": "Range"
+    },
+    "mob.dash.speed": {
+      "step": 4,
+      "label": "Dash speed"
+    },
+    "mob.blink.distance": {
+      "step": 1,
+      "label": "Range"
+    },
+    "mob.leap.distance": {
+      "step": 1,
+      "label": "Range"
+    },
+    "mob.leap.speed": {
+      "step": 4,
+      "label": "Leap speed"
+    },
+    "mob.haste.pct": {
+      "step": 0.05,
+      "label": "Haste"
+    },
+    "mob.haste.seconds": {
+      "step": 0.5,
+      "label": "Haste duration"
+    },
+    "mob.grapple.range": {
+      "step": 1,
+      "label": "Hook range"
+    },
+    "mob.grapple.width": {
+      "step": 0.2,
+      "label": "Hook width"
+    },
+    "mob.grapple.speed": {
+      "step": 4,
+      "label": "Hook speed"
+    },
+    "mob.grapple.pullSpeed": {
+      "step": 4,
+      "label": "Zip speed"
+    },
+    "mob.return.seconds": {
+      "step": 0.5,
+      "label": "Return window"
+    },
+    "mob.terrain_pass.seconds": {
+      "step": 0.5,
+      "label": "Phase duration"
+    },
+    "mob.carry_ally.speed": {
+      "step": 5,
+      "label": "Pull speed"
+    },
+    "mob.portal.range": {
+      "step": 2,
+      "label": "Portal range"
+    },
+    "mob.portal.radius": {
+      "step": 0.25,
+      "label": "Portal radius"
+    },
+    "mob.portal.seconds": {
+      "step": 2,
+      "label": "Portal lifetime"
+    },
+    "trg.on_attack_hit.every": {
+      "step": 1,
+      "invert": true,
+      "label": "Every n-th hit"
+    },
+    "trg.on_attack_hit.chain": {
+      "step": 1,
+      "label": "Chain re-entries"
+    },
+    "trg.periodic.seconds": {
+      "step": 0.5,
+      "invert": true,
+      "label": "Pulse interval"
+    },
+    "trg.on_cast.every": {
+      "step": 1,
+      "invert": true,
+      "label": "Every n-th cast"
+    },
+    "trg.on_program_hit.every": {
+      "step": 1,
+      "invert": true,
+      "label": "Every n-th Program hit"
+    },
+    "trg.low_health.below": {
+      "step": 0.05,
+      "label": "Trigger Integrity"
+    },
+    "trg.chance.pct": {
+      "step": 0.05,
+      "label": "Trigger rate"
+    },
+    "stk.stack.add": {
+      "step": 1,
+      "label": "Stacks per hit"
+    },
+    "stk.stack.max": {
+      "step": 1,
+      "label": "Max stacks"
+    },
+    "stk.stack.seconds": {
+      "step": 2,
+      "label": "Stack duration"
+    },
+    "stk.stack.threshold": {
+      "step": 1,
+      "invert": true,
+      "label": "Threshold"
+    },
+    "cd.reduce.seconds": {
+      "step": 0.5,
+      "label": "Seconds refunded"
+    },
+    "cd.reduce.fill": {
+      "step": 0.05,
+      "label": "Charge refunded"
+    },
+    "cd.reset.charges": {
+      "step": 1,
+      "label": "Charges reset"
+    },
+    "cnd.hp.below": {
+      "step": 0.05,
+      "label": "Below Integrity"
+    },
+    "cnd.hp.above": {
+      "step": 0.05,
+      "invert": true,
+      "label": "Above Integrity"
+    },
+    "cnd.time_in_state.seconds": {
+      "step": 0.5,
+      "invert": true,
+      "label": "State duration"
+    },
+    "cnd.isolation.radius": {
+      "step": 1,
+      "invert": true,
+      "label": "Isolation radius"
+    },
+    "cnd.distance.below": {
+      "step": 1,
+      "label": "Max distance"
+    },
+    "cnd.distance.above": {
+      "step": 1,
+      "invert": true,
+      "label": "Min distance"
+    },
+    "cnd.terrain.radius": {
+      "step": 0.5,
+      "label": "Wall distance"
+    },
+    "wld.zone.radius": {
+      "step": 0.5,
+      "label": "Zone radius"
+    },
+    "wld.zone.seconds": {
+      "step": 0.5,
+      "label": "Zone duration"
+    },
+    "wld.zone.interval": {
+      "step": 0.25,
+      "invert": true,
+      "label": "Pulse interval"
+    },
+    "wld.trap.range": {
+      "step": 1,
+      "label": "Range"
+    },
+    "wld.trap.radius": {
+      "step": 0.5,
+      "label": "Trigger radius"
+    },
+    "wld.trap.arm": {
+      "step": 0.2,
+      "invert": true,
+      "label": "Arming time"
+    },
+    "wld.trap.seconds": {
+      "step": 20,
+      "label": "Trap lifetime"
+    },
+    "wld.trap.revealRange": {
+      "step": 1,
+      "zeroIsMin": true,
+      "zeroLabel": "Visible",
+      "label": "Hidden distance"
+    },
+    "wld.trap.maxActive": {
+      "step": 1,
+      "label": "Max traps"
+    },
+    "wld.trap.integrity": {
+      "step": 100,
+      "zeroIsMax": true,
+      "zeroLabel": "Indestructible",
+      "label": "Trap Integrity"
+    },
+    "wld.sensor.count": {
+      "step": 1,
+      "label": "Sensors"
+    },
+    "wld.sensor.vision": {
+      "step": 2,
+      "label": "Sensor vision"
+    },
+    "wld.sensor.distance": {
+      "step": 1,
+      "label": "Orbit radius"
+    },
+    "wld.sensor.integrity": {
+      "step": 50,
+      "label": "Sensor Integrity"
+    },
+    "wld.sensor.speed": {
+      "step": 4,
+      "label": "Sensor speed"
+    },
+    "wld.sensor.orbitSeconds": {
+      "step": 1,
+      "invert": true,
+      "label": "Orbit period"
+    },
+    "wld.decoy.distance": {
+      "step": 2,
+      "label": "Decoy walk"
+    },
+    "wld.decoy.seconds": {
+      "step": 1,
+      "label": "Decoy lifetime"
+    },
+    "wld.decoy.integrity": {
+      "step": 50,
+      "label": "Decoy Integrity"
+    },
+    "wld.turret.range": {
+      "step": 1,
+      "label": "Deploy range"
+    },
+    "wld.turret.attackRange": {
+      "step": 1,
+      "label": "Turret range"
+    },
+    "wld.turret.integrity": {
+      "step": 60,
+      "label": "Turret Integrity"
+    },
+    "wld.turret.aps": {
+      "step": 0.2,
+      "label": "Turret fire rate"
+    },
+    "wld.turret.seconds": {
+      "step": 5,
+      "label": "Turret lifetime"
+    },
+    "wld.turret.maxActive": {
+      "step": 1,
+      "label": "Max turrets"
+    },
+    "wld.pet.integrity": {
+      "step": 80,
+      "label": "Pet Integrity"
+    },
+    "wld.pet.moveSpeed": {
+      "step": 0.5,
+      "label": "Pet speed"
+    },
+    "wld.pet.attackRange": {
+      "step": 0.5,
+      "label": "Pet range"
+    },
+    "wld.pet.aps": {
+      "step": 0.2,
+      "label": "Pet fire rate"
+    },
+    "wld.pet.seconds": {
+      "step": 5,
+      "label": "Pet lifetime"
+    },
+    "wld.pet.maxActive": {
+      "step": 1,
+      "label": "Max pets"
+    },
+    "wld.clone.damageShare": {
+      "step": 0.05,
+      "label": "Clone damage share"
+    },
+    "wld.clone.damageTakenMul": {
+      "step": 0.25,
+      "invert": true,
+      "label": "Clone fragility"
+    },
+    "wld.clone.integrity": {
+      "step": 100,
+      "label": "Clone Integrity"
+    },
+    "wld.clone.seconds": {
+      "step": 2,
+      "label": "Clone lifetime"
+    },
+    "wld.wall.range": {
+      "step": 1,
+      "label": "Wall range"
+    },
+    "wld.wall.width": {
+      "step": 1,
+      "label": "Wall width"
+    },
+    "wld.wall.seconds": {
+      "step": 0.5,
+      "label": "Wall duration"
+    },
+    "wld.wall.integrity": {
+      "step": 100,
+      "zeroIsMax": true,
+      "zeroLabel": "Indestructible",
+      "label": "Wall Integrity"
+    },
+    "wld.enclosure.range": {
+      "step": 1,
+      "label": "Ring range"
+    },
+    "wld.enclosure.radius": {
+      "step": 0.5,
+      "label": "Ring radius"
+    },
+    "wld.enclosure.seconds": {
+      "step": 0.5,
+      "label": "Ring duration"
+    },
+    "wld.enclosure.integrity": {
+      "step": 100,
+      "zeroIsMax": true,
+      "zeroLabel": "Indestructible",
+      "label": "Ring Integrity"
+    },
+    "wld.pickup.range": {
+      "step": 1,
+      "label": "Drop range"
+    },
+    "wld.pickup.radius": {
+      "step": 0.25,
+      "label": "Pickup radius"
+    },
+    "wld.pickup.seconds": {
+      "step": 2,
+      "label": "Pickup lifetime"
+    },
+    "wld.smoke.range": {
+      "step": 1,
+      "label": "Smoke range"
+    },
+    "wld.smoke.radius": {
+      "step": 0.5,
+      "label": "Smoke radius"
+    },
+    "wld.smoke.seconds": {
+      "step": 1,
+      "label": "Smoke duration"
+    },
+    "ter.brush.range": {
+      "step": 1,
+      "label": "Brush range"
+    },
+    "ter.brush.radius": {
+      "step": 0.5,
+      "label": "Brush radius"
+    },
+    "ter.brush.seconds": {
+      "step": 5,
+      "label": "Brush lifetime"
+    },
+    "ter.brush.maxActive": {
+      "step": 1,
+      "label": "Max brush patches"
+    }
+  },
+  "additions": [
+    {
+      "id": "frm.copy",
+      "label": "Program Copy",
+      "slots": [
+        "onHit",
+        "effects"
+      ],
+      "hostile": true,
+      "value": "450 Credits",
+      "node": {
+        "block": "frm.copy",
+        "budget": 450
+      },
+      "family": "signature",
+      "description": "Copies the enemy's last seen eligible Program cast into this slot for one cast within the hold window; copied Programs above budget add 25% of the excess as a runtime Credit surcharge on cast, and all spawned effects end when the hold window expires.",
+      "counterplay": "Bait with a low-impact spell before exposing an ultimate, stay out of sight when casting, block with spell shield, or disengage until the hold window expires."
+    },
+    {
+      "id": "cc.forced_attack",
+      "label": "Friendly Target Redirect",
+      "slots": [
+        "onHit",
+        "effects"
+      ],
+      "hostile": true,
+      "value": "1.5 s",
+      "node": {
+        "block": "cc.forced_attack",
+        "seconds": 1.5
+      },
+      "family": "control",
+      "description": "Makes an enemy Operative basic-attack their nearest visible allied Operative or Drone within range (basic attacks only; kill and assist credit go to the caster; never targets hidden allies).",
+      "counterplay": "Spread out from allies, blind or evade the basic attacks, or use spell shield, resilience, or cleanse."
+    },
+    {
+      "id": "msc.neutral_interaction",
+      "label": "Camp Command",
+      "slots": [
+        "onHit",
+        "effects"
+      ],
+      "hostile": true,
+      "value": "6 s",
+      "node": {
+        "block": "msc.neutral_interaction",
+        "seconds": 6
+      },
+      "family": "signature",
+      "description": "Temporarily commandeers a jungle camp monster (pit Wrecker and Relay excluded) to fight the commander's attack target or nearest visible enemy within camp leash; ends on commander death; enemy kills pay normal camp bounty and respawn.",
+      "counterplay": "Step outside the camp leash, kill the monster for its normal camp bounty, or take down the commander."
+    },
+    {
+      "id": "cc.slow",
+      "label": "Slow",
+      "slots": [
+        "onHit",
+        "effects",
+        "onTrigger",
+        "onThreshold",
+        "onConsume"
+      ],
+      "hostile": true,
+      "value": "20% · 1 s",
+      "node": {
+        "block": "cc.slow",
+        "pct": 0.2,
+        "seconds": 1
+      },
+      "family": "control",
+      "description": "Cuts movement speed by pct (strongest slow applies; multiplies with haste).",
+      "counterplay": "Haste, dashes/blinks, Control resilience, or cleanse."
+    },
+    {
+      "id": "cc.root",
+      "label": "Root",
+      "slots": [
+        "onHit",
+        "effects",
+        "onTrigger",
+        "onThreshold",
+        "onConsume"
+      ],
+      "hostile": true,
+      "value": "0.5 s",
+      "node": {
+        "block": "cc.root",
+        "seconds": 0.5
+      },
+      "family": "control",
+      "description": "Stops walking and ground mobility casts (dashes/leaps) while leaving attacks, non-mobility casts, and blinks usable.",
+      "counterplay": "Still attack, cast defensive spells, blink out, cleanse, or cut with resilience."
+    },
+    {
+      "id": "cc.stun",
+      "label": "Stun",
+      "slots": [
+        "onHit",
+        "effects",
+        "onTrigger",
+        "onThreshold",
+        "onConsume"
+      ],
+      "hostile": true,
+      "value": "0.25 s",
+      "node": {
+        "block": "cc.stun",
+        "seconds": 0.25
+      },
+      "family": "control",
+      "description": "Blocks movement, attacks, and casts, interrupting wind-ups and channels; can scale longer with shot travel distance (perMetre).",
+      "counterplay": "Self-cleanse (def.cleanse), spell shield, Control resilience, or dodging long-range shots."
+    },
+    {
+      "id": "cc.airborne",
+      "label": "Knock-up",
+      "slots": [
+        "onHit",
+        "effects",
+        "onTrigger",
+        "onThreshold",
+        "onConsume"
+      ],
+      "hostile": true,
+      "value": "0.5 s",
+      "node": {
+        "block": "cc.airborne",
+        "seconds": 0.5
+      },
+      "family": "control",
+      "description": "Stun-strength airborne lock that ignores Control resilience and cannot be cleansed.",
+      "counterplay": "Spell shield, untargetability, stasis, or dodging the delivery before impact."
+    },
+    {
+      "id": "cc.silence",
+      "label": "Silence",
+      "slots": [
+        "onHit",
+        "effects",
+        "onTrigger",
+        "onThreshold",
+        "onConsume"
+      ],
+      "hostile": true,
+      "value": "1 s",
+      "node": {
+        "block": "cc.silence",
+        "seconds": 1
+      },
+      "family": "control",
+      "description": "Blocks Program casts (toggles may still switch off; does not break active channels); also usable inside del.self as a drawback.",
+      "counterplay": "Basic attacks, walking, and passive Daemons keep working; self-cleanse and resilience counter it."
+    },
+    {
+      "id": "cc.knockback",
+      "label": "Knockback",
+      "slots": [
+        "onHit",
+        "effects",
+        "onTrigger",
+        "onThreshold",
+        "onConsume"
+      ],
+      "hostile": true,
+      "value": "2 m",
+      "node": {
+        "block": "cc.knockback",
+        "distance": 2
+      },
+      "family": "control",
+      "description": "Pushes a unit away from the delivery origin, interrupting wind-ups and channels (stopped by walls; leaps ignore pushes).",
+      "counterplay": "Chassis size reduces push distance (0.5 / radius); spell shield, stasis, or leaps bypass it."
+    },
+    {
+      "id": "cc.pull",
+      "label": "Pull",
+      "slots": [
+        "onHit",
+        "effects",
+        "onTrigger",
+        "onThreshold",
+        "onConsume"
+      ],
+      "hostile": true,
+      "value": "2 m",
+      "node": {
+        "block": "cc.pull",
+        "distance": 2
+      },
+      "family": "control",
+      "description": "Pulls a unit toward the caster or delivery origin, stopping gap metres short and at walls.",
+      "counterplay": "Dodge or body-block the hook, resist distance with Chassis size, or block with spell shield/stasis."
+    },
+    {
+      "id": "cc.taunt",
+      "label": "Taunt",
+      "slots": [
+        "onHit",
+        "effects",
+        "onTrigger",
+        "onThreshold",
+        "onConsume",
+        "onHold"
+      ],
+      "hostile": true,
+      "value": "1 s",
+      "node": {
+        "block": "cc.taunt",
+        "seconds": 1
+      },
+      "family": "control",
+      "description": "Forces the target to walk toward and basic-attack the caster, unable to cast Programs or issue orders (works on camp monsters within camp leash and the marching Wrecker mech, capped at 2 s; pit Wrecker and Relay excluded).",
+      "counterplay": "The caster absorbs the target's basic attacks (risky against weapon carries); cleanse, spell shield, and resilience counter it."
+    },
+    {
+      "id": "cc.fear",
+      "label": "Fear",
+      "slots": [
+        "onHit",
+        "effects",
+        "onTrigger",
+        "onThreshold",
+        "onConsume",
+        "onHold"
+      ],
+      "hostile": true,
+      "value": "1 s",
+      "node": {
+        "block": "cc.fear",
+        "seconds": 1,
+        "slowPct": 0.3
+      },
+      "family": "control",
+      "description": "Forces the target to flee directly away from the caster while slowed, unable to attack or cast (works on camp monsters within camp leash and the marching Wrecker mech, capped at 2 s; pit Wrecker and Relay excluded).",
+      "counterplay": "Cleanse, spell shield, and resilience counter it; poor positioning pushes the target to safety."
+    },
+    {
+      "id": "cc.charm",
+      "label": "Charm",
+      "slots": [
+        "onHit",
+        "effects",
+        "onTrigger",
+        "onThreshold",
+        "onConsume",
+        "onHold"
+      ],
+      "hostile": true,
+      "value": "1 s",
+      "node": {
+        "block": "cc.charm",
+        "seconds": 1,
+        "slowPct": 0.35
+      },
+      "family": "control",
+      "description": "Forces the target to walk directly toward the caster while slowed, unable to attack or cast (works on camp monsters within camp leash and the marching Wrecker mech, capped at 2 s; pit Wrecker and Relay excluded).",
+      "counterplay": "Cleanse, spell shield, resilience, and dodging/body-blocking the delivery."
+    },
+    {
+      "id": "cc.blind",
+      "label": "Blind",
+      "slots": [
+        "onHit",
+        "effects",
+        "onTrigger",
+        "onThreshold",
+        "onConsume",
+        "onHold"
+      ],
+      "hostile": true,
+      "value": "2 s",
+      "node": {
+        "block": "cc.blind",
+        "seconds": 2
+      },
+      "family": "control",
+      "description": "Causes all basic attacks from the target to miss (zero damage, no on-hit Daemons).",
+      "counterplay": "Active Programs still land normally; cleanse and resilience counter it."
+    },
+    {
+      "id": "cc.disarm",
+      "label": "Disarm",
+      "slots": [
+        "onHit",
+        "effects",
+        "onTrigger",
+        "onThreshold",
+        "onConsume",
+        "onHold"
+      ],
+      "hostile": true,
+      "value": "2 s",
+      "node": {
+        "block": "cc.disarm",
+        "seconds": 2
+      },
+      "family": "control",
+      "description": "Prevents the target from launching basic attacks while leaving movement and Program casts open.",
+      "counterplay": "Cast active Programs, walk to safety, cleanse, or cut with resilience."
+    },
+    {
+      "id": "cc.sleep",
+      "label": "Sleep",
+      "slots": [
+        "onHit",
+        "effects",
+        "onTrigger",
+        "onThreshold",
+        "onConsume",
+        "onHold"
+      ],
+      "hostile": true,
+      "value": "2.5 s",
+      "node": {
+        "block": "cc.sleep",
+        "seconds": 2.5
+      },
+      "family": "control",
+      "description": "Disables movement, attacks, and casts until expiry or the first point of Integrity damage taken.",
+      "counterplay": "Any Integrity damage (even stray Drone fire or DoT ticks) wakes the unit immediately; cleanse and resilience also apply."
+    },
+    {
+      "id": "cc.suppress",
+      "label": "Suppress",
+      "slots": [
+        "onHit",
+        "effects",
+        "onTrigger",
+        "onThreshold",
+        "onConsume",
+        "onHold"
+      ],
+      "hostile": true,
+      "value": "1 s",
+      "node": {
+        "block": "cc.suppress",
+        "seconds": 1
+      },
+      "family": "control",
+      "description": "Total lockdown that ignores Control resilience and blocks self-cleanse.",
+      "counterplay": "Spell shield or untargetability before impact; teammates can interrupt or kill the caster."
+    },
+    {
+      "id": "cc.ground",
+      "label": "Ground",
+      "slots": [
+        "onHit",
+        "effects",
+        "onTrigger",
+        "onThreshold",
+        "onConsume",
+        "onHold"
+      ],
+      "hostile": true,
+      "value": "2 s",
+      "node": {
+        "block": "cc.ground",
+        "seconds": 2
+      },
+      "family": "control",
+      "description": "Blocks every mobility Program (dash, leap, blink, teleport, grapple, swap, portal) while leaving walking, attacks, and combat casts open.",
+      "counterplay": "Walk out of the area, fight back with non-mobility Programs, cleanse, or cut with resilience."
+    },
+    {
+      "id": "cc.tether",
+      "label": "Tether",
+      "slots": [
+        "onHit",
+        "effects",
+        "onTrigger"
+      ],
+      "hostile": true,
+      "value": "1.5 s · 6 m",
+      "node": {
+        "block": "cc.tether",
+        "to": "caster",
+        "seconds": 1.5,
+        "breakRange": 6,
+        "onHold": [
+          {
+            "block": "cc.root",
+            "seconds": 1.5
+          }
+        ]
+      },
+      "family": "control",
+      "description": "Links target to caster or origin; if the target stays inside breakRange for seconds, onHold fires.",
+      "counterplay": "Sprint, dash, or blink outside breakRange (or kill the caster when anchored to caster) to snap it harmlessly; cleanse removes it."
+    },
+    {
+      "id": "cc.polymorph",
+      "label": "Polymorph",
+      "slots": [
+        "onHit",
+        "effects",
+        "onTrigger",
+        "onThreshold",
+        "onConsume",
+        "onHold"
+      ],
+      "hostile": true,
+      "value": "1.5 s",
+      "node": {
+        "block": "cc.polymorph",
+        "seconds": 1.5,
+        "slowPct": 0.4
+      },
+      "family": "control",
+      "description": "Prevents basic attacks and Program casts while slowing movement (target retains free walking control).",
+      "counterplay": "Walk behind cover or teammates to dodge follow-up skillshots; cleanse, spell shield, and resilience counter it."
+    },
+    {
+      "id": "cc.break",
+      "label": "Break passives",
+      "slots": [
+        "onHit",
+        "effects",
+        "onTrigger",
+        "onThreshold",
+        "onConsume",
+        "onHold"
+      ],
+      "hostile": true,
+      "value": "3 s",
+      "node": {
+        "block": "cc.break",
+        "seconds": 3
+      },
+      "family": "control",
+      "description": "Suspends all of the target Operative's passive Programs (Daemons), pausing both standing bonuses and triggers.",
+      "counterplay": "Body Augments, basic attacks, and active Programs keep working normally; cleanse and resilience counter it."
+    },
+    {
+      "id": "cc.banish",
+      "label": "Banish",
+      "slots": [
+        "onHit",
+        "effects",
+        "onTrigger"
+      ],
+      "hostile": true,
+      "value": "2 s banish",
+      "node": {
+        "block": "cc.banish",
+        "seconds": 2
+      },
+      "family": "signature",
+      "description": "Removes an enemy unit from play in hostile stasis (untargetable, invulnerable, unable to act), optionally running onEnd on return.",
+      "counterplay": "Banished enemy is invulnerable while gone (blocks ally follow-up during the banish); spell shield and CC immunity block it; resilience shortens it."
+    },
+    {
+      "id": "cc.time_stop",
+      "label": "Time stop dome",
+      "slots": [
+        "do",
+        "onComplete"
+      ],
+      "value": "3.5 m · 2.5 s",
+      "node": {
+        "block": "cc.time_stop",
+        "range": 8,
+        "radius": 3.5,
+        "seconds": 2.5,
+        "alliesFrozen": true
+      },
+      "family": "signature",
+      "description": "Opens a dome freezing every other unit inside (enemies stunned; allies in stasis when alliesFrozen is on) while the caster acts freely.",
+      "counterplay": "Spread outside radius, dash/blink out during cast wind-up, block with spell shield or CC immunity, cleanse it, or fire ranged attacks from outside the dome onto the caster."
+    },
+    {
+      "id": "st.steal",
+      "label": "Stat steal",
+      "slots": [
+        "onHit",
+        "effects",
+        "onTrigger"
+      ],
+      "hostile": true,
+      "value": "15% + 10 · 5 s",
+      "node": {
+        "block": "st.steal",
+        "stat": "weaponPower",
+        "pct": 0.15,
+        "flat": 10,
+        "seconds": 5
+      },
+      "family": "signature",
+      "description": "Drains a percentage share plus flat points of a target's stat (weaponPower, compute, plating, or firewall) and grants the stolen bonus to the caster.",
+      "counterplay": "Spell shield blocks the drain, cleanse (scope: all) strips the debuff on the target, or disengage until expiry."
+    },
+    {
+      "id": "frm.stance",
+      "label": "Combat stance",
+      "slots": [
+        "do",
+        "onStart",
+        "onComplete",
+        "standing",
+        "while",
+        "effects"
+      ],
+      "helpful": true,
+      "value": "+30 / -10",
+      "node": {
+        "block": "frm.stance",
+        "gainStat": "weaponPower",
+        "gainAmount": 30,
+        "tradeStat": "plating",
+        "tradeAmount": 10,
+        "seconds": 6
+      },
+      "family": "signature",
+      "description": "Asymmetric stat trade-off raising gainStat while sacrificing tradeStat (one active stance per Operative; toggleable or timed).",
+      "counterplay": "Exploit the sacrificed stat (burst a glass-cannon stance or out-trade a defensive stance)."
+    },
+    {
+      "id": "def.revive",
+      "label": "Reboot core",
+      "slots": [
+        "do",
+        "onComplete",
+        "effects"
+      ],
+      "helpful": true,
+      "value": "50% HP · 4 s",
+      "node": {
+        "block": "def.revive",
+        "seconds": 4,
+        "delay": 2,
+        "hpPct": 0.5
+      },
+      "family": "signature",
+      "description": "Places a timed revive buffer on an Operative (requires act.charges when placed in act.passive); lethal damage prevents death (no bounty, no death count, no trg.on_death), enters stasis for delay, and revives at hpPct Integrity.",
+      "counterplay": "Wait out the revive window before dealing lethal damage, or surround the reviving Operative during the stasis delay."
+    },
+    {
+      "id": "def.rewind",
+      "label": "Time rewind",
+      "slots": [
+        "do",
+        "onComplete"
+      ],
+      "helpful": true,
+      "value": "3 s rewind",
+      "node": {
+        "block": "def.rewind",
+        "seconds": 3,
+        "keepHigherHp": true
+      },
+      "family": "signature",
+      "description": "Rewinds the caster back seconds in time, restoring past position and Integrity (optionally keeping higher HP), cleansing debuffs, and dropping homing shots.",
+      "counterplay": "Silence, stun, suppress, or ground the Operative before casting; camp their previous trail; unusable while disabled or in stasis."
+    },
+    {
+      "id": "cd.reset",
+      "label": "Refresh kit",
+      "slots": [
+        "do",
+        "onComplete"
+      ],
+      "value": "+1 all charges",
+      "node": {
+        "block": "cd.reset",
+        "charges": 1
+      },
+      "family": "signature",
+      "description": "Instantly restores charges full charges on every other equipped Program (excluding other cd.reset Programs).",
+      "counterplay": "Very steep Credit cost and long recharge; cannot reset itself or another cd.reset (no infinite loop); runtime costs still apply."
+    },
+    {
+      "id": "st.vulnerable",
+      "label": "Vulnerable",
+      "slots": [
+        "onHit",
+        "effects",
+        "onTrigger",
+        "onThreshold",
+        "onConsume"
+      ],
+      "hostile": true,
+      "value": "+15% · 3 s",
+      "node": {
+        "block": "st.vulnerable",
+        "pct": 0.15,
+        "seconds": 3
+      },
+      "family": "damage",
+      "description": "Amplifies all incoming damage taken by the target after mitigation (strongest applies; also usable inside del.self as a price-lowering drawback).",
+      "counterplay": "Disengage during the debuff, absorb with shields/stasis, or cleanse (scope: all)."
+    },
+    {
+      "id": "st.heal_reduction",
+      "label": "Heal reduction",
+      "slots": [
+        "onHit",
+        "effects",
+        "onTrigger",
+        "onThreshold",
+        "onConsume",
+        "onHold"
+      ],
+      "hostile": true,
+      "value": "-40% heal · 4 s",
+      "node": {
+        "block": "st.heal_reduction",
+        "pct": 0.4,
+        "seconds": 4
+      },
+      "family": "damage",
+      "description": "Cuts incoming heals, life drain, and natural regeneration by pct (capped at 85 %; shields and base fountain regen unaffected).",
+      "counterplay": "Rely on shields instead of heals, disengage until expiry, or cleanse (scope: all)."
+    },
+    {
+      "id": "st.debuff",
+      "label": "Plating shred",
+      "slots": [
+        "onHit",
+        "effects",
+        "onTrigger",
+        "onThreshold",
+        "onConsume"
+      ],
+      "hostile": true,
+      "value": "-10 Plating · 3 s",
+      "node": {
+        "block": "st.debuff",
+        "stat": "plating",
+        "amount": 10,
+        "seconds": 3
+      },
+      "family": "damage",
+      "description": "Temporarily lowers a target's Weapon power, Compute, Plating, Firewall (floors at 0), Fire rate, or Integrity regen, optionally per stack.",
+      "counterplay": "Cleanse (scope: all), spell shield, or disengage until expiry."
+    },
+    {
+      "id": "vis.reveal",
+      "label": "Reveal",
+      "slots": [
+        "onHit",
+        "effects",
+        "onTrigger",
+        "onThreshold",
+        "onConsume"
+      ],
+      "hostile": true,
+      "value": "3 s",
+      "node": {
+        "block": "vis.reveal",
+        "seconds": 3
+      },
+      "family": "vision",
+      "description": "Forces a unit visible to the owner's team through fog, cover, stealth, camouflage, and disguise.",
+      "counterplay": "Disengage until seconds ends, cleanse (scope: all), or spell-shield the delivery."
+    },
+    {
+      "id": "vis.stealth",
+      "label": "Stealth",
+      "slots": [
+        "do",
+        "onStart",
+        "onComplete",
+        "effects"
+      ],
+      "helpful": true,
+      "value": "2 s invisible",
+      "node": {
+        "block": "vis.stealth",
+        "seconds": 2
+      },
+      "family": "vision",
+      "description": "Turns the unit invisible to normal enemy vision for a short combat window.",
+      "counterplay": "Breaks instantly on attacking or casting; pierced by vis.true_sight, vis.reveal, wld.sensor, and enemy structures; untargeted skillshots and areas still hit."
+    },
+    {
+      "id": "vis.camouflage",
+      "label": "Camouflage",
+      "slots": [
+        "do",
+        "onStart",
+        "onComplete",
+        "effects",
+        "standing",
+        "while"
+      ],
+      "helpful": true,
+      "value": "8 s · 6 m",
+      "node": {
+        "block": "vis.camouflage",
+        "seconds": 8,
+        "detectRadius": 6
+      },
+      "family": "vision",
+      "description": "Long-duration stealth that hides the unit beyond detectRadius; spotted whenever an enemy Operative comes within detectRadius, and breaks on attacking or casting.",
+      "counterplay": "Spotted inside detectRadius or by structures, true sight, sensors, or reveal; breaks on attacking or casting."
+    },
+    {
+      "id": "vis.true_sight",
+      "label": "True sight",
+      "slots": [
+        "do",
+        "onStart",
+        "onComplete",
+        "effects"
+      ],
+      "helpful": true,
+      "value": "10 m · 5 s",
+      "node": {
+        "block": "vis.true_sight",
+        "radius": 10,
+        "seconds": 5
+      },
+      "family": "vision",
+      "description": "Grants finite-duration true sight revealing stealthed, camouflaged, cover-hidden units and hidden traps within radius (not allowed in standing or toggle-held slots).",
+      "counterplay": "Stay outside radius or wait out the timed buff."
+    },
+    {
+      "id": "vis.disguise",
+      "label": "Drone disguise",
+      "slots": [
+        "do",
+        "onStart",
+        "onComplete",
+        "effects"
+      ],
+      "helpful": true,
+      "value": "10 s disguise",
+      "node": {
+        "block": "vis.disguise",
+        "as": "melee",
+        "seconds": 10
+      },
+      "family": "vision",
+      "description": "Masks an Operative to enemies under a dedicated enemy-facing disguise handle with real melee, ranged, or siege Drone stats (hiding attackCharge, attached auras/sensors, and Program source attribution while rejecting true-alias target probes).",
+      "counterplay": "Breaks immediately on taking any Integrity damage, attacking, or casting; pierced by vis.reveal; allies see the true Operative."
+    },
+    {
+      "id": "vis.remote_view",
+      "label": "Remote eye",
+      "slots": [
+        "do",
+        "onComplete"
+      ],
+      "value": "10 m · 20 s",
+      "node": {
+        "block": "vis.remote_view",
+        "range": 12,
+        "vision": 10,
+        "seconds": 20,
+        "integrity": 120,
+        "maxActive": 2
+      },
+      "family": "vision",
+      "description": "Deploys a stationary destructible vision ward (kind: \"sensor\", subtype: \"ward\") granting normal sight at a distant point, seeing inside the cover patch or brush it stands in.",
+      "counterplay": "Visible whenever inside enemy sight (never hidden by cover), shootable with basic attacks, finite duration, and capped at maxActive."
+    },
+    {
+      "id": "wld.decoy",
+      "label": "Hologram decoy",
+      "slots": [
+        "do",
+        "onComplete"
+      ],
+      "value": "8 m · 4 s",
+      "node": {
+        "block": "wld.decoy",
+        "distance": 8,
+        "seconds": 4,
+        "integrity": 200
+      },
+      "family": "vision",
+      "description": "Spawns a walking holographic copy of the owner moving along the aim direction (presented as the owner's Operative to enemies, as a summon to allies), optionally firing onDeath when shattered or expired.",
+      "counterplay": "Deals no basic-attack damage, takes full damage, expires after seconds, and can be cleared with attacks or AoE."
+    },
+    {
+      "id": "dmg.direct",
+      "label": "Damage",
+      "slots": [
+        "onHit",
+        "effects",
+        "onTrigger",
+        "onThreshold",
+        "onConsume"
+      ],
+      "hostile": true,
+      "value": "20",
+      "node": {
+        "block": "dmg.direct",
+        "amount": 20
+      },
+      "family": "damage",
+      "description": "Deals Kinetic, Tech, or Override (true) damage from an Amount plus optional % max, % current, or % missing target Integrity.",
+      "counterplay": "Plating (Kinetic), Firewall (Tech), Integrity/shields/invulnerability/stasis (Override), and dodging deliveries."
+    },
+    {
+      "id": "dmg.dot",
+      "label": "Damage over time",
+      "slots": [
+        "onHit",
+        "effects",
+        "onTrigger",
+        "onThreshold",
+        "onConsume"
+      ],
+      "hostile": true,
+      "value": "10/s · 3 s",
+      "node": {
+        "block": "dmg.dot",
+        "amount": 10,
+        "seconds": 3,
+        "interval": 0.5,
+        "type": "tech"
+      },
+      "family": "damage",
+      "description": "Deals periodic Kinetic, Tech, or Override ticks (with optional % target Integrity); refreshes rather than stacking and never triggers on-hit Daemons.",
+      "counterplay": "Healing, shields, regeneration, or def.cleanse (scope: all)."
+    },
+    {
+      "id": "dmg.execute",
+      "label": "Execute",
+      "slots": [
+        "onHit",
+        "effects",
+        "onTrigger",
+        "onThreshold",
+        "onConsume"
+      ],
+      "hostile": true,
+      "value": "8% Integrity",
+      "node": {
+        "block": "dmg.execute",
+        "threshold": 0.08
+      },
+      "family": "damage",
+      "description": "Instantly kills an Operative, Drone, or neutral at or below threshold Integrity share (deals Override equal to HP + shield; ignores structures).",
+      "counterplay": "Heal above threshold, or survive with def.health_floor, def.invulnerable, def.stasis, or def.revive."
+    },
+    {
+      "id": "dmg.echo",
+      "label": "Damage echo",
+      "slots": [
+        "onHit",
+        "effects",
+        "onTrigger",
+        "onThreshold",
+        "onConsume",
+        "onHold"
+      ],
+      "hostile": true,
+      "value": "25% echo · 3 s",
+      "node": {
+        "block": "dmg.echo",
+        "seconds": 3,
+        "pct": 0.25,
+        "flat": 20,
+        "type": "tech",
+        "from": "owner"
+      },
+      "family": "damage",
+      "description": "Marks a unit (one active mark per caster per target), recording post-mitigation Integrity damage taken from owner (or whole team) and detonating a share plus flat damage on expiry.",
+      "counterplay": "Shields/stasis/invulnerability during the mark deny buildup; def.cleanse (scope: all) removes the mark early; reactive defences block detonation."
+    },
+    {
+      "id": "stk.stack",
+      "label": "Stack mark",
+      "slots": [
+        "onHit",
+        "effects",
+        "onTrigger"
+      ],
+      "hostile": true,
+      "value": "3-hit burst",
+      "node": {
+        "block": "stk.stack",
+        "key": "mark",
+        "on": "target",
+        "op": "add",
+        "add": 1,
+        "max": 3,
+        "seconds": 4,
+        "threshold": 3,
+        "onThreshold": [
+          {
+            "block": "dmg.direct",
+            "amount": {
+              "flat": 50,
+              "compute": 0.3
+            }
+          }
+        ]
+      },
+      "family": "damage",
+      "description": "Adds decaying stacks on target or self up to max, firing onAdd, consuming at threshold (onThreshold), or detonating all stacks (op: consume with onConsume).",
+      "counterplay": "Disengage so stacks expire before threshold or detonation; def.cleanse (scope: all) strips enemy marks."
+    },
+    {
+      "id": "stk.stack.consume",
+      "label": "Detonate stacks",
+      "slots": [
+        "onHit",
+        "effects",
+        "onTrigger"
+      ],
+      "hostile": true,
+      "value": "Consume mark",
+      "node": {
+        "block": "stk.stack",
+        "key": "mark",
+        "on": "target",
+        "op": "consume",
+        "max": 3,
+        "onConsume": [
+          {
+            "block": "dmg.direct",
+            "amount": {
+              "flat": 15,
+              "perStack": 25
+            }
+          }
+        ]
+      },
+      "family": "damage",
+      "description": "Adds decaying stacks on target or self up to max, firing onAdd, consuming at threshold (onThreshold), or detonating all stacks (op: consume with onConsume).",
+      "counterplay": "Disengage so stacks expire before threshold or detonation; def.cleanse (scope: all) strips enemy marks."
+    },
+    {
+      "id": "def.shield",
+      "label": "Shield",
+      "slots": [
+        "do",
+        "onStart",
+        "onComplete",
+        "effects"
+      ],
+      "helpful": true,
+      "value": "20 · 2 s",
+      "node": {
+        "block": "def.shield",
+        "amount": 20,
+        "seconds": 2
+      },
+      "family": "protection",
+      "description": "Grants temporary extra Integrity absorbing all damage types after mitigation (oldest shield spent first; reserves Program price while live).",
+      "counterplay": "Wait out the shield window, switch targets, or execute through it once Integrity is below threshold."
+    },
+    {
+      "id": "def.heal",
+      "label": "Heal",
+      "slots": [
+        "do",
+        "onStart",
+        "onComplete",
+        "effects"
+      ],
+      "helpful": true,
+      "value": "20",
+      "node": {
+        "block": "def.heal",
+        "amount": 20
+      },
+      "family": "protection",
+      "description": "Restores Integrity immediately (seconds: 0) or over 0.5..20 s (never above maximum; cannot heal structures).",
+      "counterplay": "Heal reduction (st.heal_reduction) and burst damage."
+    },
+    {
+      "id": "def.lifesteal",
+      "label": "Life drain",
+      "slots": [
+        "do",
+        "onStart",
+        "onComplete",
+        "standing",
+        "while",
+        "effects"
+      ],
+      "helpful": true,
+      "value": "10% · 4 s",
+      "node": {
+        "block": "def.lifesteal",
+        "pct": 0.1,
+        "sources": [
+          "basicAttack"
+        ],
+        "seconds": 4
+      },
+      "family": "protection",
+      "description": "Heals for a share of post-mitigation damage dealt from chosen sources (basic attacks, Programs, Daemons, DoTs; capped at 80 %; ignores structures).",
+      "counterplay": "Heal reduction, blind/disarm/evasion, high Plating/Firewall (cuts post-mitigation drain), and CC stopping damage output."
+    },
+    {
+      "id": "def.spell_shield",
+      "label": "Spell shield",
+      "slots": [
+        "do",
+        "onStart",
+        "onComplete",
+        "effects",
+        "standing",
+        "while"
+      ],
+      "helpful": true,
+      "value": "1 spell · 3 s",
+      "node": {
+        "block": "def.spell_shield",
+        "charges": 1,
+        "seconds": 3
+      },
+      "family": "protection",
+      "description": "Negates every effect of the next charges hostile Program or Daemon activations hitting the unit.",
+      "counterplay": "Basic attacks do not pop it; strip it with a cheap poke Program before committing hard CC or burst."
+    },
+    {
+      "id": "def.cleanse",
+      "label": "Cleanse",
+      "slots": [
+        "do",
+        "onStart",
+        "onComplete",
+        "effects"
+      ],
+      "helpful": true,
+      "value": "Clear CC",
+      "node": {
+        "block": "def.cleanse",
+        "scope": "cc",
+        "immuneSeconds": 0
+      },
+      "family": "protection",
+      "description": "Strips hostile CC (or all debuffs at scope: all) with optional follow-up CC immunity; self-usable while stunned, silenced, or rooted.",
+      "counterplay": "Never removes knock-ups, suppresses, or stasis; bait it out then chain follow-up control during its cooldown."
+    },
+    {
+      "id": "def.stasis",
+      "label": "Stasis",
+      "slots": [
+        "do",
+        "onStart",
+        "onComplete",
+        "effects"
+      ],
+      "helpful": true,
+      "value": "2.5 s stasis",
+      "node": {
+        "block": "def.stasis",
+        "seconds": 2.5
+      },
+      "family": "protection",
+      "description": "Freezes the unit invulnerable and untargetable in place, dropping homing shots and cancelling casts/displacements.",
+      "counterplay": "Immobilises the user in a known spot so enemies can surround it and time traps, zones, or skillshots for the exact end tick."
+    },
+    {
+      "id": "def.invulnerable",
+      "label": "Invulnerable",
+      "slots": [
+        "do",
+        "onStart",
+        "onComplete",
+        "effects"
+      ],
+      "helpful": true,
+      "value": "1.5 s immune",
+      "node": {
+        "block": "def.invulnerable",
+        "seconds": 1.5
+      },
+      "family": "protection",
+      "description": "Blocks all incoming damage (including Override and executes) while letting the unit move and fight freely.",
+      "counterplay": "All crowd control (stuns, roots, slows, silences, knockbacks) still lands normally to lock down or disengage until expiry."
+    },
+    {
+      "id": "def.untargetable",
+      "label": "Untargetable",
+      "slots": [
+        "do",
+        "onStart",
+        "onComplete",
+        "effects"
+      ],
+      "helpful": true,
+      "value": "1 s untargetable",
+      "node": {
+        "block": "def.untargetable",
+        "seconds": 1
+      },
+      "family": "protection",
+      "description": "Drops in-flight homing projectiles and evades new attacks, skillshots, and area hits for a brief window.",
+      "counterplay": "DoTs and tethers already attached keep ticking; track movement and punish the instant it ends."
+    },
+    {
+      "id": "def.damage_reduction",
+      "label": "Damage reduction",
+      "slots": [
+        "do",
+        "onStart",
+        "onComplete",
+        "effects",
+        "standing",
+        "while"
+      ],
+      "helpful": true,
+      "value": "-30% · 3 s",
+      "node": {
+        "block": "def.damage_reduction",
+        "pct": 0.3,
+        "flat": 0,
+        "seconds": 3
+      },
+      "family": "protection",
+      "description": "Cuts incoming Kinetic and Tech damage after armour mitigation (flat reduction applied before percentage reduction, floored at 15 % of post-armour damage so hits still land combat hooks).",
+      "counterplay": "Override (true) damage ignores it completely; wait out the duration or switch targets."
+    },
+    {
+      "id": "def.health_floor",
+      "label": "Health floor",
+      "slots": [
+        "do",
+        "onStart",
+        "onComplete",
+        "effects"
+      ],
+      "helpful": true,
+      "value": "5% min · 3 s",
+      "node": {
+        "block": "def.health_floor",
+        "minPct": 0.05,
+        "seconds": 3
+      },
+      "family": "protection",
+      "description": "Prevents Integrity from falling below minPct share (at least 1), surviving even executes.",
+      "counterplay": "Target still drops to the floor and takes full CC; stun, kite, or leave a DoT ticking to finish it when the floor expires."
+    },
+    {
+      "id": "def.evasion",
+      "label": "Evasion",
+      "slots": [
+        "do",
+        "onStart",
+        "onComplete",
+        "effects",
+        "standing",
+        "while"
+      ],
+      "helpful": true,
+      "value": "Dodge attacks · 2.5 s",
+      "node": {
+        "block": "def.evasion",
+        "seconds": 2.5,
+        "hits": 0
+      },
+      "family": "protection",
+      "description": "Causes incoming enemy basic attacks to miss (hits = 0 for the full duration, or up to hits blocked attacks).",
+      "counterplay": "Active Programs and areas bypass evasion completely; finite hit blocks are stripped quickly by Drones or rapid fire."
+    },
+    {
+      "id": "def.projectile_block",
+      "label": "Projectile barrier",
+      "slots": [
+        "do",
+        "onComplete",
+        "atPoint"
+      ],
+      "helpful": true,
+      "value": "2.5 m · 2.5 s",
+      "node": {
+        "block": "def.projectile_block",
+        "range": 3,
+        "radius": 2.5,
+        "seconds": 2.5,
+        "integrity": 0,
+        "follow": false
+      },
+      "family": "protection",
+      "description": "Deploys a stationary or following barrier destroying incoming enemy Program projectiles (shots and homing casts; basic attacks are targeted and pass), optionally breakable after integrity absorbed.",
+      "counterplay": "Basic attacks, instant ground areas (circle, nova, cone, line area), and flanking bypass it; focus fire shatters finite barriers."
+    },
+    {
+      "id": "st.buff",
+      "label": "Weapon buff",
+      "slots": [
+        "do",
+        "onStart",
+        "onComplete",
+        "standing",
+        "while",
+        "effects"
+      ],
+      "helpful": true,
+      "value": "+15 Weapon · 4 s",
+      "node": {
+        "block": "st.buff",
+        "stat": "weaponPower",
+        "amount": 15,
+        "seconds": 4
+      },
+      "family": "protection",
+      "description": "Temporarily (or permanently in a passive/toggle) raises Weapon power, Compute, Plating, Firewall, Fire rate, or Integrity regen, optionally per stack.",
+      "counterplay": "Wait out timed buff windows or apply opposing stat debuffs."
+    },
+    {
+      "id": "st.boost.recharge",
+      "label": "Recharge boost",
+      "slots": [
+        "do",
+        "onStart",
+        "onComplete",
+        "standing",
+        "while",
+        "effects"
+      ],
+      "helpful": true,
+      "value": "+25% recharge · 4 s",
+      "node": {
+        "block": "st.boost",
+        "stat": "recharge",
+        "amount": 0.25,
+        "seconds": 4
+      },
+      "family": "protection",
+      "description": "Multiplies Bandwidth/Energy regeneration or all Program recharge source fill speeds by a share.",
+      "counterplay": "Wait out timed boosts or punish the high Credit cost; cannot bypass charge caps or runtime costs."
+    },
+    {
+      "id": "st.boost.regen",
+      "label": "Resource boost",
+      "slots": [
+        "do",
+        "onStart",
+        "onComplete",
+        "standing",
+        "while",
+        "effects"
+      ],
+      "helpful": true,
+      "value": "+50% regen · 4 s",
+      "node": {
+        "block": "st.boost",
+        "stat": "resourceRegen",
+        "amount": 0.5,
+        "seconds": 4
+      },
+      "family": "protection",
+      "description": "Multiplies Bandwidth/Energy regeneration or all Program recharge source fill speeds by a share.",
+      "counterplay": "Wait out timed boosts or punish the high Credit cost; cannot bypass charge caps or runtime costs."
+    },
+    {
+      "id": "mob.dash",
+      "label": "Dash",
+      "slots": [
+        "do",
+        "onStart",
+        "onComplete"
+      ],
+      "value": "2 m",
+      "node": {
+        "block": "mob.dash",
+        "distance": 2
+      },
+      "family": "mobility",
+      "description": "Rapidly moves the owner toward the aim, toward a target, or away from the aim (stopped by walls).",
+      "counterplay": "Root, ground, knockback, temporary walls, or predictive skillshots along the dash line."
+    },
+    {
+      "id": "mob.leap",
+      "label": "Leap",
+      "slots": [
+        "do",
+        "onStart",
+        "onComplete"
+      ],
+      "value": "3 m",
+      "node": {
+        "block": "mob.leap",
+        "distance": 3
+      },
+      "family": "mobility",
+      "description": "Jumps over walls and units with travel time, immune to pushes/pulls while airborne.",
+      "counterplay": "Root or ground prevents takeoff; aim skillshots or traps at the visible landing point."
+    },
+    {
+      "id": "mob.blink",
+      "label": "Blink",
+      "slots": [
+        "do",
+        "onStart",
+        "onComplete"
+      ],
+      "value": "3 m",
+      "node": {
+        "block": "mob.blink",
+        "distance": 3
+      },
+      "family": "mobility",
+      "description": "Instantly teleports the owner toward the aim through walls and units (usable while rooted; homing shots keep following).",
+      "counterplay": "Ground, stun, or silence prevents casting; homing projectiles and DoTs stay attached."
+    },
+    {
+      "id": "mob.teleport",
+      "label": "Teleport to base",
+      "slots": [
+        "do",
+        "onComplete"
+      ],
+      "value": "To base",
+      "node": {
+        "block": "mob.teleport",
+        "to": "base"
+      },
+      "family": "mobility",
+      "description": "Relocates the owner to its home spawn point (behind a breakable channel, this is the innate Uplink).",
+      "counterplay": "Interrupt the channel or wind-up with damage or hard CC. *(Allied structures, Operatives, and wards as destinations are not built yet.)*"
+    },
+    {
+      "id": "mob.haste",
+      "label": "Haste",
+      "slots": [
+        "do",
+        "onStart",
+        "onComplete",
+        "standing",
+        "while",
+        "effects"
+      ],
+      "helpful": true,
+      "value": "+20% · 2 s",
+      "node": {
+        "block": "mob.haste",
+        "pct": 0.2,
+        "seconds": 2
+      },
+      "family": "mobility",
+      "description": "Temporarily raises movement speed by pct (strongest haste applies; multiplies with slows).",
+      "counterplay": "Slows, roots, stuns, and targeted deliveries."
+    },
+    {
+      "id": "mob.grapple",
+      "label": "Grapple hook",
+      "slots": [
+        "do",
+        "onStart",
+        "onComplete"
+      ],
+      "value": "10 m hook",
+      "node": {
+        "block": "mob.grapple",
+        "range": 10,
+        "width": 0.6,
+        "speed": 32,
+        "pullSpeed": 30,
+        "terrain": true
+      },
+      "family": "mobility",
+      "description": "Fires a hook that latches onto an enemy unit (or a map wall when terrain is on) and pulls the caster rapidly to impact.",
+      "counterplay": "Dodge the hook, block with a projectile barrier, body-block with Drones, or ground/stun before latch."
+    },
+    {
+      "id": "mob.return",
+      "label": "Return anchor",
+      "slots": [
+        "do",
+        "onStart",
+        "onComplete"
+      ],
+      "value": "4 s anchor",
+      "node": {
+        "block": "mob.return",
+        "seconds": 4,
+        "auto": true
+      },
+      "family": "mobility",
+      "description": "Drops an anchor at the caster's position; recasting (or expiry when auto is on) snaps the caster back to it.",
+      "counterplay": "Visible anchor status lets enemies camp the return spot, ground/stun the caster, or kill them before return."
+    },
+    {
+      "id": "mob.swap",
+      "label": "Position swap",
+      "slots": [
+        "effects"
+      ],
+      "hostile": true,
+      "value": "Swap places",
+      "node": {
+        "block": "mob.swap"
+      },
+      "family": "mobility",
+      "description": "Instantly swaps positions with a targeted enemy, ally, marching Wrecker mech, or camp monster (when the caster stands inside the camp leash; pit Wrecker and Relay excluded).",
+      "counterplay": "Spell shield, CC immunity, stasis, untargetability, or grounding the caster blocks hostile swaps."
+    },
+    {
+      "id": "mob.terrain_pass",
+      "label": "Phase walk",
+      "slots": [
+        "do",
+        "onStart",
+        "onComplete",
+        "effects",
+        "standing",
+        "while"
+      ],
+      "helpful": true,
+      "value": "3 s phase",
+      "node": {
+        "block": "mob.terrain_pass",
+        "seconds": 3
+      },
+      "family": "mobility",
+      "description": "Lets the unit walk directly through walls and other unit bodies for seconds.",
+      "counterplay": "Unit remains fully visible, targetable, slowable, and killable; snaps to nearest open ground if inside a wall at expiry."
+    },
+    {
+      "id": "mob.carry_ally",
+      "label": "Rescue pull",
+      "slots": [
+        "effects"
+      ],
+      "helpful": true,
+      "value": "Pull ally",
+      "node": {
+        "block": "mob.carry_ally",
+        "speed": 32
+      },
+      "family": "mobility",
+      "description": "Pulls a targeted allied Operative straight over walls and units to the caster's position.",
+      "counterplay": "Silence, stun, or ground the rescuer before cast, or punish both units at the destination."
+    },
+    {
+      "id": "mob.portal",
+      "label": "Portal pair",
+      "slots": [
+        "do",
+        "onComplete"
+      ],
+      "value": "12 m · 8 s",
+      "node": {
+        "block": "mob.portal",
+        "range": 12,
+        "radius": 1.2,
+        "seconds": 8,
+        "twoWay": true,
+        "bothTeams": false
+      },
+      "family": "mobility",
+      "description": "Opens a linked pair of ground portals between caster and target point; the pads arm after 0.5 s, carry Operatives across and stop nothing (twoWay / bothTeams optional; 2 s per-unit cooldown).",
+      "counterplay": "Visible ground rings let enemies camp the exit or use a bothTeams portal; grounded units cannot enter."
+    },
+    {
+      "id": "cd.reduce",
+      "label": "Recharge refund",
+      "slots": [
+        "onHit",
+        "effects",
+        "do"
+      ],
+      "value": "1 s",
+      "node": {
+        "block": "cd.reduce",
+        "scope": "self",
+        "seconds": 1
+      },
+      "family": "protection",
+      "description": "Adds flat time-recharge seconds or a direct charge fill fraction to self, other Programs, or all Programs.",
+      "counterplay": "Track refreshed windows and silence/CC before the reset loop snowballs."
+    },
+    {
+      "id": "wld.zone",
+      "label": "Hazard zone",
+      "slots": [
+        "atPoint",
+        "onHit",
+        "effects",
+        "do",
+        "standing",
+        "while"
+      ],
+      "value": "2.5 m · 3 s",
+      "node": {
+        "block": "wld.zone",
+        "radius": 2.5,
+        "seconds": 3,
+        "interval": 0.5,
+        "effects": [
+          {
+            "block": "dmg.direct",
+            "amount": 10
+          }
+        ]
+      },
+      "family": "summons",
+      "description": "Persistent ground area (or owner-following aura when follow is on) pulsing its effects every interval.",
+      "counterplay": "Walk out of the visible ground ring or disengage from the aura carrier; auras end on owner death."
+    },
+    {
+      "id": "wld.trap",
+      "label": "Ground trap",
+      "slots": [
+        "do",
+        "onComplete"
+      ],
+      "value": "1.5 m · 60 s",
+      "node": {
+        "block": "wld.trap",
+        "range": 5,
+        "radius": 1.5,
+        "arm": 1,
+        "seconds": 60,
+        "onTrigger": [
+          {
+            "block": "dmg.direct",
+            "amount": 30
+          }
+        ]
+      },
+      "family": "summons",
+      "description": "Arms after arm seconds and triggers on the first enemy touching it; optionally hidden outside revealRange and shootable when integrity > 0.",
+      "counterplay": "Spot with wld.sensor, vis.true_sight, or walking within revealRange, then destroy with basic attacks or skirt around it."
+    },
+    {
+      "id": "wld.sensor",
+      "label": "Orbiting sensor",
+      "slots": [
+        "standing",
+        "while"
+      ],
+      "helpful": true,
+      "value": "1 sensor · 10 m",
+      "node": {
+        "block": "wld.sensor",
+        "count": 1,
+        "vision": 10,
+        "distance": 4,
+        "integrity": 150,
+        "speed": 10,
+        "orbitSeconds": 6
+      },
+      "family": "vision",
+      "description": "Standing passive/toggle drones orbiting the owner that see into cover and reveal hidden traps and stealth.",
+      "counterplay": "Visible and shootable in enemy sight whenever the owner is visible and undisguised (hidden while the owner is unseen or disguised), and not replaced until re-toggled/re-equipped."
+    },
+    {
+      "id": "wld.turret",
+      "label": "Gun turret",
+      "slots": [
+        "do",
+        "onComplete"
+      ],
+      "value": "25 dmg · 20 s",
+      "node": {
+        "block": "wld.turret",
+        "range": 6,
+        "attackRange": 7,
+        "integrity": 260,
+        "amount": {
+          "flat": 25,
+          "compute": 0.2
+        },
+        "aps": 1,
+        "seconds": 20,
+        "maxActive": 2
+      },
+      "family": "summons",
+      "description": "Deploys a stationary destructible gun turret that automatically fires at nearby enemies.",
+      "counterplay": "Walk outside attackRange, focus-fire it down, or wait out seconds."
+    },
+    {
+      "id": "wld.pet",
+      "label": "Combat pet",
+      "slots": [
+        "do",
+        "onComplete"
+      ],
+      "value": "350 HP · 20 s",
+      "node": {
+        "block": "wld.pet",
+        "integrity": 350,
+        "moveSpeed": 5,
+        "attackRange": 2,
+        "amount": {
+          "flat": 28,
+          "compute": 0.2
+        },
+        "aps": 1,
+        "seconds": 20,
+        "maxActive": 1
+      },
+      "family": "summons",
+      "description": "Summons a mobile autonomous unit that follows the owner and attacks nearby enemies.",
+      "counterplay": "Focus-fire or AoE the pet, kite past moveSpeed, or outlast seconds."
+    },
+    {
+      "id": "wld.clone",
+      "label": "Combat clone",
+      "slots": [
+        "do",
+        "onComplete"
+      ],
+      "value": "35% dmg · 10 s",
+      "node": {
+        "block": "wld.clone",
+        "damageShare": 0.35,
+        "damageTakenMul": 2,
+        "integrity": 400,
+        "seconds": 10
+      },
+      "family": "summons",
+      "description": "Creates a fighting illusion dealing damageShare of owner attack damage and taking damageTakenMul amplified damage.",
+      "counterplay": "Takes heavily amplified damage (making it easy to identify and burst down), deals reduced damage, and expires after seconds."
+    },
+    {
+      "id": "wld.wall",
+      "label": "Hard-light wall",
+      "slots": [
+        "do",
+        "onComplete"
+      ],
+      "value": "4 m · 4 s",
+      "node": {
+        "block": "wld.wall",
+        "range": 9,
+        "width": 4,
+        "seconds": 4,
+        "integrity": 0
+      },
+      "family": "summons",
+      "description": "Raises a hard-light wall across the aim line. What it stops is bought: movement and projectiles, each for nobody, everyone or only the enemy team (breakable when integrity > 0).",
+      "counterplay": "Leaps, blinks, portals, and mob.terrain_pass cross it; areas reach over it; basic attacks and stopped projectiles break finite-integrity segments."
+    },
+    {
+      "id": "wld.enclosure",
+      "label": "Arena cage",
+      "slots": [
+        "do",
+        "onComplete"
+      ],
+      "value": "3.5 m · 3.5 s",
+      "node": {
+        "block": "wld.enclosure",
+        "range": 8,
+        "radius": 3.5,
+        "seconds": 3.5,
+        "integrity": 0
+      },
+      "family": "summons",
+      "description": "Raises a circular ring of temporary walls. What the ring stops is bought: movement and projectiles, each for nobody, everyone or only the enemy team (breakable pillars when integrity > 0).",
+      "counterplay": "Leaps, blinks, portals, and mob.terrain_pass escape the ring; areas reach over it; basic attacks and stopped projectiles shatter finite-integrity pillars."
+    },
+    {
+      "id": "wld.pickup",
+      "label": "Supply pickup",
+      "slots": [
+        "do",
+        "onComplete"
+      ],
+      "value": "Heal orb · 10 s",
+      "node": {
+        "block": "wld.pickup",
+        "range": 6,
+        "radius": 1.2,
+        "seconds": 10,
+        "who": "ally",
+        "onPickup": [
+          {
+            "block": "def.heal",
+            "amount": 60
+          },
+          {
+            "block": "mob.haste",
+            "pct": 0.2,
+            "seconds": 2
+          }
+        ]
+      },
+      "family": "summons",
+      "description": "Drops an orb on the ground; the first matching Operative (self, ally, or any) walking onto it consumes it and runs onPickup.",
+      "counterplay": "Visible orb lets enemies zone the spot or steal who: any pickups."
+    },
+    {
+      "id": "wld.smoke",
+      "label": "Smoke cloud",
+      "slots": [
+        "do",
+        "onComplete"
+      ],
+      "value": "3.5 m · 4 s",
+      "node": {
+        "block": "wld.smoke",
+        "range": 8,
+        "radius": 3.5,
+        "seconds": 4
+      },
+      "family": "summons",
+      "description": "Deploys a vision-blocking cloud cutting sight lines passing through or into it.",
+      "counterplay": "Units inside the same cloud see each other; true sight, sensors, and reveal pierce it; untargeted skillshots and areas still hit inside."
+    },
+    {
+      "id": "ter.brush",
+      "label": "Cover brush",
+      "slots": [
+        "do",
+        "onComplete"
+      ],
+      "value": "2.5 m · 25 s",
+      "node": {
+        "block": "ter.brush",
+        "range": 8,
+        "radius": 2.5,
+        "seconds": 25,
+        "maxActive": 2
+      },
+      "family": "summons",
+      "description": "Grows a temporary cover patch hiding units inside from outside vision.",
+      "counterplay": "Stepping inside reveals everyone in the patch; true sight, sensors, and reveal pierce it."
+    }
+  ],
+  "programs": [
+    {
+      "id": "needle",
+      "name": "Needle",
+      "kind": "active",
+      "summary": "Skillshot",
+      "def": {
+        "id": "needle",
+        "name": "Needle",
+        "root": {
+          "block": "act.active",
+          "castTime": 0.15,
+          "charges": {
+            "block": "act.charges",
+            "max": 1,
+            "sources": [
+              {
+                "block": "rch.time",
+                "seconds": 16
+              }
+            ]
+          },
+          "cost": {
+            "block": "res.cost",
+            "bandwidth": 15
+          },
+          "do": [
+            {
+              "block": "del.line",
+              "range": 8,
+              "width": 0.6,
+              "speed": 24,
+              "onHit": [
+                {
+                  "block": "dmg.direct",
+                  "amount": {
+                    "flat": 20,
+                    "compute": 0.4
+                  },
+                  "type": "tech"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "family": "damage",
+      "description": "Deals Kinetic, Tech, or Override (true) damage from an Amount plus optional % max, % current, or % missing target Integrity.",
+      "counterplay": "Plating (Kinetic), Firewall (Tech), Integrity/shields/invulnerability/stasis (Override), and dodging deliveries."
+    },
+    {
+      "id": "contact",
+      "name": "Contact",
+      "kind": "active",
+      "summary": "Targeted hit",
+      "def": {
+        "id": "contact",
+        "name": "Contact",
+        "root": {
+          "block": "act.active",
+          "castTime": 0.15,
+          "charges": {
+            "block": "act.charges",
+            "max": 1,
+            "sources": [
+              {
+                "block": "rch.time",
+                "seconds": 15
+              }
+            ]
+          },
+          "cost": {
+            "block": "res.cost",
+            "bandwidth": 15
+          },
+          "do": [
+            {
+              "block": "del.target_enemy",
+              "range": 5,
+              "effects": [
+                {
+                  "block": "dmg.direct",
+                  "amount": {
+                    "flat": 20,
+                    "weaponPower": 0.3
+                  },
+                  "type": "kinetic"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "family": "damage",
+      "description": "Deals Kinetic, Tech, or Override (true) damage from an Amount plus optional % max, % current, or % missing target Integrity.",
+      "counterplay": "Plating (Kinetic), Firewall (Tech), Integrity/shields/invulnerability/stasis (Override), and dodging deliveries."
+    },
+    {
+      "id": "ripple",
+      "name": "Ripple",
+      "kind": "active",
+      "summary": "Ground area",
+      "def": {
+        "id": "ripple",
+        "name": "Ripple",
+        "root": {
+          "block": "act.active",
+          "castTime": 0.15,
+          "charges": {
+            "block": "act.charges",
+            "max": 1,
+            "sources": [
+              {
+                "block": "rch.time",
+                "seconds": 13
+              }
+            ]
+          },
+          "cost": {
+            "block": "res.cost",
+            "bandwidth": 15
+          },
+          "do": [
+            {
+              "block": "del.circle",
+              "range": 5,
+              "radius": 1.5,
+              "effects": [
+                {
+                  "block": "dmg.direct",
+                  "amount": {
+                    "flat": 20,
+                    "compute": 0.35
+                  },
+                  "type": "tech"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "family": "damage",
+      "description": "Deals Kinetic, Tech, or Override (true) damage from an Amount plus optional % max, % current, or % missing target Integrity.",
+      "counterplay": "Plating (Kinetic), Firewall (Tech), Integrity/shields/invulnerability/stasis (Override), and dodging deliveries."
+    },
+    {
+      "id": "buffer",
+      "name": "Buffer",
+      "kind": "active",
+      "summary": "Self shield",
+      "def": {
+        "id": "buffer",
+        "name": "Buffer",
+        "root": {
+          "block": "act.active",
+          "castTime": 0.15,
+          "charges": {
+            "block": "act.charges",
+            "max": 1,
+            "sources": [
+              {
+                "block": "rch.time",
+                "seconds": 17
+              }
+            ]
+          },
+          "cost": {
+            "block": "res.cost",
+            "bandwidth": 15
+          },
+          "do": [
+            {
+              "block": "def.shield",
+              "amount": {
+                "flat": 20,
+                "maxIntegrity": 0.04,
+                "compute": 0.3
+              },
+              "seconds": 2
+            }
+          ]
+        }
+      },
+      "family": "protection",
+      "description": "Grants temporary extra Integrity absorbing all damage types after mitigation (oldest shield spent first; reserves Program price while live).",
+      "counterplay": "Wait out the shield window, switch targets, or execute through it once Integrity is below threshold."
+    },
+    {
+      "id": "stride",
+      "name": "Stride",
+      "kind": "active",
+      "summary": "Dash",
+      "def": {
+        "id": "stride",
+        "name": "Stride",
+        "root": {
+          "block": "act.active",
+          "castTime": 0.15,
+          "charges": {
+            "block": "act.charges",
+            "max": 1,
+            "sources": [
+              {
+                "block": "rch.time",
+                "seconds": 18
+              }
+            ]
+          },
+          "cost": {
+            "block": "res.cost",
+            "bandwidth": 15
+          },
+          "do": [
+            {
+              "block": "mob.dash",
+              "distance": 3
+            }
+          ]
+        }
+      },
+      "family": "mobility",
+      "description": "Rapidly moves the owner toward the aim, toward a target, or away from the aim (stopped by walls).",
+      "counterplay": "Root, ground, knockback, temporary walls, or predictive skillshots along the dash line."
+    },
+    {
+      "id": "mend",
+      "name": "Mend",
+      "kind": "active",
+      "summary": "Ally heal",
+      "def": {
+        "id": "mend",
+        "name": "Mend",
+        "root": {
+          "block": "act.active",
+          "castTime": 0.15,
+          "charges": {
+            "block": "act.charges",
+            "max": 1,
+            "sources": [
+              {
+                "block": "rch.time",
+                "seconds": 14
+              }
+            ]
+          },
+          "cost": {
+            "block": "res.cost",
+            "bandwidth": 20
+          },
+          "do": [
+            {
+              "block": "del.target_ally",
+              "range": 6,
+              "effects": [
+                {
+                  "block": "def.heal",
+                  "amount": {
+                    "flat": 25,
+                    "compute": 0.35
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "family": "protection",
+      "description": "Restores Integrity immediately (seconds: 0) or over 0.5..20 s (never above maximum; cannot heal structures).",
+      "counterplay": "Heal reduction (st.heal_reduction) and burst damage."
+    },
+    {
+      "id": "sweep",
+      "name": "Sweep",
+      "kind": "active",
+      "summary": "Cone blast",
+      "def": {
+        "id": "sweep",
+        "name": "Sweep",
+        "root": {
+          "block": "act.active",
+          "castTime": 0.15,
+          "charges": {
+            "block": "act.charges",
+            "max": 1,
+            "sources": [
+              {
+                "block": "rch.time",
+                "seconds": 14
+              }
+            ]
+          },
+          "cost": {
+            "block": "res.cost",
+            "bandwidth": 15
+          },
+          "do": [
+            {
+              "block": "del.cone",
+              "range": 5,
+              "angle": 60,
+              "effects": [
+                {
+                  "block": "dmg.direct",
+                  "amount": {
+                    "flat": 20,
+                    "compute": 0.35
+                  },
+                  "type": "tech"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "family": "damage",
+      "description": "Deals Kinetic, Tech, or Override (true) damage from an Amount plus optional % max, % current, or % missing target Integrity.",
+      "counterplay": "Plating (Kinetic), Firewall (Tech), Integrity/shields/invulnerability/stasis (Override), and dodging deliveries."
+    },
+    {
+      "id": "pulse",
+      "name": "Pulse",
+      "kind": "active",
+      "summary": "Self nova",
+      "def": {
+        "id": "pulse",
+        "name": "Pulse",
+        "root": {
+          "block": "act.active",
+          "castTime": 0.15,
+          "charges": {
+            "block": "act.charges",
+            "max": 1,
+            "sources": [
+              {
+                "block": "rch.time",
+                "seconds": 14
+              }
+            ]
+          },
+          "cost": {
+            "block": "res.cost",
+            "bandwidth": 15
+          },
+          "do": [
+            {
+              "block": "del.nova",
+              "radius": 3,
+              "effects": [
+                {
+                  "block": "dmg.direct",
+                  "amount": {
+                    "flat": 25,
+                    "compute": 0.35
+                  },
+                  "type": "tech"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "family": "damage",
+      "description": "Deals Kinetic, Tech, or Override (true) damage from an Amount plus optional % max, % current, or % missing target Integrity.",
+      "counterplay": "Plating (Kinetic), Firewall (Tech), Integrity/shields/invulnerability/stasis (Override), and dodging deliveries."
+    },
+    {
+      "id": "beam",
+      "name": "Beam",
+      "kind": "active",
+      "summary": "Line sweep",
+      "def": {
+        "id": "beam",
+        "name": "Beam",
+        "root": {
+          "block": "act.active",
+          "castTime": 0.25,
+          "charges": {
+            "block": "act.charges",
+            "max": 1,
+            "sources": [
+              {
+                "block": "rch.time",
+                "seconds": 14
+              }
+            ]
+          },
+          "cost": {
+            "block": "res.cost",
+            "bandwidth": 15
+          },
+          "do": [
+            {
+              "block": "del.line_area",
+              "range": 7,
+              "width": 1.2,
+              "effects": [
+                {
+                  "block": "dmg.direct",
+                  "amount": {
+                    "flat": 20,
+                    "compute": 0.35
+                  },
+                  "type": "tech"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "family": "damage",
+      "description": "Deals Kinetic, Tech, or Override (true) damage from an Amount plus optional % max, % current, or % missing target Integrity.",
+      "counterplay": "Plating (Kinetic), Firewall (Tech), Integrity/shields/invulnerability/stasis (Override), and dodging deliveries."
+    },
+    {
+      "id": "spark",
+      "name": "Spark",
+      "kind": "active",
+      "summary": "Empowered attack",
+      "def": {
+        "id": "spark",
+        "name": "Spark",
+        "root": {
+          "block": "act.active",
+          "castTime": 0,
+          "charges": {
+            "block": "act.charges",
+            "max": 1,
+            "sources": [
+              {
+                "block": "rch.time",
+                "seconds": 10
+              }
+            ]
+          },
+          "cost": {
+            "block": "res.cost",
+            "energy": 15
+          },
+          "do": [
+            {
+              "block": "del.attack",
+              "count": 1,
+              "window": 5,
+              "onHit": [
+                {
+                  "block": "dmg.direct",
+                  "amount": {
+                    "flat": 20,
+                    "weaponPower": 0.3
+                  },
+                  "type": "kinetic"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "family": "damage",
+      "description": "Loads effects onto the caster's next count basic attacks within a time window.",
+      "counterplay": "Kite out of basic-attack range until window expires, or answer with blind, disarm, or evasion."
+    },
+    {
+      "id": "field",
+      "name": "Field",
+      "kind": "active",
+      "summary": "Hazard zone",
+      "def": {
+        "id": "field",
+        "name": "Field",
+        "root": {
+          "block": "act.active",
+          "castTime": 0.15,
+          "charges": {
+            "block": "act.charges",
+            "max": 1,
+            "sources": [
+              {
+                "block": "rch.time",
+                "seconds": 14
+              }
+            ]
+          },
+          "cost": {
+            "block": "res.cost",
+            "bandwidth": 20
+          },
+          "do": [
+            {
+              "block": "del.circle",
+              "range": 6,
+              "radius": 2,
+              "atPoint": [
+                {
+                  "block": "wld.zone",
+                  "radius": 2,
+                  "seconds": 3,
+                  "interval": 0.5,
+                  "effects": [
+                    {
+                      "block": "dmg.direct",
+                      "amount": {
+                        "flat": 10,
+                        "compute": 0.15
+                      },
+                      "type": "tech"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "family": "summons",
+      "description": "Persistent ground area (or owner-following aura when follow is on) pulsing its effects every interval.",
+      "counterplay": "Walk out of the visible ground ring or disengage from the aura carrier; auras end on owner death."
+    },
+    {
+      "id": "snare",
+      "name": "Snare",
+      "kind": "active",
+      "summary": "Ground trap",
+      "def": {
+        "id": "snare",
+        "name": "Snare",
+        "root": {
+          "block": "act.active",
+          "castTime": 0.15,
+          "charges": {
+            "block": "act.charges",
+            "max": 2,
+            "sources": [
+              {
+                "block": "rch.time",
+                "seconds": 18
+              }
+            ]
+          },
+          "cost": {
+            "block": "res.cost",
+            "bandwidth": 20
+          },
+          "do": [
+            {
+              "block": "wld.trap",
+              "range": 5,
+              "radius": 1.5,
+              "arm": 1,
+              "seconds": 60,
+              "onTrigger": [
+                {
+                  "block": "dmg.direct",
+                  "amount": {
+                    "flat": 25,
+                    "compute": 0.3
+                  },
+                  "type": "tech"
+                },
+                {
+                  "block": "cc.root",
+                  "seconds": 0.75
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "family": "summons",
+      "description": "Arms after arm seconds and triggers on the first enemy touching it; optionally hidden outside revealRange and shootable when integrity > 0.",
+      "counterplay": "Spot with wld.sensor, vis.true_sight, or walking within revealRange, then destroy with basic attacks or skirt around it."
+    },
+    {
+      "id": "splitfire",
+      "name": "Split Fire",
+      "kind": "passive",
+      "summary": "Multi-bolt attack",
+      "def": {
+        "id": "splitfire",
+        "name": "Split Fire",
+        "proc": 0.25,
+        "root": {
+          "block": "act.passive",
+          "trigger": {
+            "block": "trg.on_attack_hit",
+            "chain": 0,
+            "affects": [
+              "operative",
+              "drone",
+              "neutral"
+            ],
+            "effects": [
+              {
+                "block": "del.split",
+                "count": 2,
+                "spread": 4,
+                "share": 0.4,
+                "speed": 25,
+                "affects": [
+                  "operative",
+                  "drone",
+                  "neutral"
+                ],
+                "effects": [
+                  {
+                    "block": "dmg.direct",
+                    "type": "kinetic",
+                    "amount": {
+                      "weaponPower": 1
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "family": "damage",
+      "description": "Launches extra homing bolts from the owner toward nearby enemies around a primary hit at scaled effect share.",
+      "counterplay": "Spread beyond spread, fight away from Drone waves, or intercept bolts with a projectile barrier."
+    },
+    {
+      "id": "chargedarc",
+      "name": "Charged Arc",
+      "kind": "passive",
+      "summary": "Charged chain",
+      "def": {
+        "id": "chargedarc",
+        "name": "Charged Arc",
+        "root": {
+          "block": "act.passive",
+          "charges": {
+            "block": "act.charges",
+            "max": 1,
+            "sources": [
+              {
+                "block": "rch.hit",
+                "count": 6,
+                "classes": [
+                  "enemyOperative",
+                  "enemyDrone",
+                  "neutral"
+                ],
+                "with": "attack"
+              },
+              {
+                "block": "rch.distance",
+                "metres": 60
+              }
+            ]
+          },
+          "trigger": {
+            "block": "trg.on_attack_hit",
+            "affects": [
+              "operative",
+              "drone",
+              "neutral"
+            ],
+            "effects": [
+              {
+                "block": "del.chain",
+                "jumps": 3,
+                "jumpRange": 5,
+                "falloff": 1,
+                "affects": [
+                  "operative",
+                  "drone",
+                  "neutral"
+                ],
+                "effects": [
+                  {
+                    "block": "dmg.direct",
+                    "type": "tech",
+                    "amount": {
+                      "flat": 45,
+                      "weaponPower": 0.25,
+                      "compute": 0.25
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "family": "damage",
+      "description": "Hits the primary target and jumps to nearest unhit units within jumpRange, scaling each hop by falloff.",
+      "counterplay": "Spread further than jumpRange from teammates and Drones; spell shield or untargetability breaks chains."
+    },
+    {
+      "id": "blastcore",
+      "name": "Blast Core",
+      "kind": "passive",
+      "summary": "Splash on hit",
+      "def": {
+        "id": "blastcore",
+        "name": "Blast Core",
+        "root": {
+          "block": "act.passive",
+          "trigger": {
+            "block": "trg.on_attack_hit",
+            "affects": [
+              "operative",
+              "drone",
+              "neutral"
+            ],
+            "effects": [
+              {
+                "block": "del.nova",
+                "radius": 2.5,
+                "affects": [
+                  "operative",
+                  "drone",
+                  "neutral"
+                ],
+                "effects": [
+                  {
+                    "block": "dmg.direct",
+                    "type": "kinetic",
+                    "amount": {
+                      "flat": 10,
+                      "weaponPower": 0.3
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "family": "damage",
+      "description": "Deals Kinetic, Tech, or Override (true) damage from an Amount plus optional % max, % current, or % missing target Integrity.",
+      "counterplay": "Plating (Kinetic), Firewall (Tech), Integrity/shields/invulnerability/stasis (Override), and dodging deliveries."
+    },
+    {
+      "id": "siphon",
+      "name": "Siphon",
+      "kind": "passive",
+      "summary": "Life drain",
+      "def": {
+        "id": "siphon",
+        "name": "Siphon",
+        "root": {
+          "block": "act.passive",
+          "standing": [
+            {
+              "block": "def.lifesteal",
+              "pct": 0.1,
+              "sources": [
+                "basicAttack"
+              ]
+            }
+          ]
+        }
+      },
+      "family": "protection",
+      "description": "Heals for a share of post-mitigation damage dealt from chosen sources (basic attacks, Programs, Daemons, DoTs; capped at 80 %; ignores structures).",
+      "counterplay": "Heal reduction, blind/disarm/evasion, high Plating/Firewall (cuts post-mitigation drain), and CC stopping damage output."
+    },
+    {
+      "id": "sharpshot",
+      "name": "Sharp Shot",
+      "kind": "passive",
+      "summary": "Critical strikes",
+      "def": {
+        "id": "sharpshot",
+        "name": "Sharp Shot",
+        "root": {
+          "block": "act.passive",
+          "trigger": {
+            "block": "trg.on_attack_hit",
+            "every": 4,
+            "affects": [
+              "operative",
+              "drone",
+              "neutral"
+            ],
+            "effects": [
+              {
+                "block": "dmg.direct",
+                "type": "kinetic",
+                "amount": {
+                  "weaponPower": 0.75
+                }
+              }
+            ]
+          }
+        }
+      },
+      "family": "damage",
+      "description": "Deals Kinetic, Tech, or Override (true) damage from an Amount plus optional % max, % current, or % missing target Integrity.",
+      "counterplay": "Plating (Kinetic), Firewall (Tech), Integrity/shields/invulnerability/stasis (Override), and dodging deliveries."
+    },
+    {
+      "id": "cryo",
+      "name": "Cryo Edge",
+      "kind": "passive",
+      "summary": "Slow on hit",
+      "def": {
+        "id": "cryo",
+        "name": "Cryo Edge",
+        "root": {
+          "block": "act.passive",
+          "trigger": {
+            "block": "trg.on_attack_hit",
+            "affects": [
+              "operative",
+              "drone",
+              "neutral"
+            ],
+            "effects": [
+              {
+                "block": "cc.slow",
+                "pct": 0.2,
+                "seconds": 1.5
+              }
+            ]
+          }
+        }
+      },
+      "family": "control",
+      "description": "Cuts movement speed by pct (strongest slow applies; multiplies with haste).",
+      "counterplay": "Haste, dashes/blinks, Control resilience, or cleanse."
+    },
+    {
+      "id": "overdrive",
+      "name": "Overdrive",
+      "kind": "passive",
+      "summary": "Fire-rate ramp",
+      "def": {
+        "id": "overdrive",
+        "name": "Overdrive",
+        "root": {
+          "block": "act.passive",
+          "trigger": {
+            "block": "trg.on_attack_hit",
+            "affects": [
+              "operative",
+              "drone",
+              "neutral"
+            ],
+            "effects": [
+              {
+                "block": "stk.stack",
+                "key": "overdrive",
+                "on": "self",
+                "op": "add",
+                "add": 1,
+                "max": 6,
+                "seconds": 4,
+                "onAdd": [
+                  {
+                    "block": "st.buff",
+                    "stat": "fireRate",
+                    "amount": 0,
+                    "perStack": 0.05,
+                    "seconds": 4
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "family": "damage",
+      "description": "Adds decaying stacks on target or self up to max, firing onAdd, consuming at threshold (onThreshold), or detonating all stacks (op: consume with onConsume).",
+      "counterplay": "Disengage so stacks expire before threshold or detonation; def.cleanse (scope: all) strips enemy marks."
+    },
+    {
+      "id": "breach",
+      "name": "Breach",
+      "kind": "passive",
+      "summary": "Plating shred",
+      "def": {
+        "id": "breach",
+        "name": "Breach",
+        "root": {
+          "block": "act.passive",
+          "trigger": {
+            "block": "trg.on_attack_hit",
+            "affects": [
+              "operative",
+              "drone",
+              "neutral"
+            ],
+            "effects": [
+              {
+                "block": "stk.stack",
+                "key": "breach",
+                "on": "target",
+                "op": "add",
+                "add": 1,
+                "max": 5,
+                "seconds": 4,
+                "onAdd": [
+                  {
+                    "block": "st.debuff",
+                    "stat": "plating",
+                    "amount": 0,
+                    "perStack": 5,
+                    "seconds": 4
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "family": "damage",
+      "description": "Adds decaying stacks on target or self up to max, firing onAdd, consuming at threshold (onThreshold), or detonating all stacks (op: consume with onConsume).",
+      "counterplay": "Disengage so stacks expire before threshold or detonation; def.cleanse (scope: all) strips enemy marks."
+    },
+    {
+      "id": "reaper",
+      "name": "Reaper",
+      "kind": "passive",
+      "summary": "Execute on hit",
+      "def": {
+        "id": "reaper",
+        "name": "Reaper",
+        "root": {
+          "block": "act.passive",
+          "trigger": {
+            "block": "trg.on_attack_hit",
+            "affects": [
+              "operative",
+              "drone",
+              "neutral"
+            ],
+            "effects": [
+              {
+                "block": "dmg.execute",
+                "threshold": 0.08
+              }
+            ]
+          }
+        }
+      },
+      "family": "damage",
+      "description": "Instantly kills an Operative, Drone, or neutral at or below threshold Integrity share (deals Override equal to HP + shield; ignores structures).",
+      "counterplay": "Heal above threshold, or survive with def.health_floor, def.invulnerable, def.stasis, or def.revive."
+    },
+    {
+      "id": "barbedplate",
+      "name": "Barbed Plate",
+      "kind": "passive",
+      "summary": "Reflect damage",
+      "def": {
+        "id": "barbedplate",
+        "name": "Barbed Plate",
+        "root": {
+          "block": "act.passive",
+          "trigger": {
+            "block": "trg.on_damage_taken",
+            "sources": [
+              "basicAttack",
+              "drone"
+            ],
+            "affects": [
+              "operative",
+              "drone",
+              "neutral"
+            ],
+            "effects": [
+              {
+                "block": "dmg.direct",
+                "type": "tech",
+                "amount": {
+                  "flat": 10,
+                  "plating": 0.25
+                }
+              }
+            ]
+          }
+        }
+      },
+      "family": "damage",
+      "description": "Deals Kinetic, Tech, or Override (true) damage from an Amount plus optional % max, % current, or % missing target Integrity.",
+      "counterplay": "Plating (Kinetic), Firewall (Tech), Integrity/shields/invulnerability/stasis (Override), and dodging deliveries."
+    },
+    {
+      "id": "orbit",
+      "name": "Orbiters",
+      "kind": "passive",
+      "summary": "Vision sensors",
+      "def": {
+        "id": "orbit",
+        "name": "Orbiters",
+        "root": {
+          "block": "act.passive",
+          "standing": [
+            {
+              "block": "wld.sensor",
+              "count": 1,
+              "vision": 10,
+              "distance": 4,
+              "integrity": 150,
+              "speed": 10,
+              "orbitSeconds": 6
+            }
+          ]
+        }
+      },
+      "family": "vision",
+      "description": "Standing passive/toggle drones orbiting the owner that see into cover and reveal hidden traps and stealth.",
+      "counterplay": "Visible and shootable in enemy sight whenever the owner is visible and undisguised (hidden while the owner is unseen or disguised), and not replaced until re-toggled/re-equipped."
+    },
+    {
+      "id": "overclock",
+      "name": "Overclock",
+      "kind": "passive",
+      "summary": "Recharge boost",
+      "def": {
+        "id": "overclock",
+        "name": "Overclock",
+        "root": {
+          "block": "act.passive",
+          "standing": [
+            {
+              "block": "st.boost",
+              "stat": "recharge",
+              "amount": 0.2
+            }
+          ]
+        }
+      },
+      "family": "protection",
+      "description": "Multiplies Bandwidth/Energy regeneration or all Program recharge source fill speeds by a share.",
+      "counterplay": "Wait out timed boosts or punish the high Credit cost; cannot bypass charge caps or runtime costs."
+    },
+    {
+      "id": "beacon",
+      "name": "Beacon",
+      "kind": "passive",
+      "summary": "Periodic pulse",
+      "def": {
+        "id": "beacon",
+        "name": "Beacon",
+        "root": {
+          "block": "act.passive",
+          "trigger": {
+            "block": "trg.periodic",
+            "seconds": 5,
+            "effects": [
+              {
+                "block": "del.nova",
+                "radius": 3.5,
+                "effects": [
+                  {
+                    "block": "dmg.direct",
+                    "amount": {
+                      "flat": 20,
+                      "compute": 0.3
+                    },
+                    "type": "tech"
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "family": "damage",
+      "description": "Deals Kinetic, Tech, or Override (true) damage from an Amount plus optional % max, % current, or % missing target Integrity.",
+      "counterplay": "Plating (Kinetic), Firewall (Tech), Integrity/shields/invulnerability/stasis (Override), and dodging deliveries."
+    },
+    {
+      "id": "spellward",
+      "name": "Spell Ward",
+      "kind": "active",
+      "summary": "Spell shield",
+      "def": {
+        "id": "spellward",
+        "name": "Spell Ward",
+        "root": {
+          "block": "act.active",
+          "charges": {
+            "block": "act.charges",
+            "max": 1,
+            "sources": [
+              {
+                "block": "rch.time",
+                "seconds": 24
+              }
+            ]
+          },
+          "cost": {
+            "block": "res.cost",
+            "bandwidth": 20
+          },
+          "do": [
+            {
+              "block": "def.spell_shield",
+              "charges": 1,
+              "seconds": 3
+            }
+          ]
+        }
+      },
+      "family": "protection",
+      "description": "Negates every effect of the next charges hostile Program or Daemon activations hitting the unit.",
+      "counterplay": "Basic attacks do not pop it; strip it with a cheap poke Program before committing hard CC or burst."
+    },
+    {
+      "id": "purge",
+      "name": "Purge",
+      "kind": "active",
+      "summary": "Cleanse CC",
+      "def": {
+        "id": "purge",
+        "name": "Purge",
+        "root": {
+          "block": "act.active",
+          "charges": {
+            "block": "act.charges",
+            "max": 1,
+            "sources": [
+              {
+                "block": "rch.time",
+                "seconds": 30
+              }
+            ]
+          },
+          "cost": {
+            "block": "res.cost",
+            "bandwidth": 20
+          },
+          "do": [
+            {
+              "block": "def.cleanse",
+              "scope": "cc",
+              "immuneSeconds": 0.5
+            }
+          ]
+        }
+      },
+      "family": "protection",
+      "description": "Strips hostile CC (or all debuffs at scope: all) with optional follow-up CC immunity; self-usable while stunned, silenced, or rooted.",
+      "counterplay": "Never removes knock-ups, suppresses, or stasis; bait it out then chain follow-up control during its cooldown."
+    },
+    {
+      "id": "stasis",
+      "name": "Stasis",
+      "kind": "active",
+      "summary": "Stasis freeze",
+      "def": {
+        "id": "stasis",
+        "name": "Stasis",
+        "root": {
+          "block": "act.active",
+          "charges": {
+            "block": "act.charges",
+            "max": 1,
+            "sources": [
+              {
+                "block": "rch.time",
+                "seconds": 45
+              }
+            ]
+          },
+          "cost": {
+            "block": "res.cost",
+            "bandwidth": 25
+          },
+          "do": [
+            {
+              "block": "def.stasis",
+              "seconds": 2.5
+            }
+          ]
+        }
+      },
+      "family": "protection",
+      "description": "Freezes the unit invulnerable and untargetable in place, dropping homing shots and cancelling casts/displacements.",
+      "counterplay": "Immobilises the user in a known spot so enemies can surround it and time traps, zones, or skillshots for the exact end tick."
+    },
+    {
+      "id": "ward",
+      "name": "Barrier",
+      "kind": "active",
+      "summary": "Projectile wall",
+      "def": {
+        "id": "ward",
+        "name": "Barrier",
+        "root": {
+          "block": "act.active",
+          "charges": {
+            "block": "act.charges",
+            "max": 1,
+            "sources": [
+              {
+                "block": "rch.time",
+                "seconds": 24
+              }
+            ]
+          },
+          "cost": {
+            "block": "res.cost",
+            "bandwidth": 25
+          },
+          "do": [
+            {
+              "block": "def.projectile_block",
+              "range": 3,
+              "radius": 2.5,
+              "seconds": 2.5,
+              "integrity": 0,
+              "follow": false
+            }
+          ]
+        }
+      },
+      "family": "protection",
+      "description": "Deploys a stationary or following barrier destroying incoming enemy Program projectiles (shots and homing casts; basic attacks are targeted and pass), optionally breakable after integrity absorbed.",
+      "counterplay": "Basic attacks, instant ground areas (circle, nova, cone, line area), and flanking bypass it; focus fire shatters finite barriers."
+    },
+    {
+      "id": "ricochet",
+      "name": "Ricochet",
+      "kind": "active",
+      "summary": "Bouncing shot",
+      "def": {
+        "id": "ricochet",
+        "name": "Ricochet",
+        "root": {
+          "block": "act.active",
+          "castTime": 0.15,
+          "charges": {
+            "block": "act.charges",
+            "max": 1,
+            "sources": [
+              {
+                "block": "rch.time",
+                "seconds": 14
+              }
+            ]
+          },
+          "cost": {
+            "block": "res.cost",
+            "bandwidth": 20
+          },
+          "do": [
+            {
+              "block": "del.line",
+              "range": 8,
+              "width": 0.6,
+              "speed": 24,
+              "hit": {
+                "block": "hit.bounce",
+                "bounces": 2,
+                "bounceRange": 5,
+                "falloff": 0.85
+              },
+              "onHit": [
+                {
+                  "block": "dmg.direct",
+                  "amount": {
+                    "flat": 25,
+                    "weaponPower": 0.35
+                  },
+                  "type": "kinetic"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "family": "damage",
+      "description": "Ricochets as a real projectile from each hit unit toward the nearest unhit unit within bounceRange.",
+      "counterplay": "Keep further than bounceRange from teammates/Drones, block with walls or projectile barriers, or dodge the first shot."
+    },
+    {
+      "id": "sticky",
+      "name": "Latch Charge",
+      "kind": "active",
+      "summary": "Sticky bomb",
+      "def": {
+        "id": "sticky",
+        "name": "Latch Charge",
+        "root": {
+          "block": "act.active",
+          "castTime": 0.15,
+          "charges": {
+            "block": "act.charges",
+            "max": 1,
+            "sources": [
+              {
+                "block": "rch.time",
+                "seconds": 15
+              }
+            ]
+          },
+          "cost": {
+            "block": "res.cost",
+            "bandwidth": 20
+          },
+          "do": [
+            {
+              "block": "del.line",
+              "range": 8,
+              "width": 0.7,
+              "speed": 22,
+              "hit": {
+                "block": "hit.stick",
+                "delay": 2
+              },
+              "onEnd": [
+                {
+                  "block": "del.nova",
+                  "radius": 2.5,
+                  "effects": [
+                    {
+                      "block": "dmg.direct",
+                      "amount": {
+                        "flat": 40,
+                        "compute": 0.4
+                      },
+                      "type": "tech"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "family": "damage",
+      "description": "Attaches the line's onEnd payload to the first unit hit and detonates at its live position after a fuse delay.",
+      "counterplay": "Cleanse (scope: all) removes the bomb early; stasis/shields absorb the blast; allies separate from the carrier."
+    },
+    {
+      "id": "echo",
+      "name": "Reverb Mark",
+      "kind": "active",
+      "summary": "Delayed damage echo",
+      "def": {
+        "id": "echo",
+        "name": "Reverb Mark",
+        "root": {
+          "block": "act.active",
+          "castTime": 0.1,
+          "charges": {
+            "block": "act.charges",
+            "max": 1,
+            "sources": [
+              {
+                "block": "rch.time",
+                "seconds": 22
+              }
+            ]
+          },
+          "cost": {
+            "block": "res.cost",
+            "bandwidth": 25
+          },
+          "do": [
+            {
+              "block": "del.target_enemy",
+              "range": 7,
+              "effects": [
+                {
+                  "block": "dmg.echo",
+                  "seconds": 3,
+                  "pct": 0.25,
+                  "flat": 20,
+                  "type": "tech",
+                  "from": "owner"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "family": "damage",
+      "description": "Marks a unit (one active mark per caster per target), recording post-mitigation Integrity damage taken from owner (or whole team) and detonating a share plus flat damage on expiry.",
+      "counterplay": "Shields/stasis/invulnerability during the mark deny buildup; def.cleanse (scope: all) removes the mark early; reactive defences block detonation."
+    },
+    {
+      "id": "blight",
+      "name": "Siphon Cut",
+      "kind": "passive",
+      "summary": "Heal reduction on hit",
+      "def": {
+        "id": "blight",
+        "name": "Siphon Cut",
+        "root": {
+          "block": "act.passive",
+          "trigger": {
+            "block": "trg.on_attack_hit",
+            "affects": [
+              "operative",
+              "drone",
+              "neutral"
+            ],
+            "effects": [
+              {
+                "block": "st.heal_reduction",
+                "pct": 0.4,
+                "seconds": 4
+              }
+            ]
+          }
+        }
+      },
+      "family": "damage",
+      "description": "Cuts incoming heals, life drain, and natural regeneration by pct (capped at 85 %; shields and base fountain regen unaffected).",
+      "counterplay": "Rely on shields instead of heals, disengage until expiry, or cleanse (scope: all)."
+    },
+    {
+      "id": "safetynet",
+      "name": "Safety Net",
+      "kind": "passive",
+      "summary": "Low-health shield",
+      "def": {
+        "id": "safetynet",
+        "name": "Safety Net",
+        "root": {
+          "block": "act.passive",
+          "charges": {
+            "block": "act.charges",
+            "max": 1,
+            "sources": [
+              {
+                "block": "rch.time",
+                "seconds": 60
+              }
+            ]
+          },
+          "trigger": {
+            "block": "trg.low_health",
+            "below": 0.3,
+            "effects": [
+              {
+                "block": "def.shield",
+                "amount": {
+                  "flat": 120,
+                  "maxIntegrity": 0.1
+                },
+                "seconds": 4
+              }
+            ]
+          }
+        }
+      },
+      "family": "protection",
+      "description": "Grants temporary extra Integrity absorbing all damage types after mitigation (oldest shield spent first; reserves Program price while live).",
+      "counterplay": "Wait out the shield window, switch targets, or execute through it once Integrity is below threshold."
+    },
+    {
+      "id": "arcsurge",
+      "name": "Arc Surge",
+      "kind": "passive",
+      "summary": "Empower after cast",
+      "def": {
+        "id": "arcsurge",
+        "name": "Arc Surge",
+        "root": {
+          "block": "act.passive",
+          "charges": {
+            "block": "act.charges",
+            "max": 1,
+            "sources": [
+              {
+                "block": "rch.time",
+                "seconds": 3
+              }
+            ]
+          },
+          "trigger": {
+            "block": "trg.on_cast",
+            "every": 1,
+            "effects": [
+              {
+                "block": "del.attack",
+                "count": 1,
+                "window": 5,
+                "onHit": [
+                  {
+                    "block": "dmg.direct",
+                    "amount": {
+                      "flat": 25,
+                      "weaponPower": 0.6
+                    },
+                    "type": "kinetic"
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "family": "damage",
+      "description": "Loads effects onto the caster's next count basic attacks within a time window.",
+      "counterplay": "Kite out of basic-attack range until window expires, or answer with blind, disarm, or evasion."
+    },
+    {
+      "id": "signalburn",
+      "name": "Signal Burn",
+      "kind": "passive",
+      "summary": "Burn on Program hit",
+      "def": {
+        "id": "signalburn",
+        "name": "Signal Burn",
+        "root": {
+          "block": "act.passive",
+          "trigger": {
+            "block": "trg.on_program_hit",
+            "every": 1,
+            "affects": [
+              "operative",
+              "drone",
+              "neutral"
+            ],
+            "effects": [
+              {
+                "block": "dmg.dot",
+                "amount": {
+                  "flat": 12,
+                  "compute": 0.1
+                },
+                "seconds": 3,
+                "interval": 0.5,
+                "type": "tech"
+              }
+            ]
+          }
+        }
+      },
+      "family": "damage",
+      "description": "Deals periodic Kinetic, Tech, or Override ticks (with optional % target Integrity); refreshes rather than stacking and never triggers on-hit Daemons.",
+      "counterplay": "Healing, shields, regeneration, or def.cleanse (scope: all)."
+    },
+    {
+      "id": "trophy",
+      "name": "Bounty Surge",
+      "kind": "passive",
+      "summary": "Heal & haste on takedown",
+      "def": {
+        "id": "trophy",
+        "name": "Bounty Surge",
+        "root": {
+          "block": "act.passive",
+          "trigger": {
+            "block": "trg.on_kill",
+            "on": "takedown",
+            "at": "self",
+            "effects": [
+              {
+                "block": "def.heal",
+                "amount": {
+                  "flat": 60,
+                  "maxIntegrity": 0.06
+                }
+              },
+              {
+                "block": "mob.haste",
+                "pct": 0.25,
+                "seconds": 3
+              }
+            ]
+          }
+        }
+      },
+      "family": "protection",
+      "description": "Restores Integrity immediately (seconds: 0) or over 0.5..20 s (never above maximum; cannot heal structures).",
+      "counterplay": "Heal reduction (st.heal_reduction) and burst damage."
+    },
+    {
+      "id": "cloak",
+      "name": "Stealth Cloak",
+      "kind": "active",
+      "summary": "Short invisibility",
+      "def": {
+        "id": "cloak",
+        "name": "Stealth Cloak",
+        "root": {
+          "block": "act.active",
+          "charges": {
+            "block": "act.charges",
+            "max": 1,
+            "sources": [
+              {
+                "block": "rch.time",
+                "seconds": 20
+              }
+            ]
+          },
+          "cost": {
+            "block": "res.cost",
+            "bandwidth": 20
+          },
+          "do": [
+            {
+              "block": "vis.stealth",
+              "seconds": 2
+            },
+            {
+              "block": "mob.haste",
+              "pct": 0.2,
+              "seconds": 2
+            }
+          ]
+        }
+      },
+      "family": "vision",
+      "description": "Turns the unit invisible to normal enemy vision for a short combat window.",
+      "counterplay": "Breaks instantly on attacking or casting; pierced by vis.true_sight, vis.reveal, wld.sensor, and enemy structures; untargeted skillshots and areas still hit."
+    },
+    {
+      "id": "stalk",
+      "name": "Stalker Shroud",
+      "kind": "active",
+      "summary": "Long camouflage",
+      "def": {
+        "id": "stalk",
+        "name": "Stalker Shroud",
+        "root": {
+          "block": "act.active",
+          "charges": {
+            "block": "act.charges",
+            "max": 1,
+            "sources": [
+              {
+                "block": "rch.time",
+                "seconds": 18
+              }
+            ]
+          },
+          "cost": {
+            "block": "res.cost",
+            "bandwidth": 15
+          },
+          "do": [
+            {
+              "block": "vis.camouflage",
+              "seconds": 10,
+              "detectRadius": 6
+            }
+          ]
+        }
+      },
+      "family": "vision",
+      "description": "Long-duration stealth that hides the unit beyond detectRadius; spotted whenever an enemy Operative comes within detectRadius, and breaks on attacking or casting.",
+      "counterplay": "Spotted inside detectRadius or by structures, true sight, sensors, or reveal; breaks on attacking or casting."
+    },
+    {
+      "id": "scanner",
+      "name": "Pulse Scanner",
+      "kind": "active",
+      "summary": "True sight",
+      "def": {
+        "id": "scanner",
+        "name": "Pulse Scanner",
+        "root": {
+          "block": "act.active",
+          "charges": {
+            "block": "act.charges",
+            "max": 1,
+            "sources": [
+              {
+                "block": "rch.time",
+                "seconds": 22
+              }
+            ]
+          },
+          "cost": {
+            "block": "res.cost",
+            "bandwidth": 15
+          },
+          "do": [
+            {
+              "block": "vis.true_sight",
+              "radius": 10,
+              "seconds": 6
+            }
+          ]
+        }
+      },
+      "family": "vision",
+      "description": "Grants finite-duration true sight revealing stealthed, camouflaged, cover-hidden units and hidden traps within radius (not allowed in standing or toggle-held slots).",
+      "counterplay": "Stay outside radius or wait out the timed buff."
+    },
+    {
+      "id": "decoy",
+      "name": "Holo Decoy",
+      "kind": "active",
+      "summary": "Walking illusion",
+      "def": {
+        "id": "decoy",
+        "name": "Holo Decoy",
+        "root": {
+          "block": "act.active",
+          "charges": {
+            "block": "act.charges",
+            "max": 1,
+            "sources": [
+              {
+                "block": "rch.time",
+                "seconds": 18
+              }
+            ]
+          },
+          "cost": {
+            "block": "res.cost",
+            "bandwidth": 20
+          },
+          "do": [
+            {
+              "block": "wld.decoy",
+              "distance": 8,
+              "seconds": 4,
+              "integrity": 200,
+              "onDeath": [
+                {
+                  "block": "del.nova",
+                  "radius": 2.5,
+                  "effects": [
+                    {
+                      "block": "dmg.direct",
+                      "amount": 35,
+                      "type": "tech"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "block": "vis.stealth",
+              "seconds": 1
+            }
+          ]
+        }
+      },
+      "family": "vision",
+      "description": "Spawns a walking holographic copy of the owner moving along the aim direction (presented as the owner's Operative to enemies, as a summon to allies), optionally firing onDeath when shattered or expired.",
+      "counterplay": "Deals no basic-attack damage, takes full damage, expires after seconds, and can be cleared with attacks or AoE."
+    },
+    {
+      "id": "guise",
+      "name": "Drone Guise",
+      "kind": "active",
+      "summary": "Disguise as an allied Drone",
+      "def": {
+        "id": "guise",
+        "name": "Drone Guise",
+        "root": {
+          "block": "act.active",
+          "charges": {
+            "block": "act.charges",
+            "max": 1,
+            "sources": [
+              {
+                "block": "rch.time",
+                "seconds": 22
+              }
+            ]
+          },
+          "cost": {
+            "block": "res.cost",
+            "bandwidth": 15
+          },
+          "do": [
+            {
+              "block": "vis.disguise",
+              "as": "melee",
+              "seconds": 10
+            }
+          ]
+        }
+      },
+      "family": "vision",
+      "description": "Masks an Operative to enemies under a dedicated enemy-facing disguise handle with real melee, ranged, or siege Drone stats (hiding attackCharge, attached auras/sensors, and Program source attribution while rejecting true-alias target probes).",
+      "counterplay": "Breaks immediately on taking any Integrity damage, attacking, or casting; pierced by vis.reveal; allies see the true Operative."
+    },
+    {
+      "id": "sighteye",
+      "name": "Sight Relay",
+      "kind": "active",
+      "summary": "Remote vision eye",
+      "def": {
+        "id": "sighteye",
+        "name": "Sight Relay",
+        "root": {
+          "block": "act.active",
+          "charges": {
+            "block": "act.charges",
+            "max": 2,
+            "sources": [
+              {
+                "block": "rch.time",
+                "seconds": 25
+              }
+            ]
+          },
+          "cost": {
+            "block": "res.cost",
+            "bandwidth": 15
+          },
+          "do": [
+            {
+              "block": "vis.remote_view",
+              "range": 12,
+              "vision": 10,
+              "seconds": 24,
+              "integrity": 120,
+              "maxActive": 2
+            }
+          ]
+        }
+      },
+      "family": "vision",
+      "description": "Deploys a stationary destructible vision ward (kind: \"sensor\", subtype: \"ward\") granting normal sight at a distant point, seeing inside the cover patch or brush it stands in.",
+      "counterplay": "Visible whenever inside enemy sight (never hidden by cover), shootable with basic attacks, finite duration, and capped at maxActive."
+    },
+    {
+      "id": "grapple",
+      "name": "Cable Latch",
+      "kind": "active",
+      "summary": "Wall & unit grapple",
+      "def": {
+        "id": "grapple",
+        "name": "Cable Latch",
+        "root": {
+          "block": "act.active",
+          "castTime": 0.1,
+          "charges": {
+            "block": "act.charges",
+            "max": 1,
+            "sources": [
+              {
+                "block": "rch.time",
+                "seconds": 16
+              }
+            ]
+          },
+          "cost": {
+            "block": "res.cost",
+            "energy": 20
+          },
+          "do": [
+            {
+              "block": "mob.grapple",
+              "range": 10,
+              "width": 0.6,
+              "speed": 32,
+              "pullSpeed": 30,
+              "terrain": true
+            }
+          ]
+        }
+      },
+      "family": "mobility",
+      "description": "Fires a hook that latches onto an enemy unit (or a map wall when terrain is on) and pulls the caster rapidly to impact.",
+      "counterplay": "Dodge the hook, block with a projectile barrier, body-block with Drones, or ground/stun before latch."
+    },
+    {
+      "id": "snapback",
+      "name": "Snapback",
+      "kind": "active",
+      "summary": "Return anchor",
+      "def": {
+        "id": "snapback",
+        "name": "Snapback",
+        "root": {
+          "block": "act.active",
+          "charges": {
+            "block": "act.charges",
+            "max": 1,
+            "sources": [
+              {
+                "block": "rch.time",
+                "seconds": 18
+              }
+            ]
+          },
+          "cost": {
+            "block": "res.cost",
+            "bandwidth": 20
+          },
+          "recast": {
+            "block": "act.recast",
+            "window": 4,
+            "stages": [
+              {
+                "block": "act.stage",
+                "do": [
+                  {
+                    "block": "mob.return",
+                    "seconds": 4,
+                    "auto": false
+                  }
+                ]
+              }
+            ]
+          },
+          "do": [
+            {
+              "block": "mob.return",
+              "seconds": 4,
+              "auto": false
+            },
+            {
+              "block": "mob.dash",
+              "distance": 4
+            }
+          ]
+        }
+      },
+      "family": "mobility",
+      "description": "Drops an anchor at the caster's position; recasting (or expiry when auto is on) snaps the caster back to it.",
+      "counterplay": "Visible anchor status lets enemies camp the return spot, ground/stun the caster, or kill them before return."
+    },
+    {
+      "id": "swap",
+      "name": "Phase Swap",
+      "kind": "active",
+      "summary": "Swap positions",
+      "def": {
+        "id": "swap",
+        "name": "Phase Swap",
+        "root": {
+          "block": "act.active",
+          "castTime": 0.15,
+          "charges": {
+            "block": "act.charges",
+            "max": 1,
+            "sources": [
+              {
+                "block": "rch.time",
+                "seconds": 26
+              }
+            ]
+          },
+          "cost": {
+            "block": "res.cost",
+            "bandwidth": 25
+          },
+          "do": [
+            {
+              "block": "del.target_enemy",
+              "range": 8,
+              "effects": [
+                {
+                  "block": "mob.swap"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "family": "mobility",
+      "description": "Instantly swaps positions with a targeted enemy, ally, marching Wrecker mech, or camp monster (when the caster stands inside the camp leash; pit Wrecker and Relay excluded).",
+      "counterplay": "Spell shield, CC immunity, stasis, untargetability, or grounding the caster blocks hostile swaps."
+    },
+    {
+      "id": "phasewalk",
+      "name": "Phase Walk",
+      "kind": "active",
+      "summary": "Walk through walls",
+      "def": {
+        "id": "phasewalk",
+        "name": "Phase Walk",
+        "root": {
+          "block": "act.active",
+          "charges": {
+            "block": "act.charges",
+            "max": 1,
+            "sources": [
+              {
+                "block": "rch.time",
+                "seconds": 20
+              }
+            ]
+          },
+          "cost": {
+            "block": "res.cost",
+            "bandwidth": 20
+          },
+          "do": [
+            {
+              "block": "mob.terrain_pass",
+              "seconds": 3
+            },
+            {
+              "block": "mob.haste",
+              "pct": 0.15,
+              "seconds": 3
+            }
+          ]
+        }
+      },
+      "family": "mobility",
+      "description": "Lets the unit walk directly through walls and other unit bodies for seconds.",
+      "counterplay": "Unit remains fully visible, targetable, slowable, and killable; snaps to nearest open ground if inside a wall at expiry."
+    },
+    {
+      "id": "rescue",
+      "name": "Tether Rescue",
+      "kind": "active",
+      "summary": "Pull ally to self",
+      "def": {
+        "id": "rescue",
+        "name": "Tether Rescue",
+        "root": {
+          "block": "act.active",
+          "charges": {
+            "block": "act.charges",
+            "max": 1,
+            "sources": [
+              {
+                "block": "rch.time",
+                "seconds": 22
+              }
+            ]
+          },
+          "cost": {
+            "block": "res.cost",
+            "bandwidth": 20
+          },
+          "do": [
+            {
+              "block": "del.target_ally",
+              "range": 10,
+              "includeSelf": false,
+              "effects": [
+                {
+                  "block": "mob.carry_ally",
+                  "speed": 32
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "family": "mobility",
+      "description": "Pulls a targeted allied Operative straight over walls and units to the caster's position.",
+      "counterplay": "Silence, stun, or ground the rescuer before cast, or punish both units at the destination."
+    },
+    {
+      "id": "gate",
+      "name": "Warp Gate",
+      "kind": "active",
+      "summary": "Linked ground portals",
+      "def": {
+        "id": "gate",
+        "name": "Warp Gate",
+        "root": {
+          "block": "act.active",
+          "castTime": 0.2,
+          "charges": {
+            "block": "act.charges",
+            "max": 1,
+            "sources": [
+              {
+                "block": "rch.time",
+                "seconds": 32
+              }
+            ]
+          },
+          "cost": {
+            "block": "res.cost",
+            "bandwidth": 30
+          },
+          "do": [
+            {
+              "block": "mob.portal",
+              "range": 12,
+              "radius": 1.2,
+              "seconds": 8,
+              "twoWay": true,
+              "bothTeams": false
+            }
+          ]
+        }
+      },
+      "family": "mobility",
+      "description": "Opens a linked pair of ground portals between caster and target point; the pads arm after 0.5 s, carry Operatives across and stop nothing (twoWay / bothTeams optional; 2 s per-unit cooldown).",
+      "counterplay": "Visible ground rings let enemies camp the exit or use a bothTeams portal; grounded units cannot enter."
+    },
+    {
+      "id": "turret",
+      "name": "Auto Turret",
+      "kind": "active",
+      "summary": "Deployable gun turret",
+      "def": {
+        "id": "turret",
+        "name": "Auto Turret",
+        "root": {
+          "block": "act.active",
+          "castTime": 0.15,
+          "charges": {
+            "block": "act.charges",
+            "max": 2,
+            "sources": [
+              {
+                "block": "rch.time",
+                "seconds": 18
+              }
+            ]
+          },
+          "cost": {
+            "block": "res.cost",
+            "bandwidth": 25
+          },
+          "do": [
+            {
+              "block": "wld.turret",
+              "range": 6,
+              "attackRange": 7,
+              "integrity": 260,
+              "amount": {
+                "flat": 25,
+                "compute": 0.2
+              },
+              "aps": 1,
+              "seconds": 20,
+              "maxActive": 2
+            }
+          ]
+        }
+      },
+      "family": "summons",
+      "description": "Deploys a stationary destructible gun turret that automatically fires at nearby enemies.",
+      "counterplay": "Walk outside attackRange, focus-fire it down, or wait out seconds."
+    },
+    {
+      "id": "hound",
+      "name": "Cyber Hound",
+      "kind": "active",
+      "summary": "Autonomous combat pet",
+      "def": {
+        "id": "hound",
+        "name": "Cyber Hound",
+        "root": {
+          "block": "act.active",
+          "castTime": 0.15,
+          "charges": {
+            "block": "act.charges",
+            "max": 1,
+            "sources": [
+              {
+                "block": "rch.time",
+                "seconds": 26
+              }
+            ]
+          },
+          "cost": {
+            "block": "res.cost",
+            "bandwidth": 25
+          },
+          "do": [
+            {
+              "block": "wld.pet",
+              "integrity": 350,
+              "moveSpeed": 5,
+              "attackRange": 2,
+              "amount": {
+                "flat": 28,
+                "compute": 0.2
+              },
+              "aps": 1,
+              "seconds": 20,
+              "maxActive": 1
+            }
+          ]
+        }
+      },
+      "family": "summons",
+      "description": "Summons a mobile autonomous unit that follows the owner and attacks nearby enemies.",
+      "counterplay": "Focus-fire or AoE the pet, kite past moveSpeed, or outlast seconds."
+    },
+    {
+      "id": "mirror",
+      "name": "Mirror Clone",
+      "kind": "active",
+      "summary": "Fighting illusion",
+      "def": {
+        "id": "mirror",
+        "name": "Mirror Clone",
+        "root": {
+          "block": "act.active",
+          "charges": {
+            "block": "act.charges",
+            "max": 1,
+            "sources": [
+              {
+                "block": "rch.time",
+                "seconds": 28
+              }
+            ]
+          },
+          "cost": {
+            "block": "res.cost",
+            "bandwidth": 30
+          },
+          "do": [
+            {
+              "block": "wld.clone",
+              "damageShare": 0.35,
+              "damageTakenMul": 2,
+              "integrity": 400,
+              "seconds": 10
+            }
+          ]
+        }
+      },
+      "family": "summons",
+      "description": "Creates a fighting illusion dealing damageShare of owner attack damage and taking damageTakenMul amplified damage.",
+      "counterplay": "Takes heavily amplified damage (making it easy to identify and burst down), deals reduced damage, and expires after seconds."
+    },
+    {
+      "id": "wall",
+      "name": "Hard-Light Wall",
+      "kind": "active",
+      "summary": "Temporary terrain wall",
+      "def": {
+        "id": "wall",
+        "name": "Hard-Light Wall",
+        "root": {
+          "block": "act.active",
+          "castTime": 0.15,
+          "charges": {
+            "block": "act.charges",
+            "max": 1,
+            "sources": [
+              {
+                "block": "rch.time",
+                "seconds": 18
+              }
+            ]
+          },
+          "cost": {
+            "block": "res.cost",
+            "bandwidth": 20
+          },
+          "do": [
+            {
+              "block": "wld.wall",
+              "range": 9,
+              "width": 4,
+              "seconds": 4,
+              "integrity": 0
+            }
+          ]
+        }
+      },
+      "family": "summons",
+      "description": "Raises a hard-light wall across the aim line. What it stops is bought: movement and projectiles, each for nobody, everyone or only the enemy team (breakable when integrity > 0).",
+      "counterplay": "Leaps, blinks, portals, and mob.terrain_pass cross it; areas reach over it; basic attacks and stopped projectiles break finite-integrity segments."
+    },
+    {
+      "id": "cage",
+      "name": "Arena Cage",
+      "kind": "active",
+      "summary": "Circular wall enclosure",
+      "def": {
+        "id": "cage",
+        "name": "Arena Cage",
+        "root": {
+          "block": "act.active",
+          "castTime": 0.2,
+          "charges": {
+            "block": "act.charges",
+            "max": 1,
+            "sources": [
+              {
+                "block": "rch.time",
+                "seconds": 28
+              }
+            ]
+          },
+          "cost": {
+            "block": "res.cost",
+            "bandwidth": 25
+          },
+          "do": [
+            {
+              "block": "wld.enclosure",
+              "range": 8,
+              "radius": 3.5,
+              "seconds": 3.5,
+              "integrity": 0
+            }
+          ]
+        }
+      },
+      "family": "summons",
+      "description": "Raises a circular ring of temporary walls. What the ring stops is bought: movement and projectiles, each for nobody, everyone or only the enemy team (breakable pillars when integrity > 0).",
+      "counterplay": "Leaps, blinks, portals, and mob.terrain_pass escape the ring; areas reach over it; basic attacks and stopped projectiles shatter finite-integrity pillars."
+    },
+    {
+      "id": "smoke",
+      "name": "Smoke Screen",
+      "kind": "active",
+      "summary": "Vision-blocking cloud",
+      "def": {
+        "id": "smoke",
+        "name": "Smoke Screen",
+        "root": {
+          "block": "act.active",
+          "castTime": 0.1,
+          "charges": {
+            "block": "act.charges",
+            "max": 1,
+            "sources": [
+              {
+                "block": "rch.time",
+                "seconds": 20
+              }
+            ]
+          },
+          "cost": {
+            "block": "res.cost",
+            "bandwidth": 20
+          },
+          "do": [
+            {
+              "block": "wld.smoke",
+              "range": 8,
+              "radius": 3.5,
+              "seconds": 4
+            }
+          ]
+        }
+      },
+      "family": "summons",
+      "description": "Deploys a vision-blocking cloud cutting sight lines passing through or into it.",
+      "counterplay": "Units inside the same cloud see each other; true sight, sensors, and reveal pierce it; untargeted skillshots and areas still hit inside."
+    },
+    {
+      "id": "brush",
+      "name": "Holo Brush",
+      "kind": "active",
+      "summary": "Temporary cover patch",
+      "def": {
+        "id": "brush",
+        "name": "Holo Brush",
+        "root": {
+          "block": "act.active",
+          "charges": {
+            "block": "act.charges",
+            "max": 2,
+            "sources": [
+              {
+                "block": "rch.time",
+                "seconds": 22
+              }
+            ]
+          },
+          "cost": {
+            "block": "res.cost",
+            "bandwidth": 15
+          },
+          "do": [
+            {
+              "block": "ter.brush",
+              "range": 8,
+              "radius": 2.5,
+              "seconds": 25,
+              "maxActive": 2
+            }
+          ]
+        }
+      },
+      "family": "summons",
+      "description": "Grows a temporary cover patch hiding units inside from outside vision.",
+      "counterplay": "Stepping inside reveals everyone in the patch; true sight, sensors, and reveal pierce it."
+    },
+    {
+      "id": "revive",
+      "name": "Reboot Core",
+      "kind": "active",
+      "summary": "Prevent death & revive",
+      "def": {
+        "id": "revive",
+        "name": "Reboot Core",
+        "root": {
+          "block": "act.active",
+          "charges": {
+            "block": "act.charges",
+            "max": 1,
+            "sources": [
+              {
+                "block": "rch.time",
+                "seconds": 90
+              }
+            ]
+          },
+          "cost": {
+            "block": "res.cost",
+            "bandwidth": 40
+          },
+          "do": [
+            {
+              "block": "del.target_ally",
+              "range": 8,
+              "includeSelf": true,
+              "effects": [
+                {
+                  "block": "def.revive",
+                  "seconds": 4,
+                  "delay": 2,
+                  "hpPct": 0.5
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "family": "signature",
+      "description": "Places a timed revive buffer on an Operative (requires act.charges when placed in act.passive); lethal damage prevents death (no bounty, no death count, no trg.on_death), enters stasis for delay, and revives at hpPct Integrity.",
+      "counterplay": "Wait out the revive window before dealing lethal damage, or surround the reviving Operative during the stasis delay."
+    },
+    {
+      "id": "rewind",
+      "name": "Trace Rewind",
+      "kind": "active",
+      "summary": "Rewind position & HP",
+      "def": {
+        "id": "rewind",
+        "name": "Trace Rewind",
+        "root": {
+          "block": "act.active",
+          "charges": {
+            "block": "act.charges",
+            "max": 1,
+            "sources": [
+              {
+                "block": "rch.time",
+                "seconds": 60
+              }
+            ]
+          },
+          "cost": {
+            "block": "res.cost",
+            "bandwidth": 35
+          },
+          "do": [
+            {
+              "block": "def.rewind",
+              "seconds": 3,
+              "keepHigherHp": true
+            }
+          ]
+        }
+      },
+      "family": "signature",
+      "description": "Rewinds the caster back seconds in time, restoring past position and Integrity (optionally keeping higher HP), cleansing debuffs, and dropping homing shots.",
+      "counterplay": "Silence, stun, suppress, or ground the Operative before casting; camp their previous trail; unusable while disabled or in stasis."
+    },
+    {
+      "id": "timestop",
+      "name": "Time Lock",
+      "kind": "active",
+      "summary": "Time-stop dome",
+      "def": {
+        "id": "timestop",
+        "name": "Time Lock",
+        "root": {
+          "block": "act.active",
+          "castTime": 0.25,
+          "charges": {
+            "block": "act.charges",
+            "max": 1,
+            "sources": [
+              {
+                "block": "rch.time",
+                "seconds": 75
+              }
+            ]
+          },
+          "cost": {
+            "block": "res.cost",
+            "bandwidth": 40
+          },
+          "do": [
+            {
+              "block": "cc.time_stop",
+              "range": 8,
+              "radius": 3.5,
+              "seconds": 2.5,
+              "alliesFrozen": true
+            }
+          ]
+        }
+      },
+      "family": "signature",
+      "description": "Opens a dome freezing every other unit inside (enemies stunned; allies in stasis when alliesFrozen is on) while the caster acts freely.",
+      "counterplay": "Spread outside radius, dash/blink out during cast wind-up, block with spell shield or CC immunity, cleanse it, or fire ranged attacks from outside the dome onto the caster."
+    },
+    {
+      "id": "signalcopy",
+      "name": "Signal Copy",
+      "kind": "active",
+      "summary": "Copies the last eligible Program an enemy released",
+      "def": {
+        "id": "signalcopy",
+        "name": "Signal Copy",
+        "root": {
+          "block": "act.active",
+          "castTime": 0.2,
+          "charges": {
+            "block": "act.charges",
+            "max": 1,
+            "sources": [
+              {
+                "block": "rch.time",
+                "seconds": 36
+              }
+            ]
+          },
+          "do": [
+            {
+              "block": "del.target_enemy",
+              "range": 8,
+              "affects": [
+                "operative"
+              ],
+              "effects": [
+                {
+                  "block": "frm.copy"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "family": "signature",
+      "description": "Copies the enemy's last seen eligible Program cast into this slot for one cast within the hold window; copied Programs above budget add 25% of the excess as a runtime Credit surcharge on cast, and all spawned effects end when the hold window expires.",
+      "counterplay": "Bait with a low-impact spell before exposing an ultimate, stay out of sight when casting, block with spell shield, or disengage until the hold window expires."
+    },
+    {
+      "id": "targetredirect",
+      "name": "Target Redirect",
+      "kind": "active",
+      "summary": "Turns an enemy's basic attacks against their ally",
+      "def": {
+        "id": "targetredirect",
+        "name": "Target Redirect",
+        "root": {
+          "block": "act.active",
+          "castTime": 0.2,
+          "charges": {
+            "block": "act.charges",
+            "max": 1,
+            "sources": [
+              {
+                "block": "rch.time",
+                "seconds": 30
+              }
+            ]
+          },
+          "do": [
+            {
+              "block": "del.target_enemy",
+              "range": 8,
+              "affects": [
+                "operative"
+              ],
+              "effects": [
+                {
+                  "block": "cc.forced_attack"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "family": "control",
+      "description": "Makes an enemy Operative basic-attack their nearest visible allied Operative or Drone within range (basic attacks only; kill and assist credit go to the caster; never targets hidden allies).",
+      "counterplay": "Spread out from allies, blind or evade the basic attacks, or use spell shield, resilience, or cleanse."
+    },
+    {
+      "id": "campcommand",
+      "name": "Camp Command",
+      "kind": "active",
+      "summary": "Commands a neutral camp monster for six seconds",
+      "def": {
+        "id": "campcommand",
+        "name": "Camp Command",
+        "root": {
+          "block": "act.active",
+          "castTime": 0.2,
+          "charges": {
+            "block": "act.charges",
+            "max": 1,
+            "sources": [
+              {
+                "block": "rch.time",
+                "seconds": 25
+              }
+            ]
+          },
+          "do": [
+            {
+              "block": "del.target_enemy",
+              "range": 8,
+              "affects": [
+                "operative",
+                "neutral"
+              ],
+              "effects": [
+                {
+                  "block": "msc.neutral_interaction"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "family": "signature",
+      "description": "Temporarily commandeers a jungle camp monster (pit Wrecker and Relay excluded) to fight the commander's attack target or nearest visible enemy within camp leash; ends on commander death; enemy kills pay normal camp bounty and respawn.",
+      "counterplay": "Step outside the camp leash, kill the monster for its normal camp bounty, or take down the commander."
+    },
+    {
+      "id": "banish",
+      "name": "Phase Exile",
+      "kind": "active",
+      "summary": "Hostile stasis banish",
+      "def": {
+        "id": "banish",
+        "name": "Phase Exile",
+        "root": {
+          "block": "act.active",
+          "castTime": 0.15,
+          "charges": {
+            "block": "act.charges",
+            "max": 1,
+            "sources": [
+              {
+                "block": "rch.time",
+                "seconds": 28
+              }
+            ]
+          },
+          "cost": {
+            "block": "res.cost",
+            "bandwidth": 25
+          },
+          "do": [
+            {
+              "block": "del.target_enemy",
+              "range": 8,
+              "effects": [
+                {
+                  "block": "cc.banish",
+                  "seconds": 2
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "family": "signature",
+      "description": "Removes an enemy unit from play in hostile stasis (untargetable, invulnerable, unable to act), optionally running onEnd on return.",
+      "counterplay": "Banished enemy is invulnerable while gone (blocks ally follow-up during the banish); spell shield and CC immunity block it; resilience shortens it."
+    },
+    {
+      "id": "stance",
+      "name": "Assault Stance",
+      "kind": "active",
+      "summary": "Toggle stat trade-off",
+      "def": {
+        "id": "stance",
+        "name": "Assault Stance",
+        "root": {
+          "block": "act.toggle",
+          "charges": {
+            "block": "act.charges",
+            "max": 1,
+            "sources": [
+              {
+                "block": "rch.time",
+                "seconds": 4
+              }
+            ]
+          },
+          "upkeep": {
+            "block": "res.cost",
+            "energy": 8
+          },
+          "while": [
+            {
+              "block": "del.self",
+              "effects": [
+                {
+                  "block": "frm.stance",
+                  "gainStat": "weaponPower",
+                  "gainAmount": 30,
+                  "tradeStat": "plating",
+                  "tradeAmount": 15
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "family": "signature",
+      "description": "Asymmetric stat trade-off raising gainStat while sacrificing tradeStat (one active stance per Operative; toggleable or timed).",
+      "counterplay": "Exploit the sacrificed stat (burst a glass-cannon stance or out-trade a defensive stance)."
+    },
+    {
+      "id": "siphonstat",
+      "name": "Stat Leech",
+      "kind": "active",
+      "summary": "Steal enemy stat",
+      "def": {
+        "id": "siphonstat",
+        "name": "Stat Leech",
+        "root": {
+          "block": "act.active",
+          "castTime": 0.1,
+          "charges": {
+            "block": "act.charges",
+            "max": 1,
+            "sources": [
+              {
+                "block": "rch.time",
+                "seconds": 20
+              }
+            ]
+          },
+          "cost": {
+            "block": "res.cost",
+            "bandwidth": 20
+          },
+          "do": [
+            {
+              "block": "del.target_enemy",
+              "range": 7,
+              "effects": [
+                {
+                  "block": "st.steal",
+                  "stat": "weaponPower",
+                  "pct": 0.15,
+                  "flat": 10,
+                  "seconds": 5
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "family": "signature",
+      "description": "Drains a percentage share plus flat points of a target's stat (weaponPower, compute, plating, or firewall) and grants the stolen bonus to the caster.",
+      "counterplay": "Spell shield blocks the drain, cleanse (scope: all) strips the debuff on the target, or disengage until expiry."
+    },
+    {
+      "id": "refresh",
+      "name": "System Reboot",
+      "kind": "active",
+      "summary": "Reset other Programs",
+      "def": {
+        "id": "refresh",
+        "name": "System Reboot",
+        "root": {
+          "block": "act.active",
+          "charges": {
+            "block": "act.charges",
+            "max": 1,
+            "sources": [
+              {
+                "block": "rch.time",
+                "seconds": 90
+              }
+            ]
+          },
+          "cost": {
+            "block": "res.cost",
+            "bandwidth": 45
+          },
+          "do": [
+            {
+              "block": "cd.reset",
+              "charges": 1
+            }
+          ]
+        }
+      },
+      "family": "signature",
+      "description": "Instantly restores charges full charges on every other equipped Program (excluding other cd.reset Programs).",
+      "counterplay": "Very steep Credit cost and long recharge; cannot reset itself or another cd.reset (no infinite loop); runtime costs still apply."
+    }
+  ]
+}

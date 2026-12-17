@@ -1,0 +1,2 @@
+#include "ClickMarker.ush"
+float4 FxSharedHoverRing(FCyberlaneFxPixel P) { return FxSharedClickMarker(P); }

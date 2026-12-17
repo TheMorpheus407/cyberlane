@@ -1,0 +1,11 @@
+district 4v4: 3 builds against the reference group, 2 round(s), 32 matches each; 96 matches played in 25 s (190 s of simulation), 0 from the journal
+| build | wins | rate | 90 % interval | P(E) in play | P(E) at the budget |
+|---|---|---|---|---|---|
+| wave-1 | 31/32 | 97 % | 87 to 99 % | 1325 / 2935 / 4638 / 5982 | 2499 |
+| wave-2 | 32/32 | 100 % | 92 to 100 % | 1363 / 2896 / 4591 / 6018 | 2448 |
+| wave-3 | 32/32 | 100 % | 92 to 100 % | 1310 / 2726 / 4434 / 5945 | 2453 |
+mean win rate 99 %; 3 of 3 builds above 65 %
+
+real	0m25,533s
+user	3m33,218s
+sys	0m1,359s

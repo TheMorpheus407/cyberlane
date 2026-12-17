@@ -1,0 +1,302 @@
+{
+ "idle": {
+  "lowest_vertex_before_cm": -1.96,
+  "lowest_vertex_after_cm": -0.34,
+  "floor_lift_max_cm": 0.0,
+  "ik_residual_max_cm": 0.0,
+  "planted_frames": {
+   "left": 57,
+   "right": 57
+  },
+  "hips_drop_cm": 2.0,
+  "arm_penetration_cm_before": {
+   "left": 0.0,
+   "right": 5.3
+  },
+  "arm_penetration_cm_after": {
+   "left": 0.0,
+   "right": 5.3
+  },
+  "source": "animations/clips/idle.json"
+ },
+ "run": {
+  "lowest_vertex_before_cm": -5.64,
+  "lowest_vertex_after_cm": 0.22,
+  "floor_lift_max_cm": 0.0,
+  "ik_residual_max_cm": 0.0,
+  "planted_frames": {
+   "left": 4,
+   "right": 3
+  },
+  "hips_drop_cm": 2.0,
+  "arm_penetration_cm_before": {
+   "left": 0.0,
+   "right": 2.8
+  },
+  "arm_penetration_cm_after": {
+   "left": 0.0,
+   "right": 2.8
+  },
+  "source": "animations/clips/run.json"
+ },
+ "attack_ranged": {
+  "lowest_vertex_before_cm": -0.02,
+  "lowest_vertex_after_cm": -0.02,
+  "floor_lift_max_cm": 0.0,
+  "ik_residual_max_cm": 0.0,
+  "planted_frames": {
+   "left": 19,
+   "right": 19
+  },
+  "hips_drop_cm": 0.5,
+  "arm_penetration_cm_before": {
+   "left": 0.0,
+   "right": 0.0
+  },
+  "arm_penetration_cm_after": {
+   "left": 0.0,
+   "right": 0.0
+  },
+  "source": "sudo/variants/attack_ranged.json"
+ },
+ "attack_melee": {
+  "lowest_vertex_before_cm": -7.99,
+  "lowest_vertex_after_cm": -0.05,
+  "floor_lift_max_cm": 0.0,
+  "ik_residual_max_cm": 0.0,
+  "planted_frames": {
+   "left": 31,
+   "right": 14
+  },
+  "hips_drop_cm": 0.5,
+  "arm_penetration_cm_before": {
+   "left": 7.4,
+   "right": 2.5
+  },
+  "arm_penetration_cm_after": {
+   "left": 7.4,
+   "right": 2.5
+  },
+  "source": "animations/clips/attack_melee.json"
+ },
+ "cast_point": {
+  "lowest_vertex_before_cm": 0.04,
+  "lowest_vertex_after_cm": -0.02,
+  "floor_lift_max_cm": 0.0,
+  "ik_residual_max_cm": 0.0,
+  "planted_frames": {
+   "left": 27,
+   "right": 27
+  },
+  "hips_drop_cm": 0.5,
+  "arm_penetration_cm_before": {
+   "left": 0.0,
+   "right": 5.7
+  },
+  "arm_penetration_cm_after": {
+   "left": 0.0,
+   "right": 4.7
+  },
+  "source": "animations/clips/cast_point.json"
+ },
+ "cast_line": {
+  "lowest_vertex_before_cm": -0.96,
+  "lowest_vertex_after_cm": -0.02,
+  "floor_lift_max_cm": 0.0,
+  "ik_residual_max_cm": 0.0,
+  "planted_frames": {
+   "left": 27,
+   "right": 27
+  },
+  "hips_drop_cm": 0.5,
+  "arm_penetration_cm_before": {
+   "left": 3.6,
+   "right": 0.0
+  },
+  "arm_penetration_cm_after": {
+   "left": 3.6,
+   "right": 0.0
+  },
+  "source": "animations/clips/cast_line.json"
+ },
+ "cast_self": {
+  "lowest_vertex_before_cm": -0.04,
+  "lowest_vertex_after_cm": -0.02,
+  "floor_lift_max_cm": 0.0,
+  "ik_residual_max_cm": 0.0,
+  "planted_frames": {
+   "left": 28,
+   "right": 28
+  },
+  "hips_drop_cm": 0.5,
+  "arm_penetration_cm_before": {
+   "left": 0.0,
+   "right": 0.0
+  },
+  "arm_penetration_cm_after": {
+   "left": 0.0,
+   "right": 0.0
+  },
+  "source": "animations/clips/cast_self.json"
+ },
+ "channel": {
+  "lowest_vertex_before_cm": -0.89,
+  "lowest_vertex_after_cm": -0.13,
+  "floor_lift_max_cm": 0.0,
+  "ik_residual_max_cm": 0.0,
+  "planted_frames": {
+   "left": 49,
+   "right": 49
+  },
+  "hips_drop_cm": 2.0,
+  "arm_penetration_cm_before": {
+   "left": 0.0,
+   "right": 0.0
+  },
+  "arm_penetration_cm_after": {
+   "left": 0.0,
+   "right": 0.0
+  },
+  "source": "animations/clips/channel.json"
+ },
+ "dash": {
+  "lowest_vertex_before_cm": -0.03,
+  "lowest_vertex_after_cm": 0.08,
+  "floor_lift_max_cm": 0.0,
+  "ik_residual_max_cm": 0.0,
+  "planted_frames": {
+   "left": 4,
+   "right": 4
+  },
+  "hips_drop_cm": 0.5,
+  "arm_penetration_cm_before": {
+   "left": 1.8,
+   "right": 2.3
+  },
+  "arm_penetration_cm_after": {
+   "left": 1.8,
+   "right": 2.3
+  },
+  "source": "animations/clips/dash.json"
+ },
+ "hit": {
+  "lowest_vertex_before_cm": -2.62,
+  "lowest_vertex_after_cm": -0.14,
+  "floor_lift_max_cm": 0.0,
+  "ik_residual_max_cm": 0.0,
+  "planted_frames": {
+   "left": 19,
+   "right": 19
+  },
+  "hips_drop_cm": 2.0,
+  "arm_penetration_cm_before": {
+   "left": 7.7,
+   "right": 4.8
+  },
+  "arm_penetration_cm_after": {
+   "left": 6.3,
+   "right": 4.8
+  },
+  "source": "animations/clips/hit.json"
+ },
+ "stun": {
+  "lowest_vertex_before_cm": -0.82,
+  "lowest_vertex_after_cm": -0.16,
+  "floor_lift_max_cm": 0.0,
+  "ik_residual_max_cm": 0.0,
+  "planted_frames": {
+   "left": 37,
+   "right": 37
+  },
+  "hips_drop_cm": 2.0,
+  "arm_penetration_cm_before": {
+   "left": 0.0,
+   "right": 6.6
+  },
+  "arm_penetration_cm_after": {
+   "left": 0.0,
+   "right": 6.6
+  },
+  "source": "animations/clips/stun.json"
+ },
+ "death": {
+  "lowest_vertex_before_cm": -2.08,
+  "lowest_vertex_after_cm": -0.42,
+  "floor_lift_max_cm": 0.0,
+  "ik_residual_max_cm": 0.0,
+  "planted_frames": {
+   "left": 32,
+   "right": 28
+  },
+  "hips_drop_cm": 2.0,
+  "arm_penetration_cm_before": {
+   "left": 7.4,
+   "right": 5.7
+  },
+  "arm_penetration_cm_after": {
+   "left": 6.4,
+   "right": 5.7
+  },
+  "source": "animations/clips/death.json"
+ },
+ "respawn": {
+  "lowest_vertex_before_cm": -5.11,
+  "lowest_vertex_after_cm": -0.61,
+  "floor_lift_max_cm": 0.0,
+  "ik_residual_max_cm": 0.0,
+  "planted_frames": {
+   "left": 18,
+   "right": 24
+  },
+  "hips_drop_cm": 2.0,
+  "arm_penetration_cm_before": {
+   "left": 5.6,
+   "right": 6.8
+  },
+  "arm_penetration_cm_after": {
+   "left": 4.2,
+   "right": 6.8
+  },
+  "source": "animations/clips/respawn.json"
+ },
+ "uplink": {
+  "lowest_vertex_before_cm": -1.63,
+  "lowest_vertex_after_cm": -0.09,
+  "floor_lift_max_cm": 0.0,
+  "ik_residual_max_cm": 0.0,
+  "planted_frames": {
+   "left": 46,
+   "right": 46
+  },
+  "hips_drop_cm": 0.5,
+  "arm_penetration_cm_before": {
+   "left": 0.0,
+   "right": 4.7
+  },
+  "arm_penetration_cm_after": {
+   "left": 0.0,
+   "right": 0.0
+  },
+  "source": "animations/clips/uplink.json"
+ },
+ "victory": {
+  "lowest_vertex_before_cm": -2.28,
+  "lowest_vertex_after_cm": -0.07,
+  "floor_lift_max_cm": 0.0,
+  "ik_residual_max_cm": 0.0,
+  "planted_frames": {
+   "left": 64,
+   "right": 64
+  },
+  "hips_drop_cm": 2.0,
+  "arm_penetration_cm_before": {
+   "left": 0.0,
+   "right": 0.0
+  },
+  "arm_penetration_cm_after": {
+   "left": 0.0,
+   "right": 0.0
+  },
+  "source": "animations/clips/victory.json"
+ }
+}

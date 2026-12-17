@@ -1,0 +1,8 @@
+{
+  "name": "assist-dodge",
+  "version": "1.0.0",
+  "description": "Steps out of shots, wind-ups, announced ground hits and zones that can be dodged. Everything else stays in your hands.",
+  "api": 1,
+  "automation": "full",
+  "main": "main.lua"
+}

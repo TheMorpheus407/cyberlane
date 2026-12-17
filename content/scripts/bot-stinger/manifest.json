@@ -1,0 +1,19 @@
+{
+  "name": "bot-stinger",
+  "version": "1.0.0",
+  "description": "On-hit carrier: Daemons on every basic attack, fire rate, and an orbwalker that never stops shooting.",
+  "api": 1,
+  "automation": "full",
+  "main": "main.lua",
+  "modules": [
+    "kit.lua",
+    "common/pilot.lua",
+    "common/lane.lua",
+    "common/jungle.lua",
+    "common/objectives.lua",
+    "common/home.lua",
+    "common/tactics.lua",
+    "common/orders.lua",
+    "common/uplink.lua"
+  ]
+}

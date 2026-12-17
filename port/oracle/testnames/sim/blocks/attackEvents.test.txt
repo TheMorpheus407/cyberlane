@@ -1,0 +1,4 @@
+attack.extraTargets: emits nearest secondary split targets on launch and omits when inactive, denied, or broken
+attack.extraTargets fog: unseen secondary targets are filtered out and hidden attackers emit no attack event
+EntityView.attackCharge: tracks Charged Arc, Sharp Shot, trg.chance, disguise hiding, and fog indistinguishability
+attackArc: emits ordered chain targets even with jump delay, and enforces strict fog filtering

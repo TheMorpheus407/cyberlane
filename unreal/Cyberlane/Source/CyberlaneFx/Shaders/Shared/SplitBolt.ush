@@ -1,0 +1,9 @@
+// The extra bolt of a split volley: the shooting figure's silhouette of the shot bolt, drawn by a pool of its own
+// because it lies one draw order above the shot (docs/unreal/modules/fx/shared.md, "Passives.cpp", "Split volley";
+// Fx.md 5.3, "Several pools with one shader text"). Browser reference: figureFx/renderer.ts:87-95, 195-215.
+#include "ShotBolt.ush"
+
+float4 FxSharedSplitBolt(FCyberlaneFxPixel P)
+{
+    return FxSharedShotBolt(P);
+}

@@ -1,0 +1,4 @@
+draw: shapes, anchors, colours and lifetimes are read as given, within their limits
+draw: malformed drawings are refused, and a window passes at most twelve new ones
+draw: a script's drawings come out next to its commands at every level, and the extra ones are reported
+draw: the match is the same with drawings and without

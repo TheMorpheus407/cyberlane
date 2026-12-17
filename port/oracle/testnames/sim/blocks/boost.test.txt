@@ -1,0 +1,2 @@
+st.boost resolver: accelerates recharge sources and resource regeneration when active or standing
+st.boost price: scales with boost amount, duration and build Programs that use charges

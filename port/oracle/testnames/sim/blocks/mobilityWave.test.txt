@@ -1,0 +1,14 @@
+mob.grapple resolver: hooks an enemy unit or wall and zips caster to the impact point
+mob.grapple price: grows with range, pullSpeed and terrain latch
+mob.return resolver: drops return anchor and snaps caster back on recast or auto-expiry
+mob.return price: grows with window duration
+mob.swap resolver: exchanges caster and target positions and respects spell shield
+mob.swap price: positive and scales with cast range
+mob.terrain_pass resolver: allows walking straight through a wall and snaps cleanly on expiry
+mob.terrain_pass price: grows with duration
+mob.carry_ally resolver: pulls an ally straight to the caster
+mob.carry_ally price: grows with pull speed and range
+mob.carry_ally check: refused where its unit is the owner (del.self, or run by a trigger), kept below an ally delivery
+mob.portal resolver: teleports stepping allied Operatives across the portal pair with cooldown
+mob.portal price: grows with range, lifetime, and twoWay; cheaper when enemies can also use it
+catalogue offers mob.dash.toward mode switch (dash_to_unit reachable via +/-)

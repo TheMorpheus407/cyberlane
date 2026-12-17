@@ -1,0 +1,23 @@
+tools/public-check/*	.*
+port/oracle/lib/shopper.ts	antigravity: 1
+# The game's own example address in texts players read, their comments and tests.
+native/client/*	192\.168\.1\.20\b
+native/tests/live/lanGame.test.cpp	192\.168\.1(\.20|\.300)?\b
+unreal/Cyberlane/Source/CyberlaneUI/Private/Menu/*	192\.168\.1\.20\b
+unreal/Cyberlane/Build/ship/*LIESMICH.txt	192\.168\.1\.20\b
+unreal/Cyberlane/Build/ship/windows/LIESMICH.txt	192\.168\.1\.20\b
+docs/unreal/*	192\.168\.1\.20\b
+README.md	192\.168\.1\.20\b
+# Recorded matches lock to the bytes of the example scripts and of orders.json; their comments name measurement
+# rounds whose reports are not part of this repository.
+content/scripts/*	docs/balance/[A-Za-z0-9./-]+
+# The JSON test's frozen copy of orders.json keeps the same bytes.
+native/tests/base/vectors/content/scripts/orders.json	docs/balance/[A-Za-z0-9./-]+
+# Authors of a font, in its licence file.
+art/ui/fonts/jetbrains-mono/AUTHORS.txt	\S+@jetbrains\.com
+# Names from other games in the survey of abilities.
+docs/design/ability-survey.md	\bAstra\b|\bGemini\b|\b[Cc]odex\b
+# The ignore rules name the folders and files of coding agents in order to keep them out.
+.gitignore	.*
+# Which file of a model tier is which, by checksum (file and sha256 only), read by the tier tests.
+art/world/gen/*/provenance-tiers.jsonl	provenance-tiers\.jsonl

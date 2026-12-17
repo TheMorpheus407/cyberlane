@@ -1,0 +1,276 @@
+// VOLTY's ground sheets (docs/unreal/modules/fx/volty.md, "Pools", `volty:sheets`), and the sticker look all three of
+// his pools are drawn with: `Bolts.ush` and `Marks.ush` include this file for the namespace VoltySticker.
+// Browser reference: voltyFx/shaders.ts:8-115 (the shared head), 133-246 (the sheet).
+// A sheet lies on the road; its unit shape is Runtime/Shapes.h's Plane(2, 2): U runs to the right, V runs backwards.
+#pragma once
+
+// What a pixel of sticker art is made of: a white fill, a team line, pale-lime detail, the black edge, a soft glow.
+// (Outside the namespace, and every call inside it qualified: the shader check's compiler reads no qualified type
+// name and does not look a name up in its own namespace.)
+struct FVoltyMasks
+{
+    float White;
+    float Team;
+    float Accent;
+    float Ink;
+    float Wash;
+};
+
+namespace VoltySticker
+{
+static const float Tau = 6.2831853;
+static const float3 StickerWhite = float3(1.0, 0.99, 0.96);
+static const float3 InkBlack = float3(0.012, 0.016, 0.03);
+
+float Hash(float n) { return frac(sin(n * 127.1) * 43758.5453); }
+float Hash2(float2 p) { return frac(sin(dot(p, float2(127.1, 311.7))) * 43758.5453); }
+
+// A line of half width w around d = 0, never thinner than about a pixel and a half.
+float Line(float d, float w)
+{
+    float aa = max(fwidth(d), 1e-4);
+    float halfWidth = max(w, aa * 0.75);
+    return 1.0 - smoothstep(halfWidth, halfWidth + aa * 1.25, abs(d));
+}
+// Inside where d < 0, with the same soft edge.
+float Fill(float d)
+{
+    float aa = max(fwidth(d), 1e-4);
+    return 1.0 - smoothstep(0.0, aa * 1.25, d);
+}
+float EaseOut(float x)
+{
+    float u = 1.0 - saturate(x);
+    return 1.0 - u * u * u;
+}
+// Overshoots and settles: a sticker slapped on.
+float PopIn(float x)
+{
+    float u = saturate(x);
+    return 1.0 + 0.28 * sin(u * 3.9) * (1.0 - u) - (1.0 - u) * (1.0 - u) * (1.0 - u);
+}
+// A triangle wave of period 1 and range -1..1.
+float Zig(float x) { return abs(frac(x) - 0.5) * 4.0 - 1.0; }
+// The angle of p from forward, positive to the right; the centre itself counts as forward.
+float AngleOf(float2 p) { return dot(p, p) > 0.0 ? atan2(p.x, p.y) : 0.0; }
+float2 Turned(float2 p, float angle)
+{
+    float s, c;
+    sincos(angle, s, c);
+    return float2(p.x * c - p.y * s, p.x * s + p.y * c);
+}
+
+// a and b differ in every use.
+float Segment(float2 p, float2 a, float2 b)
+{
+    float2 pa = p - a;
+    float2 ba = b - a;
+    return length(pa - ba * saturate(dot(pa, ba) / dot(ba, ba)));
+}
+void BoltEdge(float2 p, float2 a, float2 b, inout float d, inout float s)
+{
+    float2 e = a - b;
+    float2 w = p - b;
+    float2 q = w - e * saturate(dot(w, e) / dot(e, e));
+    d = min(d, dot(q, q));
+    bool3 c = bool3(p.y >= b.y, p.y < a.y, e.x * w.y > e.y * w.x);
+    if (all(c) || all(!c)) s = -s;
+}
+// His crest: the lightning bolt, about 2 tall and 1.3 wide round the origin. Negative inside.
+float Bolt(float2 p)
+{
+    float2 v0 = float2(0.30, 1.00);
+    float2 v1 = float2(-0.62, -0.08);
+    float2 v2 = float2(-0.06, -0.08);
+    float2 v3 = float2(-0.34, -1.00);
+    float2 v4 = float2(0.64, 0.14);
+    float2 v5 = float2(0.08, 0.14);
+    float d = dot(p - v0, p - v0);
+    float s = 1.0;
+    VoltySticker::BoltEdge(p, v0, v5, d, s);
+    VoltySticker::BoltEdge(p, v1, v0, d, s);
+    VoltySticker::BoltEdge(p, v2, v1, d, s);
+    VoltySticker::BoltEdge(p, v3, v2, d, s);
+    VoltySticker::BoltEdge(p, v4, v3, d, s);
+    VoltySticker::BoltEdge(p, v5, v4, d, s);
+    return s * sqrt(d);
+}
+float RoundedBox(float2 p, float2 halfExtent, float corner)
+{
+    float2 q = abs(p) - (halfExtent - corner);
+    return length(max(q, 0.0)) + min(max(q.x, q.y), 0.0) - corner;
+}
+// A drinks can from the side: body 1 wide, about 1.7 tall, with a narrower neck. Negative inside.
+float Can(float2 p)
+{
+    return min(VoltySticker::RoundedBox(p, float2(0.5, 0.72), 0.14), VoltySticker::RoundedBox(p - float2(0.0, 0.80), float2(0.34, 0.10), 0.03));
+}
+// The rounded tile of his chest emblem, 1.6 across. Negative inside.
+float Tile(float2 p) { return VoltySticker::RoundedBox(p, float2(0.8, 0.8), 0.3); }
+
+// The masks as premultiplied colour. `open` is 1 on the open road and falls where the pixel lies over a figure
+// (Fx.md 9: VOLTY's effects thin out over figures like every other kit's): what is lit keeps 24 % there, the glow
+// nothing.
+float4 Compose(FCyberlaneFxPixel P, FVoltyMasks m, float open)
+{
+    float fade = 1.0 - smoothstep(0.72, 1.0, saturate(P.T));
+    float lit = saturate(max(m.White, max(m.Team, m.Accent)));
+    float3 team = CyberlanePureColour(P.Team, 0.9);
+    float3 colour = team * 1.25;
+    colour = lerp(colour, P.Accent * 1.3, saturate(m.Accent / max(lit, 1e-3)));
+    colour = lerp(colour, VoltySticker::StickerWhite * 1.85, saturate(m.White / max(lit, 1e-3)));
+    float seen = lerp(0.24, 1.0, open);
+    float a = lit * fade * seen;
+    float edge = saturate(m.Ink) * (1.0 - lit) * fade * seen;
+    float w = m.Wash * fade * open;
+    if (a + edge + w < 0.004) return 0.0;
+    return float4(colour * P.Intensity * a + VoltySticker::InkBlack * edge + team * 0.6 * w, min(1.0, a + edge * 0.9 + w * 0.55));
+}
+
+// ---- The five sheets. p = (right, forward) in -1..1, r and ang its polar form, lw 0.035 m as a share of the radius.
+
+// A can's lid from above, drawing itself in: rim, step, and the pull-tab turning in the middle.
+FVoltyMasks LidTelegraph(float2 p, float r, float ang, float lw, float age, float time)
+{
+    FVoltyMasks m = (FVoltyMasks)0;
+    float drawn = step(frac(ang / VoltySticker::Tau + 0.5), VoltySticker::EaseOut(age * 1.6));
+    m.Team = VoltySticker::Line(r - 0.94, lw * 1.4) * drawn;
+    m.Accent = VoltySticker::Line(r - 0.80, lw * 0.7) * drawn * 0.8;
+    float2 q = VoltySticker::Turned(p, time * 1.6);
+    float tab = max(VoltySticker::Line(length(float2(q.x, (q.y - 0.36) * 0.7)) - 0.17, lw), VoltySticker::Line(VoltySticker::Segment(q, float2(0.0, 0.0), float2(0.0, 0.22)), lw * 1.2));
+    m.White = tab * smoothstep(0.15, 0.5, age);
+    m.Wash = (1.0 - smoothstep(0.0, 0.94, r)) * 0.10 * age;
+    return m;
+}
+// It pops: the rim jumps out as a zigzag, the opening flashes white, cracks run from the middle.
+FVoltyMasks LidPop(float r, float ang, float lw, float metre, float age)
+{
+    FVoltyMasks m = (FVoltyMasks)0;
+    float grown = VoltySticker::EaseOut(age * 1.8);
+    float rim = r - (0.55 + 0.42 * grown) - 0.05 * VoltySticker::Zig(ang / VoltySticker::Tau * 14.0) * (1.0 - age);
+    m.Team = VoltySticker::Line(rim, lw * (2.2 - 1.4 * age));
+    m.Ink = VoltySticker::Line(rim, lw * 4.0) * (1.0 - age);
+    m.White = VoltySticker::Fill(r - 0.42 * (1.0 - age * 2.2)) * step(age, 0.45);
+    float crack = abs(frac(ang / VoltySticker::Tau * 7.0) - 0.5) / 7.0 * VoltySticker::Tau * r - 0.03 * metre * VoltySticker::Zig(r * 5.0 + VoltySticker::Hash(floor(ang / VoltySticker::Tau * 7.0)) * 3.0);
+    m.Accent = VoltySticker::Line(crack, lw * 0.7) * step(r, 0.9 * grown) * step(0.18, r) * (1.0 - age);
+    m.Wash = (1.0 - smoothstep(0.0, 1.0, r)) * 0.35 * (1.0 - age);
+    return m;
+}
+// The cone of fizz: its outline opening (flag 0), or the spray racing out to the arc (flag 1).
+FVoltyMasks Fan(float2 p, float r, float ang, float lw, float age, float time, float halfAngle, bool spray)
+{
+    FVoltyMasks m = (FVoltyMasks)0;
+    halfAngle = max(halfAngle, 1e-3);
+    float within = step(abs(ang), halfAngle);
+    float inside = within * step(r, 1.0);
+    float side = (abs(ang) - halfAngle) * r;
+    if (!spray)
+    {
+        float grown = VoltySticker::EaseOut(age * 1.5);
+        m.Team = max(VoltySticker::Line(side, lw) * step(r, grown), VoltySticker::Line(r - grown, lw * 1.2) * within);
+        m.Accent = VoltySticker::Line(r - grown * 0.5, lw * 0.6) * inside * 0.7;
+        m.Wash = inside * 0.07 * step(r, grown);
+        return m;
+    }
+    // Streaks that race outward, a jagged front, bubbles left behind.
+    float front = VoltySticker::EaseOut(age * 2.2);
+    float lane = floor((ang + halfAngle) / (2.0 * halfAngle) * 9.0);
+    float streak = step(0.35, VoltySticker::Hash(lane + floor(time * 14.0) * 0.37)) * (0.5 + 0.5 * sin(r * 26.0 - time * 30.0 + lane));
+    float behind = inside * step(r, front);
+    m.White = behind * smoothstep(front - 0.7, front, r) * streak * (1.0 - age) * 0.9;
+    float edge = r - front - 0.04 * VoltySticker::Zig(ang / (2.0 * halfAngle) * 6.0);
+    m.Team = VoltySticker::Line(edge, lw * 2.0) * within + VoltySticker::Line(side, lw) * step(r, front) * (1.0 - age);
+    m.Ink = VoltySticker::Line(edge, lw * 4.0) * within * (1.0 - age);
+    float2 cell = floor(p * 7.0);
+    float2 f = frac(p * 7.0) - 0.5;
+    float bubble = VoltySticker::Line(length(f) - 0.22 - 0.12 * VoltySticker::Hash2(cell), lw * 4.0) * step(0.55, VoltySticker::Hash2(cell + 3.1));
+    m.Accent = bubble * behind * (1.0 - age);
+    m.Wash = behind * 0.22 * (1.0 - age);
+    return m;
+}
+// The emblem printed on the road: the tile's outline, the bolt, and how full it is. Kind 0 full (a kill), 1 draining
+// (his death, a broken Uplink), 2 refilling (his re-entry), 3 charging to `level` (the Uplink, redrawn every frame).
+FVoltyMasks Emblem(float2 p, float r, float ang, float lw, float age, float time, float kind, float charge)
+{
+    FVoltyMasks m = (FVoltyMasks)0;
+    bool charging = kind > 2.5;
+    bool draining = kind > 0.5 && kind < 1.5;
+    bool refilling = kind > 1.5 && kind < 2.5;
+    float popped = charging ? 1.0 : max(VoltySticker::PopIn(age * 4.0), 1e-3);
+    float2 q = p / (0.62 * popped);
+    float tile = VoltySticker::Tile(q);
+    float bolt = VoltySticker::Bolt((q - float2(0.0, -0.06)) / 0.52) * 0.52;
+    // Fx.md 9: the re-entry's emblem fills from empty to full over its pop-in (the browser drew it full).
+    float level = charging ? charge : draining ? 1.0 - VoltySticker::EaseOut(age * 1.4) : refilling ? saturate(age * 4.0) : 1.0;
+    m.Team = VoltySticker::Line(tile, lw * 1.8 / 0.62);
+    m.Ink = max(VoltySticker::Line(tile, lw * 4.6 / 0.62), VoltySticker::Line(bolt, lw * 3.0 / 0.62));
+    m.Accent = VoltySticker::Fill(tile + 0.07) * step(q.y, -0.8 + 1.6 * level) * (0.35 + 0.1 * sin(q.y * 30.0 - time * 6.0));
+    m.White = VoltySticker::Fill(bolt) * (draining ? level : 1.0);
+    m.Team = max(m.Team, VoltySticker::Line(r - 0.95, lw) * (charging ? step(frac(ang / VoltySticker::Tau + 0.5), charge) : 1.0));
+    m.Wash = (1.0 - smoothstep(0.2, 1.0, r)) * 0.14;
+    return m;
+}
+// The track of the line cast, in metres from its start: the guide growing with running chevrons (flag 0), or the
+// scorch the bolt leaves (flag 1).
+FVoltyMasks Lane(float2 p, float age, float time, float halfLength, float halfWidth, bool scorch)
+{
+    FVoltyMasks m = (FVoltyMasks)0;
+    float x = p.x * halfWidth;
+    float z = (p.y + 1.0) * halfLength;
+    const float rail = 0.03;
+    float inLane = step(abs(x), halfWidth);
+    if (!scorch)
+    {
+        float grown = step(z, VoltySticker::EaseOut(age * 1.4) * 2.0 * halfLength);
+        m.Team = VoltySticker::Line(abs(x) - halfWidth + rail, rail * 0.6) * grown;
+        float chevron = abs(frac((z - abs(x) * 1.2) * 0.9 - time * 2.6) - 0.5);
+        m.Accent = VoltySticker::Line(chevron - 0.5 + 0.06, 0.05) * step(abs(x), halfWidth * 0.8) * grown * 0.8;
+        m.Wash = inLane * grown * 0.06;
+        return m;
+    }
+    m.Accent = VoltySticker::Line(x - 0.12 * VoltySticker::Zig(z * 1.1 + 0.3), rail * 1.4) * (1.0 - age);
+    m.Team = VoltySticker::Line(abs(x) - halfWidth + rail, rail * 0.5) * (1.0 - age) * 0.6;
+    m.Wash = inLane * 0.22 * (1.0 - age) * (1.0 - age);
+    return m;
+}
+// A ground shock: a ring of eighteen teeth running out.
+FVoltyMasks Shock(float r, float ang, float lw, float age)
+{
+    FVoltyMasks m = (FVoltyMasks)0;
+    float reach = 0.2 + 0.78 * VoltySticker::EaseOut(age * 1.5);
+    float ring = r - reach - 0.045 * VoltySticker::Zig(ang / VoltySticker::Tau * 18.0);
+    m.Team = VoltySticker::Line(ring, lw * (2.4 - 1.6 * age));
+    m.Ink = VoltySticker::Line(ring, lw * 4.4) * (1.0 - age);
+    m.Accent = VoltySticker::Line(r - (0.1 + 0.6 * VoltySticker::EaseOut(age * 1.5)), lw * 0.8) * (1.0 - age);
+    m.Wash = (1.0 - smoothstep(0.0, reach, r)) * 0.16 * (1.0 - age);
+    return m;
+}
+} // namespace VoltySticker
+
+// Mode: 0 lid, 1 fan, 2 emblem, 3 lane, 4 shock. P1: the mode's flag. Extra = (mode parameter, radius in metres,
+// mode parameter, 0).
+float4 FxVoltySheets(FCyberlaneFxPixel P)
+{
+    float2 p = float2(P.UV.x * 2.0 - 1.0, 1.0 - P.UV.y * 2.0);
+    float age = saturate(P.T);
+    int mode = int(P.Mode + 0.5);
+    bool flagged = P.P1 > 0.5;
+    float radius = max(P.Extra.y, 0.2);
+    float lw = 0.035 / radius;
+    float r = length(p);
+    float ang = VoltySticker::AngleOf(p);
+
+    FVoltyMasks m;
+    if (mode == 0)
+    {
+        if (flagged) m = VoltySticker::LidPop(r, ang, lw, 1.0 / radius, age);
+        else m = VoltySticker::LidTelegraph(p, r, ang, lw, age, P.Time);
+    }
+    else if (mode == 1) m = VoltySticker::Fan(p, r, ang, lw, age, P.Time, P.Extra.x, flagged);
+    else if (mode == 2) m = VoltySticker::Emblem(p, r, ang, lw, age, P.Time, P.Extra.x, P.Extra.z);
+    else if (mode == 3) m = VoltySticker::Lane(p, age, P.Time, radius, P.Extra.z, flagged);
+    else m = VoltySticker::Shock(r, ang, lw, age);
+
+    float open = (1.0 - 0.85 * P.OverBody) * (1.0 - P.OverRing);
+    return VoltySticker::Compose(P, m, open);
+}

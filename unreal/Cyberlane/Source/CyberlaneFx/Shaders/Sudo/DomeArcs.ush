@@ -1,0 +1,8 @@
+// Sudo's dome arches use the shared painted stroke from sudo.md, "Stroke look" and "Files".
+// Browser references in sudoFx/: sudoFxManager.ts, geometries.ts, shaders.ts and strokeShader.ts.
+#include "Slashes.ush"
+
+float4 FxSudoDomeArcs(FCyberlaneFxPixel P)
+{
+    return FxSudoSlashes(P);
+}

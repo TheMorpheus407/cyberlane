@@ -1,0 +1,10 @@
+# The form of the private list (<git directory>/public-check.local, or the file CYBERLANE_PUBLIC_CHECK_LOCAL names).
+# It is never part of the tree. Lines starting with # are comments.
+#
+#   =word       a plain word in any case; searched in text files, in paths and in binary files
+#   <regex>     a regular expression (Python; (?i) in front for any case); searched in text files and in paths
+#
+# Examples (not real):
+=buildbox-7
+(?i)\bjane doe\b
+\bsome-branch-prefix-[0-9a-z-]+

@@ -1,0 +1,15 @@
+// material: soft
+// Shared glow particle from fx/shared.md, "The shared particles", Glow (17).
+// Fx.md section 5.3 defines the shader interface. The browser used the shared
+// vfxParticle.ts shape IDs and vfxShaders.ts shader for this pool.
+float4 FxSharedParticleGlow(FCyberlaneFxPixel P)
+{
+    const float2 Position = P.UV * 2.0 - 1.0;
+    const float RadiusSquared = dot(Position, Position);
+    const float Glow = exp(-5.0 * RadiusSquared);
+    const float EdgeFade = 1.0 - smoothstep(0.6, 1.0, sqrt(RadiusSquared));
+    const float RemainingLife = 1.0 - P.T;
+    const float Alpha = Glow * EdgeFade * RemainingLife * RemainingLife * P.Extra.z;
+    clip(Alpha - 0.004);
+    return float4(P.Team * Alpha, Alpha);
+}

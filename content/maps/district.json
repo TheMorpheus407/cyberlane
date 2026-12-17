@@ -1,0 +1,1076 @@
+{
+ "id": "district",
+ "name": "District",
+ "layout": "v4",
+ "metresPerPixel": 0.1,
+ "width": 240.0,
+ "height": 150.0,
+ "walkable": [
+  {
+   "shape": "capsule",
+   "tag": "lane",
+   "ax": 33.0,
+   "ay": 61.0,
+   "bx": 48.0,
+   "by": 33.0,
+   "r": 6.2
+  },
+  {
+   "shape": "capsule",
+   "tag": "lane",
+   "ax": 48.0,
+   "ay": 33.0,
+   "bx": 90.0,
+   "by": 26.2,
+   "r": 6.2
+  },
+  {
+   "shape": "capsule",
+   "tag": "lane",
+   "ax": 90.0,
+   "ay": 26.2,
+   "bx": 120.0,
+   "by": 25.0,
+   "r": 6.2
+  },
+  {
+   "shape": "capsule",
+   "tag": "lane",
+   "ax": 120.0,
+   "ay": 25.0,
+   "bx": 150.0,
+   "by": 26.2,
+   "r": 6.2
+  },
+  {
+   "shape": "capsule",
+   "tag": "lane",
+   "ax": 150.0,
+   "ay": 26.2,
+   "bx": 192.0,
+   "by": 33.0,
+   "r": 6.2
+  },
+  {
+   "shape": "capsule",
+   "tag": "lane",
+   "ax": 192.0,
+   "ay": 33.0,
+   "bx": 207.0,
+   "by": 61.0,
+   "r": 6.2
+  },
+  {
+   "shape": "capsule",
+   "tag": "lane",
+   "ax": 33.0,
+   "ay": 89.0,
+   "bx": 48.0,
+   "by": 117.0,
+   "r": 6.2
+  },
+  {
+   "shape": "capsule",
+   "tag": "lane",
+   "ax": 48.0,
+   "ay": 117.0,
+   "bx": 90.0,
+   "by": 123.8,
+   "r": 6.2
+  },
+  {
+   "shape": "capsule",
+   "tag": "lane",
+   "ax": 90.0,
+   "ay": 123.8,
+   "bx": 120.0,
+   "by": 125.0,
+   "r": 6.2
+  },
+  {
+   "shape": "capsule",
+   "tag": "lane",
+   "ax": 120.0,
+   "ay": 125.0,
+   "bx": 150.0,
+   "by": 123.8,
+   "r": 6.2
+  },
+  {
+   "shape": "capsule",
+   "tag": "lane",
+   "ax": 150.0,
+   "ay": 123.8,
+   "bx": 192.0,
+   "by": 117.0,
+   "r": 6.2
+  },
+  {
+   "shape": "capsule",
+   "tag": "lane",
+   "ax": 192.0,
+   "ay": 117.0,
+   "bx": 207.0,
+   "by": 89.0,
+   "r": 6.2
+  },
+  {
+   "shape": "disc",
+   "tag": "base",
+   "x": 23.0,
+   "y": 75.0,
+   "r": 20.0
+  },
+  {
+   "shape": "disc",
+   "tag": "base",
+   "x": 217.0,
+   "y": 75.0,
+   "r": 20.0
+  },
+  {
+   "shape": "capsule",
+   "tag": "trench",
+   "ax": 120.0,
+   "ay": 25.0,
+   "bx": 120.0,
+   "by": 125.0,
+   "r": 6.0
+  },
+  {
+   "shape": "disc",
+   "tag": "pit",
+   "x": 120.0,
+   "y": 47.0,
+   "r": 10.5
+  },
+  {
+   "shape": "disc",
+   "tag": "pit",
+   "x": 120.0,
+   "y": 103.0,
+   "r": 10.5
+  },
+  {
+   "shape": "capsule",
+   "tag": "alley",
+   "ax": 56.0,
+   "ay": 75.0,
+   "bx": 65.0,
+   "by": 47.0,
+   "r": 2.5
+  },
+  {
+   "shape": "capsule",
+   "tag": "alley",
+   "ax": 65.0,
+   "ay": 47.0,
+   "bx": 101.0,
+   "by": 44.0,
+   "r": 2.5
+  },
+  {
+   "shape": "capsule",
+   "tag": "alley",
+   "ax": 101.0,
+   "ay": 44.0,
+   "bx": 107.0,
+   "by": 75.0,
+   "r": 2.5
+  },
+  {
+   "shape": "capsule",
+   "tag": "alley",
+   "ax": 56.0,
+   "ay": 75.0,
+   "bx": 65.0,
+   "by": 103.0,
+   "r": 2.5
+  },
+  {
+   "shape": "capsule",
+   "tag": "alley",
+   "ax": 65.0,
+   "ay": 103.0,
+   "bx": 101.0,
+   "by": 106.0,
+   "r": 2.5
+  },
+  {
+   "shape": "capsule",
+   "tag": "alley",
+   "ax": 101.0,
+   "ay": 106.0,
+   "bx": 107.0,
+   "by": 75.0,
+   "r": 2.5
+  },
+  {
+   "shape": "capsule",
+   "tag": "alley",
+   "ax": 184.0,
+   "ay": 75.0,
+   "bx": 175.0,
+   "by": 47.0,
+   "r": 2.5
+  },
+  {
+   "shape": "capsule",
+   "tag": "alley",
+   "ax": 175.0,
+   "ay": 47.0,
+   "bx": 139.0,
+   "by": 44.0,
+   "r": 2.5
+  },
+  {
+   "shape": "capsule",
+   "tag": "alley",
+   "ax": 139.0,
+   "ay": 44.0,
+   "bx": 133.0,
+   "by": 75.0,
+   "r": 2.5
+  },
+  {
+   "shape": "capsule",
+   "tag": "alley",
+   "ax": 184.0,
+   "ay": 75.0,
+   "bx": 175.0,
+   "by": 103.0,
+   "r": 2.5
+  },
+  {
+   "shape": "capsule",
+   "tag": "alley",
+   "ax": 175.0,
+   "ay": 103.0,
+   "bx": 139.0,
+   "by": 106.0,
+   "r": 2.5
+  },
+  {
+   "shape": "capsule",
+   "tag": "alley",
+   "ax": 139.0,
+   "ay": 106.0,
+   "bx": 133.0,
+   "by": 75.0,
+   "r": 2.5
+  },
+  {
+   "shape": "capsule",
+   "tag": "alley",
+   "ax": 64.0,
+   "ay": 29.2,
+   "bx": 65.0,
+   "by": 47.0,
+   "r": 2.5
+  },
+  {
+   "shape": "capsule",
+   "tag": "alley",
+   "ax": 64.0,
+   "ay": 120.8,
+   "bx": 65.0,
+   "by": 103.0,
+   "r": 2.5
+  },
+  {
+   "shape": "capsule",
+   "tag": "alley",
+   "ax": 176.0,
+   "ay": 29.2,
+   "bx": 175.0,
+   "by": 47.0,
+   "r": 2.5
+  },
+  {
+   "shape": "capsule",
+   "tag": "alley",
+   "ax": 176.0,
+   "ay": 120.8,
+   "bx": 175.0,
+   "by": 103.0,
+   "r": 2.5
+  },
+  {
+   "shape": "capsule",
+   "tag": "alley",
+   "ax": 101.0,
+   "ay": 25.6,
+   "bx": 101.0,
+   "by": 44.0,
+   "r": 2.5
+  },
+  {
+   "shape": "capsule",
+   "tag": "alley",
+   "ax": 101.0,
+   "ay": 124.4,
+   "bx": 101.0,
+   "by": 106.0,
+   "r": 2.5
+  },
+  {
+   "shape": "capsule",
+   "tag": "alley",
+   "ax": 139.0,
+   "ay": 25.6,
+   "bx": 139.0,
+   "by": 44.0,
+   "r": 2.5
+  },
+  {
+   "shape": "capsule",
+   "tag": "alley",
+   "ax": 139.0,
+   "ay": 124.4,
+   "bx": 139.0,
+   "by": 106.0,
+   "r": 2.5
+  },
+  {
+   "shape": "capsule",
+   "tag": "alley",
+   "ax": 101.0,
+   "ay": 44.0,
+   "bx": 120.0,
+   "by": 47.0,
+   "r": 2.5
+  },
+  {
+   "shape": "capsule",
+   "tag": "alley",
+   "ax": 101.0,
+   "ay": 106.0,
+   "bx": 120.0,
+   "by": 103.0,
+   "r": 2.5
+  },
+  {
+   "shape": "capsule",
+   "tag": "alley",
+   "ax": 139.0,
+   "ay": 44.0,
+   "bx": 120.0,
+   "by": 47.0,
+   "r": 2.5
+  },
+  {
+   "shape": "capsule",
+   "tag": "alley",
+   "ax": 139.0,
+   "ay": 106.0,
+   "bx": 120.0,
+   "by": 103.0,
+   "r": 2.5
+  },
+  {
+   "shape": "capsule",
+   "tag": "alley",
+   "ax": 56.0,
+   "ay": 75.0,
+   "bx": 107.0,
+   "by": 75.0,
+   "r": 2.5
+  },
+  {
+   "shape": "capsule",
+   "tag": "alley",
+   "ax": 107.0,
+   "ay": 75.0,
+   "bx": 120.0,
+   "by": 75.0,
+   "r": 2.5
+  },
+  {
+   "shape": "capsule",
+   "tag": "alley",
+   "ax": 184.0,
+   "ay": 75.0,
+   "bx": 133.0,
+   "by": 75.0,
+   "r": 2.5
+  },
+  {
+   "shape": "capsule",
+   "tag": "alley",
+   "ax": 133.0,
+   "ay": 75.0,
+   "bx": 120.0,
+   "by": 75.0,
+   "r": 2.5
+  },
+  {
+   "shape": "capsule",
+   "tag": "link",
+   "ax": 73.5,
+   "ay": 60.0,
+   "bx": 61.2,
+   "by": 60.0,
+   "r": 2.0
+  },
+  {
+   "shape": "capsule",
+   "tag": "link",
+   "ax": 73.5,
+   "ay": 90.0,
+   "bx": 61.2,
+   "by": 90.0,
+   "r": 2.0
+  },
+  {
+   "shape": "capsule",
+   "tag": "link",
+   "ax": 166.5,
+   "ay": 60.0,
+   "bx": 178.8,
+   "by": 60.0,
+   "r": 2.0
+  },
+  {
+   "shape": "capsule",
+   "tag": "link",
+   "ax": 166.5,
+   "ay": 90.0,
+   "bx": 178.8,
+   "by": 90.0,
+   "r": 2.0
+  },
+  {
+   "shape": "capsule",
+   "tag": "link",
+   "ax": 84.0,
+   "ay": 39.2,
+   "bx": 84.0,
+   "by": 45.5,
+   "r": 2.0
+  },
+  {
+   "shape": "capsule",
+   "tag": "link",
+   "ax": 84.0,
+   "ay": 110.8,
+   "bx": 84.0,
+   "by": 104.5,
+   "r": 2.0
+  },
+  {
+   "shape": "capsule",
+   "tag": "link",
+   "ax": 156.0,
+   "ay": 39.2,
+   "bx": 156.0,
+   "by": 45.5,
+   "r": 2.0
+  },
+  {
+   "shape": "capsule",
+   "tag": "link",
+   "ax": 156.0,
+   "ay": 110.8,
+   "bx": 156.0,
+   "by": 104.5,
+   "r": 2.0
+  },
+  {
+   "shape": "capsule",
+   "tag": "link",
+   "ax": 91.5,
+   "ay": 61.0,
+   "bx": 91.5,
+   "by": 75.0,
+   "r": 2.0
+  },
+  {
+   "shape": "capsule",
+   "tag": "link",
+   "ax": 91.5,
+   "ay": 89.0,
+   "bx": 91.5,
+   "by": 75.0,
+   "r": 2.0
+  },
+  {
+   "shape": "capsule",
+   "tag": "link",
+   "ax": 148.5,
+   "ay": 61.0,
+   "bx": 148.5,
+   "by": 75.0,
+   "r": 2.0
+  },
+  {
+   "shape": "capsule",
+   "tag": "link",
+   "ax": 148.5,
+   "ay": 89.0,
+   "bx": 148.5,
+   "by": 75.0,
+   "r": 2.0
+  },
+  {
+   "shape": "disc",
+   "tag": "pocket",
+   "x": 73.5,
+   "y": 60.0,
+   "r": 5.2
+  },
+  {
+   "shape": "disc",
+   "tag": "pocket",
+   "x": 166.5,
+   "y": 60.0,
+   "r": 5.2
+  },
+  {
+   "shape": "disc",
+   "tag": "pocket",
+   "x": 84.0,
+   "y": 39.2,
+   "r": 5.2
+  },
+  {
+   "shape": "disc",
+   "tag": "pocket",
+   "x": 156.0,
+   "y": 39.2,
+   "r": 5.2
+  },
+  {
+   "shape": "disc",
+   "tag": "pocket",
+   "x": 91.5,
+   "y": 61.0,
+   "r": 5.2
+  },
+  {
+   "shape": "disc",
+   "tag": "pocket",
+   "x": 148.5,
+   "y": 61.0,
+   "r": 5.2
+  },
+  {
+   "shape": "disc",
+   "tag": "pocket",
+   "x": 73.5,
+   "y": 90.0,
+   "r": 5.2
+  },
+  {
+   "shape": "disc",
+   "tag": "pocket",
+   "x": 166.5,
+   "y": 90.0,
+   "r": 5.2
+  },
+  {
+   "shape": "disc",
+   "tag": "pocket",
+   "x": 84.0,
+   "y": 110.8,
+   "r": 5.2
+  },
+  {
+   "shape": "disc",
+   "tag": "pocket",
+   "x": 156.0,
+   "y": 110.8,
+   "r": 5.2
+  },
+  {
+   "shape": "disc",
+   "tag": "pocket",
+   "x": 91.5,
+   "y": 89.0,
+   "r": 5.2
+  },
+  {
+   "shape": "disc",
+   "tag": "pocket",
+   "x": 148.5,
+   "y": 89.0,
+   "r": 5.2
+  }
+ ],
+ "bases": [
+  {
+   "team": "A",
+   "x": 23.0,
+   "y": 75.0,
+   "r": 20.0,
+   "home": {
+    "x": 12.0,
+    "y": 75.0,
+    "r": 9.0
+   },
+   "spawns": [
+    {
+     "x": 12.0,
+     "y": 70.0
+    },
+    {
+     "x": 12.0,
+     "y": 80.0
+    },
+    {
+     "x": 9.0,
+     "y": 73.0
+    },
+    {
+     "x": 9.0,
+     "y": 77.0
+    },
+    {
+     "x": 15.0,
+     "y": 75.0
+    }
+   ]
+  },
+  {
+   "team": "B",
+   "x": 217.0,
+   "y": 75.0,
+   "r": 20.0,
+   "home": {
+    "x": 228.0,
+    "y": 75.0,
+    "r": 9.0
+   },
+   "spawns": [
+    {
+     "x": 228.0,
+     "y": 70.0
+    },
+    {
+     "x": 228.0,
+     "y": 80.0
+    },
+    {
+     "x": 231.0,
+     "y": 73.0
+    },
+    {
+     "x": 231.0,
+     "y": 77.0
+    },
+    {
+     "x": 225.0,
+     "y": 75.0
+    }
+   ]
+  }
+ ],
+ "lanes": [
+  {
+   "id": "top",
+   "waypoints": [
+    {
+     "x": 33.0,
+     "y": 61.0
+    },
+    {
+     "x": 48.0,
+     "y": 33.0
+    },
+    {
+     "x": 90.0,
+     "y": 26.2
+    },
+    {
+     "x": 120.0,
+     "y": 25.0
+    },
+    {
+     "x": 150.0,
+     "y": 26.2
+    },
+    {
+     "x": 192.0,
+     "y": 33.0
+    },
+    {
+     "x": 207.0,
+     "y": 61.0
+    }
+   ]
+  },
+  {
+   "id": "bottom",
+   "waypoints": [
+    {
+     "x": 33.0,
+     "y": 89.0
+    },
+    {
+     "x": 48.0,
+     "y": 117.0
+    },
+    {
+     "x": 90.0,
+     "y": 123.8
+    },
+    {
+     "x": 120.0,
+     "y": 125.0
+    },
+    {
+     "x": 150.0,
+     "y": 123.8
+    },
+    {
+     "x": 192.0,
+     "y": 117.0
+    },
+    {
+     "x": 207.0,
+     "y": 89.0
+    }
+   ]
+  }
+ ],
+ "structures": [
+  {
+   "id": "A.core",
+   "team": "A",
+   "lane": null,
+   "kind": "core",
+   "x": 34.0,
+   "y": 75.0
+  },
+  {
+   "id": "A.top.gate",
+   "team": "A",
+   "lane": "top",
+   "kind": "gate",
+   "x": 53.0,
+   "y": 31.2
+  },
+  {
+   "id": "A.top.outer",
+   "team": "A",
+   "lane": "top",
+   "kind": "outer",
+   "x": 88.0,
+   "y": 26.2
+  },
+  {
+   "id": "A.bottom.gate",
+   "team": "A",
+   "lane": "bottom",
+   "kind": "gate",
+   "x": 53.0,
+   "y": 118.8
+  },
+  {
+   "id": "A.bottom.outer",
+   "team": "A",
+   "lane": "bottom",
+   "kind": "outer",
+   "x": 88.0,
+   "y": 123.8
+  },
+  {
+   "id": "B.core",
+   "team": "B",
+   "lane": null,
+   "kind": "core",
+   "x": 206.0,
+   "y": 75.0
+  },
+  {
+   "id": "B.top.gate",
+   "team": "B",
+   "lane": "top",
+   "kind": "gate",
+   "x": 187.0,
+   "y": 31.2
+  },
+  {
+   "id": "B.top.outer",
+   "team": "B",
+   "lane": "top",
+   "kind": "outer",
+   "x": 152.0,
+   "y": 26.2
+  },
+  {
+   "id": "B.bottom.gate",
+   "team": "B",
+   "lane": "bottom",
+   "kind": "gate",
+   "x": 187.0,
+   "y": 118.8
+  },
+  {
+   "id": "B.bottom.outer",
+   "team": "B",
+   "lane": "bottom",
+   "kind": "outer",
+   "x": 152.0,
+   "y": 123.8
+  }
+ ],
+ "camps": [
+  {
+   "id": "A.discs.1",
+   "type": "discs",
+   "side": "A",
+   "half": "top",
+   "buff": "ESCORT",
+   "x": 73.5,
+   "y": 60.0
+  },
+  {
+   "id": "B.discs.1",
+   "type": "discs",
+   "side": "B",
+   "half": "top",
+   "buff": "ESCORT",
+   "x": 166.5,
+   "y": 60.0
+  },
+  {
+   "id": "A.strays.1",
+   "type": "strays",
+   "side": "A",
+   "half": "top",
+   "buff": null,
+   "x": 84.0,
+   "y": 39.2
+  },
+  {
+   "id": "B.strays.1",
+   "type": "strays",
+   "side": "B",
+   "half": "top",
+   "buff": null,
+   "x": 156.0,
+   "y": 39.2
+  },
+  {
+   "id": "A.vendor.1",
+   "type": "vendor",
+   "side": "A",
+   "half": "top",
+   "buff": "OVERCLOCK",
+   "x": 91.5,
+   "y": 61.0
+  },
+  {
+   "id": "B.vendor.1",
+   "type": "vendor",
+   "side": "B",
+   "half": "top",
+   "buff": "OVERCLOCK",
+   "x": 148.5,
+   "y": 61.0
+  },
+  {
+   "id": "A.hounds.1",
+   "type": "hounds",
+   "side": "A",
+   "half": "bottom",
+   "buff": "BITE",
+   "x": 73.5,
+   "y": 90.0
+  },
+  {
+   "id": "B.hounds.1",
+   "type": "hounds",
+   "side": "B",
+   "half": "bottom",
+   "buff": "BITE",
+   "x": 166.5,
+   "y": 90.0
+  },
+  {
+   "id": "A.strays.2",
+   "type": "strays",
+   "side": "A",
+   "half": "bottom",
+   "buff": null,
+   "x": 84.0,
+   "y": 110.8
+  },
+  {
+   "id": "B.strays.2",
+   "type": "strays",
+   "side": "B",
+   "half": "bottom",
+   "buff": null,
+   "x": 156.0,
+   "y": 110.8
+  },
+  {
+   "id": "A.strays.3",
+   "type": "strays",
+   "side": "A",
+   "half": "bottom",
+   "buff": null,
+   "x": 91.5,
+   "y": 89.0
+  },
+  {
+   "id": "B.strays.3",
+   "type": "strays",
+   "side": "B",
+   "half": "bottom",
+   "buff": null,
+   "x": 148.5,
+   "y": 89.0
+  }
+ ],
+ "objectives": [
+  {
+   "id": "relay",
+   "type": "relay",
+   "x": 120.0,
+   "y": 47.0
+  },
+  {
+   "id": "wrecker",
+   "type": "wrecker",
+   "x": 120.0,
+   "y": 103.0
+  }
+ ],
+ "cover": [
+  {
+   "id": 0,
+   "x": 66.8,
+   "y": 38.0,
+   "w": 8.4,
+   "h": 4.4
+  },
+  {
+   "id": 1,
+   "x": 173.2,
+   "y": 38.0,
+   "w": 8.4,
+   "h": 4.4
+  },
+  {
+   "id": 2,
+   "x": 104.0,
+   "y": 35.0,
+   "w": 8.4,
+   "h": 4.4
+  },
+  {
+   "id": 3,
+   "x": 136.0,
+   "y": 35.0,
+   "w": 8.4,
+   "h": 4.4
+  },
+  {
+   "id": 4,
+   "x": 112.8,
+   "y": 33.0,
+   "w": 8.4,
+   "h": 4.4
+  },
+  {
+   "id": 5,
+   "x": 127.2,
+   "y": 33.0,
+   "w": 8.4,
+   "h": 4.4
+  },
+  {
+   "id": 6,
+   "x": 110.0,
+   "y": 56.0,
+   "w": 8.4,
+   "h": 4.4
+  },
+  {
+   "id": 7,
+   "x": 130.0,
+   "y": 56.0,
+   "w": 8.4,
+   "h": 4.4
+  },
+  {
+   "id": 8,
+   "x": 66.8,
+   "y": 112.0,
+   "w": 8.4,
+   "h": 4.4
+  },
+  {
+   "id": 9,
+   "x": 173.2,
+   "y": 112.0,
+   "w": 8.4,
+   "h": 4.4
+  },
+  {
+   "id": 10,
+   "x": 104.0,
+   "y": 115.0,
+   "w": 8.4,
+   "h": 4.4
+  },
+  {
+   "id": 11,
+   "x": 136.0,
+   "y": 115.0,
+   "w": 8.4,
+   "h": 4.4
+  },
+  {
+   "id": 12,
+   "x": 112.8,
+   "y": 117.0,
+   "w": 8.4,
+   "h": 4.4
+  },
+  {
+   "id": 13,
+   "x": 127.2,
+   "y": 117.0,
+   "w": 8.4,
+   "h": 4.4
+  },
+  {
+   "id": 14,
+   "x": 110.0,
+   "y": 94.0,
+   "w": 8.4,
+   "h": 4.4
+  },
+  {
+   "id": 15,
+   "x": 130.0,
+   "y": 94.0,
+   "w": 8.4,
+   "h": 4.4
+  },
+  {
+   "id": 16,
+   "x": 101.0,
+   "y": 75.0,
+   "w": 8.4,
+   "h": 4.4
+  },
+  {
+   "id": 17,
+   "x": 139.0,
+   "y": 75.0,
+   "w": 8.4,
+   "h": 4.4
+  },
+  {
+   "id": 18,
+   "x": 120.0,
+   "y": 75.0,
+   "w": 8.4,
+   "h": 4.4
+  }
+ ]
+}

@@ -1,0 +1,169 @@
+// Hush slab faces, from fx/hush.md, "Slab shader" and "HushSlabs" (Fx.md 5.3).
+// Browser counterparts in hushFx: pools.ts, shaderCommon.ts, slabShader.ts and palette.ts.
+// groundShader.ts and flameShader.ts belong to the plate and flame materials.
+// HushPools supplies the six UV-mapped box faces, instance count and draw order.
+namespace Slabs
+{
+static float HushSlabHash(float2 cell)
+{
+    return frac(sin(dot(cell, float2(127.1, 311.7))) * 43758.5453);
+}
+
+static float HushSlabFill(float distanceMetres, float px)
+{
+    float feather = max(0.7 * px, 1e-4);
+    return 1 - smoothstep(-feather, feather, distanceMetres);
+}
+
+static float HushSlabLine(float distanceMetres, float halfWidth, float px)
+{
+    return Slabs::HushSlabFill(abs(distanceMetres) - max(halfWidth, 1.1 * px), px);
+}
+
+static float4 Shade(FCyberlaneFxPixel P)
+{
+    const float3 Ink = float3(0.016, 0.010, 0.014);
+    const float3 Oxblood = float3(0.30, 0.016, 0.034);
+    const float3 Bronze = float3(0.46, 0.20, 0.05);
+    const float3 Bone = float3(0.85, 0.79, 0.68);
+    const float3 Candle = float3(1.0, 0.50, 0.11);
+
+    // The local tangent plane identifies the face even on a hinged or centred quad.
+    float3 normal = abs(cross(ddx(P.Local), ddy(P.Local)));
+    bool lying = normal.z > max(normal.x, normal.y);
+    bool side = normal.x > max(normal.y, normal.z);
+    float2 faceSize = abs(lying ? P.Size.xy : (side ? P.Size.yz : P.Size.xz));
+    if (min(faceSize.x, faceSize.y) <= 0)
+        return 0;
+
+    float2 h = 0.5 * faceSize;
+    float2 p = (P.UV - 0.5) * faceSize;
+    // In HushPools, V runs toward -Y on caps and toward +Z on upright faces.
+    if (lying)
+        p.y = -p.y;
+    float px = max(length(ddx(P.UV) * faceSize), length(ddy(P.UV) * faceSize));
+    float2 inset = h - abs(p);
+    float edge = min(inset.x, inset.y);
+    float up = saturate((p.y + h.y) / faceSize.y);
+
+    float brightest = max(P.Team.r, max(P.Team.g, P.Team.b));
+    float darkest = min(P.Team.r, min(P.Team.g, P.Team.b));
+    float3 pure = max(P.Team - 0.92 * darkest, 0);
+    float peak = max(pure.r, max(pure.g, pure.b));
+    float3 team = peak >= 1e-4 ? pure * (brightest / peak) : P.Team;
+    // The shared electricTeam rule in the Pools introduction boosts blue on magenta teams.
+    const float ElectricTeamBlueBoost = 1.38;
+    if (team.r > 2 * team.g && team.b > 1.5 * team.g)
+        team.b = min(1, ElectricTeamBlueBoost * team.b);
+
+    bool held = P.Mode >= 0.5;
+    float outT = held ? 0 : smoothstep(0.6, 1, P.T);
+    float2 cell = floor((p + h) / 0.17);
+    float keep = step(1.25 * outT - 0.1, 0.6 * Slabs::HushSlabHash(cell) + 0.5 * (1 - up));
+    float flash = !held && P.Extra.w > 0 ? 1 - smoothstep(0, P.Extra.w, P.T) : 0;
+    float bw = max(min(0.05, 0.2 * min(h.x, h.y)), 2.2 * px);
+    float border = 1 - smoothstep(bw, bw + px, edge);
+    float3 colour = Ink;
+    float fill = 0;
+    float lines = border;
+    float3 lineColour = Bone * 1.15;
+
+    switch ((int)round(P.P1))
+    {
+    case 0: // Monolith with a bone cap and inset team stripe
+    {
+        float shade = side ? 0.55 : 1;
+        colour = lying ? Bone * 0.5 : lerp(Oxblood * 1.9, Oxblood * 0.6, smoothstep(0, 0.85, up)) * shade;
+        float inlay = !lying && min(h.x, h.y) >= 0.26 ? Slabs::HushSlabLine(edge - 0.15, 0.02, px) : 0;
+        lineColour = lerp(lineColour, team * 1.35, inlay * (1 - border));
+        fill = 0.93;
+        lines = max(border, 0.9 * inlay);
+        break;
+    }
+    case 1: // Seal frame
+    {
+        float inner = P.Extra.x > 0 ? Slabs::HushSlabLine(edge - P.Extra.x - 0.03, 0.016, px) : 0;
+        colour = lerp(Oxblood, team, 0.35);
+        lineColour = lerp(lineColour, team * 1.4, inner * (1 - border));
+        fill = 0.07;
+        lines = max(border, inner);
+        break;
+    }
+    case 2: // Confessional grille
+    {
+        float pitch = max(P.Extra.x, 0.08);
+        float2 q = p / pitch;
+        float2 f = abs(frac(q) - 0.5);
+        float bar = smoothstep(0.30, 0.30 + px / pitch, max(f.x, f.y));
+        float2 id = floor(q) + 0.5;
+        float2 reach = abs(id) * pitch / h;
+        float order = max(reach.x, reach.y);
+        float spread = held ? 1.5 : 4 * P.T;
+        float lit = step(order, spread * max(P.Extra.y, 0.05) + 0.1) * step(Slabs::HushSlabHash(id), 0.92);
+        float3 opening = lerp(Candle * 1.5, team * 1.2, smoothstep(0.35, 1, order));
+        colour = lerp(opening * lit, Ink, bar);
+        fill = lerp(0.85 * lit, 0.88, bar);
+        break;
+    }
+    case 3: // Fold about the middle rail to measure the nearer door opening.
+    {
+        float panelOffset = abs(0.5 * h.y - 0.035);
+        float2 panelHalf = float2(h.x - 0.15, 0.5 * h.y - 0.12);
+        float2 panelDelta = float2(abs(p.x), abs(abs(p.y) - panelOffset)) - panelHalf;
+        float panelDistance = max(panelDelta.x, panelDelta.y);
+        float opening = Slabs::HushSlabFill(panelDistance, px);
+        colour = lerp(Oxblood * 1.2, Bronze * 1.25, 0.5 + 0.5 * up);
+        colour = lerp(colour, Candle * 0.5, opening);
+        float bevel = Slabs::HushSlabLine(panelDistance, 0.012, px);
+        lineColour = lerp(Bronze * 2.4, Candle * 1.6, bevel * (1 - border));
+        fill = lerp(0.94, 0.05, opening);
+        lines = max(border, bevel);
+        break;
+    }
+    case 4: // Steps are laid and removed one course at a time.
+    {
+        float n = max(P.Extra.x, 2);
+        float s = clamp((p.x + h.x) / faceSize.x, 0, 0.9999);
+        float k = floor(s * n);
+        float top = (k + 1) / n;
+        bool laid = (held || k / n <= 3.2 * P.T) && (k + 0.5) / n >= 1.1 * outT;
+        float across = frac(s * n);
+        float riser = min(across, 1 - across) * faceSize.x / n;
+        float tread = (top - up) * faceSize.y;
+        float inside = laid && tread >= 0 ? 1 : 0;
+        colour = lerp(Oxblood * 1.3, Ink, 0.35 + 0.4 * up);
+        if (k >= n - 1.5)
+            lineColour = Candle * 1.9;
+        fill = 0.8 * inside;
+        lines = (1 - smoothstep(bw, bw + px, min(riser, tread))) * inside;
+        keep = 1;
+        break;
+    }
+    case 5: // Candle light rises from the foot of each upright face.
+    {
+        float foot = pow(1 - up, 1.6);
+        float sideFade = smoothstep(0, 0.7 * h.x, inset.x);
+        colour = lerp(Candle * 1.4, team, 0.1 + 0.3 * up) * (0.35 + max(P.Extra.x, 0.2) * foot);
+        fill = lying ? 0 : 0.2 * (0.2 + 0.8 * foot) * lerp(0.55, 1, sideFade);
+        lines = lying ? 0 : (1 - smoothstep(bw, bw + px, inset.x)) * (0.35 + 0.65 * foot);
+        keep = 1 - outT;
+        break;
+    }
+    }
+
+    if (P.Extra.z > 0)
+        fill *= P.Extra.z;
+    colour = lerp(colour, lineColour, lines);
+    float3 flashColour = lerp(Candle, float3(1, 0.93, 0.82), 0.5) * 2.2;
+    colour = lerp(colour, flashColour, flash * max(lines, 0.55));
+    float alpha = max(fill, lines) * keep;
+    clip(alpha - 0.02);
+    alpha *= lerp(1, lerp(0.16, 0.5, lines), P.OverBody);
+    return float4(colour * P.Intensity * alpha, alpha);
+}
+}
+
+float4 FxHushSlabs(FCyberlaneFxPixel P)
+{
+    return Slabs::Shade(P);
+}

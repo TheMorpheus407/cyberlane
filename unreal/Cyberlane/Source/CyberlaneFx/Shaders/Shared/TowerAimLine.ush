@@ -1,0 +1,24 @@
+// The dashed line from a tower's muzzle to what it shoots at: a ribbon turned to the camera, cut into dashes of
+// 0.43 m, one every 0.774 m (0.43 x 1.8), at most 64 of them.
+// docs/unreal/modules/fx/shared.md, "AimIndicator.cpp" ("Tower aim line"); Fx.md 5.3. Browser reference: effects.ts:152-203.
+// Reads: UV (x 0 at the muzzle and 1 at the target, y across), Size.x (the line's length in metres), Team (the
+// colour), Extra.z (the opacity).
+float4 FxSharedTowerAimLine(FCyberlaneFxPixel P)
+{
+    const float dash = 0.43;
+    const float every = dash * 1.8;
+    // Metres from the muzzle, and into the dash's period.
+    const float along = P.UV.x * P.Size.x;
+    const float into = frac(along / every) * every;
+    // One pixel measured along and across; the floors keep the divisions defined.
+    const float pixelAlong = max(fwidth(along), 1e-5);
+    const float across = abs(P.UV.y * 2.0 - 1.0);
+    const float pixelAcross = max(fwidth(across), 1e-5);
+
+    float cover = saturate(into / pixelAlong + 0.5) * saturate((dash - into) / pixelAlong + 0.5);
+    cover *= saturate((1.0 - across) / pixelAcross);
+    cover *= step(along, 64.0 * every);
+    const float alpha = cover * saturate(P.Extra.z);
+    clip(alpha - 0.004);
+    return float4(P.Team * alpha, alpha);
+}

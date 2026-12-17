@@ -1,0 +1,24 @@
+// Shared ParticleDiamond pixel shader, Fx.md 5.3 and shared.md, "The shared particles", Diamond (8).
+// Browser references: G/vfxParticle.ts:1-52 (shape id 8, Diamond) and G/vfxShaders.ts:1-161.
+float4 FxSharedParticleDiamond(FCyberlaneFxPixel P)
+{
+    const float OutlineRadius = 0.78;
+    const float OutlineHalfThickness = 0.09;
+    const float CentreRadius = 0.36;
+    const float EdgeWidthPixels = 1.5;
+    const float MinimumEdgeWidth = 1e-6;
+    const float AlphaCutoff = 0.004;
+
+    float2 local = P.UV * 2.0 - 1.0;
+    float radius = abs(local.x) + abs(local.y);
+    float halfEdge = 0.5 * max(EdgeWidthPixels * fwidth(radius), MinimumEdgeWidth);
+
+    // Filter both boundaries so a subpixel outline retains its coverage.
+    float inner = smoothstep(-halfEdge, halfEdge, radius - (OutlineRadius - OutlineHalfThickness));
+    float outer = smoothstep(-halfEdge, halfEdge, radius - (OutlineRadius + OutlineHalfThickness));
+    float outline = inner - outer;
+    float centre = (1.0 - smoothstep(-halfEdge, halfEdge, radius - CentreRadius)) * P.Extra.x;
+    float alpha = max(outline, centre) * (1.0 - P.T * P.T) * P.Extra.z;
+    clip(alpha - AlphaCutoff);
+    return float4(P.Team * alpha, alpha);
+}

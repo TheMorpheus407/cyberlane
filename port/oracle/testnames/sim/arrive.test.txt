@@ -1,0 +1,12 @@
+arrive: an Operative's shot follows a target that runs out of range and hits it
+arrive: an Operative's started strike lands although the target left its reach
+arrive: a structure's shot follows a target that leaves its range
+arrive: a targeted Program with a wind-up lands on a target that left its range
+arrive: a homing shot has no range and no lifetime, it follows until it hits
+arrive: the extra bolts of a split follow the units they were sent at
+arrive: a ricochet's leg follows the unit it picked and hits it alone
+arrive: a chain's delayed jump lands on a unit that left the jump range
+arrive: an empowered attack carries its effect to a target that ran out of range
+arrive: a blink and cover do not shake a shot off
+arrive: only the target ends a shot: its death, stasis or untargetability
+arrive: a projectile barrier destroys a Program's homing shot and its ricochet, a basic attack passes

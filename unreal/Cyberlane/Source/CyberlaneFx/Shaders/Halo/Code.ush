@@ -1,0 +1,20 @@
+// Halo's ground-strip barcode, from docs/unreal/modules/fx/halo.md, Pools / HaloCode.
+// Browser references in haloFx/: draw.ts, geometries.ts, shaders.ts and stageShaders.ts.
+// HaloPools.cpp supplies the strip geometry, instance count and draw order.
+float4 FxHaloCode(FCyberlaneFxPixel P)
+{
+    const float cell = floor(46.0 * P.UV.x);
+    const float hash = frac(sin(cell * 127.1) * 43758.5453);
+    const float bar = step(0.46, hash) * step(0.08, P.UV.x) * step(P.UV.x, 0.92);
+    const float frame = step(0.1, P.UV.y) * step(P.UV.y, 0.9);
+
+    const float scan = 1.0 - smoothstep(0.0, 0.06, abs(P.UV.x - 1.5 * P.T));
+    const float fade = smoothstep(0.0, 0.08, P.T) * (1.0 - smoothstep(0.6, 1.0, P.T));
+    const float open = 1.0 - max(P.OverBody, P.OverRing);
+    const float alpha = max(0.85 * bar, scan) * frame * fade * lerp(0.15, 1.0, open);
+
+    const float3 silver = float3(0.86, 0.92, 1.0);
+    const float3 scannedSilver = lerp(silver * 1.1, silver * 2.6, scan);
+    const float3 colour = lerp(scannedSilver, P.Accent * 1.3, 0.25 * (1.0 - scan));
+    return float4(colour * P.Intensity * alpha, alpha);
+}

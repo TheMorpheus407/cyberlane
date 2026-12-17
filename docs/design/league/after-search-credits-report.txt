@@ -1,0 +1,463 @@
+90 builds, 3824 matches. Slope of winning against the price ratio: 6.09 (a build that has spent 10 % more is expected to win 64 %).
+Breakdowns are taken at a budget of 4500 Credits. "Strong" and "weak" mean: the whole interval lies more than 10 % above or below the expectation.
+
+== The 20 builds that win most above what their price lets expect
+  1. g2-12  81 % of 48 (70 % to 89 %), expected 42 %, excess +39 %; P(E) 4485 at the budget; cross of g1-22 and g1-1
+  augments: compute, compute
+  p1: passive: trg.on_attack_hit(every 2, o)[dmg.direct(type override, pct 0.05)]
+  augments: compute
+  then: integrity, weapon, plating, integrity, integrity, weapon, repeating
+     per match: 0 casts, 0.4 kills, 0.7 deaths, 13.3 minutes; P(E) in play 1948 / 4197 / 6446 / 9060
+     price: defence 57 %, siege 30 %, attack 9 %, dmg.direct 3 %, via trg.on_attack_hit 3 %
+     looks too cheap: defence (57 % of the price, trend +0.04), dmg.direct (3 % of the price, trend +0.10)
+  2. g0-3  88 % of 32 (75 % to 94 %), expected 49 %, excess +38 %; P(E) 4496 at the budget; control 3 (Augments only)
+  then: integrity, weapon, plating, weapon, fireRate, mobility, repeating
+     per match: 0 casts, 3.3 kills, 0.7 deaths, 15.3 minutes; P(E) in play 2028 / 4266 / 6795 / 9408
+     price: siege 45 %, defence 21 %, mobility 21 %, attack 13 %
+     looks too cheap: defence (21 % of the price, trend +0.04)
+  3. g2-1  81 % of 64 (72 % to 88 %), expected 50 %, excess +31 %; P(E) 4418 at the budget; mutation of g1-3
+  p1: del.target_enemy(range 8, o)[dmg.direct(amount 110+1.3C)] | time(seconds 8) | cost(bandwidth 45)
+  uplink: Uplink
+  augments: compute, integrity
+  then: compute, integrity, compute, weapon, plating, bandwidth, repeating
+     per match: 34 casts, 2.7 kills, 1.3 deaths, 14.7 minutes; P(E) in play 2185 / 4424 / 6778 / 9223
+     price: defence 37 %, dmg.direct 32 %, via del.target_enemy 32 %, siege 21 %, attack 6 %, resources 3 %
+     looks too cheap: dmg.direct (32 % of the price, trend +0.10), via del.target_enemy (32 % of the price, trend +0.08), defence (37 % of the price, trend +0.04)
+  4. g2-18  80 % of 80 (72 % to 86 %), expected 51 %, excess +29 %; P(E) 4403 at the budget; mutation of g1-3
+  p1: del.target_enemy(range 8, o)[dmg.direct(amount 110+1.3C)] | time(seconds 8) | cost(bandwidth 45)
+  uplink: Uplink
+  p2: del.target_enemy(range 8, o)[cc.stun(seconds 1), dmg.direct(amount 48)] | time(seconds 12) | cost(bandwidth 50)
+  augments: compute, integrity
+  then: compute, integrity, compute, weapon, plating, bandwidth, repeating
+     per match: 57 casts, 3.1 kills, 1.0 deaths, 16.8 minutes; P(E) in play 2180 / 4374 / 6694 / 9165
+     price: via del.target_enemy 38 %, dmg.direct 29 %, defence 28 %, siege 16 %, cc.stun 9 %, act.active control guarantees 7 %, act.active control chains 6 %, attack 4 %
+     looks too cheap: via del.target_enemy (38 % of the price, trend +0.08), dmg.direct (29 % of the price, trend +0.10), defence (28 % of the price, trend +0.04), cc.stun (9 % of the price, trend +0.05)
+  5. g1-3  71 % of 80 (62 % to 79 %), expected 49 %, excess +22 %; P(E) 4500 at the budget; mutation of g0-6
+  p1: del.target_enemy(range 8, o)[dmg.direct(amount 110+1.3C)] | time(seconds 8) | cost(bandwidth 45)
+  uplink: Uplink
+  p2: del.target_enemy(range 8, o)[cc.stun(seconds 1), dmg.direct(amount 40)] | time(seconds 12) | cost(bandwidth 50)
+  augments: compute, integrity
+  then: compute, integrity, compute, weapon, plating, bandwidth, repeating
+     per match: 53 casts, 3.0 kills, 1.1 deaths, 16.0 minutes; P(E) in play 2132 / 4302 / 6645 / 9062
+     price: via del.target_enemy 39 %, dmg.direct 30 %, defence 27 %, siege 15 %, cc.stun 9 %, act.active control guarantees 7 %, act.active control chains 6 %, attack 4 %
+     looks too cheap: via del.target_enemy (39 % of the price, trend +0.08), dmg.direct (30 % of the price, trend +0.10), defence (27 % of the price, trend +0.04), cc.stun (9 % of the price, trend +0.05)
+  6. g2-11  71 % of 80 (62 % to 79 %), expected 51 %, excess +21 %; P(E) 4397 at the budget; mutation of g1-3
+  p1: del.target_enemy(range 8, o)[dmg.direct(amount 110+1.3C)] | time(seconds 8) | cost(bandwidth 45)
+  uplink: Uplink
+  p2: del.target_enemy(range 8, o)[cc.stun(seconds 1), dmg.direct(amount 40)] | time(seconds 12) | cost(bandwidth 38)
+  augments: compute, integrity
+  then: compute, integrity, compute, weapon, plating, bandwidth, repeating
+     per match: 54 casts, 3.1 kills, 1.1 deaths, 16.1 minutes; P(E) in play 2173 / 4359 / 6739 / 9108
+     price: via del.target_enemy 38 %, dmg.direct 28 %, defence 28 %, siege 16 %, cc.stun 9 %, act.active control guarantees 7 %, act.active control chains 6 %, attack 4 %
+     looks too cheap: via del.target_enemy (38 % of the price, trend +0.08), dmg.direct (28 % of the price, trend +0.10), defence (28 % of the price, trend +0.04), cc.stun (9 % of the price, trend +0.05)
+  7. g1-21  68 % of 80 (58 % to 75 %), expected 49 %, excess +18 %; P(E) 4391 at the budget; mutation of g0-6
+  p1: del.target_enemy(range 8, o)[dmg.direct(amount 110+0.8C)] | time(seconds 8) | cost(bandwidth 45)
+  uplink: Uplink
+  p2: del.target_enemy(range 8, o)[cc.stun(seconds 1), dmg.direct(amount 46)] | time(seconds 14.8) | cost(bandwidth 50)
+  augments: compute, integrity
+  then: compute, integrity, compute, weapon, plating, bandwidth, repeating
+     per match: 56 casts, 2.5 kills, 1.3 deaths, 16.0 minutes; P(E) in play 2095 / 4293 / 6731 / 9094
+     price: via del.target_enemy 33 %, defence 28 %, dmg.direct 24 %, siege 21 %, cc.stun 9 %, act.active control guarantees 6 %, attack 6 %, act.active control chains 5 %
+     looks too cheap: via del.target_enemy (33 % of the price, trend +0.08), dmg.direct (24 % of the price, trend +0.10), defence (28 % of the price, trend +0.04), cc.stun (9 % of the price, trend +0.05)
+  8. g1-19  63 % of 80 (53 % to 71 %), expected 44 %, excess +18 %; P(E) 4458 at the budget; mutation of g0-8
+  p1: def.shield(amount 60+0.08I, seconds 4) | time(seconds 23.5) | cost(bandwidth 40)
+  augments: integrity
+  uplink: Uplink
+  p2: def.heal(amount 60+0.1I, seconds 3) | time(seconds 14) | cost(bandwidth 50)
+  augments: plating
+  then: integrity, weapon, plating, integrity, firewall, weapon, repeating
+     per match: 51 casts, 0.1 kills, 0.8 deaths, 14.4 minutes; P(E) in play 1888 / 4222 / 6448 / 8672
+     price: defence 44 %, siege 20 %, def.heal 18 %, def.shield 14 %, attack 6 %, res.cost runtime cost -3 %
+     looks too cheap: def.heal (18 % of the price, trend +0.17), defence (44 % of the price, trend +0.04), def.shield (14 % of the price, trend +0.05)
+  9. g0-1  56 % of 64 (46 % to 66 %), expected 46 %, excess +10 %; P(E) 4189 at the budget; control 1 (Augments only)
+  then: weapon, integrity, weapon, fireRate, plating, repeating
+     per match: 0 casts, 0.5 kills, 1.8 deaths, 13.5 minutes; P(E) in play 2001 / 4293 / 6589 / 9043
+     price: siege 55 %, defence 29 %, attack 16 %
+     looks too cheap: defence (29 % of the price, trend +0.04)
+ 10. g0-6  53 % of 32 (39 % to 67 %), expected 47 %, excess +6 %; P(E) 4467 at the budget; registered build burst
+  spike: del.target_enemy(range 8, o)[dmg.direct(amount 110+0.8C)] | time(seconds 8) | cost(bandwidth 45)
+  uplink: Uplink
+  lock: del.target_enemy(range 8, o)[cc.stun(seconds 1), dmg.direct(amount 40)] | time(seconds 12) | cost(bandwidth 50)
+  augments: compute, integrity
+  then: compute, integrity, compute, weapon, plating, bandwidth, repeating
+     per match: 57 casts, 2.3 kills, 1.5 deaths, 16.2 minutes; P(E) in play 2176 / 4271 / 6553 / 9033
+     price: via del.target_enemy 33 %, defence 27 %, dmg.direct 23 %, siege 20 %, cc.stun 9 %, act.active control guarantees 7 %, attack 6 %, act.active control chains 6 %
+     looks too cheap: via del.target_enemy (33 % of the price, trend +0.08), dmg.direct (23 % of the price, trend +0.10), defence (27 % of the price, trend +0.04), cc.stun (9 % of the price, trend +0.05)
+ 11. g0-8  50 % of 32 (36 % to 64 %), expected 44 %, excess +6 %; P(E) 4197 at the budget; registered build tank
+  bulwark: def.shield(amount 60+0.08I, seconds 4) | time(seconds 12) | cost(bandwidth 40)
+  augments: integrity
+  uplink: Uplink
+  patch: def.heal(amount 60+0.1I, seconds 3) | time(seconds 14) | cost(bandwidth 50)
+  augments: plating
+  then: integrity, weapon, plating, integrity, firewall, weapon, repeating
+     per match: 57 casts, 0.1 kills, 1.0 deaths, 14.9 minutes; P(E) in play 1817 / 4202 / 6400 / 8742
+     price: defence 40 %, siege 22 %, def.heal 18 %, def.shield 17 %, attack 6 %, res.cost runtime cost -4 %
+     looks too cheap: def.heal (18 % of the price, trend +0.17), defence (40 % of the price, trend +0.04), def.shield (17 % of the price, trend +0.05)
+ 12. g1-13  47 % of 32 (33 % to 61 %), expected 43 %, excess +4 %; P(E) 4277 at the budget; cross of g0-6 and g0-16
+  p1: del.target_enemy(range 8, o)[dmg.direct(amount 110+0.8C)] | time(seconds 8) | cost(bandwidth 45)
+  uplink: Uplink
+  p2: del.target_enemy(range 8, o)[cc.stun(seconds 1), dmg.direct(amount 40)] | time(seconds 12) | cost(bandwidth 50)
+  augments: compute
+  p3: del.target_enemy(range 5.5, o)[dmg.direct(amount 70, type override)] | time(seconds 33.5) | cost(bandwidth 65, credits 105)
+  then: compute, integrity, compute, weapon, plating, bandwidth, repeating
+     per match: 68 casts, 2.2 kills, 1.7 deaths, 17.2 minutes; P(E) in play 2171 / 4165 / 6259 / 8579
+     price: via del.target_enemy 39 %, dmg.direct 29 %, defence 29 %, siege 16 %, cc.stun 10 %, act.active control guarantees 7 %, act.active control chains 6 %, attack 5 %
+     looks too cheap: via del.target_enemy (39 % of the price, trend +0.08), dmg.direct (29 % of the price, trend +0.10), defence (29 % of the price, trend +0.04), cc.stun (10 % of the price, trend +0.05)
+ 13. g2-23  47 % of 32 (33 % to 61 %), expected 46 %, excess +1 %; P(E) 4350 at the budget; cross of g1-19 and g1-28
+  p1: def.shield(amount 60+0.08I, seconds 4) | time(seconds 23.5) | cost(bandwidth 40)
+  augments: integrity, plating
+  then: integrity, weapon, plating, integrity, firewall, weapon, repeating
+     per match: 11 casts, 0.1 kills, 0.6 deaths, 14.0 minutes; P(E) in play 2101 / 4208 / 6382 / 8686
+     price: defence 53 %, siege 26 %, def.shield 15 %, attack 8 %
+     looks too cheap: defence (53 % of the price, trend +0.04), def.shield (15 % of the price, trend +0.05)
+ 14. g2-30  0 % of 32 (0 % to 8 %), expected 0 %, excess -0 %; P(E) 0 at the budget; random
+  p1: del.circle(range 11.5, radius 4.3, delay 0, o)[cc.slow(pct 0.55, seconds 1.3), cc.stun(seconds 1.1)], del.self[cc.slow(pct 0.2, seconds 2)]; wind-up 0.6 | 2x time(seconds 17) | cost(bandwidth 25, credits 100) | proc 1
+  uplink: Uplink
+  augments: integrity, bandwidth
+  p2: del.line(range 14.5, width 0.9, speed 33, o)[cc.slow(pct 0.55, seconds 1), cc.stun(seconds 1)]; wind-up 0.7 | time(seconds 35) + last_hit(count 2, enemyDrone) | cost(bandwidth 30, credits 85)
+  augments: integrity, integrity
+  p3: del.target_enemy(range 4.5, o)[dmg.dot(amount 38, seconds 3), dmg.direct(amount 160, type override)], del.self[st.vulnerable(pct 0.45, seconds 4.5)] | time(seconds 5) | cost(credits 25)
+  p4: passive: trg.on_attack_hit(every 1, o)[cc.slow(pct 0.25, seconds 1.6)]
+  then: mobility, compute, fireRate, mobility, repeating
+     per match: 5 casts, 0.0 kills, 2.1 deaths, 9.0 minutes; P(E) in play 0 / 0 / 4959 / 0
+     price: 
+ 15. g2-19  0 % of 32 (0 % to 8 %), expected 0 %, excess -0 %; P(E) 0 at the budget; cross of g1-1 and g1-3
+  p1: del.line(range 19, width 2, speed 39, odns)[cc.airborne(seconds 0.55), dmg.execute(threshold 0.13); hit.pierce(max 7)] | 2x time(seconds 29) | cost(bandwidth 50, credits 110) | proc 0.5
+  uplink: Uplink
+  p2: del.target_enemy(range 8, o)[cc.stun(seconds 1), dmg.direct(amount 40)] | time(seconds 12) | cost(bandwidth 50)
+  augments: compute, integrity
+  then: weapon, integrity, fireRate, integrity, mobility, repeating
+     per match: 2 casts, 0.0 kills, 2.1 deaths, 9.0 minutes; P(E) in play 0 / 0 / 5000 / 0
+     price: 
+ 16. g2-2  0 % of 32 (0 % to 8 %), expected 0 %, excess -0 %; P(E) 0 at the budget; mutation of g1-1
+  p1: del.line(range 19, width 2, speed 39, odns)[cc.airborne(seconds 0.55), dmg.execute(threshold 0.13), dmg.direct(amount 75, type tech); hit.pierce(max 7)] | 2x time(seconds 29) | cost(bandwidth 50, credits 110) | proc 0.5
+  uplink: Uplink
+  augments: fireRate
+  p2: del.nova(radius 4, dns)[dmg.direct(amount 140, type tech)] | 3x time(seconds 6) | cost(energy 50, credits 250)
+  augments: compute, compute
+  p3: passive: trg.on_attack_hit(every 2, o)[dmg.direct(type override, pct 0.04)]
+  augments: compute
+  then: weapon, integrity, fireRate, integrity, mobility, repeating
+     per match: 0 casts, 0.0 kills, 2.3 deaths, 9.0 minutes; P(E) in play 0 / 0 / 3980 / 0
+     price: 
+ 17. g2-5  0 % of 32 (0 % to 8 %), expected 0 %, excess -0 %; P(E) 0 at the budget; cross of g1-1 and g1-3
+  p1: del.line(range 19, width 2, speed 39, odns)[cc.airborne(seconds 0.55), dmg.execute(threshold 0.13); hit.pierce(max 7)] | 2x time(seconds 29) | cost(bandwidth 50, credits 110) | proc 0.5
+  uplink: Uplink
+  augments: fireRate
+  p2: del.nova(radius 4, dns)[dmg.direct(amount 140, type tech)] | 3x time(seconds 6) | cost(energy 50, credits 250)
+  augments: compute, compute
+  p3: passive: trg.on_attack_hit(every 2, o)[dmg.direct(type override, pct 0.04)]
+  p4: del.target_enemy(range 8, o)[cc.stun(seconds 1), dmg.direct(amount 40)] | time(seconds 12) | cost(bandwidth 50)
+  augments: compute, integrity
+  then: weapon, integrity, fireRate, integrity, mobility, repeating
+     per match: 2 casts, 0.0 kills, 1.9 deaths, 9.0 minutes; P(E) in play 0 / 0 / 5979 / 0
+     price: 
+ 18. g1-1  0 % of 32 (0 % to 8 %), expected 0 %, excess -0 %; P(E) 0 at the budget; mutation of g0-19
+  p1: del.line(range 19, width 2, speed 39, odns)[cc.airborne(seconds 0.55), dmg.execute(threshold 0.13); hit.pierce(max 7)] | 2x time(seconds 29) | cost(bandwidth 50, credits 110) | proc 0.5
+  uplink: Uplink
+  augments: fireRate
+  p2: del.nova(radius 4, dns)[dmg.direct(amount 140, type tech)] | 3x time(seconds 6) | cost(energy 50, credits 250)
+  augments: compute, compute
+  p3: passive: trg.on_attack_hit(every 2, o)[dmg.direct(type override, pct 0.04)]
+  augments: compute
+  then: weapon, integrity, fireRate, integrity, mobility, repeating
+     per match: 2 casts, 0.0 kills, 2.0 deaths, 9.0 minutes; P(E) in play 0 / 0 / 6057 / 0
+     price: 
+ 19. g2-3  0 % of 32 (0 % to 8 %), expected 0 %, excess -0 %; P(E) 0 at the budget; mutation of g0-19
+  p1: del.line(range 28.2, width 2, speed 39, odns)[cc.airborne(seconds 0.5), dmg.execute(threshold 0.13), dmg.dot(amount 15, seconds 3); hit.pierce(max 7)] | 2x time(seconds 29) | cost(bandwidth 50, credits 110) | proc 0.5
+  uplink: Uplink
+  augments: fireRate
+  p2: del.nova(radius 4, dns)[dmg.direct(amount 140, type tech)] | 3x time(seconds 6) | cost(energy 50, credits 250)
+  augments: compute, compute
+  p3: passive: trg.on_attack_hit(every 2, o)[dmg.direct(type override, pct 0.04)]
+  augments: compute
+  then: weapon, integrity, fireRate, integrity, mobility, repeating
+     per match: 0 casts, 0.0 kills, 2.2 deaths, 8.9 minutes; P(E) in play 0 / 0 / 6363 / 0
+     price: 
+ 20. g2-14  0 % of 32 (0 % to 8 %), expected 0 %, excess -0 %; P(E) 0 at the budget; cross of g1-1 and g1-19
+  p1: del.line(range 19, width 2, speed 39, odns)[cc.airborne(seconds 0.55), dmg.execute(threshold 0.13); hit.pierce(max 7)] | 2x time(seconds 29) | cost(bandwidth 50, credits 110) | proc 0.5
+  uplink: Uplink
+  augments: fireRate
+  p2: def.heal(amount 60+0.1I, seconds 3) | time(seconds 14) | cost(bandwidth 50)
+  augments: plating
+  then: integrity, weapon, plating, integrity, firewall, weapon, repeating
+     per match: 4 casts, 0.0 kills, 1.9 deaths, 9.0 minutes; P(E) in play 0 / 0 / 6061 / 8474
+     price: 
+
+== The 20 builds that win least
+  1. g2-24  6 % of 32 (2 % to 17 %), expected 49 %, excess -42 %; P(E) 4192 at the budget; random
+  p1: del.cone(range 6, angle 50, odn)[cc.slow(pct 0.6, seconds 2.8)]; wind-up 0.6 | time(seconds 37) | cost(bandwidth 20, credits 70) | proc 0.5
+  uplink: Uplink
+  then: compute, plating, weapon, fireRate, repeating
+     per match: 10 casts, 0.1 kills, 3.7 deaths, 12.8 minutes; P(E) in play 2147 / 4344 / 6567 / 8862
+     price: siege 63 %, attack 18 %, defence 10 %, cc.slow 6 %, via del.cone 6 %
+     looks too dear: siege (63 % of the price, trend -0.20), attack (18 % of the price, trend -0.06), cc.slow (6 % of the price, trend -0.04), compute (2 % of the price, trend -0.02)
+  2. g0-23  0 % of 32 (0 % to 8 %), expected 41 %, excess -41 %; P(E) 4050 at the budget; random
+  p1: del.target_enemy(range 5, o)[cc.knockback(distance 3.5), dmg.direct(amount 72+1.1W, type kinetic)] | 2x time(seconds 18) | cost(bandwidth 40, credits 20)
+  augments: firewall
+  p2: del.cone(range 7, angle 90, dns)[cnd.hp[dmg.direct(amount 70+0.7C, type tech); dmg.direct(amount 30)], cc.root(seconds 2.2)] | time(seconds 18.5) | cost(bandwidth 50, credits 600)
+  augments: integrity, weapon
+  then: mobility, firewall, integrity, plating, repeating
+     per match: 16 casts, 1.2 kills, 0.2 deaths, 13.2 minutes; P(E) in play 2127 / 3929 / 5894 / 8346
+     price: mobility 42 %, defence 37 %, via del.target_enemy 18 %, dmg.direct 12 %, cc.knockback 7 %, siege 6 %, via del.cone 4 %, dmg.direct on Drones and camps 4 %
+     looks too dear: mobility (42 % of the price, trend -0.36), siege (6 % of the price, trend -0.20), dmg.direct on Drones and camps (4 % of the price, trend -0.11), cc.knockback (7 % of the price, trend -0.02)
+  3. g2-25  0 % of 32 (0 % to 8 %), expected 38 %, excess -38 %; P(E) 4227 at the budget; random
+  p1: del.circle(range 10.5, radius 3, delay 0, odn)[wld.zone(radius 3, seconds 3.5, interval 1, odn)[dmg.direct(amount 10)]]; wind-up 0.3 | 2x time(seconds 43) + takedown(count 1) | cost(credits 70)
+  p2: del.nova(radius 6, odns)[dmg.direct(amount 25+0.6C, type tech), st.vulnerable(pct 0.15, seconds 4.5)]; wind-up 0.5 | 2x time(seconds 23.5) | cost(energy 50, credits 140)
+  augments: mobility
+  then: compute, weapon, compute, compute, weapon, repeating
+     per match: 14 casts, 0.2 kills, 2.9 deaths, 11.5 minutes; P(E) in play 2050 / 3769 / 5864 / 8053
+     price: via del.nova 47 %, siege 43 %, dmg.direct 23 %, dmg.direct on Drones and camps 18 %, attack 12 %, st.vulnerable 9 %, via del.circle 4 %, compute 4 %
+     looks too dear: siege (43 % of the price, trend -0.20), dmg.direct on Drones and camps (18 % of the price, trend -0.11), via del.nova (47 % of the price, trend -0.03), mobility (3 % of the price, trend -0.36)
+  4. g1-24  13 % of 48 (7 % to 22 %), expected 47 %, excess -35 %; P(E) 4488 at the budget; random
+  p1: def.shield(amount 90+0.12I, seconds 4.5) | 2x time(seconds 79) + last_hit(count 2, enemyDrone) | cost(credits 10)
+  uplink: Uplink
+  augments: integrity
+  then: weapon, compute, mobility, mobility, repeating
+     per match: 26 casts, 1.7 kills, 2.0 deaths, 12.4 minutes; P(E) in play 2146 / 4072 / 6733 / 9483
+     price: siege 35 %, mobility 29 %, def.shield 21 %, attack 10 %, defence 5 %
+     looks too dear: mobility (29 % of the price, trend -0.36), siege (35 % of the price, trend -0.20), attack (10 % of the price, trend -0.06)
+  5. g0-5  19 % of 48 (11 % to 30 %), expected 53 %, excess -34 %; P(E) 4256 at the budget; registered build poke
+  needle: wind-up 0.1; del.line(range 13, width 1.2, speed 26)[dmg.direct(amount 70+0.6C)] | time(seconds 5) | cost(bandwidth 25)
+  uplink: Uplink
+  augments: compute
+  lance: wind-up 0.2; del.line(range 14, width 1.6, speed 22)[hit.pierce(max 6); dmg.direct(amount 60+0.5C), cc.slow(pct 0.3, seconds 1.5)] | time(seconds 9) | cost(bandwidth 45)
+  augments: compute, integrity
+  then: compute, integrity, compute, bandwidth, weapon, plating, repeating
+     per match: 93 casts, 1.4 kills, 2.3 deaths, 15.1 minutes; P(E) in play 2155 / 4364 / 6718 / 9020
+     price: via del.line 53 %, dmg.direct 31 %, defence 23 %, dmg.direct on Drones and camps 17 %, siege 16 %, cc.slow 5 %, attack 5 %, res.cost runtime cost -4 %
+     looks too dear: via del.line (53 % of the price, trend -0.16), siege (16 % of the price, trend -0.20), dmg.direct on Drones and camps (17 % of the price, trend -0.11), attack (5 % of the price, trend -0.06)
+  6. g1-23  0 % of 32 (0 % to 8 %), expected 29 %, excess -29 %; P(E) 4438 at the budget; cross of g0-13 and g0-11
+  augments: weapon
+  p1: del.target_enemy(range 6, odn)[cc.stun(seconds 0.9), dmg.execute(threshold 0.23)] | time(seconds 6.5) | cost(integrity 40, credits 15) | proc 0.5
+  augments: compute
+  p2: del.target_enemy(range 5, odn)[dmg.direct(amount 49+0.6C, type kinetic)] | 2x time(seconds 87) + distance(metres 145) | cost(energy 50, credits 65)
+  uplink: Uplink
+  then: mobility, weapon, mobility, weapon, repeating
+     per match: 14 casts, 0.4 kills, 2.3 deaths, 10.4 minutes; P(E) in play 1562 / 4031 / 6145 / 8377
+     price: via del.target_enemy 46 %, dmg.execute 31 %, siege 26 %, mobility 14 %, cc.stun 9 %, act.active control guarantees 9 %, attack 7 %, act.active control chains 6 %
+     looks too dear: dmg.execute (31 % of the price, trend -0.25), siege (26 % of the price, trend -0.20), mobility (14 % of the price, trend -0.36), attack (7 % of the price, trend -0.06)
+  7. g1-30  23 % of 80 (16 % to 31 %), expected 52 %, excess -29 %; P(E) 4441 at the budget; random
+  p1: del.line_area(range 11.5, width 1, odns)[dmg.execute(threshold 0.12)]; wind-up 0.5 | hit(count 5, enemyOperative/enemyDrone) | cost(bandwidth 60, credits 125)
+  uplink: Uplink
+  p2: del.target_enemy(range 9.5, dns)[dmg.direct(amount 125, type override), dmg.dot(amount 18, seconds 2.5)] | 2x time(seconds 8.5) | cost(bandwidth 65, credits 475)
+  then: weapon, compute, integrity, fireRate, integrity, repeating
+     per match: 7 casts, 0.3 kills, 2.1 deaths, 13.2 minutes; P(E) in play 2281 / 4292 / 6491 / 8787
+     price: siege 36 %, defence 35 %, dmg.execute 23 %, via del.line_area 23 %, attack 10 %, via del.target_enemy 9 %, dmg.direct on Drones and camps 6 %, res.cost runtime cost -7 %
+     looks too dear: siege (36 % of the price, trend -0.20), dmg.execute (23 % of the price, trend -0.25), via del.line_area (23 % of the price, trend -0.16), dmg.direct on Drones and camps (6 % of the price, trend -0.11)
+  8. g1-25  25 % of 80 (18 % to 34 %), expected 54 %, excess -29 %; P(E) 4254 at the budget; random
+  p1: passive: wld.zone(radius 4, interval 1, odn)[dmg.direct(amount 11)]
+  uplink: Uplink
+  augments: mobility
+  then: plating, integrity, weapon, weapon, mobility, repeating
+     per match: 9 casts, 2.0 kills, 1.2 deaths, 13.6 minutes; P(E) in play 2225 / 4324 / 6792 / 9430
+     price: siege 32 %, mobility 21 %, defence 20 %, via wld.zone 16 %, attack 9 %, dmg.direct on Drones and camps 8 %, dmg.direct 8 %
+     looks too dear: mobility (21 % of the price, trend -0.36), siege (32 % of the price, trend -0.20), via wld.zone (16 % of the price, trend -0.10), dmg.direct on Drones and camps (8 % of the price, trend -0.11)
+  9. g0-9  29 % of 80 (21 % to 38 %), expected 57 %, excess -28 %; P(E) 4302 at the budget; registered build assassin
+  lunge: del.target_enemy(range 9, o)[mob.dash(distance 9, speed 40), dmg.direct(type kinetic, amount 15+0.6W)] | time(seconds 9) | cost(energy 50)
+  augments: weapon
+  uplink: Uplink
+  finish: del.target_enemy(range 6, o)[cnd.hp[dmg.direct(type kinetic, amount 140+1W); dmg.direct(type kinetic, amount 40)]] | time(seconds 10) | cost(energy 30)
+  slip: mob.dash(distance 7, speed 35) | time(seconds 14) | cost(energy 40)
+  then: weapon, weapon, integrity, mobility, weapon, fireRate, repeating
+     per match: 34 casts, 4.0 kills, 1.7 deaths, 13.9 minutes; P(E) in play 2251 / 4686 / 7222 / 9938
+     price: siege 42 %, via del.target_enemy 23 %, dmg.direct 17 %, attack 12 %, mob.dash 10 %, defence 10 %, mobility 10 %
+     looks too dear: siege (42 % of the price, trend -0.20), mobility (10 % of the price, trend -0.36), mob.dash (10 % of the price, trend -0.08), attack (12 % of the price, trend -0.06)
+ 10. g1-12  0 % of 32 (0 % to 8 %), expected 28 %, excess -28 %; P(E) 4320 at the budget; mutation of g0-26
+  p1: passive: trg.on_attack_hit(every 2, odn)[dmg.direct(amount 28+0.2C, type kinetic)]
+  uplink: Uplink
+  augments: fireRate, compute
+  p2: del.circle(range 12.5, radius 4, delay 0, dns)[wld.zone(radius 4, seconds 5, interval 1, dns)[dmg.direct(amount 9+0.07I), cc.slow(pct 0.35, seconds 1.25)]] | time(seconds 5.5) | cost(energy 30, credits 30)
+  augments: plating, fireRate
+  p3: channel: del.nova(radius 3, o)[dmg.direct(amount 36+0.07I, type override)] | time(seconds 49.5) + damage_taken(amount 200, enemyOperative/enemyDrone) | cost(credits 10)
+  then: integrity, weapon, mobility, weapon, repeating
+     per match: 8 casts, 0.1 kills, 2.4 deaths, 10.3 minutes; P(E) in play 1471 / 4046 / 6283 / 8515
+     price: via del.circle 68 %, dmg.direct on Drones and camps 66 %, dmg.direct 26 %, via del.nova 24 %, defence 7 %, dmg.direct on structures 5 %, siege 4 %, via trg.on_attack_hit 3 %
+     looks too dear: via del.circle (68 % of the price, trend -0.12), dmg.direct on Drones and camps (66 % of the price, trend -0.11), siege (4 % of the price, trend -0.20), via del.nova (24 % of the price, trend -0.03)
+ 11. g2-17  20 % of 64 (13 % to 30 %), expected 45 %, excess -25 %; P(E) 4432 at the budget; mutation of g1-21
+  p1: del.target_enemy(range 8, o)[cc.root(seconds 0.8)] | time(seconds 8) | cost(bandwidth 45)
+  uplink: Uplink
+  p2: del.target_enemy(range 8, o)[cc.stun(seconds 1), dmg.direct(amount 46)] | time(seconds 14.8) | cost(bandwidth 50)
+  augments: compute, integrity
+  then: compute, integrity, compute, weapon, plating, bandwidth, repeating
+     per match: 55 casts, 0.8 kills, 1.0 deaths, 14.8 minutes; P(E) in play 2123 / 4197 / 6367 / 8580
+     price: defence 37 %, siege 21 %, via del.target_enemy 17 %, act.active control chains 11 %, cc.stun 9 %, attack 6 %, act.active control guarantees 6 %, cc.root 5 %
+     looks too dear: siege (21 % of the price, trend -0.20), attack (6 % of the price, trend -0.06), cc.root (5 % of the price, trend -0.04), resources (3 % of the price, trend -0.03)
+ 12. g2-26  0 % of 32 (0 % to 8 %), expected 25 %, excess -25 %; P(E) 4357 at the budget; random
+  p1: del.circle(range 12, radius 3.5, delay 0, odn)[wld.zone(radius 3.5, seconds 3, interval 0.5, odn)[dmg.direct(amount 15+0.7W), cc.root(seconds 0.3)]] | time(seconds 41) | cost(bandwidth 55, credits 375)
+  uplink: Uplink
+  augments: integrity
+  p2: passive: trg.on_attack_hit(every 1, odns)[dmg.direct(amount 9+0.7W, type tech)]
+  augments: plating
+  p3: passive: trg.on_attack_hit(every 2, odns)[dmg.direct(amount 15, type kinetic)]
+  augments: mobility
+  then: firewall, integrity, integrity, weapon, repeating
+     per match: 12 casts, 0.6 kills, 1.9 deaths, 12.2 minutes; P(E) in play 2194 / 3082 / 4506 / 6184
+     price: via del.circle 66 %, dmg.direct on Drones and camps 41 %, dmg.direct 19 %, defence 18 %, via trg.on_attack_hit 14 %, wld.zone control synergy 13 %, mobility 6 %, siege 5 %
+     looks too dear: via del.circle (66 % of the price, trend -0.12), dmg.direct on Drones and camps (41 % of the price, trend -0.11), mobility (6 % of the price, trend -0.36), siege (5 % of the price, trend -0.20)
+ 13. g0-25  19 % of 48 (11 % to 30 %), expected 43 %, excess -24 %; P(E) 4184 at the budget; random
+  p1: del.circle(range 10.5, radius 2.7, delay 0, odn)[cc.pull(distance 3.5), dmg.direct(amount 102+0.3C, type override)], cd.reduce(seconds 4), del.self[cc.root(seconds 1)] | 3x time(seconds 36) + takedown(count 1) | cost(energy 60, credits 65)
+  uplink: Uplink
+  augments: mobility, compute
+  p2: passive: trg.on_attack_hit(every 1, odns)[dmg.direct(amount 3+0.04I, type override)]
+  augments: integrity
+  then: weapon, fireRate, integrity, firewall, compute, repeating
+     per match: 20 casts, 1.8 kills, 2.4 deaths, 13.3 minutes; P(E) in play 2122 / 4160 / 6260 / 8526
+     price: via del.circle 45 %, dmg.direct on Drones and camps 26 %, dmg.direct 25 %, via trg.on_attack_hit 20 %, defence 18 %, siege 17 %, cc.pull 9 %, mobility 6 %
+     looks too dear: via del.circle (45 % of the price, trend -0.12), siege (17 % of the price, trend -0.20), dmg.direct on Drones and camps (26 % of the price, trend -0.11), mobility (6 % of the price, trend -0.36)
+ 14. g0-28  0 % of 32 (0 % to 8 %), expected 24 %, excess -24 %; P(E) 4283 at the budget; random
+  p1: del.target_enemy(range 8, odns)[cc.knockback(distance 5)]; wind-up 0.5 | time(seconds 30.5) | cost(credits 120)
+  uplink: Uplink
+  augments: weapon, compute
+  p2: del.nova(radius 3, odn)[dmg.direct(amount 155, type kinetic)]; wind-up 0.2 | last_hit(count 1, enemyDrone) | cost(bandwidth 45, credits 70) | proc 0.5
+  augments: compute, bandwidth
+  then: integrity, compute, weapon, integrity, weapon, mobility, repeating
+     per match: 29 casts, 0.8 kills, 1.5 deaths, 13.8 minutes; P(E) in play 1859 / 3551 / 5355 / 7330
+     price: siege 32 %, mobility 21 %, defence 20 %, via del.nova 16 %, attack 9 %, dmg.direct on Drones and camps 9 %, dmg.direct 8 %, cc.knockback 5 %
+     looks too dear: mobility (21 % of the price, trend -0.36), siege (32 % of the price, trend -0.20), dmg.direct on Drones and camps (9 % of the price, trend -0.11), attack (9 % of the price, trend -0.06)
+ 15. g2-9  0 % of 32 (0 % to 8 %), expected 23 %, excess -23 %; P(E) 4405 at the budget; mutation of g1-1
+  p1: del.circle(range 10.5, radius 3, delay 0.7, odn)[wld.zone(radius 4.85, seconds 2.5, interval 1, odn)[dmg.direct(amount 10), cc.slow(pct 0.4, seconds 1.25)]] | 2x time(seconds 19.5) + hit(count 2, enemyOperative) | cost(bandwidth 15, credits 106)
+  uplink: Uplink
+  augments: fireRate
+  p2: del.nova(radius 4, dns)[dmg.direct(amount 140, type tech)] | 3x time(seconds 6) | cost(energy 50, credits 250)
+  augments: compute, compute
+  p3: passive: trg.on_attack_hit(every 2, o)[dmg.direct(type override, pct 0.04)]
+  augments: compute
+  then: weapon, integrity, fireRate, integrity, mobility, repeating
+     per match: 25 casts, 0.5 kills, 1.3 deaths, 11.6 minutes; P(E) in play 1953 / 3453 / 4983 / 6698
+     price: dmg.direct on Drones and camps 27 %, via del.circle 25 %, via del.nova 23 %, defence 20 %, siege 19 %, mobility 13 %, cc.slow 13 %, dmg.direct 7 %
+     looks too dear: mobility (13 % of the price, trend -0.36), siege (19 % of the price, trend -0.20), via del.circle (25 % of the price, trend -0.12), dmg.direct on Drones and camps (27 % of the price, trend -0.11)
+ 16. g0-22  0 % of 32 (0 % to 8 %), expected 23 %, excess -23 %; P(E) 4397 at the budget; random
+  p1: st.buff(stat firewall, amount 29, seconds 4), mob.dash(distance 10, speed 40), del.self[cc.silence(seconds 5)] | last_hit(count 3, enemyDrone) | cost(bandwidth 50, credits 350)
+  augments: weapon
+  p2: passive: trg.on_attack_hit(every 3, odns)[dmg.dot(amount 13, seconds 2.5)]
+  augments: firewall
+  then: bandwidth, integrity, integrity, fireRate, repeating
+     per match: 5 casts, 0.1 kills, 1.5 deaths, 12.9 minutes; P(E) in play 1850 / 3446 / 5197 / 6716
+     price: defence 66 %, siege 19 %, attack 5 %, resources 5 %, mob.dash 4 %
+     looks too dear: siege (19 % of the price, trend -0.20), mob.dash (4 % of the price, trend -0.08), attack (5 % of the price, trend -0.06), resources (5 % of the price, trend -0.03)
+ 17. g0-20  0 % of 32 (0 % to 8 %), expected 20 %, excess -20 %; P(E) 4034 at the budget; random
+  p1: del.target_enemy(range 6, o)[cc.airborne(seconds 1.1)] | 2x time(seconds 36.5) | cost(credits 10)
+  uplink: Uplink
+  then: firewall, fireRate, plating, firewall, firewall, repeating
+     per match: 21 casts, 0.2 kills, 2.2 deaths, 12.4 minutes; P(E) in play 2327 / 4034 / 4034 / 4034
+     price: siege 38 %, defence 36 %, attack 11 %, cc.airborne 8 %, via del.target_enemy 8 %, act.active control guarantees 4 %, act.active control chains 3 %
+     looks too dear: siege (38 % of the price, trend -0.20), attack (11 % of the price, trend -0.06), cc.airborne (8 % of the price, trend -0.02), act.active control guarantees (4 % of the price, trend -0.01)
+ 18. g0-12  0 % of 32 (0 % to 8 %), expected 20 %, excess -20 %; P(E) 4372 at the budget; random
+  p1: del.circle(range 11, radius 4, delay 0.6, odn)[wld.zone(radius 4, seconds 2.5, interval 0.5, odn)[dmg.direct(amount 21+0.3C), cc.slow(pct 0.25, seconds 0.75)]] | 2x time(seconds 5.5) | cost(credits 90)
+  p2: channel: del.nova(radius 4.5, odn)[dmg.direct(amount 21+0.2C, type kinetic)] | time(seconds 14) | cost(bandwidth 75, credits 125)
+  augments: firewall, mobility
+  then: weapon, integrity, integrity, weapon, weapon, repeating
+     per match: 34 casts, 1.7 kills, 1.0 deaths, 13.3 minutes; P(E) in play 1972 / 3257 / 4604 / 6465
+     price: via del.circle 51 %, dmg.direct on Drones and camps 31 %, siege 26 %, dmg.direct 18 %, defence 16 %, via del.nova 8 %, attack 8 %, cc.slow 7 %
+     looks too dear: via del.circle (51 % of the price, trend -0.12), siege (26 % of the price, trend -0.20), dmg.direct on Drones and camps (31 % of the price, trend -0.11), mobility (6 % of the price, trend -0.36)
+ 19. g1-15  30 % of 80 (22 % to 39 %), expected 50 %, excess -20 %; P(E) 4347 at the budget; mutation of g0-6
+  p1: del.target_enemy(range 7.25, o)[dmg.direct(amount 110+1C)] | time(seconds 8) | cost(bandwidth 45)
+  uplink: Uplink
+  p2: del.target_enemy(range 8, o)[cc.stun(seconds 1), dmg.direct(amount 40)] | time(seconds 12) | cost(bandwidth 50)
+  augments: compute, integrity
+  then: compute, integrity, compute, weapon, mobility, bandwidth, repeating
+     per match: 54 casts, 3.5 kills, 1.3 deaths, 16.5 minutes; P(E) in play 2160 / 4314 / 6684 / 9152
+     price: via del.target_enemy 33 %, dmg.direct 24 %, mobility 18 %, siege 16 %, defence 15 %, cc.stun 10 %, act.active control guarantees 6 %, act.active control chains 6 %
+     looks too dear: mobility (18 % of the price, trend -0.36), siege (16 % of the price, trend -0.20), attack (5 % of the price, trend -0.06), act.active control guarantees (6 % of the price, trend -0.01)
+ 20. g2-21  0 % of 32 (0 % to 8 %), expected 19 %, excess -19 %; P(E) 4455 at the budget; cross of g1-3 and g1-28
+  p1: del.target_enemy(range 8, o)[dmg.direct(amount 110+1.3C)] | time(seconds 8) | cost(bandwidth 45)
+  uplink: Uplink
+  p2: del.target_enemy(range 8, o)[cc.stun(seconds 1), dmg.direct(amount 40)] | time(seconds 12) | cost(bandwidth 50)
+  augments: firewall, fireRate
+  p3: del.attack(count 1)[dmg.direct(amount 50, type kinetic)]; wind-up 0.5 | distance(metres 45) | cost(bandwidth 45, credits 55) | proc 0.25
+  p4: del.line_area(range 9.5, width 2.5, odn)[cc.silence(seconds 3.5), dmg.dot(amount 36, seconds 3.5), dmg.direct(amount 155, type kinetic)] | 2x time(seconds 34.5) | cost(bandwidth 75, credits 725)
+  augments: plating
+  then: compute, integrity, compute, weapon, plating, bandwidth, repeating
+     per match: 47 casts, 0.5 kills, 1.9 deaths, 12.7 minutes; P(E) in play 1398 / 3819 / 5324 / 7172
+     price: via del.line_area 48 %, dmg.direct 29 %, via del.target_enemy 26 %, siege 13 %, cc.silence 13 %, defence 10 %, dmg.direct on Drones and camps 10 %, cc.stun 9 %
+     looks too dear: via del.line_area (48 % of the price, trend -0.16), siege (13 % of the price, trend -0.20), dmg.direct on Drones and camps (10 % of the price, trend -0.11), attack (4 % of the price, trend -0.06)
+
+== Price terms: excess that goes with a term's share of the price (positive: too cheap, negative: too dear)
+term                                         builds   share   excess   trend  verdict
+def.heal                                          3    23 %     +9 %   +0.17  
+res.cost Credits per use                         54    -9 %    -10 %   +0.11  
+dmg.direct                                       57    15 %     -4 %   +0.10  
+via del.target_enemy                             33    26 %     -2 %   +0.08  
+cc.stun                                          29    18 %     -2 %   +0.05  
+def.shield                                        9    15 %     -5 %   +0.05  
+defence                                          66    26 %     -5 %   +0.04  
+act.active control chains                        46    14 %     -4 %   +0.01  
+dmg.direct on structures                         28     2 %    -11 %   +0.01  
+st.buff                                           5     3 %     -6 %   +0.00  
+res.cost runtime cost                            63    -4 %     -6 %   -0.00  
+via del.cone                                     12    44 %     -3 %   -0.00  
+via del.attack                                    5     5 %    -10 %   -0.01  
+uplink                                           52     1 %     -8 %   -0.01  
+act.active control guarantees                    46     6 %     -4 %   -0.01  
+dmg.dot                                           3     5 %    -17 %   -0.02  
+wld.zone control synergy                          4     6 %    -18 %   -0.02  
+cc.knockback                                     10    17 %     -4 %   -0.02  
+compute                                          52     2 %     -6 %   -0.02  
+dmg.dot on Drones and camps                       4     3 %    -21 %   -0.02  
+cc.airborne                                       4     7 %    -14 %   -0.02  
+via del.nova                                     12    35 %    -12 %   -0.03  
+via trg.on_attack_hit                            13     8 %    -12 %   -0.03  
+resources                                        26     4 %     -5 %   -0.03  
+cc.root                                           5    12 %    -12 %   -0.04  
+cc.slow                                          10     7 %    -17 %   -0.04  
+attack                                           66     7 %     -8 %   -0.06  
+st.vulnerable                                     4    17 %    -13 %   -0.06  
+mob.dash                                          3     7 %    -24 %   -0.08  
+via wld.zone                                      3    15 %    -18 %   -0.10  
+dmg.direct on Drones and camps                   44    19 %    -12 %   -0.11  
+via del.circle                                   14    45 %    -14 %   -0.12  
+via del.line                                      8    29 %    -14 %   -0.16  
+via del.line_area                                 4    26 %    -21 %   -0.16  
+siege                                            66    24 %     -8 %   -0.20  
+dmg.execute                                       4    47 %    -19 %   -0.25  
+mobility                                         22    19 %    -18 %   -0.36  too dear
+
+== Blocks: in how many builds, how many of them clearly strong, how many clearly weak
+block                  builds  strong   weak  mean excess
+act.active                 83       4     19         -8 %
+act.channel                 4       0      2        -18 %
+act.charges                83       4     19         -8 %
+act.passive                25       1      6         -8 %
+cc.airborne                17       0      1         -3 %
+cc.knockback               11       0      2         -9 %
+cc.pull                     2       0      1        -13 %
+cc.root                    15       0      4        -13 %
+cc.silence                  6       0      2         -9 %
+cc.slow                    19       0      5        -12 %
+cc.stun                    37       3      4         -3 %
+cd.reduce                   3       0      1        -17 %
+cnd.hp                      3       0      2        -27 %
+def.heal                    4       0      0         +6 %
+def.shield                  9       0      1         -6 %
+del.attack                  6       0      1         -8 %
+del.circle                 18       0      6        -12 %
+del.cone                   13       0      2        -10 %
+del.line                   27       0      1         -3 %
+del.line_area               7       0      2        -10 %
+del.nova                   21       0      5         -9 %
+del.self                    5       0      2        -15 %
+del.target_enemy           41       4      9         -7 %
+dmg.direct                 71       5     16         -7 %
+dmg.dot                     9       0      3         -9 %
+dmg.execute                17       0      2         -5 %
+hit.pierce                 15       0      1         -3 %
+hit.return                  3       0      0         -0 %
+mob.blink                   2       0      0         -9 %
+mob.dash                    3       0      2        -19 %
+mob.haste                   1       0      0         -0 %
+rch.damage_taken            4       0      1        -15 %
+rch.distance               18       0      2         -6 %
+rch.hit                     4       0      2        -16 %
+rch.last_hit               13       0      3         -7 %
+rch.still                   4       0      0        -10 %
+rch.takedown                2       0      2        -31 %
+rch.time                   82       4     18         -8 %
+res.cost                   83       4     19         -8 %
+st.buff                     8       0      1         -8 %
+st.debuff                   2       0      0         -6 %
+st.vulnerable               5       0      1        -13 %
+trg.on_attack_hit          22       1      5         -6 %
+wld.zone                   12       0      6        -18 %
+
+8 worker threads; 3824 matches played in this run (1173 s of simulation, 48255 game minutes), 0 taken from the journal; 151 s elapsed.

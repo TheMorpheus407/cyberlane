@@ -1,0 +1,3 @@
+attack mode: when the clicked target dies the Operative takes the nearest enemy in range, units before structures
+attack mode: with nothing in range it stands and takes the next enemy that comes into range; move and stop end it
+attack mode: an attack without keep (a script's) ends with its target

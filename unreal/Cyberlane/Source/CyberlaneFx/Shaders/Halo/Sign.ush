@@ -1,0 +1,22 @@
+// Halo's autograph kill seal, from halo.md, Pools / HaloSign, and Fx.md 5.3.
+// Browser references in haloFx/: draw.ts, geometries.ts, shaders.ts and stageShaders.ts.
+// HaloPools supplies the tapered Catmull-Rom ribbon, pool count and draw order.
+// Its UV.x follows the pen from start to finish and UV.y runs across the stroke.
+float4 FxHaloSign(FCyberlaneFxPixel P)
+{
+    const float3 Silver = float3(0.86, 0.92, 1.0);
+    float pen = P.T / max(P.P1, 0.05);
+    float written = 1.0 - smoothstep(pen - 0.01, pen + 0.004, P.UV.x);
+    float nib = written * smoothstep(pen - 0.07, pen, P.UV.x) * step(pen, 1.05);
+
+    float across = abs(2.0 * P.UV.y - 1.0);
+    float core = 1.0 - smoothstep(0.3, 0.55, across);
+    float edge = 1.0 - smoothstep(0.8, 1.0, across);
+    float fade = 1.0 - smoothstep(0.72, 1.0, P.T);
+    float open = 1.0 - max(P.OverBody, P.OverRing);
+    float alpha = written * edge * fade * lerp(0.2, 1.0, open);
+
+    float3 colour = lerp(P.Accent * 1.4, Silver * 1.9, core);
+    colour = lerp(colour, Silver * 3.0, nib);
+    return float4(colour * P.Intensity * alpha, alpha);
+}

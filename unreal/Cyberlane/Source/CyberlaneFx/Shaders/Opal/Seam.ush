@@ -1,0 +1,2 @@
+#include "Ribbon.ush"
+float4 FxOpalSeam(FCyberlaneFxPixel P) { return FxOpalRibbon(P); }

@@ -1,0 +1,14 @@
+fog: an enemy out of vision range is not in the view, in range it is, with true values
+fog: whatever an unseen enemy does or is, the view stays byte-identical
+cover: a unit in a cover patch is hidden from outside and seen from inside the same patch
+cover: position and Integrity inside cover do not show in the other team's view
+walls: an enemy behind a wall is hidden even at short distance
+projectile from the fog: the shot and the damage are perceived, the shooter is not
+projectile from the fog: the shooter's hidden state does not change what the victim's team sees
+handles: activity in the fog does not shift the numbers a team is given
+handles: an old handle cannot be used to probe whether an unseen unit still lives
+structures: public state is always present, Integrity only while the structure is seen
+players: enemy Credits, last hits and life state are private; own team's are shared
+events: unseen deaths and damage stay unseen; the kill feed is public but carries no position
+views: dead units are not shown, and a view shares nothing with the world or with other views
+views: the team view is the player view without the private part

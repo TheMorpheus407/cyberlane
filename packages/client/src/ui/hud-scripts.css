@@ -1,0 +1,52 @@
+.hud-script {
+  position: relative; align-self: flex-end; max-width: 100%; z-index: 4;
+  --state: var(--c-ok);
+}
+.hud-script[data-state="paused"] { --state: var(--c-warn); }
+.hud-script[data-state="halted"] { --state: var(--c-bad); }
+.hud-script .hud-script-chip {
+  min-height: calc(23 * var(--hud-unit)); max-width: 100%;
+  background: var(--hud-surface); border-color: var(--hud-border);
+}
+.hud-script-chip svg { width: 12px; height: 12px; color: var(--state); }
+.hud-script-name { overflow: hidden; text-overflow: ellipsis; }
+.hud-script-state { color: var(--state); font: 600 var(--hud-micro)/1 var(--font-mono); }
+.script-panel {
+  position: absolute; bottom: calc(100% + 5px); right: 0; width: min(300px, 27vw); max-height: 48vh; overflow: auto;
+  pointer-events: auto; border-top-color: var(--state);
+}
+.script-panel .hud-dialog-head h2 { overflow-wrap: anywhere; }
+.hud-script-body { display: grid; gap: calc(5 * var(--hud-unit)); padding: var(--hud-pad); }
+.hud-script-info { color: var(--hud-ink-soft); font-size: var(--hud-micro); overflow-wrap: anywhere; }
+.hud-script-info:empty, .hud-script-hand:empty, .hud-script-error:empty { display: none; }
+.hud-script-error { color: var(--c-bad); overflow-wrap: anywhere; }
+.script-panel-switches { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px; }
+.script-panel-switch { display: flex; align-items: center; gap: 4px; cursor: pointer; }
+.script-panel-switch:has(input:disabled) { color: var(--c-ink-3); }
+.script-panel-pause { justify-self: start; min-height: calc(24 * var(--hud-unit)); margin-bottom: 4px; }
+.hud-script-meter {
+  height: 4px; background: linear-gradient(var(--c-accent), var(--c-accent)) left / var(--fill, 0%) 100% no-repeat var(--hud-inset);
+}
+.hud-script-hand { color: var(--c-accent); font-size: var(--hud-micro); }
+/* Chromium can duplicate an opaque scroll surface when compositing over the match canvas. */
+.hud-script-log-frame { background: var(--hud-inset); }
+.script-panel-log {
+  max-height: 78px; overflow: auto; padding: 4px 5px;
+  color: var(--hud-ink-soft); font: var(--hud-micro)/1.4 var(--font-mono);
+}
+.script-panel-line { white-space: pre-wrap; overflow-wrap: anywhere; }
+
+/* What the player's own script draws (game/scriptOverlayView.ts): plain text without a box, under the HUD. */
+.script-overlay { position: absolute; inset: 0; pointer-events: none; }
+.script-anchor {
+  position: absolute; left: 50%; transform: translateX(-50%);
+  display: flex; flex-direction: column; align-items: center; gap: var(--s-1);
+}
+.script-anchor.at-top { top: 23%; }
+.script-anchor.at-center { top: 36%; }
+.script-anchor.at-bottom { bottom: 26%; }
+.script-overlay > .script-text { position: absolute; left: 0; top: 0; }
+.script-text {
+  color: var(--draw, var(--c-ink)); font: 700 var(--t-body)/1.2 var(--font); letter-spacing: 0.08em;
+  white-space: nowrap; opacity: 0.88; text-shadow: 0 0 2px #000, 0 1px 3px #000;
+}

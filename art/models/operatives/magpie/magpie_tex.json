@@ -1,0 +1,71 @@
+{
+ "source_size": [
+  2048,
+  2048
+ ],
+ "size": 1024,
+ "k": 16,
+ "led_share_full": 0.00448918342590332,
+ "led_share_small": 0.010157585144042969,
+ "highlight_texels_reassigned": 50440,
+ "palette_hex": [
+  "#a65524",
+  "#2c2b2a",
+  "#1c1c1b",
+  "#3c3b35",
+  "#ae704a",
+  "#f2e6d8",
+  "#90491f",
+  "#685d4a",
+  "#566d63",
+  "#805b3e",
+  "#4f3a27",
+  "#403841",
+  "#783920",
+  "#978b7f",
+  "#7a565a",
+  "#cec2b8"
+ ],
+ "palette_share": [
+  0.2262,
+  0.2065,
+  0.1396,
+  0.0651,
+  0.0522,
+  0.0512,
+  0.045,
+  0.0353,
+  0.0338,
+  0.0336,
+  0.0327,
+  0.0228,
+  0.0226,
+  0.0169,
+  0.0092,
+  0.0074
+ ],
+ "params": {
+  "name": "magpie_body",
+  "size": 1024,
+  "k": 16,
+  "hue": [
+   285,
+   345
+  ],
+  "sat": 0.45,
+  "val": 0.45,
+  "island": 3,
+  "led_grow": 2,
+  "majority": 5,
+  "seed": 7,
+  "taint_hue": [
+   280,
+   345
+  ],
+  "palette": null,
+  "keep_colour": false,
+  "led_groups": null,
+  "max_src": 2048,
+  "led_off": false
+ }
+}

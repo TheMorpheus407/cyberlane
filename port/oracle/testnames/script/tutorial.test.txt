@@ -1,0 +1,11 @@
+tutorial: the text has eleven complete scripts
+tutorial 0: the first script says where it stands
+tutorial 1: both orbwalkers shoot and walk, and the one from the library gives no attack time away
+tutorial 2: the last-hit script takes the Drone that its shot will kill, and leaves the healthy one
+tutorial 3: the dodging script steps out of a line shot
+tutorial 4: Programs are read from public builds, and line shots are led and cast
+tutorial 5: the shopping script asks for prices and buys the cheaper step
+tutorial 5: the adaptive buyer answers the enemies' builds: Plating, Firewall, Control resilience
+tutorial 6: the shortest bot, with the manifest from the text, plays without Programs
+tutorial 9: the key script waits for its key, then attacks the nearest enemy Operative
+tutorial 10: the drawing script keeps one ring, marks the nearest enemy and says when it is in reach, and sends nothing

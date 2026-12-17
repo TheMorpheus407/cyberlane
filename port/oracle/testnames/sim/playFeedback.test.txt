@@ -1,0 +1,16 @@
+escape: a dash away ends the attack order; the Operative stays where it lands and does not attack again
+escape: a blink away ends the attack order; the Operative stays where it lands and does not attack again
+escape: a leap away ends the attack order; the Operative stays where it lands and does not attack again
+escape: a dash during an attack-move ends the attack-move; no new target is taken afterwards
+gap closer: after a dash towards a wall the Operative stands where it ended; the walk clicked before ends
+gap closer: after a dash into open ground the Operative stands where it ended; the walk clicked before ends
+gap closer: after a blink towards a wall the Operative stands where it ended; the walk clicked before ends
+gap closer: after a blink into open ground the Operative stands where it ended; the walk clicked before ends
+gap closer: after a leap towards a wall the Operative stands where it ended; the walk clicked before ends
+gap closer: after a leap into open ground the Operative stands where it ended; the walk clicked before ends
+gap closer: a walk clicked after the cast, in the same window or during the dash, is walked from where it landed
+gap closer: a dash at the attacked unit keeps the attack order
+escape: a move order ends the attack; the Operative fires no further shot at the old target
+targeted basic attack: a released shot follows a target that blinks out of range and hits it
+targeted basic attack: an enemy projectile barrier does not stop it, a Program's shot is stopped
+targeted basic attack: only the target ends it (death, stasis); the attacker's death does not

@@ -1,0 +1,2 @@
+def.projectile_block resolver: destroys enemy shots entering the barrier while instant areas bypass it
+def.projectile_block price: grows with duration, radius, follow, and indestructible integrity

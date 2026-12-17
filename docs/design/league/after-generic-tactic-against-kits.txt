@@ -1,0 +1,53 @@
+  80 of 792 matches
+  159 of 792 matches
+  238 of 792 matches
+  317 of 792 matches
+  396 of 792 matches
+  476 of 792 matches
+  555 of 792 matches
+  634 of 792 matches
+  713 of 792 matches
+  792 of 792 matches
+backstreet 1v1: 12 builds, 6 seeds, sides swapped: 12 matches per pairing, 792 in all
+match length 8.8 to 32.6 minutes, 0 unfinished; 12077 game minutes in 41 s (292.3 game minutes per second)
+
+build          wins   rate   P@3min   P@6min   P@9min  P@12min     K     D  casts   min
+burst        78/132   59 %     2211     4246     6587     8989   2.3   1.4     59  16.3
+burst.kit    71/132   54 %     2227     4303     6708     8872   2.4   1.6     57  16.2
+poke         85/132   64 %     2158     4398     6854     9235   2.3   2.5     95  16.5
+poke.kit    100/132   76 %     2122     4448     6691     9246   2.4   2.1    101  16.3
+zone         48/132   36 %     2115     4307     6602     8949   0.5   2.3     65  15.4
+zone.kit     39/132   30 %     2161     4315     6573     8827   0.5   2.3     60  15.4
+assassin     35/132   27 %     2289     4641     7227     9884   4.4   1.7     36  13.9
+assassin.kit    31/132   23 %     2289     4633     7217    10012   4.4   1.7     36  13.9
+tank         95/132   72 %     1947     4142     6347     8637   0.2   0.6     61  14.9
+tank.kit     99/132   75 %     1968     4092     6335     8613   0.2   0.6     61  14.8
+onhit        55/132   42 %     2077     4339     6681     9028   1.2   2.7     21  14.6
+onhit.kit    56/132   42 %     2077     4339     6671     9022   1.2   2.7     21  14.7
+
+wins of the row's build against the column's build, in percent of their matches:
+             burst burst.ki     poke poke.kit     zone zone.kit assassin assassin     tank tank.kit    onhit onhit.ki
+burst            -       50       58       17       67       92       92      100       17        8       75       75
+burst.kit       50        -       42       25       75       92       58       58        0        8       92       92
+poke            42       58        -       42      100      100       67       67       42       25       83       83
+poke.kit        83       75       58        -      100      100       67       92       50       42       83       83
+zone            33       25        0        0        -       67       67       75        8       25       50       50
+zone.kit         8        8        0        0       33        -       50       42       17       50       58       58
+assassin         8       42       33       33       33       50        -       50        8        0       17       17
+assassin.kit        0       42       33        8       25       58       50        -        8        0       17       17
+tank            83      100       58       50       92       83       92       92        -       33       58       50
+tank.kit        92       92       75       58       75       50      100      100       67        -       58       58
+onhit           25        8       17       17       50       42       83       83       42       42        -       50
+onhit.kit       25        8       17       17       50       42       83       83       50       42       50        -
+8 worker threads, 792 matches played (325 s of simulation), 0 from the journal
+
+outlier: poke.kit at 76 %: wins more than its price says: underpriced, or played better than the others
+outlier: zone.kit at 30 %: wins less than its price says: overpriced, or played worse than the others
+outlier: assassin at 27 %: wins less than its price says: overpriced, or played worse than the others
+outlier: assassin.kit at 23 %: wins less than its price says: overpriced, or played worse than the others
+outlier: tank at 72 %: wins more than its price says: underpriced, or played better than the others
+outlier: tank.kit at 75 %: wins more than its price says: underpriced, or played better than the others
+
+real	0m41,498s
+user	5m47,621s
+sys	0m1,645s

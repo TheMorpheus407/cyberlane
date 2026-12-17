@@ -1,0 +1,50 @@
+{
+  "recipe": 29,
+  "class": "Two exclusive toggles on one aura: one heals allies in its radius, the other speeds them up",
+  "fidelity": "full",
+  "missing": [],
+  "programs": [
+    {
+      "id": "mendtrack",
+      "name": "Mending Track",
+      "root": {
+        "block": "act.toggle",
+        "group": "track",
+        "charges": { "block": "act.charges", "max": 1, "sources": [{ "block": "rch.time", "seconds": 1 }] },
+        "upkeep": { "block": "res.cost", "energy": 4 },
+        "while": [
+          {
+            "block": "wld.zone",
+            "radius": 7,
+            "interval": 0.5,
+            "follow": true,
+            "side": "ally",
+            "affects": ["operative"],
+            "effects": [{ "block": "def.heal", "amount": 8 }]
+          }
+        ]
+      }
+    },
+    {
+      "id": "speedtrack",
+      "name": "Speed Track",
+      "root": {
+        "block": "act.toggle",
+        "group": "track",
+        "charges": { "block": "act.charges", "max": 1, "sources": [{ "block": "rch.time", "seconds": 1 }] },
+        "upkeep": { "block": "res.cost", "energy": 4 },
+        "while": [
+          {
+            "block": "wld.zone",
+            "radius": 7,
+            "interval": 0.5,
+            "follow": true,
+            "side": "ally",
+            "affects": ["operative"],
+            "effects": [{ "block": "mob.haste", "pct": 0.2, "seconds": 0.75 }]
+          }
+        ]
+      }
+    }
+  ]
+}

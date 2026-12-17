@@ -1,0 +1,21 @@
+// Shared particle streak, from fx/shared.md "The shared particles" and Fx.md 5.3.
+// No standalone browser file; the shared shape was drawn in G/vfxShaders.ts.
+float4 FxSharedParticleStreak(FCyberlaneFxPixel P)
+{
+    const float Along = P.UV.x;
+    const float Across = abs(2.0 * P.UV.y - 1.0);
+    const float AlongSquared = Along * Along;
+    const float HalfWidth = 0.08 + 0.92 * AlongSquared;
+
+    // Filter the silhouette, white core sides and core start in screen pixels.
+    const float EdgePixels = 1.5;
+    const float MinFootprint = 0.00001;
+    const float3 Distances = float3(HalfWidth - Across, 0.38 * HalfWidth - Across, Along - 0.45);
+    const float3 Footprints = max(EdgePixels * fwidth(Distances), MinFootprint);
+    const float3 Coverage = saturate(0.5 + Distances / Footprints);
+
+    const float Alpha = Coverage.x * AlongSquared * P.Extra.z;
+    const float3 Colour = lerp(P.Team, float3(1.0, 1.0, 1.0), Coverage.y * Coverage.z);
+    clip(Alpha - 0.004);
+    return float4(Colour * Alpha, Alpha);
+}

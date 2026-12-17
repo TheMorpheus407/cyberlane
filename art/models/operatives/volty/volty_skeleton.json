@@ -1,0 +1,332 @@
+{
+ "name": "volty",
+ "source": "Meshy 7 Ultra rigging; the joints are renamed for the client",
+ "conventions": "game axes: +Y up, +Z forward, +X his left, metres, soles at 0; every joint rests with an identity rotation",
+ "bones": [
+  {
+   "name": "root",
+   "parent": null,
+   "rest": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "name": "hips",
+   "parent": "root",
+   "rest": [
+    -0.0041,
+    0.58355,
+    0.09761
+   ]
+  },
+  {
+   "name": "spine",
+   "parent": "hips",
+   "rest": [
+    -0.00275,
+    0.68202,
+    0.08581
+   ]
+  },
+  {
+   "name": "chest",
+   "parent": "spine",
+   "rest": [
+    -0.00139,
+    0.78049,
+    0.07402
+   ]
+  },
+  {
+   "name": "upperChest",
+   "parent": "chest",
+   "rest": [
+    0.0,
+    0.88194,
+    0.06186
+   ]
+  },
+  {
+   "name": "neck",
+   "parent": "upperChest",
+   "rest": [
+    0.00166,
+    0.93382,
+    0.05565
+   ]
+  },
+  {
+   "name": "head",
+   "parent": "neck",
+   "rest": [
+    0.0041,
+    1.00982,
+    0.04654
+   ]
+  },
+  {
+   "name": "head_end",
+   "parent": "head",
+   "rest": [
+    0.025,
+    1.67482,
+    0.08264
+   ]
+  },
+  {
+   "name": "head_front",
+   "parent": "head",
+   "rest": [
+    0.0041,
+    1.00982,
+    0.26166
+   ]
+  },
+  {
+   "name": "leftShoulder",
+   "parent": "upperChest",
+   "rest": [
+    0.0456,
+    0.90491,
+    0.0591
+   ]
+  },
+  {
+   "name": "leftUpperArm",
+   "parent": "leftShoulder",
+   "rest": [
+    0.22135,
+    0.90491,
+    0.07485
+   ]
+  },
+  {
+   "name": "leftLowerArm",
+   "parent": "leftUpperArm",
+   "rest": [
+    0.34022,
+    0.79424,
+    0.0679
+   ]
+  },
+  {
+   "name": "leftHand",
+   "parent": "leftLowerArm",
+   "rest": [
+    0.45909,
+    0.69586,
+    0.08441
+   ]
+  },
+  {
+   "name": "rightShoulder",
+   "parent": "upperChest",
+   "rest": [
+    -0.04294,
+    0.90491,
+    0.05913
+   ]
+  },
+  {
+   "name": "rightUpperArm",
+   "parent": "rightShoulder",
+   "rest": [
+    -0.22135,
+    0.90491,
+    0.07618
+   ]
+  },
+  {
+   "name": "rightLowerArm",
+   "parent": "rightUpperArm",
+   "rest": [
+    -0.35251,
+    0.79424,
+    0.07028
+   ]
+  },
+  {
+   "name": "rightHand",
+   "parent": "rightLowerArm",
+   "rest": [
+    -0.46319,
+    0.69586,
+    0.0842
+   ]
+  },
+  {
+   "name": "leftUpperLeg",
+   "parent": "hips",
+   "rest": [
+    0.09505,
+    0.53551,
+    0.09761
+   ]
+  },
+  {
+   "name": "leftLowerLeg",
+   "parent": "leftUpperLeg",
+   "rest": [
+    0.16396,
+    0.34335,
+    0.13772
+   ]
+  },
+  {
+   "name": "leftFoot",
+   "parent": "leftLowerLeg",
+   "rest": [
+    0.18855,
+    0.1466,
+    0.14273
+   ]
+  },
+  {
+   "name": "leftToes",
+   "parent": "leftFoot",
+   "rest": [
+    0.22929,
+    0.0101,
+    0.22218
+   ]
+  },
+  {
+   "name": "rightUpperLeg",
+   "parent": "hips",
+   "rest": [
+    -0.10483,
+    0.53305,
+    0.09761
+   ]
+  },
+  {
+   "name": "rightLowerLeg",
+   "parent": "rightUpperLeg",
+   "rest": [
+    -0.17216,
+    0.33105,
+    0.13772
+   ]
+  },
+  {
+   "name": "rightFoot",
+   "parent": "rightLowerLeg",
+   "rest": [
+    -0.20905,
+    0.1425,
+    0.14273
+   ]
+  },
+  {
+   "name": "rightToes",
+   "parent": "rightFoot",
+   "rest": [
+    -0.23801,
+    0.01018,
+    0.22216
+   ]
+  },
+  {
+   "name": "socket_ground",
+   "parent": "root",
+   "rest": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "name": "socket_tail",
+   "parent": "hips",
+   "rest": [
+    0.0,
+    0.58355,
+    -0.12239
+   ]
+  },
+  {
+   "name": "socket_back",
+   "parent": "upperChest",
+   "rest": [
+    0.0,
+    0.88194,
+    -0.17814
+   ]
+  },
+  {
+   "name": "socket_head_top",
+   "parent": "head",
+   "rest": [
+    0.0,
+    1.9,
+    0.0
+   ]
+  },
+  {
+   "name": "socket_shoulder_l",
+   "parent": "leftShoulder",
+   "rest": [
+    0.22135,
+    0.96491,
+    0.07485
+   ]
+  },
+  {
+   "name": "socket_hand_l",
+   "parent": "leftHand",
+   "rest": [
+    0.5226,
+    0.58834,
+    0.10943
+   ]
+  },
+  {
+   "name": "can",
+   "parent": "rightHand",
+   "rest": [
+    -0.52395,
+    0.57622,
+    0.18159
+   ]
+  },
+  {
+   "name": "socket_hand_r",
+   "parent": "can",
+   "rest": [
+    -0.52395,
+    0.57622,
+    0.31159
+   ]
+  }
+ ],
+ "height_m": 1.9,
+ "skull_top_m": 1.7433,
+ "delivered_joints": {
+  "Hips": "hips",
+  "Spine02": "spine",
+  "Spine01": "chest",
+  "Spine": "upperChest",
+  "neck": "neck",
+  "Head": "head",
+  "head_end": "head_end",
+  "headfront": "head_front",
+  "LeftShoulder": "leftShoulder",
+  "LeftArm": "leftUpperArm",
+  "LeftForeArm": "leftLowerArm",
+  "LeftHand": "leftHand",
+  "RightShoulder": "rightShoulder",
+  "RightArm": "rightUpperArm",
+  "RightForeArm": "rightLowerArm",
+  "RightHand": "rightHand",
+  "LeftUpLeg": "leftUpperLeg",
+  "LeftLeg": "leftLowerLeg",
+  "LeftFoot": "leftFoot",
+  "LeftToeBase": "leftToes",
+  "RightUpLeg": "rightUpperLeg",
+  "RightLeg": "rightLowerLeg",
+  "RightFoot": "rightFoot",
+  "RightToeBase": "rightToes"
+ }
+}

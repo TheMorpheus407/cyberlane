@@ -1,0 +1,55 @@
+# The camera's modes, picking and every order of a match, on a recorded match (start it with -CyberlaneReplayAt=96).
+0.0 wait match
+6.0 say camera at the start
+6.1 key Y tap
+7.2 say camera locked
+7.3 shot locked
+7.5 wheel 3
+8.6 say zoomed out by three notches
+8.7 shot zoomed-out
+8.8 wheel -6
+9.9 say zoomed in by six notches
+10.0 key Y tap
+10.2 pixel -2 400
+11.2 say after one second at the right edge
+11.3 pixel 800 400
+11.4 key Left down
+12.4 key Left up
+12.5 say after one second of the left key
+12.6 key SpaceBar down
+13.0 say centre key held
+13.1 key SpaceBar up
+13.2 key Y tap
+13.4 over enemy
+13.6 key RightMouseButton tap
+13.8 pixel 1500 700
+14.0 key RightMouseButton down
+14.2 pixel 1700 760
+14.4 pixel 1900 800
+14.6 key RightMouseButton up
+15.0 key Q down
+15.2 key Q up
+15.4 key E down
+15.5 key RightMouseButton tap
+15.6 key E up
+15.8 key A tap
+16.0 key LeftMouseButton tap
+16.2 key LeftShift down
+16.3 key Q down
+16.4 key Q up
+16.5 key RightMouseButton tap
+16.6 key LeftShift up
+16.8 key S tap
+17.0 key B tap
+17.2 key P tap
+17.4 key Tab down
+17.6 key Tab up
+17.8 key X tap
+18.0 over structure
+18.2 say pointer over a structure
+18.4 over ally
+18.6 key RightMouseButton tap
+19.0 key Escape tap
+19.4 shot menu
+19.6 key Escape tap
+20.0 quit

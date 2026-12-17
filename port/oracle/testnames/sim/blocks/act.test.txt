@@ -1,0 +1,19 @@
+act.active resolver: a cast spends a charge, and its children run after the wind-up, not before
+act.active resolver: a stun interrupts the wind-up; charge and cost stay spent
+act.active price: a wind-up makes a targeted Program cheaper
+act.passive resolver: an always-on buff is there while the owner lives, and gone when the Program is
+act.passive resolver: only blocks that can last without an end may stand in the always-on part
+act.passive price: an always-on stat bonus costs exactly what the Augment for it costs
+act.channel resolver: start, ticks and end run on time; the owner stands still
+act.channel resolver: the owner's own move ends it, and damage ends a breakable one; neither completes
+act.channel price: the same effect is cheaper behind a channel, and cheaper still if damage breaks it
+act.toggle resolver: on by a cast, off by a second one, off when the upkeep cannot be paid; groups are exclusive
+act.toggle price: what a toggle holds is priced like the stat itself; the upkeep buys a discount
+act.charges resolver: a new Program starts empty, fills up to its maximum and banks nothing beyond
+act.charges price: more stored charges cost more, a faster source costs more
+act.recast resolver: further casts inside the window need no charge and run the stages in order
+act.recast price: every further cast adds its value
+act.stage resolver: the window closes; after it the next cast starts over and needs a charge
+act.stage price: a stage is priced like the same children in a cast of their own
+res.cost resolver: a cast pays Bandwidth, Energy and Integrity, and is refused if it cannot
+res.cost price: runtime costs lower the price, but never below half

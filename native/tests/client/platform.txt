@@ -1,0 +1,2 @@
+# Tests of the seam's adapters.
+tests/client/seam*

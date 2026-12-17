@@ -1,0 +1,8 @@
+grid: 0.5 m cells from the map's walkable shapes
+grid: structures block bodies but not line of sight; routing keeps one cell of clearance
+grid: cover patches are marked on the cells they contain
+grid: lineClear follows the cells of a segment
+grid: nearestNavCell snaps towards the reference point
+grid: both shipped maps are one connected region and contain every key point
+grid: District measures 240 m by 150 m and is mirrored left to right
+context: Drone routes of both teams are mirror images

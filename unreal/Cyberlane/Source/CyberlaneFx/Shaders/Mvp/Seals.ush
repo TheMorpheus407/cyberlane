@@ -1,0 +1,180 @@
+// MVP's emblems on the pool's unit quad (dial, spring, key, disc, cracks): fx/mvp.md, "MvpSeals".
+// Browser reference: mvpFx/shaders.ts:109-188. MvpPools supplies the quad; UV up points along the shape's -Z.
+// MVP's enamel, shared by her four pools (Gears, Racks and Rings include this file): fx/mvp.md, "Pools", "Enamel".
+// Browser reference: mvpFx/shaders.ts:7-30, mvpFx/palette.ts:12-36.
+// Fixed: the navy keyline 0.022 wide, brass in three flat tones with hard steps, the ivory edge on the outermost 0.02
+// of the metal, the team colour as added light around the metal, the factors over figures (0.16 for the metal, no glow).
+// Free, and used: a glint that travels over the brass (the browser's brass has no highlight), and the glow's
+// softness: a wide faint skirt around the sheet's core, so that it reads as light and not as a second outline.
+struct FMvpEnamel
+{
+    float3 Rgb;        // premultiplied
+    float Alpha;
+    float3 GlowColour; // the team's hue at full saturation
+    float Metal;
+};
+
+static float3 MvpSpringGlow(float3 team)
+{
+    float mn = min(team.r, min(team.g, team.b));
+    float mx = max(team.r, max(team.g, team.b));
+    float3 pure = max(team - 0.9 * mn, 0);
+    float peak = max(pure.r, max(pure.g, pure.b));
+    return peak < 0.0001 ? team : pure * (mx / max(peak, 0.0001));
+}
+
+// d: signed distance to the metal in the shape's units (negative inside); tone 0..1 across it; cut 0..1 is what a
+// wipe leaves of the shape (1 everywhere for a shape without one): a cut end is no metal edge, so it has neither a
+// keyline nor a glow of its own, the piece simply ends there.
+static FMvpEnamel MvpEnamel(FCyberlaneFxPixel P, float d, float tone, float glowWidth, float fade, float open, float cut)
+{
+    const float3 Ivory = float3(1.0, 0.92, 0.76);
+    const float3 NavyKeyline = float3(0.016, 0.034, 0.135);
+    const float3 NavyEnamel = float3(0.035, 0.085, 0.36);
+    float aa = max(1.4 * fwidth(d), 0.003);
+    float metal = 1 - smoothstep(0, aa, d);
+    float keyline = (1 - smoothstep(0, aa, d - 0.022)) - metal;
+    float inside = 1 - smoothstep(0, aa, d + 0.02);
+
+    float3 deep = P.Accent * float3(0.34, 0.24, 0.16);
+    float3 pale = lerp(P.Accent, Ivory, 0.45) * 1.12;
+    float3 brass = tone < 0.5 ? lerp(deep, P.Accent, smoothstep(0.18, 0.26, tone))
+                              : lerp(P.Accent, pale, smoothstep(0.70, 0.76, tone));
+    // The glint: a narrow hard-edged band of light that crosses the road every 1.4 m at 0.77 m/s and lifts the brass
+    // it passes one flat step; navy enamel does not catch it.
+    float band = frac(dot(P.World.xy, float2(0.0062, 0.0036)) - 0.55 * P.Time);
+    float glint = smoothstep(0.0, 0.012, band) * (1 - smoothstep(0.075, 0.087, band));
+    brass = lerp(brass, pale * 1.25, 0.55 * glint);
+    if (tone < 0.08)
+        brass = NavyEnamel;
+    // The edge is the sheet's ivory (1.0, 0.92, 0.76) x 1.7 as the browser showed it: a warm cream (255, 254, 218 on
+    // its screen). The engine's film curve takes the colour out of a value that bright (233, 229, 221 measured), so
+    // the edge is given here with more of its own hue and lands on the browser's cream.
+    const float3 IvoryEdge = float3(1.0, 0.86, 0.56) * 1.9;
+    float3 colour = lerp(brass * 0.8, IvoryEdge, 0.8 * (metal - inside));
+
+    float away = max(d, 0);
+    float width = max(glowWidth, 0.001);
+    float glow = (0.8 * exp(-away / width) + 0.3 * exp(-away / (4.5 * width))) * (1 - metal);
+
+    FMvpEnamel E;
+    float k = fade * lerp(0.16, 1, open) * cut;
+    glow *= cut;
+    E.GlowColour = MvpSpringGlow(P.Team);
+    E.Metal = metal;
+    E.Alpha = (0.94 * metal + 0.7 * keyline) * k;
+    E.Rgb = (colour * metal * P.Intensity + NavyKeyline * keyline) * k + E.GlowColour * glow * 0.34 * P.Intensity * fade * open;
+    return E;
+}
+
+static float2 MvpSealRotate(float2 p, float angle)
+{
+    float s, c;
+    sincos(angle, s, c);
+    return float2(c * p.x - s * p.y, s * p.x + c * p.y);
+}
+
+static float MvpSealBox(float2 p, float2 halfExtent)
+{
+    float2 edge = abs(p) - halfExtent;
+    return max(edge.x, edge.y);
+}
+
+static float MvpSealHash(float cell)
+{
+    return frac(sin(127.1 * cell) * 43758.5453);
+}
+
+float4 FxMvpSeals(FCyberlaneFxPixel P)
+{
+    // One full turn in radians, the sheet's 2π.
+    const float Tau = 6.283185307179586;
+    float2 p = P.UV * 2 - 1;
+    float r = length(p);
+    float a = r > 0 ? atan2(p.x, p.y) : 0;
+    float phase = P.Mode;
+    float speed = P.Extra.z;
+    int style = (int)round(P.Extra.y);
+    float fade = (1 - smoothstep(0.6, 1, P.T)) * smoothstep(0, 0.08, P.T + 0.04);
+    bool ground = P.Extra.w > 0.5;
+    float open = 1 - (ground ? max(P.OverBody, P.OverRing) : P.OverBody);
+    float glowWidth = ground ? 0.02 : 0.03;
+    float d, tone;
+    float lit = 0;
+
+    if (style == 0) // Clock dial with a hand sweeping from the cast phase.
+    {
+        float rim = min(abs(r - 0.94) - 0.016, abs(r - 0.86) - 0.006);
+        float cell = Tau / 12;
+        float idx = floor(a / cell + 0.5);
+        float localAngle = a - idx * cell;
+        float longTick = fmod(idx, 3) == 0 ? 1 : 0;
+        float2 tickPos = r * float2(sin(localAngle), cos(localAngle));
+        tickPos.y -= lerp(0.78, 0.74, longTick);
+        float tick = MvpSealBox(tickPos, lerp(float2(0.012, 0.05), float2(0.022, 0.09), longTick));
+
+        float run = saturate(P.T / max(P.Extra.x, 0.02));
+        float travel = speed * run;
+        float2 h = MvpSealRotate(p, phase + travel);
+        float needle = MvpSealBox(h - float2(0, 0.33), float2(0.03 * (1 - 0.8 * h.y), 0.36));
+        d = min(min(rim, tick), min(needle, r - 0.07));
+        tone = needle <= 0 ? 0.9 : 0.6;
+        float sweptAngle = frac((a - phase + Tau) / Tau) * Tau;
+        lit = step(sweptAngle, travel) * (1 - smoothstep(0.3, 0.84, r)) * 0.22;
+    }
+    else if (style == 1) // Wound spring and its central ring.
+    {
+        float coils = max(2, P.Extra.x);
+        float w = frac(r * coils - (a + phase + P.Time * speed) / Tau);
+        d = max((abs(w - 0.5) - 0.085) / coils, max(r - 0.95, 0.12 - r));
+        d = min(d, abs(r - 0.07) - 0.035);
+        tone = 0.35 + 0.5 * w;
+    }
+    else if (style == 2) // Key held between ratchet clicks.
+    {
+        float clicks = P.Time * speed;
+        float turn = phase + (floor(clicks) + smoothstep(0, 0.3, frac(clicks))) * Tau / 8;
+        float2 q = MvpSealRotate(p, turn);
+        // Folding across the stem selects the nearer of the two disjoint bows.
+        float bows = abs(length(float2(abs(q.x) - 0.36, q.y - 0.22)) - 0.25) - 0.085;
+        float stem = MvpSealBox(q - float2(0, -0.22), float2(0.075, 0.46));
+        float collar = MvpSealBox(q - float2(0, -0.42), float2(0.16, 0.05));
+        d = min(bows, min(stem, collar));
+        tone = 0.45 + 0.4 * smoothstep(-0.6, 0.5, q.y);
+    }
+    else if (style == 3) // Music-box disc with pinned tracks.
+    {
+        float trackRadius = 7 * r;
+        float track = floor(trackRadius);
+        float cells = 6 + 5 * track;
+        float pinCell = (a + phase + P.Time * speed) / Tau * cells;
+        float on = step(0.52, MvpSealHash(floor(pinCell) + 17 * track));
+        float2 q = float2((frac(pinCell) - 0.5) * Tau * trackRadius / cells, frac(trackRadius) - 0.5);
+        float pin = length(q) - 0.14 * on;
+        d = min(pin / 7, min(abs(r - 0.96) - 0.014, abs(r - 0.14) - 0.012));
+        d = max(d, r - 0.98);
+        tone = 0.8;
+    }
+    else // Style 4: kintsugi cracks growing from the centre.
+    {
+        float grow = smoothstep(0, 0.25, P.T);
+        d = 1;
+        [unroll]
+        for (int i = 0; i < 5; ++i)
+        {
+            float angle = 1.2566 * i + 0.7 * MvpSealHash(i + phase);
+            float crackLength = (0.5 + 0.45 * MvpSealHash(3.1 * i + phase)) * grow;
+            float2 q = MvpSealRotate(p, angle);
+            float zig = 0.09 * (abs(frac(5 * q.y + MvpSealHash(i)) - 0.5) - 0.25);
+            float edge = abs(q.x - zig) - 0.014 * (1.2 - q.y);
+            d = min(d, max(edge, max(q.y - crackLength, 0.06 - q.y)));
+        }
+        tone = 0.9;
+    }
+
+    FMvpEnamel E = MvpEnamel(P, d, tone, glowWidth, fade, open, 1);
+    float3 rgb = E.Rgb + E.GlowColour * lit * fade * open;
+    float alpha = E.Alpha;
+    // No clip: the project compiles every material as a ray tracing hit shader too, where a discard is not allowed.
+    return float4(rgb, alpha) * step(r, 1);
+}

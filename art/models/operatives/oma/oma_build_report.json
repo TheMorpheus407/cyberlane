@@ -1,0 +1,116 @@
+{
+ "triangles": {
+  "body": 37129,
+  "head_hands": 1505,
+  "hair": 3054,
+  "glasses": 108,
+  "cane": 2399
+ },
+ "joints_from_meshy": 22,
+ "bytes": 4440748,
+ "height": 1.7,
+ "legLength": 0.6756,
+ "legScale": 0.83472,
+ "hipsRest": [
+  -0.00367,
+  0.91455,
+  -0.01323
+ ],
+ "head": [
+  -0.00367,
+  1.38396,
+  -0.04423
+ ],
+ "neck": [
+  -0.00367,
+  1.3032,
+  -0.0389
+ ],
+ "skullTop": 1.6404,
+ "sockets": {
+  "socket_hand_r": [
+   -0.4131,
+   0.78645,
+   0.0355
+  ],
+  "socket_hand_l": [
+   0.44964,
+   0.79664,
+   0.01451
+  ],
+  "socket_head_top": [
+   -0.00367,
+   1.7,
+   -0.04423
+  ],
+  "socket_ground": [
+   0.0,
+   0.0,
+   0.0
+  ]
+ },
+ "cane": {
+  "rest": [
+   -0.4131,
+   0.7864,
+   0.0355
+  ],
+  "tip": [
+   -0.3926,
+   0.0814,
+   0.3828
+  ],
+  "handle_end": "high"
+ },
+ "width": 1.0283,
+ "depth": 0.3836,
+ "clips": {
+  "attack_melee": 0.85,
+  "attack_melee_2": 0.85,
+  "attack_ranged": 0.6667,
+  "attack_ranged_2": 0.6667,
+  "attack_ranged_3": 0.6667,
+  "cast_cone": 0.8333,
+  "cast_line": 0.8667,
+  "cast_point": 0.8667,
+  "cast_self": 0.9,
+  "cast_target": 0.8,
+  "channel": 1.6,
+  "dash": 0.4667,
+  "death": 2.2,
+  "hit": 0.6,
+  "idle": 1.8667,
+  "respawn": 1.8333,
+  "run": 0.7,
+  "stun": 1.2,
+  "uplink": 1.6,
+  "uplink_arrive": 0.7,
+  "uplink_depart": 0.4667,
+  "victory": 2.1
+ },
+ "alignment_degrees": {
+  "root": 0.0,
+  "hips": 0.0,
+  "spine": 5.9,
+  "chest": 2.8,
+  "upperChest": 0.5,
+  "neck": 3.8,
+  "head": 0.0,
+  "leftShoulder": 3.9,
+  "leftUpperArm": 13.9,
+  "leftLowerArm": 26.1,
+  "leftHand": 26.1,
+  "rightShoulder": 4.0,
+  "rightUpperArm": 13.7,
+  "rightLowerArm": 27.3,
+  "rightHand": 27.3,
+  "leftUpperLeg": 7.1,
+  "leftLowerLeg": 8.3,
+  "leftFoot": 15.7,
+  "leftToes": 15.7,
+  "rightUpperLeg": 6.8,
+  "rightLowerLeg": 8.0,
+  "rightFoot": 13.7,
+  "rightToes": 13.7
+ }
+}

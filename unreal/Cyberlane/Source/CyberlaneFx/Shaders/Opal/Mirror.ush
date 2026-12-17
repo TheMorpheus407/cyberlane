@@ -1,0 +1,36 @@
+// Opal mirror glass, from docs/unreal/modules/fx/opal.md, Pools / OpalMirror.
+// Browser references: opalFx/pools.ts, geometries.ts and shaders.ts.
+// The registered mesh supplies the upright ellipse and maps its rim to unit radius.
+float4 FxOpalMirror(FCyberlaneFxPixel P)
+{
+    const float2 Glass = 2.0 * P.UV - 1.0;
+    const float Radius = length(Glass);
+    clip(1.0 - Radius);
+
+    const float Edge = 1.0 - smoothstep(0.86, 1.0, Radius);
+    const float Sweep = lerp(-1.5, 1.5, smoothstep(0.0, 0.7, P.T));
+    const float AcrossSweep = 0.7 * Glass.x + Glass.y - Sweep;
+    const float Band = 1.0 - smoothstep(0.0, 0.16, abs(AcrossSweep));
+    const float Second = 1.0 - smoothstep(0.0, 0.05, abs(AcrossSweep + 0.3));
+
+    float Cracks = 0.0;
+    if (P.Extra.y > 0.5 && Radius > 0.1)
+    {
+        const float Angle = atan2(Glass.y, Glass.x);
+        const float CrackDistance = abs(frac(1.1 * Angle + 0.35 * Radius) - 0.5) * Radius;
+        Cracks = (1.0 - smoothstep(0.0, 0.02, CrackDistance)) * smoothstep(0.1, 0.5, Radius);
+    }
+
+    const float TwoPi = 6.283185307179586;
+    const float Phase = 0.35 * Glass.y + 0.2 * Glass.x + 0.05 * P.Time;
+    const float3 Sheen = float3(0.84, 0.82, 0.95)
+        + 0.13 * cos(TwoPi * (Phase + float3(0.0, 0.36, 0.64)));
+    const float3 Colour = lerp(Sheen, float3(1.0, 1.0, 1.0), 0.7 * Band + 0.5 * Second);
+
+    const float Tint = P.Extra.x * (0.5 + 0.5 * Radius * Radius);
+    const float Fade = 1.0 - smoothstep(0.6, 1.0, P.T);
+    const float Alpha = Edge * (Tint + 0.42 * Band + 0.3 * Second + 0.55 * Cracks)
+        * Fade * lerp(0.12, 1.0, 1.0 - P.OverBody);
+    clip(Alpha - 0.008);
+    return float4(Colour * P.Intensity * Alpha, Alpha);
+}

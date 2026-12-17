@@ -1,0 +1,18 @@
+{
+  "name": "@cyberlane/script-host",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Lua 5.4 as WebAssembly for player scripts and bots: sandbox, locked script packages, the public scripting API, automation levels.",
+  "exports": {
+    ".": "./src/index.ts",
+    "./control": "./src/control.ts",
+    "./draw": "./src/draw.ts",
+    "./node": "./src/node.ts",
+    "./worker": "./src/worker-entry.ts"
+  },
+  "dependencies": {
+    "@cyberlane/sim": "*",
+    "wasmoon": "1.16.0"
+  }
+}

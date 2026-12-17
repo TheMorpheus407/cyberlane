@@ -1,0 +1,6 @@
+tick: one tick per 1/30 s of the match clock, one view per command window, in order
+tick: a stalled process catches up four ticks at a time, and a backlog over 250 ms is dropped
+match: a human against a bot plays to a destroyed Core; acks, final view, and the log replays exactly
+match: an aborted match completes its window, so its log replays too
+reconnect: the same token lands on the same seat with a full view; another token does not
+bots: a server-side bot receives the canonical wire view a remote client reconstructs

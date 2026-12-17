@@ -1,0 +1,6 @@
+drone march: a Drone baited off the lane goes on forward when its target vanishes, on the test map
+drone march: a unit behind a wall is no target; the Drone marches on instead of standing at the wall
+drone march: four minutes of waves on backstreet, nobody playing: no Drone stands idle or walks back
+drone march: an Operative baits team B's Drones off the lane on backstreet and vanishes, again and again
+drone march: four minutes of waves on district, nobody playing: no Drone stands idle or walks back
+drone march: an Operative baits team B's Drones off the lane on district and vanishes, again and again

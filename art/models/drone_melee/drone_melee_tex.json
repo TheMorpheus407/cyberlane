@@ -1,0 +1,49 @@
+{
+ "source_size": [
+  2048,
+  2048
+ ],
+ "size": 512,
+ "k": 9,
+ "led_share_full": 0.07560539245605469,
+ "led_share_small": 0.0954437255859375,
+ "highlight_texels_reassigned": 16409,
+ "palette_hex": [
+  "#393937",
+  "#2c2a2a",
+  "#4e4a49",
+  "#171516",
+  "#ddd9d1",
+  "#493940",
+  "#766969",
+  "#a9a6a1",
+  "#000000"
+ ],
+ "palette_share": [
+  0.4564,
+  0.1609,
+  0.121,
+  0.0997,
+  0.0687,
+  0.0591,
+  0.0208,
+  0.0134,
+  0.0
+ ],
+ "params": {
+  "out_dir": "art/models/drone_melee",
+  "name": "drone_melee",
+  "size": 512,
+  "k": 9,
+  "hue": [
+   285,
+   345
+  ],
+  "sat": 0.45,
+  "val": 0.45,
+  "island": 3,
+  "led_grow": 2,
+  "majority": 5,
+  "seed": 7
+ }
+}

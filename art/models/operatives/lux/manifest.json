@@ -1,0 +1,31 @@
+{
+ "id": "lux",
+ "handle": "LUX",
+ "team_light": "PIP's ring light, the fibre-optic tips of her ponytail and the Applicator's barrel strip",
+ "pipeline": "model, materials, skeleton and rig from Higgsfield",
+ "sources": {
+  "figure": [
+   "lux_figure_a: body, head, hair, clothes, boots with Meshy's skeleton and weights (meshy_v7_image_to_3d, ultra mode, rigging on; job 5358aa72-f024-4c7f-a5c7-025986e4d7cb)"
+  ],
+  "applicator": [
+   "lux_applicator_a (meshy_v7_image_to_3d, ultra mode; job da09c929-0a20-4b46-878b-ad535dcce99a)"
+  ],
+  "pip": [
+   "lux_pip_a (meshy_v7_image_to_3d, ultra mode; job 577b03dc-3f26-4456-94bf-72520df396a8)"
+  ],
+  "input_views": [
+   "inputs_hf/lux_front.png, lux_back_view.png, lux_applicator.png, lux_pip.png (gpt_image_2_5)"
+  ]
+ },
+ "budgets": {
+  "match": {
+   "file": "lux.glb",
+   "triangles": 35897,
+   "meshes": 9,
+   "joints": 32
+  }
+ },
+ "skeleton": "lux_skeleton.json",
+ "clips": "clips/clips.json",
+ "maps": "maps/"
+}

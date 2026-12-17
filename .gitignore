@@ -1,0 +1,34 @@
+node_modules/
+dist/
+tmp/
+out/
+__pycache__/
+*.pyc
+*.log
+
+# Local knowledge of the machines that build and run the game (see unreal/Cyberlane/Build/machines.env.example).
+machines.env
+# The maintainers' private list of tools/public-check (it lives in the git directory; never in the tree).
+public-check.local
+
+# Editors' and coding agents' own folders and instruction files: they belong to the person, not to the game.
+.claude/
+.codex/
+.cursor/
+.idea/
+.vscode/
+CLAUDE.md
+AGENTS.md
+GEMINI.md
+
+# Proof pictures and films the browser client's scripts write.
+packages/client/shots/
+
+# Large originals kept locally only: raw generated models.
+art/models/**/raw_*/
+
+# Standalone Higgsfield artwork is reserved for official Cyberlane builds.
+/art/models/operatives/volty/brand/
+higgsfield_glyph*
+higgsfield_icon*
+higgsfield_logo*

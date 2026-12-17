@@ -1,0 +1,3 @@
+pierceDroneValue: prices piercing and returning shots at or above droneValue for wave clear
+pierceDroneValue: the wave part of a piercing or returning shot follows it, and nothing else does
+shieldUseShare: off it changes nothing; on, a shield on a short recharge is priced for the share of all its uses

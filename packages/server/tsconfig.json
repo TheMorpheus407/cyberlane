@@ -1,0 +1,10 @@
+{
+  // The server uses real Node APIs (http, crypto, timers) and `ws`, whose types bring @types/node. That would clash
+  // with packages/node-min.d.ts, so the server is checked as its own project with @types/node instead.
+  "extends": "../../tsconfig.json",
+  "compilerOptions": {
+    "types": ["node"]
+  },
+  "include": ["src/**/*.ts", "test/**/*.ts", "scripts/**/*.ts"],
+  "exclude": []
+}

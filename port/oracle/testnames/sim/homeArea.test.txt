@@ -1,0 +1,4 @@
+home area (district): the Core stands in front of it, out of every basic attack's reach from inside
+home area (district): an Operative at its Core is not healed by the base, one in the home area is
+home area (backstreet): the Core stands in front of it, out of every basic attack's reach from inside
+home area (backstreet): an Operative at its Core is not healed by the base, one in the home area is

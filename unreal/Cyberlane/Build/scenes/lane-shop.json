@@ -1,0 +1,10 @@
+{
+  "_doc": "District, bottom lane: two Operatives in front of Higgsfield's shop, seen from close (a still's camera, not the match camera).",
+  "include": "lane-look.json",
+  "camera": { "focusX": 95.0, "focusY": 118.2, "distance": 10.5, "aspect": 2.3889, "pitch": 14, "fov": 30 },
+  "radius": 70,
+  "figures": [
+    { "id": "sudo", "x": 93.7, "y": 119.6, "facing": 20 },
+    { "id": "hush", "x": 96.2, "y": 119.9, "facing": 340 }
+  ]
+}

@@ -1,0 +1,16 @@
+# Two matches in a row with the world taken down between them (as a change of map does).
+0.0 wait home
+0.5 key Enter tap
+0.0 wait match
+2.0 shot first
+2.5 key Escape tap
+3.0 key L tap
+0.0 wait result
+0.5 key Enter tap
+0.0 wait home
+0.5 unload
+1.0 shot home-after-unload
+1.5 key Enter tap
+0.0 wait match
+2.0 shot second
+2.5 quit

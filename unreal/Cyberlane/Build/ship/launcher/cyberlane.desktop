@@ -1,0 +1,11 @@
+[Desktop Entry]
+Type=Application
+Name=Cyberlane
+GenericName=Match gegen Bots
+Comment=Cyberlane in Unreal: Matchserver mit Bots starten, dann das Spiel im Vollbild
+Exec=@PLAY@/cyberlane
+Path=@PLAY@
+Icon=@PLAY@/cyberlane.png
+Terminal=false
+Categories=Game;
+StartupNotify=false

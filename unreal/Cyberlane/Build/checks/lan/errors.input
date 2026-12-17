@@ -1,0 +1,36 @@
+# A game in the local network: every way a join fails, as the Local network drawer says it (run.sh fills in @FIELD@,
+# the pixel of the address field in the drawer; @UNUSED@, a port of this machine nothing listens on; @OWN@, the port
+# of the game's own server; @SILENT@, an address that does not answer: a machine whose firewall drops the port, or
+# no machine at all).
+0.0 wait home
+1.5 press Find games
+2.0 click @FIELD@
+2.3 type my pc
+2.8 press Connect
+0.0 wait lan error is not an address
+0.5 shot error-not-an-address
+1.0 click @FIELD@
+1.2 type clear
+1.5 type 127.0.0.1:@UNUSED@
+2.0 press Connect
+0.0 wait lan error No game is hosted
+0.5 shot error-no-game
+1.0 click @FIELD@
+1.2 type clear
+1.5 type 127.0.0.1:@OWN@
+2.0 press Connect
+0.0 wait lan error nobody hosts
+0.5 shot error-no-hosted-game
+1.0 click @FIELD@
+1.2 type clear
+1.5 type @SILENT@
+2.0 press Connect
+0.0 wait lan joining
+0.5 shot error-connecting
+0.0 wait lan error No answer
+0.5 shot error-no-answer
+# And "Play" against the bots still starts from here.
+1.5 key Enter tap
+0.0 wait loading
+0.5 shot error-then-play
+1.0 quit

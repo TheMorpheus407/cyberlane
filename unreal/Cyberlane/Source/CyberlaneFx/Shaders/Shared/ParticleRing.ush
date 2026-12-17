@@ -1,0 +1,22 @@
+// Shared ring particle, from fx/shared.md, "The shared particles" (Ring), and Fx.md 5.3.
+// Replaces the Ring shader in G/vfxShaders.ts:1-161 (Ring shape id 0 in G/vfxParticle.ts:1-52).
+float4 FxSharedParticleRing(FCyberlaneFxPixel P)
+{
+    const float2 position = P.UV * 2.0 - 1.0;
+    const float radialDistance = length(position);
+    const float remaining = 1.0 - P.T;
+    const float ease = 1.0 - remaining * remaining * remaining;
+    const float radius = lerp(P.Extra.x, 0.95, ease);
+    const float halfThickness = lerp(0.11, 0.012, P.T);
+
+    // Filter each boundary separately so a subpixel band loses coverage as it thins.
+    const float edgeWidthPixels = 1.5;
+    const float minFilterWidth = 1e-6;
+    const float halfFilter = 0.5 * max(edgeWidthPixels * fwidth(radialDistance), minFilterWidth);
+    const float offset = radialDistance - radius;
+    const float inner = smoothstep(-halfFilter, halfFilter, offset + halfThickness);
+    const float outer = smoothstep(-halfFilter, halfFilter, offset - halfThickness);
+    const float alpha = (inner - outer) * (1.0 - P.T * P.T) * P.Extra.z;
+    clip(alpha - 0.004);
+    return float4(P.Team * alpha, alpha);
+}

@@ -1,0 +1,58 @@
+// Lux's crossed-band beam material. Sheet: fx/lux.md, Pools / Beam look (lux:beams).
+// Browser references: luxFx/luxFxManager.ts (pool), geometries.ts (band UVs),
+// and lightShader.ts (beam shading).
+float4 FxLuxBeams(FCyberlaneFxPixel P)
+{
+    const float along = P.UV.x;
+    const float across = abs(P.UV.y * 2.0 - 1.0);
+    const float metres = along * max(P.Extra.x, 0.5);
+    const float aa = fwidth(across) * 1.2 + 0.01;
+
+    float core;
+    float rails = 0.0;
+    float sheath = 0.0;
+    float alive = 1.0;
+    if (P.Mode == 1) // Held lock hairline with travelling ticks.
+    {
+        const float ticks = step(0.5, frac(metres * 2.2 - P.Time * 3.0));
+        core = (1.0 - smoothstep(0.10 - aa, 0.10 + aa, across)) * lerp(0.45, 1.0, ticks);
+    }
+    else
+    {
+        // Only the shot wipes forward. Growing beams keep their full width,
+        // while fading beams start narrowing immediately.
+        const float head = 1.05 * (P.Mode == 0 ? smoothstep(0.0, 0.14, P.T) : 1.0);
+        const float collapse = P.Mode == 2 ? 1.0 : 1.0 - smoothstep(P.Mode == 3 ? 0.0 : 0.45, 1.0, P.T);
+        alive = (1.0 - smoothstep(head - 0.03, head, along)) * smoothstep(0.0, 0.015, along);
+
+        const float coreWidth = 0.10 * collapse;
+        core = 1.0 - smoothstep(coreWidth, coreWidth + aa, across);
+        const float railOffset = 0.58 * collapse;
+        rails = (1.0 - smoothstep(0.05, 0.05 + aa, abs(across - railOffset))) * step(0.08, collapse);
+        sheath = (1.0 - smoothstep(railOffset - aa, railOffset, across)) * collapse;
+        const float gloss = step(0.6, frac(metres * 0.9 - P.Time * 6.0));
+        core *= 0.8 + 0.4 * gloss;
+    }
+
+    const float openBody = 1.0 - P.OverBody;
+    const float alpha = max(core, max(rails * 0.9, sheath * 0.16)) * alive * lerp(0.2, 1.0, openBody);
+    clip(alpha - 0.008);
+
+    // Pools, "Shared by all her shaders": electric(c) sets the neutral subtraction,
+    // peak normalization and magenta blue boost used by the beam's team LED.
+    const float teamPeak = max(P.Team.r, max(P.Team.g, P.Team.b));
+    const float teamFloor = min(P.Team.r, min(P.Team.g, P.Team.b));
+    const float3 chroma = max(P.Team - 0.92 * teamFloor, 0.0);
+    const float chromaPeak = max(chroma.r, max(chroma.g, chroma.b));
+    float3 led = chromaPeak > 1e-4 ? chroma * teamPeak / chromaPeak : P.Team;
+    if (led.r > 2.0 * led.g && led.b > 1.5 * led.g)
+    {
+        led.b = min(1.0, 1.38 * led.b);
+    }
+
+    const float3 gold = P.Accent * float3(1.0, 0.86, 0.62);
+    const float3 white = float3(1.0, 0.97, 0.93);
+    float3 colour = lerp(led * 0.7, gold * 1.4, rails);
+    colour = lerp(colour, white * 2.4, saturate(core));
+    return float4(colour * P.Intensity * alpha, alpha);
+}

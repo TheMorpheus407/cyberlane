@@ -1,0 +1,161 @@
+{
+ "id": "halo",
+ "handle": "HALO",
+ "description": "a slim young pop idol (1.85 m) in a cropped cobalt-blue stage jacket with a huge stand-up collar whose piping is his team light, white turtleneck, white trousers with blue stripes, white boots, white-blond hair long on one side, a headset; a microphone-shaped emitter pistol in his right hand",
+ "team_light": "the piping of his huge stand-up collar",
+ "concept": {
+  "jobs": [
+   "8562e3a2-1527-47db-9a88-b928270952ec",
+   "b559d63f-ff96-481c-8181-35a349acb3e4"
+  ]
+ },
+ "paths": {
+  "views_tag": "v1"
+ },
+ "scale": {
+  "height_m": 1.85,
+  "head_top_from_mesh": true
+ },
+ "texture": {
+  "toon_args": "--k 16 --island 3",
+  "head": {
+   "led": "none",
+   "k": 18
+  }
+ },
+ "face": {
+  "prompt": "HALO, fair skin, calm grey eyes with long lashes, thin pale eyebrows, a small blue star mark under his left eye (on the right side of the image), a confident friendly closed-mouth smile; white-blond hair swept over the right side of his forehead (the left side of the image) down to the cheekbone, the other side shaved in a grey undercut; a small blue earpiece with a thin silver microphone boom on his left ear (right side of the image)."
+ },
+ "fit": {
+  "drop_islands_below": 40
+ },
+ "hands": {
+  "right": {
+   "grip_deg": 72,
+   "holds": "mic_pistol"
+  },
+  "left": {
+   "grip_deg": 18
+  }
+ },
+ "attachments": [
+  {
+   "name": "mic_pistol",
+   "kind": "glb",
+   "socket": "socket_hand_r",
+   "length": 0.24,
+   "grip": 0.3,
+   "aim_hand": "finger_dir",
+   "front_hand": "palm_normal"
+  }
+ ],
+ "extra_bones": [],
+ "palette": {
+  "black": {
+   "hex": "#16161a"
+  },
+  "screen": {
+   "hex": "#202634"
+  }
+ },
+ "spring": {},
+ "colliders": [],
+ "clips": {
+  "variants": {
+   "attack_ranged": {
+    "file": "variants/attack_ranged.json",
+    "why": "HALO ranged: idol stage flourish draw and slick mic-pistol aim"
+   },
+   "attack_melee": {
+    "file": "variants/attack_melee.json",
+    "why": "HALO melee: dramatic cross-chest mic-cable whip slash"
+   },
+   "cast_line": {
+    "file": "variants/cast_line.json",
+    "why": "HALO cast_line: spotlight stage lunge with hand on stage headset"
+   },
+   "cast_cone": {
+    "file": "variants/cast_cone.json",
+    "why": "HALO cast_cone: sweeping concert conductor soundwave arc"
+   },
+   "cast_point": {
+    "file": "variants/cast_point.json",
+    "why": "HALO cast_point: theatrical overhead mic drop onto ground zone"
+   },
+   "cast_target": {
+    "file": "variants/cast_target.json",
+    "why": "HALO cast_target: cool tilted-head idol mic-pistol lock"
+   },
+   "dash": {
+    "file": "variants/dash.json",
+    "why": "HALO dash: choreographed pop-star stage slide"
+   },
+   "cast_self": {
+    "file": "variants/cast_self.json",
+    "why": "HALO cast_self: sky-high concert encore raising mic-pistol to rafters"
+   },
+   "uplink": {
+    "file": "variants/uplink.json",
+    "why": "HALO uplink: concert farewell pressing stage earpiece while waving mic-pistol high"
+   },
+   "uplink_depart": {
+    "file": "variants/uplink_depart.json",
+    "why": "HALO uplink_depart: stage-lift crouch -> sky-high encore ascent"
+   },
+   "uplink_arrive": {
+    "file": "variants/uplink_arrive.json",
+    "why": "HALO uplink_arrive: pop-star crouched stage landing"
+   }
+  },
+  "params": {
+   "mirror": [
+    "uplink"
+   ]
+  }
+ },
+ "derived": {
+  "legScale": 1.0049,
+  "runSpeed": 4.2,
+  "height_m": 1.8559,
+  "width_m": 0.9004,
+  "sockets": {
+   "socket_hand_r": [
+    -0.35829,
+    0.7723,
+    0.13369
+   ],
+   "socket_hand_l": [
+    0.36283,
+    0.82214,
+    -0.04283
+   ],
+   "socket_shoulder_l": [
+    0.182,
+    1.44,
+    -0.06846
+   ],
+   "socket_head_top": [
+    0.0,
+    1.85592,
+    -0.0
+   ],
+   "socket_back": [
+    0.0,
+    1.38,
+    -0.1823
+   ],
+   "socket_tail": [
+    0.0,
+    0.99,
+    -0.07941
+   ],
+   "socket_ground": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "glb": "art/models/operatives/halo/halo.glb",
+  "skeleton": "art/models/operatives/halo/halo_skeleton.json"
+ }
+}

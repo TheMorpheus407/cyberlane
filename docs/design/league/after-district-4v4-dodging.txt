@@ -1,0 +1,54 @@
+  17 of 168 matches
+  34 of 168 matches
+  51 of 168 matches
+  68 of 168 matches
+  84 of 168 matches
+  101 of 168 matches
+  118 of 168 matches
+  135 of 168 matches
+  152 of 168 matches
+  168 of 168 matches
+district 4v4: 8 builds, 3 seeds, sides swapped: 6 matches per pairing, 168 in all
+match length 11.3 to 45.7 minutes, 0 unfinished; 4029 game minutes in 59 s (68.8 game minutes per second)
+
+build          wins   rate   P@5min  P@10min  P@15min  P@20min     K     D  casts   min
+ref-poke      11/42   26 %      849     2247     3428     4720   2.7   3.7    167  27.2
+ref-burst     37/42   88 %      524     2302     3472     4867   3.7   2.7    109  28.9
+ref-onhit     14/42   33 %     1348     2509     3629     5008   2.1   3.6     31  22.6
+ref-tank      15/42   36 %     1117     2112     3158     4251   0.5   2.5     81  22.2
+ref-assassin     24/42   57 %     1157     2494     4085     5793   4.8   1.2     52  20.5
+ref-zone      33/42   79 %     1222     2441     3822     5282   3.3   3.0    105  26.4
+ref-dodger     17/42   40 %     1118     2278     3568     4963   2.0   2.7      0  22.0
+ref-augments     17/42   40 %     1118     2278     3568     4963   2.0   2.7      0  22.0
+
+wins of the row's build against the column's build, in percent of their matches:
+          ref-poke ref-burs ref-onhi ref-tank ref-assa ref-zone ref-dodg ref-augm
+ref-poke         -        0       83       50        0       17       17       17
+ref-burst      100        -       83       83       67       83      100      100
+ref-onhit       17       17        -       17       50        0       67       67
+ref-tank        50       17       83        -       67        0       17       17
+ref-assassin      100       33       50       33        -       50       67       67
+ref-zone        83       17      100      100       50        -      100      100
+ref-dodger       83        0       33       83       33        0        -       50
+ref-augments       83        0       33       83       33        0       50        -
+8 worker threads, 168 matches played (458 s of simulation), 0 from the journal
+
+| build | wins | rate | 95 % interval | P at 5 min | P at 10 min | P at 15 min | P at 20 min | kills | deaths | casts |
+|---|---|---|---|---|---|---|---|---|---|---|
+| ref-poke | 11/42 | 26 % | 15 to 41 % | 849 | 2247 | 3428 | 4720 | 2.7 | 3.7 | 167 |
+| ref-burst | 37/42 | 88 % | 75 to 95 % | 524 | 2302 | 3472 | 4867 | 3.7 | 2.7 | 109 |
+| ref-onhit | 14/42 | 33 % | 21 to 48 % | 1348 | 2509 | 3629 | 5008 | 2.1 | 3.6 | 31 |
+| ref-tank | 15/42 | 36 % | 23 to 51 % | 1117 | 2112 | 3158 | 4251 | 0.5 | 2.5 | 81 |
+| ref-assassin | 24/42 | 57 % | 42 to 71 % | 1157 | 2494 | 4085 | 5793 | 4.8 | 1.2 | 52 |
+| ref-zone | 33/42 | 79 % | 64 to 88 % | 1222 | 2441 | 3822 | 5282 | 3.3 | 3.0 | 105 |
+| ref-dodger | 17/42 | 40 % | 27 to 56 % | 1118 | 2278 | 3568 | 4963 | 2.0 | 2.7 | 0 |
+| ref-augments | 17/42 | 40 % | 27 to 56 % | 1118 | 2278 | 3568 | 4963 | 2.0 | 2.7 | 0 |
+
+outlier: ref-poke at 26 %: wins less than its price says: overpriced, or played worse than the others
+outlier: ref-burst at 88 %: wins more than its price says: underpriced, or played better than the others
+outlier: ref-onhit at 33 %: wins less than its price says: overpriced, or played worse than the others
+outlier: ref-zone at 79 %: wins more than its price says: underpriced, or played better than the others
+
+real	0m58,786s
+user	8m5,383s
+sys	0m2,436s

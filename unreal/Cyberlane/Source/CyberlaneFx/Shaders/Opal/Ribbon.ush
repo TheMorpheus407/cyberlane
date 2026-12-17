@@ -1,0 +1,46 @@
+// Shared pearl hairline for the OpalRibbon, OpalSeam and OpalFrame section of fx/opal.md.
+// OpalPools supplies each strip's shape, UVs, count and draw order.
+// Browser references: opalFx/pools.ts, geometries.ts and shaders.ts (OPAL_LINE_FRAG).
+float4 FxOpalRibbon(FCyberlaneFxPixel P)
+{
+    const float Pi = 3.141592653589793;
+    const float CentimetresPerMetre = 100.0;
+    float u = P.UV.x;
+    float across = 2.0 * abs(P.UV.y - 0.5);
+
+    float presence = 1.0;
+    if (P.P1 == 1.0)
+    {
+        float front = 1.04 * min(1.0, 3.2 * P.T);
+        presence = smoothstep(0.0, 0.04, front - u);
+    }
+    else if (P.P1 == 2.0)
+    {
+        float halfLength = 0.5 * (1.0 - smoothstep(0.25, 0.95, P.T));
+        presence = smoothstep(0.0, 0.05, halfLength - abs(u - 0.5));
+    }
+
+    float taper = lerp(1.0, pow(max(sin(Pi * u), 0.0), 0.55), P.Extra.y);
+    float core = 1.0 - smoothstep(0.30, 0.55, across);
+    float sheath = (1.0 - smoothstep(0.3, 1.0, across)) * lerp(0.18, 0.5, P.Extra.z);
+
+    float glint = 0.0;
+    if (P.Mode >= 0.0)
+    {
+        float glintAt = P.Mode + 0.55 * P.T;
+        // Wrap distance so the highlight crosses the oval's UV seam continuously.
+        float distanceAlong = abs(frac(u - glintAt + 0.5) - 0.5);
+        glint = (1.0 - smoothstep(0.0, 0.07, distanceAlong)) * (1.0 - smoothstep(0.5, 1.0, P.T));
+    }
+
+    float groundX = P.World.x / CentimetresPerMetre;
+    float phase = 1.4 * u + 0.11 * groundX + 0.07 * P.Time;
+    float3 sheen = float3(0.84, 0.82, 0.95) + 0.13 * cos(2.0 * Pi * (phase + float3(0.0, 0.36, 0.64)));
+    float3 colour = lerp(sheen, P.Team, P.Extra.x * (1.0 - 0.55 * core));
+    colour = lerp(colour, 1.0, 0.5 * core + 0.5 * glint);
+
+    float alpha = (0.92 * core + sheath) * presence * taper * (1.0 - smoothstep(0.55, 1.0, P.T));
+    alpha = min(1.0, alpha + glint * core) * lerp(1.0, 0.3, P.OverBody);
+    clip(alpha - 0.01);
+    return float4(colour * P.Intensity * (1.0 + 1.2 * glint) * alpha, alpha);
+}

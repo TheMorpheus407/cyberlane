@@ -1,0 +1,2 @@
+wld.sensor resolver: spawns orbiting vision Sensors that detect hidden enemies and can be destroyed
+wld.sensor price: grows with count, vision radius, orbit distance and Sensor Integrity

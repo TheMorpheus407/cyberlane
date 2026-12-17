@@ -1,0 +1,26 @@
+{
+  "recipe": 22,
+  "class": "Large area in which every enemy is frozen for several seconds",
+  "fidelity": "approximate",
+  "missing": ["cc.time_stop: allies of the owner and shots inside are not frozen", "a flag that lets control ignore immunities (there are no immunities yet)"],
+  "programs": [
+    {
+      "id": "stasisdome",
+      "name": "Stasis Dome",
+      "root": {
+        "block": "act.active",
+        "castTime": 0.35,
+        "charges": { "block": "act.charges", "max": 1, "sources": [{ "block": "rch.time", "seconds": 145 }] },
+        "cost": { "block": "res.cost", "bandwidth": 150 },
+        "do": [
+          {
+            "block": "del.circle",
+            "range": 6,
+            "radius": 5,
+            "atPoint": [{ "block": "wld.zone", "radius": 5, "seconds": 4, "interval": 0.25, "effects": [{ "block": "cc.stun", "seconds": 0.3 }] }]
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,31 @@
+# A match out of a room by the pointer: "Create room", VOLTY in the figure picker, "Start match",
+# each clicked at its measured middle; loading, the countdown, the match with the chosen figure, one move. At
+# 3840 x 2560 and interface scale 2, against the C++ match server:
+#   remote.sh server start <port>
+#   RESX=3840 RESY=2560 remote.sh play <scene> none <out dir> Build/checks/room.input -- -CyberlaneServer=ws://127.0.0.1:<port>/ws -CyberlaneUiScale=2
+#   remote.sh server stop
+0.0 wait home
+2.0 shot home
+2.5 press Create room
+0.0 wait room
+2.0 shot room
+2.5 press VOLTY
+4.0 shot room-volty
+4.5 say the room with VOLTY chosen
+5.0 press Start match
+0.0 wait loading
+0.3 shot loading
+0.0 wait countdown
+0.5 shot countdown
+0.6 say during the countdown
+0.0 wait match
+0.3 shot match-start
+0.4 say at the match's start
+6.0 shot match
+6.1 say the match runs
+6.5 key Y tap
+7.0 beside 6 3
+7.2 key RightMouseButton tap
+10.2 say three seconds after the click
+10.3 shot moved
+11.0 quit

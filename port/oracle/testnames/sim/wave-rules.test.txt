@@ -1,0 +1,23 @@
+programDroneDamageFactor: Program damage on Drones is scaled; Operatives, neutrals and structures are not
+areaDroneHits: a nova on fewer or as many Drones as hits deals the full amount; the caster's own Drones are not counted
+areaDroneHits: a nova on more Drones than hits shares the hits' worth; Operative, neutral and structure take the full amount
+areaDroneHits: circle, telegraph, cone and line area share the same way, and are untouched when off
+areaDroneHits: every pulse of a zone is one hit, shared among the Drones inside at that pulse
+areaDroneHits: in an area that touches both sides only enemy Drones count and share; own Drones are left out
+areaDroneHits: a nested area inherits the Drone's share and overlapping areas hit each Operative once
+areaDroneHits and programDroneDamageFactor multiply
+structureSplashRadius: a tower shot on a Drone also hits that team's other Drones within the radius, for the share
+structureSplashRadius: a tower shot on an Operative splashes nothing
+routeProgress: arc length of the nearest point of the route, clamped to its ends
+reinforceFrontShare: an enemy Drone just past the share of the lane, measured along its own route, reinforces the team
+reinforceFrontShare: the wave created while an enemy Drone is deep carries the extra Drones; shallow or off it does not
+reinforceFrontShare: both teams can be reinforced in the same wave, with the configured types in a fixed order
+droneStructureDamageFactor: a Drone's attack on a structure is scaled; on a Drone, and an Operative's attack, are not
+droneOperativeDamageFactor: a lane Drone's attack on an Operative is scaled; on a Drone it is not
+loneStructureCooldownFactor: a structure with no own Drone within the guard range shoots Drones faster
+loneStructureCooldownFactor: shots at an Operative keep their rate; off, nothing changes
+defaults: balance.json ships areaDroneHits 1, Drones at 85 % on Operatives and every other wave rule off, and so does every mode
+defaults: as shipped, one area hit deals one Drone's worth among the enemy Drones it touches
+defaults: a balance without the waveRules block compiles to exactly WAVE_RULES_OFF
+defaults: mergeBalance refuses unknown wave rules and accepts every Drone type under reinforceDrones
+determinism: with the wave rules on, the same seed gives the same hashes; rules that act without players change them

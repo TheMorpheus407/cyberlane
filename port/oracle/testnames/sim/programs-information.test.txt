@@ -1,0 +1,9 @@
+information: builds are public, with definitions and standing price, also for enemies nobody sees
+information: charges, resources and wind-ups of an unseen enemy do not change what the other team is told
+information: a cast is perceived only by those who see the caster; a shot from the fog is seen when it enters vision
+information: damage from an unseen owner names neither the owner nor the Program; from a seen one it names both
+information: a visible wind-up shows the Program and the aim point; a cast on a hidden ally does not give its position away
+information: zones and telegraphs are seen where the team has vision, with their owner only if the owner is seen
+information: a hidden trap is invisible to the other team until a unit of theirs comes close
+information: statuses and shields are seen with the unit that carries them, and not without it
+information: quotes are private and say nothing about anyone else

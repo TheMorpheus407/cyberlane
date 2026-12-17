@@ -1,0 +1,11 @@
+backstreet 1v1: 3 builds against the reference group, 5 round(s), 80 matches each; 240 matches played in 13 s (95 s of simulation), 0 from the journal
+| build | wins | rate | 90 % interval | P(E) in play | P(E) at the budget |
+|---|---|---|---|---|---|
+| wave-1 | 73/80 | 91 % | 85 to 95 % | 2204 / 4661 / 7157 / 9562 | 4245 |
+| wave-2 | 68/80 | 85 % | 77 to 90 % | 2220 / 4565 / 6896 / 9321 | 4230 |
+| wave-3 | 78/80 | 98 % | 93 to 99 % | 2200 / 4590 / 7184 / 9685 | 4458 |
+mean win rate 91 %; 3 of 3 builds above 65 %
+
+real	0m13,171s
+user	1m53,246s
+sys	0m0,842s

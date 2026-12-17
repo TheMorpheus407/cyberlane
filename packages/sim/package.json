@@ -1,0 +1,8 @@
+{
+  "name": "@cyberlane/sim",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Cyberlane rules core: pure, deterministic, no I/O, no dependencies.",
+  "exports": { ".": "./src/index.ts" }
+}

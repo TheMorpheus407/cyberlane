@@ -1,0 +1,46 @@
+/* Marks anchored in the world: name plates and floating numbers. Sizes are multiplied by --ws, which the match
+   sets on the overlay from the camera distance and the height of the view, so a mark keeps its size against the
+   unit it belongs to at every zoom and screen size. Values come from src/ui/tokens.css. Status glyphs, buff badges
+   and the objectives' labels carry their rules in statusMarks.ts and objectiveLayer.ts and use --ws as well. */
+/* Finishing: the frame's corners fall off by a fifth towards the blue-hour dark, so the eye stays in the middle
+   third where the fight is. A static layer the compositor blends; no blur, no cost in the 3D frame. */
+.game-vignette {
+  position: absolute; inset: 0; pointer-events: none;
+  background: radial-gradient(ellipse 78% 74% at 50% 46%, rgba(5, 7, 16, 0) 58%, rgba(5, 7, 16, 0.3) 100%);
+}
+
+.game-overlay .nametag {
+  position: absolute; left: 0; top: 0; white-space: nowrap; will-change: transform;
+  font: 700 calc(11px * var(--ws, 1)) / 1 var(--font);
+  letter-spacing: 0.1em; text-transform: uppercase; text-shadow: none;
+  color: var(--c-ink);
+  padding: calc(3px * var(--ws, 1)) calc(7px * var(--ws, 1)) calc(3px * var(--ws, 1)) calc(6px * var(--ws, 1));
+  background: #090d1a;
+  border-left: calc(3px * var(--ws, 1)) solid var(--c-ink-3);
+  clip-path: polygon(0 0, calc(100% - 5px) 0, 100% 5px, 100% 100%, 0 100%);
+}
+.game-overlay .nametag.team-A { border-left-color: var(--c-team-a); color: #ffd3e5; }
+.game-overlay .nametag.team-B { border-left-color: var(--c-team-b); color: #f1fbb9; }
+.game-overlay .nametag.own { color: #ffffff; background: #141c34; }
+
+.game-overlay .float {
+  position: absolute; left: 0; top: 0; white-space: nowrap; will-change: transform;
+  font: 800 calc(15px * var(--ws, 1)) / 1 var(--font);
+  font-variant-numeric: tabular-nums; letter-spacing: 0.01em;
+  -webkit-text-stroke: calc(3.5px * var(--ws, 1)) #070a14; paint-order: stroke fill; text-shadow: none;
+}
+.game-overlay .float.dmg { color: #f4f6fd; font-size: calc(15px * var(--ws, 1)); opacity: 1; }
+.game-overlay .float.dmg.incoming { color: var(--c-bad); }
+.game-overlay .float.dmg.prog { font-size: calc(20px * var(--ws, 1)); }
+.game-overlay .float.dmg.type-kinetic { color: var(--c-kinetic); }
+.game-overlay .float.dmg.type-tech { color: var(--c-tech); }
+.game-overlay .float.dmg.type-override { color: var(--c-override); }
+.game-overlay .float.gold { color: var(--c-gold); font-size: calc(19px * var(--ws, 1)); }
+.game-overlay .float.shieldhit { color: var(--c-tech); font-size: calc(12px * var(--ws, 1)); letter-spacing: 0.06em; text-transform: uppercase; }
+.game-overlay .float.heal { color: var(--c-ok); font-size: calc(16px * var(--ws, 1)); }
+.game-overlay .float.denied { color: var(--c-ink-2); font-size: calc(11px * var(--ws, 1)); font-style: normal; letter-spacing: 0.14em; text-transform: uppercase; }
+.game-overlay .float.callout {
+  color: var(--c-ink); font-size: calc(12px * var(--ws, 1)); letter-spacing: 0.16em; text-transform: uppercase;
+}
+.game-overlay .float.callout.team-A { color: var(--c-team-a); }
+.game-overlay .float.callout.team-B { color: var(--c-team-b); }

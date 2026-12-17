@@ -1,0 +1,42 @@
+# A game in the local network, the host's side (run.sh starts it; guest.input is the other machine's). The host
+# presses "Host a game" on the Local network card (it opens the drawer and hosts), waits in its room until the
+# guest sits, starts the match, walks once, watches the guest walk, and leaves through the match's menu, which ends
+# the game for both. Both sides act by the match's clock, so their logs line up: `say` names every human of the
+# match with the place this side's frame gives it.
+0.0 wait home
+2.0 shot host-home
+2.5 press Host a game
+0.0 wait lan hosting
+0.0 wait room
+2.0 shot host-room-alone
+0.0 wait humans 2
+# The guest moves to the host's team (guest.input, `seat 1`) in these seconds.
+4.0 shot host-room-two
+0.0 wait connected
+1.5 press Start match
+0.0 wait loading
+1.0 shot host-loading
+0.0 wait match
+0.0 wait clock 4
+0.1 key SpaceBar down
+0.4 say host side, both at the start
+0.6 shot host-match-start
+0.9 key SpaceBar up
+1.2 beside 6 3
+1.4 key RightMouseButton tap
+0.0 wait clock 9
+0.1 say host side, after the host walked
+# The guest walks at 10 s.
+0.0 wait clock 14
+0.1 key SpaceBar down
+0.4 say host side, after the guest walked
+0.6 shot host-match-moved
+0.9 key SpaceBar up
+0.0 wait clock 19
+0.1 key Escape tap
+1.0 shot host-match-menu
+0.0 wait connected
+1.5 press Leave match
+0.0 wait home
+1.5 shot host-home-after
+2.5 quit

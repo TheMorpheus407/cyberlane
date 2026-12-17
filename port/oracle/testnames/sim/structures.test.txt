@@ -1,0 +1,10 @@
+structures: starting values
+structures: they become vulnerable in order: outer Node, Gate, Core
+structures: Backstreet has the middle Node between outer Node and Gate
+structures: a Gate goes down, reinforces the enemy's waves, and returns with half Integrity
+structures: District's Core is open while at least one Gate is down and fires slower with both down
+structures: with a single Gate the Core keeps its rate (decision for Backstreet)
+structures: towers prefer Drones to Operatives
+structures: an Operative that damages an allied Operative in range draws the tower's fire
+structures: destroying one pays every member of the other team
+structures: a destroyed Core ends the match; both at once is a draw

@@ -1,0 +1,4 @@
+keys: a manifest names up to eight actions with a default key each, and nothing else
+keys: a press and a release reach the script as private events of the next window, only for declared actions
+keys: nothing while paused, at most eight in a window
+keys: what a key sets off stays inside the level and behind the hand's priority

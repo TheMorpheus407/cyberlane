@@ -1,0 +1,15 @@
+// material: soft
+// Shared charge glow, from the ChargeGlow row in fx/shared.md, "The shared particles" (Fx.md 5.3).
+// Replaces shape 14 (ChargeGlow) from G/vfxParticle.ts, drawn by the particle shader in G/vfxShaders.ts.
+float4 FxSharedParticleChargeGlow(FCyberlaneFxPixel P)
+{
+    const float2 localPoint = P.UV * 2.0 - 1.0;
+    const float heat = exp(-6.0 * dot(localPoint, localPoint));
+    const float chargeLevel = P.Extra.x;
+    const float pieceAlpha = P.Extra.z;
+    const float alpha = heat * (0.45 + 0.55 * chargeLevel) * pieceAlpha;
+    clip(alpha - 0.004);
+
+    const float3 colour = lerp(P.Team, float3(1.0, 1.0, 1.0), heat * chargeLevel);
+    return float4(colour * alpha, alpha);
+}

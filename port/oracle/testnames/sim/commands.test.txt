@@ -1,0 +1,10 @@
+commands: buffered on arrival, applied together at the next window boundary
+commands: the window length comes from the mode
+commands: envelopes carry seat, sequence number and window
+commands: one movement and one action per player and window, the later one replaces the earlier
+commands: applied in seat order, whatever order they arrived in
+commands: malformed input is dropped and reported to the sender only
+commands: a seat cannot flood the buffer
+commands: rule checks happen when a command is applied
+commands: stop ends the current order
+commands: a recorded envelope can be fed back in its window, and only there

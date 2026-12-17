@@ -1,0 +1,67 @@
+{
+ "set": "quick",
+ "content": "6a17bacb0b7af7890a7919e8ca4dd07817a37e833328770f3a443a56fb0d3d31",
+ "matches": [
+  {
+   "name": "quick-backstreet-1v1",
+   "why": "the default bots, three minutes",
+   "map": "backstreet",
+   "mode": "1v1",
+   "seed": 1,
+   "ticks": 5400,
+   "windows": 1800,
+   "winner": null,
+   "stopped": true,
+   "finalHash": "11aa9508572be9d3",
+   "sha256": "0eca93ca32fc2c4a2390e146a38e120dfed97dc86b3fb9d9664ec83590c91597",
+   "bytes": 249710,
+   "xzBytes": 96572,
+   "streams": []
+  },
+  {
+   "name": "quick-backstreet-2v2-builds",
+   "why": "builds with Programs and a script, one seat's commands late; a stream of a bot and of the script",
+   "map": "backstreet",
+   "mode": "2v2",
+   "seed": 2,
+   "ticks": 5400,
+   "windows": 1800,
+   "winner": null,
+   "stopped": true,
+   "finalHash": "bfcdf8b4c1384409",
+   "sha256": "a498337c6723c6b3ee51b2ab801841941a1acc976af42f583077383f166519ce",
+   "bytes": 347405,
+   "xzBytes": 136428,
+   "streams": [
+    {
+     "file": "quick-backstreet-2v2-builds.seat0.stream.jsonl.xz",
+     "sha256": "eb340f7860971827da25371974c143d042d9e087c7af4ea27e8e37769d160bba",
+     "bytes": 1457311,
+     "xzBytes": 19044
+    },
+    {
+     "file": "quick-backstreet-2v2-builds.seat3.stream.jsonl.xz",
+     "sha256": "c442073fc78bd5d64b3204e54ca6f73871d5cf16378763336b2b180480e855a2",
+     "bytes": 1540953,
+     "xzBytes": 39088
+    }
+   ]
+  },
+  {
+   "name": "quick-district-4v4",
+   "why": "the large map, two minutes",
+   "map": "district",
+   "mode": "4v4",
+   "seed": 3,
+   "ticks": 3600,
+   "windows": 1200,
+   "winner": null,
+   "stopped": true,
+   "finalHash": "3638ba71efcbf5b0",
+   "sha256": "de91c836a6ebd70b66909709a66f4bf7aad473afb0fc8c4aa32926d415b5d943",
+   "bytes": 348321,
+   "xzBytes": 140400,
+   "streams": []
+  }
+ ]
+}

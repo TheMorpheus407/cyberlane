@@ -1,0 +1,31 @@
+{
+  "recipe": 1,
+  "class": "Line skillshot with Weapon Power scaling whose hit shortens every recharge of its owner and counts as an attack for on-hit Daemons",
+  "fidelity": "full",
+  "missing": [],
+  "programs": [
+    {
+      "id": "marker",
+      "name": "Marker Round",
+      "proc": 1,
+      "root": {
+        "block": "act.active",
+        "castTime": 0.25,
+        "charges": { "block": "act.charges", "max": 1, "sources": [{ "block": "rch.time", "seconds": 5 }] },
+        "cost": { "block": "res.cost", "bandwidth": 28 },
+        "do": [
+          {
+            "block": "del.line",
+            "range": 12,
+            "width": 1.2,
+            "speed": 20,
+            "onHit": [
+              { "block": "dmg.direct", "type": "kinetic", "amount": { "flat": 20, "weaponPower": 1.3 } },
+              { "block": "cd.reduce", "scope": "all", "seconds": 1.5 }
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,163 @@
+/* Cyberlane interface system, shared pieces. Values come from tokens.css. Flat fills, thin lines, sharp shapes with
+   one cut corner; no blur, no decorative gradients, glow only on what matters. The element rules (button, input,
+   select, range, checkbox) make every surface consistent without a class; the .ui-* classes are the named pieces. */
+
+*, *::before, *::after { box-sizing: border-box; }
+
+/* ---- type ---- */
+.ui-root, body { font-family: var(--font); font-size: var(--t-body); line-height: 1.4; color: var(--c-ink); }
+/* A label: small caps, tracked. Section heads, column heads, field names. */
+.ui-label { font-size: var(--t-micro); font-weight: 700; letter-spacing: var(--track-label); text-transform: uppercase; color: var(--c-ink-3); }
+.ui-num { font-variant-numeric: tabular-nums; }
+.ui-dim { color: var(--c-ink-2); }
+.ui-gold { color: var(--c-gold); }
+
+/* ---- panel ---- */
+/* Self-contained panel: nothing of it may stand outside its box (the cut corner clips). */
+.ui-panel {
+  border: 1px solid var(--c-line);
+  background: var(--cut-line), var(--c-panel);
+  clip-path: var(--cut-panel);
+}
+/* Frame variant for boxes whose children stand outside (HUD): the frame is drawn behind, the children are free. */
+.ui-frame { position: relative; isolation: isolate; }
+.ui-frame::before {
+  content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  border: 1px solid var(--c-line);
+  background: var(--cut-line), var(--c-panel-glass);
+  clip-path: var(--cut-panel);
+}
+/* Panel header: a label on a hairline. */
+.ui-panel-head {
+  display: flex; align-items: center; gap: var(--s-2); min-height: 28px; padding: 0 var(--s-3);
+  border-bottom: 1px solid var(--c-line);
+  font-size: var(--t-micro); font-weight: 700; letter-spacing: var(--track-label); text-transform: uppercase; color: var(--c-ink-2);
+}
+.ui-panel-head::before { content: ""; width: 6px; height: 6px; background: var(--c-accent); flex: none; }
+.ui-panel-body { padding: var(--s-3); }
+
+/* ---- button ---- */
+button, .ui-btn {
+  font: inherit; font-size: var(--t-small); font-weight: 600; line-height: 1; letter-spacing: 0.02em;
+  min-height: var(--h-control); padding: 0 var(--s-3);
+  color: var(--c-ink); background: var(--c-raised); border: 1px solid var(--c-line); border-radius: 0;
+  cursor: pointer; white-space: nowrap;
+  transition: background var(--fast) var(--ease), border-color var(--fast) var(--ease), color var(--fast) var(--ease);
+}
+button:hover:not(:disabled) { background: var(--c-hover); border-color: var(--c-line-strong); }
+button:active:not(:disabled) { background: var(--c-panel); transform: translateY(1px); }
+button:disabled { color: var(--c-ink-3); background: transparent; border-color: var(--c-line); cursor: default; }
+button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible, summary:focus-visible, a:focus-visible {
+  outline: 2px solid var(--c-accent); outline-offset: 1px;
+}
+/* Primary: the one action of a surface. Accent fill, dark ink, the cut corner (drawn by the fill, so that a glow
+   around the button is not clipped away). */
+button.primary {
+  --fill: var(--c-accent);
+  color: var(--c-accent-ink); background: linear-gradient(225deg, transparent 6px, var(--fill) 6.5px); border: 0; font-weight: 800;
+  letter-spacing: 0.06em; text-transform: uppercase;
+}
+button.primary:hover:not(:disabled) { --fill: #d2ecff; background: linear-gradient(225deg, transparent 6px, var(--fill) 6.5px); }
+button.primary:active:not(:disabled) { --fill: var(--c-accent); background: linear-gradient(225deg, transparent 6px, var(--fill) 6.5px); }
+button.primary:disabled { --fill: var(--c-raised); color: var(--c-ink-3); background: linear-gradient(225deg, transparent 6px, var(--fill) 6.5px); }
+button.danger, button.acc-danger { color: var(--c-bad); border-color: rgba(255, 107, 107, 0.5); background: transparent; }
+button.danger:hover:not(:disabled), button.acc-danger:hover:not(:disabled) { background: var(--c-bad-wash); border-color: var(--c-bad); }
+button.ghost { background: transparent; border-color: transparent; color: var(--c-ink-2); }
+button.ghost:hover:not(:disabled) { background: var(--c-raised); border-color: var(--c-line); color: var(--c-ink); }
+button.small { min-height: var(--h-control-sm); padding: 0 var(--s-2); font-size: 11px; }
+
+/* ---- fields ---- */
+input, select, textarea {
+  font: inherit; font-size: var(--t-small); color: var(--c-ink); background: var(--c-bg); border: 1px solid var(--c-line); border-radius: 0;
+  min-height: var(--h-control); padding: 0 var(--s-2);
+  transition: border-color var(--fast) var(--ease);
+}
+input:hover:not(:disabled), select:hover:not(:disabled) { border-color: var(--c-line-strong); }
+input:focus, select:focus, textarea:focus { border-color: var(--c-accent); outline: none; }
+input::placeholder { color: var(--c-ink-3); }
+input:disabled, select:disabled { color: var(--c-ink-2); background: transparent; }
+select {
+  appearance: none; -webkit-appearance: none; cursor: pointer; padding-right: 26px;
+  background-image: linear-gradient(45deg, transparent 50%, var(--c-ink-2) 50%), linear-gradient(135deg, var(--c-ink-2) 50%, transparent 50%);
+  background-position: right 13px center, right 8px center; background-size: 5px 5px, 5px 5px; background-repeat: no-repeat;
+}
+select option { background: var(--c-panel); color: var(--c-ink); }
+
+/* Checkbox: a sharp box; on = accent with the surface showing as a frame inside. */
+input[type="checkbox"] {
+  appearance: none; -webkit-appearance: none; flex: none; width: 14px; height: 14px; min-height: 0; padding: 0; margin: 0;
+  background: var(--c-bg); border: 1px solid var(--c-line-strong); cursor: pointer; vertical-align: -2px;
+}
+input[type="checkbox"]:checked { background: var(--c-accent); border-color: var(--c-accent); box-shadow: inset 0 0 0 2px var(--c-bg); }
+input[type="checkbox"]:disabled { border-color: var(--c-line); cursor: default; }
+
+/* Slider: a hairline track, the part left of the handle in accent, a sharp handle. The track is drawn by the handle
+   (a border image that reaches out to both sides and is clipped by the input). */
+input[type="range"] {
+  --range-fill: var(--c-accent); --range-track: var(--c-line-strong);
+  appearance: none; -webkit-appearance: none; height: 16px; min-height: 0; padding: 0; margin: 0; border: 0; background: none;
+  cursor: pointer; overflow: hidden;
+}
+input[type="range"]::-webkit-slider-thumb {
+  appearance: none; -webkit-appearance: none; width: 8px; height: 16px; background: var(--range-fill); border: 0; border-radius: 0;
+  border-image: linear-gradient(90deg, var(--range-fill) 50%, var(--range-track) 0) 0 1 / calc(50% - 1px) 100vw / 0 100vw;
+}
+input[type="range"]::-moz-range-thumb {
+  width: 8px; height: 16px; background: var(--range-fill); border: 0; border-radius: 0;
+  border-image: linear-gradient(90deg, var(--range-fill) 50%, var(--range-track) 0) 0 1 / calc(50% - 1px) 100vw / 0 100vw;
+}
+input[type="range"]:hover:not(:disabled) { --range-fill: #d2ecff; }
+input[type="range"]:disabled { --range-fill: var(--c-ink-3); --range-track: var(--c-line); cursor: default; }
+input[type="range"]:focus-visible { outline: 1px solid var(--c-accent); outline-offset: 2px; }
+
+/* ---- tab ---- */
+/* A row of tabs: plain words, the current one in ink with an accent line under it. */
+.ui-tab {
+  min-height: var(--h-control); padding: 0 var(--s-3); background: transparent; border: 0; border-bottom: 2px solid transparent;
+  color: var(--c-ink-2); font-size: var(--t-small); font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase;
+}
+.ui-tab:hover:not(:disabled) { background: var(--c-raised); color: var(--c-ink); border-color: transparent; border-bottom-color: var(--c-line-strong); }
+.ui-tab.on, .ui-tab.current { color: var(--c-ink); border-bottom-color: var(--c-accent); }
+
+/* ---- chip, badge, key cap ---- */
+.ui-chip {
+  display: inline-flex; align-items: center; gap: var(--s-1); height: 18px; padding: 0 6px; border: 1px solid var(--c-line-strong);
+  font-size: 11px; font-weight: 700; letter-spacing: 0.04em; color: var(--c-ink-2); white-space: nowrap; vertical-align: 1px;
+}
+.ui-key {
+  display: inline-flex; align-items: center; justify-content: center; min-width: 16px; height: 16px; padding: 0 3px;
+  background: var(--c-void); border: 1px solid var(--c-line-strong); color: var(--c-ink);
+  font-size: var(--t-micro); font-weight: 800; line-height: 1;
+}
+
+/* ---- rows of a table or a list ---- */
+.ui-row { display: flex; align-items: center; gap: var(--s-2); min-height: 32px; padding: 0 var(--s-2); border-top: 1px solid var(--c-line); }
+.ui-row:first-child { border-top: 0; }
+.ui-row.me, .ui-row.chosen { background: var(--c-accent-wash); box-shadow: inset 2px 0 0 var(--c-accent); }
+
+/* ---- tooltip / card ---- */
+.ui-card { background: var(--c-panel); border: 1px solid var(--c-line-strong); padding: var(--s-3); font-size: var(--t-small); }
+
+/* ---- progress bar ---- */
+.ui-bar { position: relative; height: 14px; background: var(--c-void); border: 1px solid var(--c-line); overflow: hidden; }
+.ui-bar-fill { position: absolute; left: 0; top: 0; bottom: 0; }
+.ui-bar-text { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-size: var(--t-micro); font-weight: 700;
+  font-variant-numeric: tabular-nums; letter-spacing: 0.04em; color: #fff; text-shadow: 0 0 2px var(--c-void), 0 1px 0 var(--c-void); }
+
+/* ---- folds (details) ---- */
+details > summary { cursor: pointer; list-style: none; }
+details > summary::-webkit-details-marker { display: none; }
+.ui-fold > summary { display: flex; align-items: center; gap: var(--s-2); }
+.ui-fold > summary::after {
+  content: ""; margin-left: auto; width: 7px; height: 7px; border-right: 2px solid var(--c-ink-2); border-bottom: 2px solid var(--c-ink-2);
+  transform: translateY(-2px) rotate(45deg); flex: none;
+}
+.ui-fold[open] > summary::after { transform: translateY(2px) rotate(225deg); }
+.ui-fold > summary:hover::after { border-color: var(--c-ink); }
+
+/* ---- scrollbars ---- */
+* { scrollbar-width: thin; scrollbar-color: var(--c-line-strong) transparent; }
+
+/* ---- notes ---- */
+.ui-note { font-size: var(--t-small); color: var(--c-ink-2); border-left: 2px solid var(--c-line-strong); padding-left: var(--s-2); }
+.ui-alert { font-size: var(--t-small); font-weight: 600; color: var(--c-bad); background: var(--c-bad-wash); border: 1px solid rgba(255, 107, 107, 0.45); padding: var(--s-2) var(--s-3); }

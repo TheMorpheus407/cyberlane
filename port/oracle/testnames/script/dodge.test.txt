@@ -1,0 +1,11 @@
+dodge: a fast narrow shot (0.1 s wind-up, 26 m/s, 1.2 m wide): the script gets out exactly where a way out exists
+dodge: a slow wide shot (0.3 s wind-up, 12 m/s, 3 m wide): the script gets out exactly where a way out exists
+dodge: a shot without wind-up (20 m/s, 2 m wide): the script gets out exactly where a way out exists
+dodge: an announced circle (0.2 to 1 s of delay, radius 2.5 m): the script gets out exactly where a way out exists
+dodge: an area around the caster (0.5 s wind-up, radius 4 m): the script gets out exactly where a way out exists
+dodge: a cone (0.4 s wind-up, 8 m, 60 degrees): the script gets out exactly where a way out exists
+dodge: a line area (0.35 s wind-up, 10 m long, 2.4 m wide): the script gets out exactly where a way out exists
+dodge: a hit that is not worth the walk is taken, and a channel is not given up for a scratch
+dodge library: threats, positions, the hit test and the escape, on a staged shot
+dodge: a zone, a shot and an announced hit that do not touch Operatives are no threat
+dodge: a zone that is there is worth what leaving it saves

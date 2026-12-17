@@ -1,0 +1,35 @@
+{
+  "recipe": 3,
+  "class": "Targeted gap closer on a long recharge: dash onto an enemy Operative, knock it up on arrival and deal damage",
+  "fidelity": "approximate",
+  "missing": ["cc.throw with trg.displaced_collision: the dash does not knock aside the units in its path"],
+  "programs": [
+    {
+      "id": "breach",
+      "name": "Breach and Arrest",
+      "root": {
+        "block": "act.active",
+        "charges": { "block": "act.charges", "max": 1, "sources": [{ "block": "rch.time", "seconds": 110 }] },
+        "cost": { "block": "res.cost", "bandwidth": 100 },
+        "do": [
+          {
+            "block": "del.target_enemy",
+            "range": 9,
+            "affects": ["operative"],
+            "effects": [
+              { "block": "mob.dash", "distance": 9, "speed": 45, "toward": "target" },
+              {
+                "block": "del.delay",
+                "seconds": 0.2,
+                "then": [
+                  { "block": "cc.airborne", "seconds": 1.3 },
+                  { "block": "dmg.direct", "type": "kinetic", "amount": { "flat": 150, "weaponPower": 1.1 } }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

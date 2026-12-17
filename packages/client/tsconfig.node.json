@@ -1,0 +1,10 @@
+{
+  // Node side of the client package: dev launcher, smoke test, unit tests of prediction and interpolation, Vite config.
+  "extends": "../../tsconfig.json",
+  "compilerOptions": {
+    "lib": ["ES2022", "DOM"],
+    "types": ["node"]
+  },
+  "include": ["scripts/**/*.ts", "test/**/*.ts", "vite.config.ts", "src/meshopt.d.ts"],
+  "exclude": []
+}

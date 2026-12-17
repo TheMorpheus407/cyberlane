@@ -1,0 +1,39 @@
+dmg.direct resolver: type decides the defence; scaling reads the owner's stats when the effect resolves
+dmg.direct resolver: a share of the target's Integrity is read at that moment and capped against non-Operatives
+dmg.direct price: more damage costs more; scaling follows the purchased stats; Override costs most
+dmg.dot resolver: pulses for its duration, reads the target anew each pulse, refreshes instead of stacking
+dmg.dot price: the same total over time costs less than at once
+dmg.execute resolver: kills at or below the threshold, shields and all; does nothing above it
+dmg.execute price: a higher threshold costs more
+cc.slow resolver: takes a share of the speed for its duration; the strongest slow applies
+cc.slow price: stronger and longer cost more
+cc.stun resolver: no movement, no attacks, no casts, for its duration; longer with distance if asked
+cc.stun price: a second of stun is worth the second it denies (stunPerSecond points of damage), and costs more than in proportion to its length
+cc.root resolver: no movement, but attacks and casts go on; dashes are refused, blinks are not
+cc.root price: a root costs less than a stun of the same length
+cc.airborne resolver: a knock-up disables like a stun and is its own class
+cc.airborne price: a knock-up costs a little more than a stun
+cc.knockback resolver: pushes away from where the delivery came from, stops at walls, interrupts
+cc.knockback price: a longer push costs more
+cc.pull resolver: pulls toward the owner and stops a gap in front
+cc.pull price: a pull costs more than a push of the same length
+def.heal resolver: restores Integrity at once or over time, never above the maximum, never for an enemy
+def.heal price: a point healed costs about what a point of targeted damage costs, by the share of its uses that count
+def.shield resolver: takes damage before Integrity, whatever the type, and expires
+def.shield price: a shield costs a little less than a heal of the same size
+st.buff resolver: raises a stat for its duration; buffs from different blocks add up
+st.buff price: a timed buff never costs more than having the stat for good
+st.debuff resolver: lowers a stat of the target; defences below zero count as zero
+st.debuff price: priced per point and second
+vis.reveal resolver: the unit is seen by the owner's team wherever it goes, for the duration
+vis.reveal price: information is priced high
+mob.dash resolver: moves the owner fast toward the aim, toward a unit up to contact, or away; walls stop it
+mob.dash price: priced per metre; a slow dash costs less
+mob.blink resolver: instant, through walls, onto the furthest legal point
+mob.blink price: a blink costs about twice a dash of the same length
+mob.leap resolver: jumps over a wall with a travel time and cannot be pushed in the air
+mob.leap price: between a dash and a blink
+mob.haste resolver: more speed for a while; the strongest haste applies and a slow multiplies with it
+mob.haste price: always-on speed is priced like the mobility Augment
+mob.teleport resolver: behind a channel it is the Uplink, the way back to the base
+mob.teleport price: the Uplink is a cheap Program

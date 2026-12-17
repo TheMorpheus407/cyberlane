@@ -1,0 +1,2 @@
+#include "Domes.ush"
+float4 FxSudoColumns(FCyberlaneFxPixel P) { return FxSudoDomes(P); }

@@ -1,0 +1,275 @@
+{
+  "$comment": [
+    "Icons of Programs: which of the 48 round16 tiles (art/icons/round16/tiles/<set>/<nn>.png) stands for a building block,",
+    "and the tints by damage type. Read by packages/client/src/programs/focus.ts (the focus block of a Program and its tile)",
+    "and iconUrls.ts (file URLs and CSS tint). A tile is written \"<set>/<nn>\"; sets lists the motif of each tile, 01 to 16.",
+    "blocks: per block id a default tile and optional rules; the first rule whose conditions all hold wins.",
+    "overrides are tried before the rules of any block. Rule conditions, all optional:",
+    "via: block id of the nearest ancestor not listed in transparent (the delivery, trigger or root carrying the node);",
+    "viaParams, viaAtCast: parameters of that ancestor and whether it runs at cast time;",
+    "hit: hit rule of the node itself or of that ancestor (hit.first when a line has none);",
+    "within: some ancestor has one of these ids; contains: some descendant has one of these ids;",
+    "params, atCast: the node's own parameters and cast-time flag; rootParams: parameters of the Program's root.",
+    "A parameter test is a value, a list of allowed values, or {\"min\": a, \"max\": b}.",
+    "base: the accent colour the tiles are drawn in. tints: the colour a tile is shifted to by damage type;",
+    "neutral is for Programs without damage, and a tint equal to base leaves the tile as drawn."
+  ],
+  "sets": {
+    "attack": [
+      "a single straight energy bolt in flight",
+      "a long lance of light passing through three rings in a row",
+      "a cone-shaped blast spreading from a muzzle",
+      "a circular zone marked on the ground seen from above",
+      "an expanding shockwave ring around a small figure",
+      "a targeting reticle locked onto a silhouette",
+      "a beam striking down from the sky onto a city block",
+      "a bolt of electricity chaining between three pylons",
+      "a ball ricocheting between two walls",
+      "a spinning disc flying out and curving back",
+      "a fan of five bolts fired at once",
+      "a weapon barrel with a growing ball of charged light",
+      "a continuous beam held by two hands",
+      "a sharp starburst explosion",
+      "a circuit board being eaten away by dripping corrosive drops",
+      "a heavy blade falling onto a cracked heart-shaped core"
+    ],
+    "control": [
+      "a boot stuck in thick glue",
+      "a helmet with dizzy sparks circling it",
+      "two mechanical clamps closing around a pair of boots",
+      "a hook on a chain pulling a figure",
+      "a fist-shaped piston knocking a figure backwards",
+      "a figure launched straight upward by a floor plate",
+      "a loudspeaker crossed out by a slash",
+      "a crosshair mark burned onto a shoulder plate",
+      "three data chips stacked on top of each other",
+      "a medical injector with a plus symbol",
+      "a hexagonal energy shield",
+      "a figure frozen inside a golden cube",
+      "broken chains falling off a raised arm",
+      "a rotating barrier ring stopping a bolt",
+      "a mirror panel bouncing a bolt back",
+      "a heart-shaped core with a circular restart arrow"
+    ],
+    "utility": [
+      "a pair of boots with speed streaks",
+      "two silhouettes of the same figure with a gap of dotted line between them",
+      "a figure leaping in a high arc over a wall",
+      "a boot with small thrusters firing",
+      "a tripod camera sensor with one lens",
+      "a figure half dissolving into vertical lines",
+      "an eye with three scanning beams",
+      "a compact deployable gun turret",
+      "a small hovering helper drone",
+      "a spider-legged mine",
+      "a wall of hard light between two emitter posts",
+      "two standing ring portals facing each other",
+      "a figure rising in a vertical teleport beam toward a base icon",
+      "a bullet with a spark and a small plus",
+      "a microchip with three upward chevrons",
+      "a figure standing in the centre of three concentric rings"
+    ]
+  },
+  "base": "#62c9e5",
+  "tints": {
+    "kinetic": "#f0dfb8",
+    "tech": "#4aa8ff",
+    "override": "#a77bff",
+    "neutral": "#62c9e5"
+  },
+  "fallback": "utility/15",
+  "transparent": ["del.delay", "cnd.hp", "cnd.time_in_state", "cnd.target_status", "cnd.facing", "cnd.isolation", "cnd.line_of_sight", "cnd.distance", "cnd.terrain", "act.recast", "act.stage"],
+  "overrides": [
+    { "within": ["wld.trap"], "tile": "utility/10" },
+    { "via": ["del.split"], "tile": "attack/11" },
+    { "via": ["del.chain"], "tile": "attack/08" },
+    { "via": ["trg.on_damage_taken"], "tile": "control/15" },
+    { "via": ["stk.stack"], "tile": "control/09" },
+    { "via": ["del.attack", "trg.on_attack_hit"], "tile": "utility/14" }
+  ],
+  "blocks": {
+    "act.active": { "tile": "utility/15" },
+    "act.passive": {
+      "tile": "utility/15",
+      "rules": [
+        { "contains": ["stk.stack"], "tile": "control/09" },
+        { "contains": ["trg.on_attack_hit"], "tile": "utility/14" },
+        { "contains": ["wld.zone"], "tile": "utility/16" },
+        { "contains": ["st.buff"], "tile": "utility/15" }
+      ]
+    },
+    "act.channel": { "tile": "attack/13", "rules": [{ "contains": ["mob.teleport"], "tile": "utility/13" }] },
+    "act.toggle": {
+      "tile": "utility/16",
+      "rules": [
+        { "contains": ["wld.zone"], "tile": "utility/16" },
+        { "contains": ["st.buff"], "tile": "utility/15" }
+      ]
+    },
+
+    "del.self": { "tile": "utility/16" },
+    "del.target_enemy": { "tile": "attack/06" },
+    "del.target_ally": { "tile": "control/10" },
+    "del.line": {
+      "tile": "attack/01",
+      "rules": [
+        { "hit": ["hit.pierce"], "tile": "attack/02" },
+        { "hit": ["hit.return"], "tile": "attack/10" },
+        { "hit": ["hit.bounce"], "tile": "attack/09" },
+        { "hit": ["hit.stick"], "tile": "attack/14" },
+        { "rootParams": { "castTime": { "min": 0.75 } }, "tile": "attack/12" }
+      ]
+    },
+    "del.line_area": { "tile": "attack/13" },
+    "del.cone": { "tile": "attack/03" },
+    "del.circle": { "tile": "attack/04", "rules": [{ "params": { "delay": { "min": 0.01 } }, "tile": "attack/07" }] },
+    "del.nova": {
+      "tile": "attack/05",
+      "rules": [
+        { "within": ["trg.periodic"], "tile": "attack/05" },
+        { "atCast": false, "tile": "attack/14" }
+      ]
+    },
+    "del.attack": { "tile": "utility/14" },
+    "del.delay": { "tile": "attack/12" },
+    "del.global": { "tile": "attack/08" },
+    "del.split": { "tile": "attack/11" },
+    "del.chain": { "tile": "attack/08" },
+
+    "dmg.direct": {
+      "tile": "attack/01",
+      "rules": [
+        { "within": ["act.channel"], "via": ["del.line", "del.line_area", "del.target_enemy"], "tile": "attack/13" },
+        { "via": ["del.line"], "hit": ["hit.pierce"], "tile": "attack/02" },
+        { "via": ["del.line"], "hit": ["hit.return"], "tile": "attack/10" },
+        { "via": ["del.line"], "hit": ["hit.bounce"], "tile": "attack/09" },
+        { "via": ["del.line"], "hit": ["hit.stick"], "tile": "attack/14" },
+        { "via": ["del.line"], "rootParams": { "castTime": { "min": 0.75 } }, "tile": "attack/12" },
+        { "via": ["del.line"], "tile": "attack/01" },
+        { "via": ["del.line_area"], "tile": "attack/13" },
+        { "via": ["del.cone"], "tile": "attack/03" },
+        { "via": ["del.circle"], "viaParams": { "delay": { "min": 0.01 } }, "tile": "attack/07" },
+        { "via": ["del.circle", "wld.zone"], "tile": "attack/04" },
+        { "via": ["del.nova"], "within": ["trg.periodic"], "tile": "attack/05" },
+        { "via": ["del.nova"], "viaAtCast": false, "tile": "attack/14" },
+        { "via": ["del.nova"], "tile": "attack/05" },
+        { "via": ["del.target_enemy"], "tile": "attack/06" },
+        { "via": ["del.global"], "tile": "attack/08" }
+      ]
+    },
+    "dmg.dot": { "tile": "attack/15" },
+    "dmg.execute": { "tile": "attack/16" },
+    "dmg.echo": { "tile": "attack/14" },
+    "hit.bounce": { "tile": "attack/09" },
+    "hit.stick": { "tile": "attack/14" },
+
+    "cc.slow": { "tile": "control/01" },
+    "cc.stun": { "tile": "control/02", "rules": [{ "via": ["wld.zone"], "tile": "control/12" }] },
+    "cc.root": { "tile": "control/03" },
+    "cc.silence": { "tile": "control/07" },
+    "cc.airborne": { "tile": "control/06" },
+    "cc.knockback": { "tile": "control/05" },
+    "cc.pull": { "tile": "control/04" },
+    "cc.taunt": { "tile": "control/08" },
+    "cc.forced_attack": { "tile": "control/08" },
+    "cc.fear": { "tile": "control/05" },
+    "cc.charm": { "tile": "control/04" },
+    "cc.blind": { "tile": "control/07" },
+    "cc.disarm": { "tile": "control/07" },
+    "cc.sleep": { "tile": "control/02" },
+    "cc.suppress": { "tile": "control/03" },
+    "cc.ground": { "tile": "control/01" },
+    "cc.tether": { "tile": "control/04" },
+    "cc.polymorph": { "tile": "control/02" },
+    "cc.break": { "tile": "control/13" },
+    "cc.time_stop": { "tile": "control/12" },
+    "cc.banish": { "tile": "control/12" },
+
+    "def.heal": {
+      "tile": "control/10",
+      "rules": [
+        { "params": { "seconds": { "min": 0.01 } }, "tile": "control/16" },
+        { "via": ["wld.zone"], "tile": "control/16" }
+      ]
+    },
+    "def.shield": { "tile": "control/11", "rules": [{ "via": ["wld.zone", "del.nova", "del.circle"], "tile": "control/14" }] },
+    "def.lifesteal": { "tile": "control/16" },
+    "def.spell_shield": { "tile": "control/15" },
+    "def.cleanse": { "tile": "control/13" },
+    "def.stasis": { "tile": "control/12" },
+    "def.invulnerable": { "tile": "control/12" },
+    "def.untargetable": { "tile": "utility/06" },
+    "def.damage_reduction": { "tile": "control/11" },
+    "def.health_floor": { "tile": "control/16" },
+    "def.evasion": { "tile": "utility/01" },
+    "def.projectile_block": { "tile": "control/14" },
+    "def.revive": { "tile": "control/16" },
+    "def.rewind": { "tile": "control/16" },
+    "frm.stance": { "tile": "utility/15" },
+    "frm.copy": { "tile": "utility/15" },
+    "msc.neutral_interaction": { "tile": "utility/09" },
+    "st.steal": { "tile": "control/04" },
+    "cd.reset": { "tile": "control/16" },
+    "st.buff": {
+      "tile": "utility/15",
+      "rules": [
+        { "via": ["wld.zone"], "viaParams": { "follow": true }, "tile": "utility/16" },
+        { "params": { "stat": "regen" }, "tile": "control/16" },
+        { "params": { "stat": ["plating", "firewall"] }, "tile": "control/11" }
+      ]
+    },
+    "st.debuff": { "tile": "control/07", "rules": [{ "params": { "stat": ["plating", "firewall"] }, "tile": "attack/15" }] },
+    "st.boost": { "tile": "utility/15" },
+    "st.vulnerable": { "tile": "attack/15" },
+    "st.heal_reduction": { "tile": "attack/15" },
+    "vis.reveal": {
+      "tile": "control/08",
+      "rules": [
+        { "via": ["wld.zone", "wld.trap"], "tile": "utility/05" },
+        { "via": ["del.nova", "del.circle", "del.cone", "del.line_area", "del.global"], "tile": "utility/07" }
+      ]
+    },
+    "vis.stealth": { "tile": "utility/06" },
+    "vis.camouflage": { "tile": "utility/06" },
+    "vis.true_sight": { "tile": "utility/07" },
+    "vis.disguise": { "tile": "utility/09" },
+    "vis.remote_view": { "tile": "utility/05" },
+    "wld.decoy": { "tile": "utility/02" },
+
+    "mob.haste": { "tile": "utility/01" },
+    "mob.dash": { "tile": "utility/04" },
+    "mob.blink": { "tile": "utility/02" },
+    "mob.leap": { "tile": "utility/03" },
+    "mob.teleport": { "tile": "utility/12", "rules": [{ "params": { "to": "base" }, "tile": "utility/13" }] },
+    "mob.grapple": { "tile": "control/04" },
+    "mob.return": { "tile": "utility/02" },
+    "mob.swap": { "tile": "utility/02" },
+    "mob.terrain_pass": { "tile": "utility/06" },
+    "mob.carry_ally": { "tile": "control/04" },
+    "mob.portal": { "tile": "utility/12" },
+
+    "stk.stack": { "tile": "control/09" },
+    "cd.reduce": { "tile": "utility/15" },
+    "wld.zone": {
+      "tile": "attack/04",
+      "rules": [
+        { "params": { "follow": true }, "tile": "utility/16" },
+        { "contains": ["cc.stun", "cc.airborne"], "tile": "control/12" },
+        { "contains": ["vis.reveal"], "tile": "utility/05" },
+        { "contains": ["def.heal"], "tile": "control/16" },
+        { "contains": ["def.shield"], "tile": "control/14" },
+        { "contains": ["cc.slow", "cc.root"], "tile": "control/01" }
+      ]
+    },
+    "wld.trap": { "tile": "utility/10" },
+    "wld.sensor": { "tile": "utility/07" },
+    "wld.turret": { "tile": "utility/08" },
+    "wld.pet": { "tile": "utility/09" },
+    "wld.clone": { "tile": "utility/02" },
+    "wld.wall": { "tile": "utility/11" },
+    "wld.enclosure": { "tile": "utility/11" },
+    "wld.pickup": { "tile": "control/10" },
+    "wld.smoke": { "tile": "utility/06" },
+    "ter.brush": { "tile": "utility/16" }
+  }
+}

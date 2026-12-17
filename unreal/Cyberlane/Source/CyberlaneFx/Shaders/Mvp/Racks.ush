@@ -1,0 +1,71 @@
+// MVP rack strip material, from fx/mvp.md, Pools / Enamel and MvpRacks.
+// Browser references: mvpFx/{mvpKit,geometries,shaders,palette}.ts.
+// MvpPools supplies the strip, pool capacity and draw order. UV.x runs from tail to tip.
+#include "Seals.ush"
+
+float4 FxMvpRacks(FCyberlaneFxPixel P)
+{
+    const float U = P.UV.x;
+    const float Across = 2.0 * P.UV.y - 1.0;
+    const float Side = abs(Across);
+    const float Count = max(1.0, P.Extra.x);
+    const int Style = (int)round(P.Extra.y);
+    // Keep the ratios finite at birth and at the two pointed ends of a plate.
+    const float MinDivisor = 0.001;
+    float Fade = 1.0 - smoothstep(0.7, 1.0, P.T);
+    float Distance;
+    float Tone;
+    switch (Style)
+    {
+    case 0: // Escapement ticks
+    {
+        float Cell = frac(U * Count);
+        Distance = 0.5 * max(abs(Cell - 0.5) - 0.2, Side - 0.42);
+        float StartFade = 0.6 * U;
+        Fade = (1.0 - smoothstep(StartFade + 0.25, StartFade + 0.5, P.T)) * step(U, 6.0 * P.T + 0.05);
+        Tone = 0.8;
+        break;
+    }
+    case 1: // Toothed rack on a needle
+    {
+        float Front = 1.02 * smoothstep(0.0, 0.16, P.T);
+        float Tail = 0.98 * smoothstep(0.35, 1.0, P.T);
+        float Tooth = step(0.5, frac(U * Count));
+        float Taper = 1.0 - smoothstep(0.86, 1.0, U / max(Front, MinDivisor));
+        float Needle = Side - 0.10 * Taper;
+        float Teeth = abs(Across + 0.34) - lerp(0.10, 0.30, Tooth) * Taper;
+        Distance = 0.5 * max(min(Needle, Teeth), max(U - Front, Tail - U));
+        Tone = Across > -0.1 ? 0.9 : 0.35 + 0.3 * Tooth;
+        break;
+    }
+    case 2: // Tapered feather-plate
+    {
+        const float Pi = 3.14159265;
+        float Grow = smoothstep(0.0, 0.2, P.T);
+        float PlateU = U / max(Grow, MinDivisor);
+        float Width = pow(max(sin(Pi * saturate(PlateU)), 0.0), 0.7) * (0.35 + 0.65 * PlateU);
+        Distance = 0.5 * max(Side - 0.92 * Width, PlateU - 1.0);
+        if (P.Extra.z > 0.5)
+            Tone = Side > 0.72 * Width ? 0.62 : 0.05;
+        else
+            Tone = Side < 0.05 ? 0.12 : 0.3 + 0.3 * Side / max(Width, MinDivisor);
+        break;
+    }
+    case 3: // Beaded thread
+    {
+        float BeadU = 2.0 * (frac(U * Count - 1.5 * P.Time) - 0.5);
+        float Bead = length(float2(BeadU, Across)) - 0.5;
+        float Front = 1.02 * smoothstep(0.0, 0.25, P.T);
+        Distance = 0.5 * max(min(Side - 0.12, Bead), U - Front);
+        Tone = 0.8;
+        break;
+    }
+    default:
+        return 0.0;
+    }
+
+    float Open = 1.0 - (Style == 2 ? max(P.OverBody, P.OverRing) : P.OverBody);
+    FMvpEnamel E = MvpEnamel(P, Distance, Tone, 0.06, Fade, Open, 1.0);
+    // No clip: the project compiles every material as a ray tracing hit shader too, where a discard is not allowed.
+    return float4(E.Rgb, E.Alpha);
+}

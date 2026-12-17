@@ -1,0 +1,6 @@
+uncapped: up to its reference level every stat is worth exactly what it was (full steps)
+uncapped: the saturation curve is smooth at the knee, rising, and never reaches its limit
+uncapped: fire rate can be bought far past its old cap; every level costs Credits and the price keeps rising
+uncapped: at the highest level the attack interval stays above one tick and the fight runs
+uncapped: limited stats saturate towards their limit and keep rising level by level
+uncapped: an amount and its scaling can be bought past the old maximum; scaling stays tied to the base

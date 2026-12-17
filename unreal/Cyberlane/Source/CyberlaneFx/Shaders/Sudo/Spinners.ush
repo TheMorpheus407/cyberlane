@@ -1,0 +1,37 @@
+// SUDO's spinner: eight segments of a ring, each an outline with a faint tinted pane; a wave brightens one
+// segment after the other around the ring.
+// docs/unreal/modules/fx/sudo.md, "Spinner look". Browser reference: sudoFx/shaders.ts:54-107.
+// Mode: 0 burst (fades out), 1 held (no fade), 2 gold (the kill ring, fades). P1: the phase of the chasing wave.
+// Extra.x: opacity of the panes, 0..1.
+// Fixed: the outline's width, the wave, the fade, the factors over a figure or ring (panes 10 %, outlines 40 %).
+float4 FxSudoSpinners(FCyberlaneFxPixel P)
+{
+    const float3 team = CyberlaneElectricTeam(P.Team);
+    const float3 accent = CyberlaneFieryAccent(P.Accent);
+    const bool held = P.Mode >= 0.5 && P.Mode < 1.5;
+    const bool gold = P.Mode >= 1.5;
+
+    // UV.x counts the segments (its whole part) and runs along each (its fraction); UV.y runs from the inner edge out.
+    const float segmentCentre = (floor(P.UV.x) + 0.5) / 8.0;
+    const float along = frac(P.UV.x);
+    const float radial = saturate(P.UV.y);
+    const float edge = min(min(along, 1.0 - along) * 1.35, min(radial, 1.0 - radial));
+    const float border = 1.0 - smoothstep(0.05, 0.24, edge);
+    const float innerRim = 1.0 - smoothstep(0.0, 0.32, radial);
+
+    const float wave = frac(segmentCentre - P.P1);
+    const float lead = smoothstep(0.0, 0.82, wave);
+    const float hotHead = smoothstep(0.66, 0.98, wave);
+    const float rim = pow(saturate(1.0 - P.Facing), 1.5);
+    const float fade = held ? 1.0 : 1.0 - smoothstep(0.52, 1.0, P.T);
+    const float energy = (0.62 + 0.38 * lead) * fade;
+    clip(energy - 0.015);
+
+    const float3 primary = gold ? float3(1.0, 0.64, 0.08) : team;
+    const float3 pane = lerp(primary * 0.55, accent * 0.7, clamp(innerRim * 0.4 + hotHead * 0.3, 0.0, 0.7));
+    const float3 outline = lerp(primary * 1.15, float3(1.0, 0.93, 0.9) * 1.9, clamp(hotHead * 0.75 + rim * 0.15, 0.0, 0.85));
+
+    const float open = 1.0 - max(P.OverBody, P.OverRing);
+    const float alpha = lerp(0.16 + 0.6 * saturate(P.Extra.x), 0.92, border) * energy * lerp(lerp(0.1, 0.4, border), 1.0, open);
+    return float4(lerp(pane, outline, border) * P.Intensity * alpha, alpha);
+}

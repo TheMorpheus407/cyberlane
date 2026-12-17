@@ -1,0 +1,24 @@
+.game-overlay .combat-number {
+  position: absolute;
+  left: 0;
+  top: 0;
+  pointer-events: none;
+  white-space: nowrap;
+  font: 800 14px/1 var(--font);
+  font-variant-numeric: tabular-nums;
+  color: var(--c-ink-2);
+  -webkit-text-stroke: 3px #10121c;
+  paint-order: stroke fill;
+  text-shadow: 0 2px 2px #080b13, 0 0 6px #05070d, 0 0 6px #05070d;
+}
+.game-overlay .combat-number.personal, .game-overlay .combat-number.danger { font-size: 20px; color: var(--c-ink); }
+/* Damage taken often floats over a lit shop front: a wider dark halo keeps the red apart from amber and cyan light. */
+.game-overlay .combat-number.danger {
+  color: var(--c-bad);
+  -webkit-text-stroke: 4px #0a0c14;
+  text-shadow: 0 2px 2px #080b13, 0 0 9px #05070d, 0 0 9px #05070d, 0 0 14px #05070d;
+}
+.game-overlay .combat-number:is(.personal,.danger):is(.heavy,.crit) { font-size: 24px; }
+.game-overlay .combat-number.heal { color: var(--c-ok); }
+.game-overlay .combat-number.shield { color: var(--c-tech); }
+.game-overlay .combat-number.observed { color: var(--c-ink-2); font-size: 14px; }

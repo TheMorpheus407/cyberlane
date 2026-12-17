@@ -1,0 +1,9 @@
+frm.copy resolver: borrows a seen cast into the slot, hides private state, enforces fog-of-war, no copy-of-copy, and hard duration cap
+frm.copy: over-budget copied Program charges 25% runtime Credit surcharge, reserves copy source, and never outlives hold window
+cc.forced_attack resolver: makes an enemy hit their visible ally, skips stealthed allies (fog), awards kill & bounty to caster, and cleans up on cleanse
+msc.neutral_interaction resolver: camp monster fights target or auto-acquires visible enemy, credits commander, ends on death, and pays enemy camp bounty/respawn
+neutral control: charm, fear, taunt, and leash-bounded swap work on camp monsters and marching Wrecker mech while excluding pit Wrecker
+45 s post-use sell lock: covers casts, passive procs, standing passives, live summons; blocks sell & downgrade; allows upgrades; reflected in catalogue & view
+frm.copy price: larger budgets and longer hold windows cost more
+cc.forced_attack price: longer redirects and wider radii cost more
+msc.neutral_interaction price: longer control costs more

@@ -1,0 +1,30 @@
+del.self resolver: a hostile effect lands on the owner by choice, and only there
+del.self price: a self-inflicted drawback lowers the price, within its cap
+del.target_enemy resolver: lands at once on the named enemy; range, side and sight are checked at the command
+del.target_enemy resolver: with a wind-up the target cannot walk out of range; with a speed a homing shot carries the effect
+del.target_enemy price: longer range costs more; targeted is the limiting case of a skillshot
+del.target_ally resolver: lands on the named ally, on the owner without a target, never on an enemy
+del.target_ally price: a heal that can be given to allies costs more than the same heal on oneself
+del.line resolver: the shot travels at its speed, hits what its width touches and stops at the first unit
+del.line resolver: walls stop a shot, the range ends it, and onEnd runs where it ended
+del.line price: the safe distance of the reference model decides the price
+hit.first resolver: which classes stop a shot is decided by what the line affects
+hit.first price: adding target classes never lowers price; damage that reaches Drones adds wave value
+hit.pierce resolver: hits up to its maximum along the path, each later unit with the falloff
+hit.pierce price: piercing costs extra, falloff takes some of it back; further Operatives only where the mode has them
+hit.return resolver: the shot comes back to its owner, hits again on the way, and the catch recharges
+hit.return price: a returning shot costs more than a piercing one
+del.line_area resolver: everything inside the rectangle is hit at once, nothing outside
+del.line_area price: instant without a wind-up costs most; every wind-up lowers the price
+del.cone resolver: units inside range and angle are hit
+del.cone price: a wider cone costs more where it can catch more: further Operatives in a team, more Drones without the wave rule
+del.circle resolver: instant at the aim point within range; with a delay a telegraph lies there first
+del.circle price: the delay decides how much of it can be dodged
+del.nova resolver: around the owner at cast level, around the hit below another delivery
+del.nova price: a larger area around the owner costs more
+del.attack resolver: the next basic attacks carry the effect, and nothing else does
+del.attack price: priced as a targeted delivery at attack range, per empowered attack, up to the attacks that land on Operatives
+del.delay resolver: children run after the delay, a fixed number of times; repeat 0 runs nothing
+del.delay price: repetitions multiply, and the delay is added to the warning
+del.global resolver: reaches every enemy Operative on the map, seen or not; with requiresVision only the seen
+del.global price: map-wide reach is among the most expensive deliveries; it reaches as many Operatives as the mode has, up to globalTargets

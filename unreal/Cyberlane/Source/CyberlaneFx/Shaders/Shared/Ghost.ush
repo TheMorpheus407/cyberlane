@@ -1,0 +1,23 @@
+// material: front skinned
+// The hologram of a frozen afterimage (Runtime/Ghosts.cpp): a team-coloured body with scan lines running upward and
+// an accent rim that turns white at grazing angles. Written from docs/unreal/modules/fx/shared.md, "Ghosts.cpp"
+// (the line "Look"). Browser reference: sudoFx/shaders.ts:267-297.
+// Not a pool: Ghosts.cpp puts the material /Game/Fx/M_SharedGhost on the copied body and sets T (age 0..1),
+// Intensity (the ghost's hdr; the budget does not touch ghosts), Team and Accent as material parameters. The
+// material draws front faces only (Build/make_fx_materials.py), so the inside of the body is not seen.
+float4 FxSharedGhost(FCyberlaneFxPixel P) {
+  const float CentimetresPerMetre = 100.0;
+  // fresnel = (1 - |N.V|)^1.45
+  float fresnel = pow(saturate(1.0 - P.Facing), 1.45);
+  // Horizontal lines 0.108 m apart running upward at 0.38 m/s: 58 radians per metre of height, 22 per second.
+  float scan = 0.65 + 0.35 * sin(58.0 * P.World.z / CentimetresPerMetre - 22.0 * P.Time);
+  // Gone between 45 % and 100 % of its life.
+  float fade = 1.0 - smoothstep(0.45, 1.0, P.T);
+  float mask = (0.34 + 0.66 * fresnel) * scan * fade;
+  clip(mask - 0.015);
+  float3 body = CyberlaneElectricTeam(P.Team) * (0.85 + 0.75 * fresnel);
+  float3 rim = lerp(1.55 * CyberlaneFieryAccent(P.Accent), float3(1.0, 0.92, 0.98) * 1.95, pow(fresnel, 1.7));
+  float3 colour = lerp(body, rim, smoothstep(0.32, 0.82, fresnel));
+  // Premultiplied: the colour is already weighted by the mask, the alpha is capped so the street stays visible.
+  return float4(colour * mask * P.Intensity, clamp(0.28 * mask, 0.0, 0.38));
+}

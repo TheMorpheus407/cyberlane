@@ -1,0 +1,42 @@
+{
+ "id": "mvp",
+ "handle": "MVP",
+ "team_light": "the round window in her chest with the mainspring",
+ "description": "Match figure: mesh, textures, skeleton and skin weights as delivered by Meshy 7 in ultra mode with its rigging (Higgsfield); bones renamed and rest axes normalised, sockets, wind-up key and retargeted clips added.",
+ "sources": {
+  "figure": {
+   "job_id": "71162cf1-b8c5-4cb3-b156-076d58b33fc9",
+   "model": "meshy_v7_image_to_3d"
+  },
+  "key": {
+   "job_id": "19ba338f-8adc-4eb8-960e-5b595f8a4852",
+   "model": "meshy_v7_image_to_3d"
+  }
+ },
+ "budgets": {
+  "triangles": {
+   "mvp_figure": 72193,
+   "key": 2400
+  },
+  "joints": 33,
+  "clips": 22,
+  "glb_mb": 5.27
+ },
+ "extra_bones": [
+  {
+   "name": "windup_key",
+   "parent": "upperChest",
+   "rest": [
+    0.0,
+    1.43102,
+    -0.03641
+   ],
+   "kind": "spin",
+   "axis": [
+    0,
+    0,
+    -1
+   ]
+  }
+ ]
+}

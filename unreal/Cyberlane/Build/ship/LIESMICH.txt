@@ -1,0 +1,156 @@
+CYBERLANE fuer Linux
+====================
+
+  <Spielordner> steht in dieser Datei fuer den Ordner, in dem diese Datei liegt.
+
+Lizenzen
+  Im Ordner Licenses/ neben dieser Datei stehen die Lizenz des Spielcodes, die Hinweise
+  zur Nutzung der Spielinhalte und die Lizenzen der verwendeten Bibliotheken und Schriften.
+
+Bildrate und Qualitaet (zuerst lesen)
+  Beim ersten Start prueft das Spiel die Grafikkarte und waehlt die Stufe, die zu ihr passt; auf
+  einer RTX 5090 ist das die hoechste, "Ultra". Ultra rechnet jeden Bildpunkt (Renderskalierung
+  100 %). Gemessen auf einer RTX 5090 in der gespielten Partie bei 3840 x 2560 auf Ultra:
+
+      Renderskalierung   Bilder pro Sekunde
+      100 %              41
+       75 %              68
+       67 %              76
+       50 %             103
+
+  Aendern: im Hauptmenue oben rechts "Graphics", Zeile "Render scale" (wirkt sofort, auch mitten in
+  der Partie, und bleibt gespeichert). Nur fuer einen Start:
+      <Spielordner>/cyberlane -CyberlaneSetting=display.scale=67
+  Das Spiel senkt nichts von selbst: es laeuft, was die Pruefung der Karte waehlt, bis man es aendert.
+
+Starten
+  Im Startmenue "Cyberlane" suchen, oder im Terminal:
+      <Spielordner>/cyberlane
+  Der Starter faehrt zuerst den Matchserver mit seinen Bots auf diesem Rechner hoch und dann das
+  Spiel im Vollbild auf dem Hauptbildschirm. Verliert das Spiel die Grafikkarte, startet der Starter
+  es einmal von selbst neu.
+  Vollbild ist voreingestellt: ohne Titelleiste und Fensterknoepfe, in der Aufloesung des
+  Hauptbildschirms. In "Graphics" (oben rechts) stellt "Display mode" auf "Windowed" ein Fenster ein;
+  das bleibt auch fuer die naechsten Starts. "Borderless" sieht unter Linux genauso aus wie Vollbild.
+  Unter NixOS braucht das Spiel eine FHS-Umgebung: steam-run, oder die in CYBERLANE_FHS genannte.
+
+Ablauf
+  Menue:     drei grosse Karten: "Quick match" mit "Play" (oder Enter) = Partie gegen Bots, 4 gegen 4
+             auf District; "With friends" (Raum anlegen oder mit Code beitreten); "Local network".
+             Darunter die kleinen Karten Account, Scripts und Build orders; oben rechts Sound,
+             Graphics, Settings und Keys. Jede davon oeffnet ihre Leiste von rechts; "Close" oder
+             Escape schliesst sie wieder.
+             Escape ohne offene Leiste = Spiel schliessen (fragt nach, Enter bestaetigt).
+  Laden:     jede Figur mit ihrer Karte und ihrem Fortschritt; dann zaehlt ein Countdown herunter.
+  Partie:    siehe Tasten
+  Ergebnis:  die Tabelle beider Teams; "Continue" oder Enter = zurueck ins Menue
+
+Mehrspieler im lokalen Netz (ohne Konto)
+  Im Hauptmenue die Karte "Local network". "Find games" oeffnet ihre Leiste von rechts.
+
+  Hosten
+    1. "Host a game" auf der Karte anklicken. Das Spiel startet dafuer einen zweiten Matchserver,
+       der im ganzen Netz erreichbar ist, und oeffnet seinen Raum.
+    2. Im Raum steht oben rechts gross die Adresse, zum Beispiel 192.168.1.20:8777. Diese
+       Adresse bekommen die Mitspieler.
+    3. Warten, bis die Mitspieler auf ihren Plaetzen sitzen (sie erscheinen in der Teamliste).
+       Freie Plaetze spielen Bots. Modus, Karte und Bots stellt nur der Host ein.
+    4. "Start match". Nach der Partie stehen alle wieder im Raum, der Host kann neu starten.
+    5. "End game" (im Raum) oder "Leave" (in der Partie) beendet das Spiel fuer alle. Die
+       Mitspieler landen in ihrem Hauptmenue und lesen dort "The host ended the game."
+
+  Beitreten
+    1. "Find games" anklicken. In der Leiste erscheint unter "Games in this network" ein
+       gehostetes Spiel von selbst ("Join <Name> ..."). Anklicken genuegt.
+    2. Erscheint es nicht: die Adresse des Hosts in das Feld "Host's address" tippen und "Connect"
+       (oder Enter). Der Port darf fehlen, dann gilt 8777.
+    3. Platz und Figur waehlen ("Sit" auf einem Platz wechselt das Team), dann startet der Host.
+    Klappt es nicht, steht der Grund in der Zeile darunter: keine Adresse, kein Spiel an dieser
+    Adresse, keine Antwort (falsche Adresse oder Firewall des Hosts), Raum voll, andere Fassung.
+
+  Firewall (einmal pro Rechner, sonst kommt niemand herein)
+    Der Host muss TCP-Port 8777 oeffnen. Wer Spiele in der Liste sehen will, muss UDP-Port 8777
+    oeffnen; ohne das geht der Beitritt ueber die getippte Adresse trotzdem.
+    NixOS, in /etc/nixos/configuration.nix (danach: sudo nixos-rebuild switch):
+        networking.firewall.allowedTCPPorts = [ 8777 ];
+        networking.firewall.allowedUDPPorts = [ 8777 ];
+      (Stehen dort schon Listen, die 8777 in die vorhandene Liste aufnehmen.)
+    Rechner mit ufw (zum Beispiel Ubuntu, CachyOS):
+        sudo ufw allow 8777/tcp
+        sudo ufw allow 8777/udp
+    Anderer Port fuer einen Start (alle Spieler brauchen denselben):
+        CYBERLANE_LAN_PORT=1750 <Spielordner>/cyberlane
+
+  "Play" gegen Bots ist davon unberuehrt: der Server dafuer hoert weiter nur auf diesem Rechner.
+  Protokoll des gehosteten Servers: ~/.local/state/cyberlane/lan-server.log
+
+Was das Spiel kann
+  - Eine echte Partie gegen Bots: das Spiel spricht mit dem Matchserver, die Figuren, Drohnen
+    und Strukturen bewegen sich nach den Regeln des Spiels, die eigene Figur gehorcht der Maus.
+  - Das gestaltete Hauptmenue mit seinen Karten und Leisten, der Raum mit Figurenwahl, das Ladebild mit
+    den Karten aller Spieler, der Countdown, das Ergebnisbild.
+  - Die ganze Karte District im Look der Match-Kamera: nasse, abgenutzte Stadt mit Dampf, Regen,
+    Verkehr, Graffiti und der Haeuserzeile unter der unteren Lane.
+  - Der gezeichnete Look der Figuren: Licht in Stufen, getoente Schatten, Kontur.
+  - Das gestaltete HUD: Kopfleiste mit beiden Teams und Uhr, das eigene Feld mit Name,
+    Integritaet, Bandbreite, Energie und Credits, die Program-Leiste, die Minimap, Namen und
+    Balken ueber den Figuren, Trefferzahlen, Hinweise fuer die ersten Schritte.
+  - Der gestaltete Shop (P oder der Knopf oben rechts): Werte des Koerpers, Programs, Passive;
+    kaufen mit der Maus auf "+" oder mit der Tastatur (Pfeile, + und -).
+  - Effekte der Standardangriffe: Geschosse aus der Hand, dem Stock oder dem Geraet der Figur,
+    Treffer, der Fall eines Nodes. SUDO und VOLTY haben ihre ganzen Effekte (ihre Programs; SUDO
+    schiesst aus der Schwanzspitze, VOLTY aus der Dose).
+  - Gehen und Laufen passen zur Bewegung, die Fuesse stehen auf dem Boden.
+  - Ton: Schuesse, Treffer, Musik, die Stimmen der Figuren, der Ansager. Im Hauptmenue und im Raum
+    laeuft die Menuemusik; die Stimme einer Figur ist zu hoeren, wenn man sie waehlt oder ihren
+    Knopf drueckt, die Leiste "Sound" spielt mit "Preview" den Ansager vor. Unter dem Ladebild
+    laufen schon die Musik und der Regen der Partie, das Horn und "match start" kommen mit dem
+    Spielbeginn. Lautstaerken, Mischung und Stummschalten gelten auch in der Partie.
+  - Grafik-Einstellungen im Hauptmenue ("Graphics" oben rechts), die im Spiel sofort wirken.
+  - Einstellungen und Tasten bleiben ueber neue Fassungen erhalten (sie liegen in
+    ~/.local/share/cyberlane).
+
+Tasten in der Partie
+  Rechtsklick auf den Boden        dorthin laufen (gedrueckt halten: weiterlaufen)
+  Rechtsklick auf einen Gegner     angreifen
+  A, dann Linksklick               Angriffsbewegung
+  S                                stehen bleiben
+  Q W E R D F und 1 bis 6          Programs: Taste halten zielt, loslassen wirkt; Rechtsklick bricht ab
+  Shift dazu                       zweite Ebene der Programs
+  B                                Uplink (zurueck in die Basis)
+  P                                Shop
+  Tab (halten)                     Scoreboard
+  Leertaste (halten)               Kamera auf die eigene Figur
+  Y                                Kamera an die Figur binden oder loesen
+  Pfeiltasten, Mauszeiger am Rand  Kamera schieben
+  Mausrad                          Zoom
+  Escape                           Menue ueber der Partie (dort: Partie verlassen); Escape noch einmal: zurueck
+
+Beenden
+  Partie verlassen (Escape, im Menue "Leave"), dann im Startmenue Escape und Enter. Alt+F4 geht auch.
+  Der Matchserver wird danach von selbst beendet.
+
+Was noch fehlt
+  - Die Effekte der Programs von acht Figuren (alle ausser SUDO und VOLTY); ihre Standardangriffe
+    haben Effekte.
+  - Im Shop haben die Zeilen noch keine Symbole (leere Kreise).
+  - Die Minimap zeigt noch keinen Kartengrund; die Balken der Strukturen sitzen nicht genau.
+  - Die Mischung des Tons ist bisher nur gemessen, noch nicht nach Gehoer abgestimmt.
+  - Das Key-Art im Hauptmenue und VOLTYs Karte im Ladebild zeigen ihn noch in Blau (im Spiel ist
+    er limettengruen).
+  - Von den Qualitaetsstufen wirken Licht, Schatten, Texturen, Renderskalierung, Kantenglaettung,
+    Bloom, Bildgrenze und Fenstermodus; Weltdetail, Wetter, Pflanzen und Farbstimmung liest die
+    Welt noch nicht.
+
+Falls das HUD oder der Shop sich mit der Maus nicht bedienen laesst
+  Start mit der schlichten Ersatzanzeige (Rechtecke und Text, Shop mit Pfeiltasten und Enter):
+      CYBERLANE_STANDIN=1 <Spielordner>/cyberlane
+  Falls die Anzeige zu gross oder zu klein ist (der Starter nimmt die Skalierung des Hauptbildschirms):
+      CYBERLANE_UI_SCALE=1.5 <Spielordner>/cyberlane
+
+Wenn etwas nicht startet
+  Protokolle: ~/.local/state/cyberlane/launcher.log und server.log,
+              <Spielordner>/Game/Cyberlane/Saved/Logs/Cyberlane.log
+  Hat ship.sh das Spiel installiert, liegt die Fassung davor daneben im Ordner <Spielordner>.prev
+  und startet mit
+      <Spielordner>.prev/cyberlane

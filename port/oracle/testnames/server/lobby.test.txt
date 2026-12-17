@@ -1,0 +1,4 @@
+lobby: create, join by code, seats, host rights, mode change, start with bots on free seats
+lobby: the host leaving hands the room on; the last member leaving closes it and its match
+lobby: figure choice per seat, bots in rotation, the same figure twice, invalid values refused
+automation level: a free room allows scripts by default, the host sets the level, claims above it are refused, the start fixes both

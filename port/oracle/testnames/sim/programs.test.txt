@@ -1,0 +1,12 @@
+validate: a well-formed Program compiles, with defaults filled in and a normalised definition that validates again
+validate: what cannot be executed is rejected, and the reason names the place and the fix
+validate: every reason is reported at once, not only the first
+validate: repetition is finite and bounded before anything is bought
+validate: a build is checked as a whole: unique ids, and trigger cycles need a finite chain count
+runtime: a cast captures its definition; rebuilding or selling the Program does not change what is under way
+runtime: repetition counters are fixed when the timer is set and run out exactly, also without their Program
+runtime: effects resolve in a fixed order: seat by seat, and within a Program in the order of the definition
+runtime: Programs are deterministic: the same commands give the same hashes, and a replay reproduces them
+lineage: damage from a shot that made a zone that set a damage over time names owner, Program and the chain of blocks
+lineage: the chain survives its owner's death and its Program's sale, and the kill is still credited
+lineage: basic attacks and on-hit Daemons are told apart

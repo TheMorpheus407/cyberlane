@@ -1,0 +1,2 @@
+def.cleanse resolver: usable while stunned to strip stun/debuffs, grants CC immunity, and leaves airborne alone
+def.cleanse price: scope all and CC immunity raise price

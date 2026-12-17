@@ -1,0 +1,29 @@
+# Compiler flags of native/, one per line. Read by native/CMakeLists.txt and by port/check.sh, so that a file is
+# checked with exactly the flags it is built with. GCC and Clang both take every flag here.
+
+# ---- the language
+-std=c++20
+
+# ---- strict floating point: the same bits as JavaScript and on every machine
+# No fast-math in any form, and no fused multiply-add: a*b+c is rounded twice, as JavaScript rounds it. Clang's default
+# is to contract within an expression, GCC's is to contract across statements; both are switched off here.
+-fno-fast-math
+-ffp-contract=off
+# Doubles are computed in SSE registers on x86-64 and in NEON registers on arm64, never in 80-bit x87 registers.
+# No -march=native: the build is the same on every machine.
+
+# ---- warnings are errors
+-Werror
+-Wall
+-Wextra
+-Wpedantic
+-Wconversion
+-Wdouble-promotion
+-Wold-style-cast
+-Wnon-virtual-dtor
+-Woverloaded-virtual
+-Wimplicit-fallthrough
+-Wformat=2
+-Wundef
+# An object literal that leaves out a field of its record must not compile.
+-Wmissing-field-initializers

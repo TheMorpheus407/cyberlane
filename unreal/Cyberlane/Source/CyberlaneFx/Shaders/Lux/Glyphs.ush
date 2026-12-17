@@ -1,0 +1,176 @@
+// Lux's upright and road glyphs, from fx/lux.md, Pools / Glyph look and Fx.md 5.3.
+// Browser counterparts: luxFx/glyphShader.ts on the quads of geometries.ts, bound by luxFxManager.ts.
+
+namespace Glyphs
+{
+    static const float Pi = 3.14159265359;
+    static const float3 White = float3(1.0, 0.97, 0.93);
+    static const float3 RecordRed = float3(1.0, 0.05, 0.08);
+    static const int BladeCount = 6;
+
+    // Shared electric(Team) transform from docs/unreal/modules/fx/lux.md:89-90.
+    static const float CommonChannelRemoval = 0.92;
+    static const float MinChromaPeak = 1e-4;
+    static const float MagentaRedToGreen = 2.0;
+    static const float MagentaBlueToGreen = 1.5;
+    static const float MagentaBlueGain = 1.38;
+
+    static float AA(float distanceField)
+    {
+        return fwidth(distanceField) * 1.1 + 0.002;
+    }
+
+    static float Stroke(float distanceField, float width)
+    {
+        float aa = Glyphs::AA(distanceField);
+        return 1.0 - smoothstep(width - aa, width + aa, abs(distanceField));
+    }
+
+    static float Fill(float distanceField)
+    {
+        float aa = Glyphs::AA(distanceField);
+        return 1.0 - smoothstep(-aa, aa, distanceField);
+    }
+}
+
+float4 FxLuxGlyphs(FCyberlaneFxPixel P)
+{
+    float3 gold = P.Accent * float3(1.0, 0.86, 0.62);
+
+    float peak = max(P.Team.r, max(P.Team.g, P.Team.b));
+    float base = min(P.Team.r, min(P.Team.g, P.Team.b));
+    float3 chroma = max(P.Team - Glyphs::CommonChannelRemoval * base, 0.0);
+    float chromaPeak = max(chroma.r, max(chroma.g, chroma.b));
+    float3 led = chromaPeak > Glyphs::MinChromaPeak ? chroma * (peak / chromaPeak) : P.Team;
+    if (led.r > Glyphs::MagentaRedToGreen * led.g && led.b > Glyphs::MagentaBlueToGreen * led.g)
+        led.b = min(1.0, Glyphs::MagentaBlueGain * led.b);
+
+    float2 p = P.UV * 2.0 - 1.0;
+    float r = length(p);
+    float weight = P.Extra.y > 0.0 ? P.Extra.y : 1.0;
+    float hot = 0.0, glow = 0.0, gilding = 0.0, ink = 0.0;
+    float3 tint = Glyphs::White * 2.0;
+
+    switch ((int)round(P.Mode))
+    {
+    case 0: // Ring light, with the lit share measured clockwise from the top.
+    {
+        float d = r - 0.9;
+        float lit = 1.0;
+        if (P.Extra.x > 0.0)
+        {
+            float angle = frac(atan2(p.x, r > 0.0 ? p.y : 1.0) / (2.0 * Glyphs::Pi));
+            lit = lerp(0.16, 1.0, 1.0 - smoothstep(P.Extra.x - 0.004, P.Extra.x + 0.004, angle));
+        }
+        hot = Glyphs::Stroke(d, 0.022 * weight) * lit;
+        glow = exp(-abs(d) * 16.0) * 0.55 * lit;
+        ink = Glyphs::Stroke(d - 0.05 * weight, 0.014 * weight) * 0.55;
+        tint = lerp(tint, led * 1.7 + Glyphs::White * 0.45, saturate(P.Extra.w));
+        break;
+    }
+    case 1: // Shutter: -2 opens, -1 closes, other aperture settings are held.
+    {
+        float aperture = P.Extra.x;
+        if (aperture < -1.5)
+            aperture = smoothstep(0.0, 0.6, P.T);
+        else if (aperture < -0.5)
+            aperture = 1.0 - smoothstep(0.0, 0.55, P.T);
+
+        float opening = saturate(aperture) * 0.78;
+        float swirl = (1.0 - aperture) * 0.9;
+
+        float polygon = -1.0;
+        float seams = 0.0;
+        [unroll]
+        for (int i = 0; i < Glyphs::BladeCount; ++i)
+        {
+            float theta = i * (2.0 * Glyphs::Pi / Glyphs::BladeCount) + swirl;
+            float2 normal = float2(cos(theta), sin(theta));
+            float2 tangent = float2(-normal.y, normal.x);
+            float edge = dot(p, normal) - opening;
+            polygon = max(polygon, edge);
+            // Extend the blade seam from its aperture corner to the outer rim.
+            seams = max(seams, Glyphs::Stroke(edge, 0.012 * weight) * step(opening * 0.577, dot(p, tangent)));
+        }
+        float rim = r - 0.9;
+        float inRim = Glyphs::Fill(rim);
+        hot = Glyphs::Stroke(rim, 0.020 * weight);
+        gilding = max(seams, Glyphs::Stroke(polygon, 0.016 * weight) * step(0.03, opening)) * inRim;
+        ink = Glyphs::Fill(-polygon) * inRim * P.Extra.w;
+        break;
+    }
+    case 2: // Lux eye
+    {
+        float eyeOutline = r - 0.60;
+        hot = max(Glyphs::Stroke(eyeOutline, 0.034 * weight), Glyphs::Fill(r - 0.11));
+        glow = exp(-abs(eyeOutline) * 14.0) * 0.5;
+        gilding = Glyphs::Stroke(r - 0.40, 0.016 * weight);
+        float2 lashRoot = float2(0.43, 0.43);
+        float2 lash = float2(0.97, 0.80) - lashRoot;
+        float h = saturate(dot(p - lashRoot, lash) / dot(lash, lash));
+        float2 bend = float2(-lash.y, lash.x) * 0.16 * sin(Glyphs::Pi * h);
+        float lashEdge = length(p - lashRoot - lash * h - bend) - lerp(0.060, 0.004, h) * weight;
+        hot = max(hot, Glyphs::Fill(lashEdge));
+        break;
+    }
+    case 3: // GLOSS lip print
+    {
+        float x = p.x / 0.86;
+        float arch = pow(max(0.0, 1.0 - x * x), 0.8);
+        float top = 0.40 * arch * (0.58 + 0.42 * smoothstep(0.0, 0.26, abs(x)));
+        float bottom = -0.50 * pow(arch, 0.75);
+        float mid = -0.02 + 0.05 * cos(3.3 * x) * arch;
+        float upper = min(Glyphs::Fill(p.y - top), Glyphs::Fill(mid + 0.04 - p.y));
+        float lower = min(Glyphs::Fill(bottom - p.y), Glyphs::Fill(p.y - mid + 0.04));
+        float crease = 1.0 - 0.55 * smoothstep(0.90, 0.99, abs(sin(p.x * 58.0 + sin(p.y * 11.0) * 1.3)));
+        float lips = max(upper, lower) * step(abs(x), 1.0) * crease;
+        float2 glint = (p - float2(-0.20, -0.24)) * float2(1.0, 2.2);
+        float shine = max(upper * smoothstep(0.45, 0.85, p.y / max(top, 0.01)),
+                          lower * Glyphs::Fill(length(glint) - 0.16));
+        gilding = lips;
+        hot = lips * shine;
+        break;
+    }
+    case 4: // Viewfinder brackets and lock
+    {
+        float2 box = float2(0.92, 0.70);
+        float2 q = abs(p);
+        float thickness = 0.030 * weight;
+        float inside = step(q.x, box.x) * step(q.y, box.y);
+        float2 outerEdge = step(box - thickness, q);
+        float2 cornerReach = step(box - 0.30, q);
+        float corner = max(outerEdge.x * cornerReach.y, outerEdge.y * cornerReach.x) * inside;
+        float2 axisBand = step(q, thickness / 2.0);
+        float2 tick = step(0.05, q) * step(q, 0.13);
+        float crosshair = max(axisBand.x * tick.y, axisBand.y * tick.x);
+        float frame = max(corner, crosshair);
+        float lock = saturate(P.Extra.x);
+        hot = lerp(frame, Glyphs::Stroke(r - 0.20, 0.018), lock);
+        gilding = frame * lock;
+        float rec = Glyphs::Fill(length(p - (box - 0.16)) - 0.055) * step(0.0, sin(P.Time * 9.0));
+        tint = lerp(tint, Glyphs::RecordRed * 2.6, rec);
+        hot = max(hot, rec);
+        break;
+    }
+    case 5: // Record dot
+    {
+        float blink = 0.35 + 0.65 * step(0.0, sin(P.Time * 5.0));
+        float edge = r - 0.42;
+        hot = Glyphs::Fill(edge) * blink;
+        glow = exp(-max(0.0, edge) * 7.0) * 0.6 * blink;
+        tint = Glyphs::RecordRed * 2.4;
+        led = Glyphs::RecordRed;
+        break;
+    }
+    }
+
+    float fade = P.P1 > 0.5 ? 1.0 : 1.0 - smoothstep(0.55, 1.0, P.T);
+    float window = 1.0 - (P.Extra.z > 0.5 ? max(P.OverBody, P.OverRing) : P.OverBody);
+    float light = max(max(hot, gilding), glow * 0.6);
+    float blackInk = ink * (1.0 - light);
+    float alpha = max(light, blackInk) * fade * lerp(0.18, 1.0, window);
+    clip(alpha - 0.008);
+    float3 colour = lerp(led * 1.3 * glow, gold * 1.35, gilding);
+    colour = lerp(colour, tint, hot) * step(blackInk, light);
+    return float4(colour * P.Intensity * alpha, alpha);
+}

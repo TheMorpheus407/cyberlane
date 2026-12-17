@@ -1,0 +1,45 @@
+{
+ "source_size": [
+  2048,
+  2048
+ ],
+ "size": 256,
+ "k": 7,
+ "led_share_full": 0.06870293617248535,
+ "led_share_small": 0.0836944580078125,
+ "highlight_texels_reassigned": 32272,
+ "palette_hex": [
+  "#222322",
+  "#1e1e1e",
+  "#fefefe",
+  "#4f4e4f",
+  "#91999a",
+  "#f1e3ef",
+  "#000000"
+ ],
+ "palette_share": [
+  0.3251,
+  0.3169,
+  0.2328,
+  0.065,
+  0.0359,
+  0.0244,
+  0.0
+ ],
+ "params": {
+  "out_dir": "art/models/scrub_disc",
+  "name": "scrub_disc",
+  "size": 256,
+  "k": 7,
+  "hue": [
+   285,
+   345
+  ],
+  "sat": 0.45,
+  "val": 0.45,
+  "island": 3,
+  "led_grow": 2,
+  "majority": 5,
+  "seed": 7
+ }
+}

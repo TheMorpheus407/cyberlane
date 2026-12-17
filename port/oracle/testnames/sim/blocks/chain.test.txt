@@ -1,0 +1,2 @@
+del.chain resolver: hits primary and jumps to nearest unhit targets within jumpRange with falloff
+del.chain price: grows with jumps, jumpRange, falloff and charge rate

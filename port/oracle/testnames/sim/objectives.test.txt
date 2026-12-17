@@ -1,0 +1,24 @@
+buffs: clearing a buff camp drops its pickup at the post; whoever touches it holds the buff for its full length
+buffs: a pickup that nobody collects disappears
+BITE: basic attacks slow and burn what they hit, through the status mechanics of Programs
+OVERCLOCK: Bandwidth and Energy regenerate at twice the rate and recharge sources fill 30 % faster
+ESCORT: two Sensors circle the holder, see into cover and reveal hidden traps
+ESCORT: a hidden trap is seen from the Sensors' whole radius
+ESCORT: an enemy Operative can shoot a Sensor down; it is not replaced, and nothing else attacks it
+buffs: several different buffs can be held; the same one again only moves its end
+buffs: when the holder dies its buffs fall as pickups with the time they had left; the killer's team can steal them
+buffs: the clock of a dropped buff keeps running on the ground
+buffs: of two Operatives that touch a pickup in the same tick the nearer one gets it, at equal distance by tick parity
+buffs: st.boost and wld.sensor are priced and purchasable in BLOCKS
+Relay: it cannot be taken before its start time, then by standing at it uncontested for the capture time
+Relay: both teams at it stall the capture, leaving lets it run back, and a lock protects a fresh holder
+Relay: the holder's team earns its income and sees the trench, but not into cover
+Wrecker: it stands in its pit from its spawn time, fights back, and recovers when it is left alone
+Wrecker: it turns on the attacker with the most Integrity, so a team shares its fire
+Wrecker: the team of the killing blow takes it; its mech sets off to the lane the rule names and pushes it
+Wrecker: the mech joins the lane on which its team is furthest ahead; level lanes go to the one nearest the pit
+information: buffs, their holders, pickups and Sensors in the fog change nothing in the other team's view
+information: a capture of the Relay in progress is known only at the Relay; the change of holder is public
+information: a fight with the Wrecker out of sight leaves the other team's view untouched; its take is public
+determinism: a match with every objective in play gives the same hashes twice
+objectives: a map without them, and objectives switched off in the data, play as before

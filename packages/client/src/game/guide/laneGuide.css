@@ -1,0 +1,63 @@
+.lane-guide {
+  position: absolute;
+  left: var(--lane-x);
+  top: var(--lane-y);
+}
+
+.lane-guide, .lane-guide-follow {
+  font: 700 clamp(var(--t-small), 1.85vh, var(--t-lead)) / 1.45 var(--font);
+  color: var(--c-accent);
+  pointer-events: none;
+}
+
+.lane-guide::before {
+  content: "";
+  position: absolute;
+  width: 4.5em;
+  height: 2.65em;
+  translate: -50% -50%;
+  border: 0.16em solid var(--c-accent);
+  border-inline-color: var(--c-accent-dim);
+  border-radius: 50%;
+  box-shadow: 0 0 0 1px var(--c-accent-ink);
+  background: color-mix(in srgb, var(--hud-inset) 56%, transparent);
+}
+
+.lane-guide-arrow {
+  position: absolute;
+  width: 2.35em;
+  height: 1.2em;
+  translate: -50% -50%;
+  rotate: var(--lane-angle);
+}
+
+.lane-guide-arrow::before,
+.lane-guide-arrow::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: currentColor;
+  clip-path: polygon(5% 0, 27% 0, 61% 50%, 27% 100%, 5% 100%, 39% 50%);
+}
+
+.lane-guide-arrow::after {
+  translate: 38% 0;
+  color: var(--c-ink);
+}
+
+.lane-guide-caption {
+  position: absolute;
+  top: 1.65em;
+  translate: -50% 0;
+  font-size: 0.9em;
+  letter-spacing: var(--track-label);
+  text-transform: uppercase;
+}
+
+.lane-guide-caption, .lane-guide-follow {
+  padding: 0 var(--s-2);
+  border-radius: var(--radius);
+  background: var(--hud-surface);
+  color: var(--c-ink);
+  white-space: nowrap;
+}

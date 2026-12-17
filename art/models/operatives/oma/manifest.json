@@ -1,0 +1,205 @@
+{
+ "id": "oma",
+ "handle": "OMA",
+ "description": "a petite, slightly stooped 71-year-old retired chief engineer (1.56 m skull top, 1.66 m incl. silver-white bun, 1.68 m to crossed blue-capped knitting needles) in a chunky sky-blue knitted cardigan with cream buttons, left-chest badge, and bold cream wool-ball back emblem over a cream blouse and charcoal engineering lumbar brace, tailored charcoal trousers, chunky black-cream-sky-blue orthopaedic servo boots, stainless hip thermos, large round reading glasses whose two lenses are her Team LED, and a long black-and-sky-blue precision emitter walking cane in her right hand",
+ "team_light": "the two round lenses of her reading glasses",
+ "concept": {
+  "jobs": [
+   "d97d7589-b4f1-40d7-913e-3630d84af14e",
+   "a4a22804-2008-49e0-ac4b-37094f4603ad"
+  ]
+ },
+ "paths": {
+  "views_tag": "v1"
+ },
+ "scale": {
+  "height_m": 1.66,
+  "head_top_from_mesh": true
+ },
+ "texture": {
+  "toon_args": "--k 16 --island 3",
+  "head": {
+   "led": "ellipse",
+   "led_scale": 1.3,
+   "k": 16
+  }
+ },
+ "face": {
+  "prompt": "OMA, pale skin with soft wrinkles, a dry knowing closed-mouth smile, thin white eyebrows; large round reading glasses with thin black frames whose two big round lenses are solid flat magenta rose (#FF3DA8) discs with crisp edges and no glow, each lens covering the eye and the eyebrow; white hair pulled up into a round bun on top with two knitting needles."
+ },
+ "fit": {
+  "drop_islands_below": 40
+ },
+ "hands": {
+  "right": {
+   "grip_deg": 78,
+   "holds": "cane"
+  },
+  "left": {
+   "grip_deg": 22
+  }
+ },
+ "attachments": [
+  {
+   "name": "cane",
+   "kind": "glb",
+   "socket": "socket_hand_r",
+   "length": 0.62,
+   "grip": 0.94,
+   "aim_hand": "-finger_dir",
+   "front_hand": "palm_normal"
+  }
+ ],
+ "extra_bones": [],
+ "palette": {
+  "black": {
+   "hex": "#16161a"
+  },
+  "screen": {
+   "hex": "#202634"
+  }
+ },
+ "spring": {},
+ "colliders": [],
+ "clips": {
+  "variants": {
+   "attack_ranged": {
+    "file": "clips/attack_ranged.json",
+    "why": "OMA 60 FPS Combo 1: disciplined straight walking-cane fencing thrust"
+   },
+   "attack_melee": {
+    "file": "clips/attack_melee.json",
+    "why": "OMA 60 FPS Melee 1: brisk diagonal cane whack"
+   },
+   "cast_line": {
+    "file": "clips/cast_line.json",
+    "why": "OMA 60 FPS cast_line: two-handed surveyor level sight along walking cane"
+   },
+   "cast_cone": {
+    "file": "clips/cast_cone.json",
+    "why": "OMA 60 FPS cast_cone: measured 150-deg architect compass sweep"
+   },
+   "cast_point": {
+    "file": "clips/cast_point.json",
+    "why": "OMA 60 FPS cast_point: controlled cane lift into firm pavement ferrule stamp"
+   },
+   "cast_target": {
+    "file": "clips/cast_target.json",
+    "why": "OMA 60 FPS cast_target: adjusting reading glasses while marking target with cane tip"
+   },
+   "dash": {
+    "file": "clips/dash.json",
+    "why": "OMA 60 FPS dash: brisk servo-boot baton glide"
+   },
+   "cast_self": {
+    "file": "clips/cast_self.json",
+    "why": "OMA 60 FPS cast_self: upright two-hand vertical cane plant"
+   },
+   "uplink": {
+    "file": "clips/uplink.json",
+    "why": "OMA 60 FPS uplink: leaning on planted cane checking watch with impatient servo-boot toe tap"
+   },
+   "uplink_depart": {
+    "file": "clips/uplink_depart.json",
+    "why": "OMA 60 FPS uplink_depart: tucks cane cleanly and lifts upright on servo-boots"
+   },
+   "uplink_arrive": {
+    "file": "clips/uplink_arrive.json",
+    "why": "OMA 60 FPS uplink_arrive: tidy step-down planting cane ferrule firmly"
+   },
+   "attack_ranged_2": {
+    "file": "clips/attack_ranged_2.json",
+    "why": "OMA 60 FPS Combo 2: brisk diagonal blueprint pointer snap"
+   },
+   "attack_ranged_3": {
+    "file": "clips/attack_ranged_3.json",
+    "why": "OMA 60 FPS Combo 3: calibrated shoulder-level surveyor jab"
+   },
+   "attack_melee_2": {
+    "file": "clips/attack_melee_2.json",
+    "why": "OMA 60 FPS Melee 2: tidy backhand reverse cane sweep"
+   },
+   "channel": {
+    "file": "clips/channel.json",
+    "why": "OMA 60 FPS channel: poised drafting calibration hold"
+   },
+   "hit": {
+    "file": "clips/hit.json",
+    "why": "OMA 60 FPS hit: dignified restrained brace with startled expression"
+   }
+  },
+  "params": {
+   "run_stride": 0.6,
+   "posture": {
+    "spine": [
+     7,
+     0,
+     0
+    ],
+    "chest": [
+     6,
+     0,
+     0
+    ],
+    "neck": [
+     -5,
+     0,
+     0
+    ],
+    "head": [
+     -5,
+     0,
+     0
+    ]
+   },
+   "mirror": [
+    "uplink"
+   ]
+  }
+ },
+ "derived": {
+  "legScale": 0.82033,
+  "runSpeed": 1.66,
+  "height_m": 1.66,
+  "width_m": 0.7786,
+  "sockets": {
+   "socket_hand_r": [
+    -0.41677,
+    0.7867,
+    -0.13803
+   ],
+   "socket_hand_l": [
+    0.45225,
+    0.79478,
+    -0.15924
+   ],
+   "socket_shoulder_l": [
+    0.15,
+    1.21,
+    -0.0
+   ],
+   "socket_head_top": [
+    0.0,
+    1.66,
+    -0.0
+   ],
+   "socket_back": [
+    0.0,
+    1.15,
+    -0.12
+   ],
+   "socket_tail": [
+    0.0,
+    0.84,
+    -0.11
+   ],
+   "socket_ground": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "glb": "art/models/operatives/oma/oma.glb",
+  "skeleton": "art/models/operatives/oma/oma_skeleton.json"
+ }
+}

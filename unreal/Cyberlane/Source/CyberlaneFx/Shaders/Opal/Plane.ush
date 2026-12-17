@@ -1,0 +1,48 @@
+// Opal's glass cut and mist blade, from the OpalPlane and OpalBlade pool section of fx/opal.md.
+// Browser references: opalFx/pools.ts, geometries.ts and shaders.ts (OPAL_SECTOR_FRAG).
+// OpalPools.cpp supplies each sector's opening angle, radii, subdivisions, count and draw order.
+#pragma once
+
+float4 FxOpalPlane(FCyberlaneFxPixel P)
+{
+    // Pi converts the sheen cycle and mist half-cycle to radians.
+    const float Pi = 3.141592653589793;
+    const float u = P.UV.x; // Left to right across the sector.
+    const float v = P.UV.y; // Inner radius to outer radius.
+    const float rim = (1.0 - smoothstep(0.985, 1.0, v)) * smoothstep(0.93, 0.965, v);
+    const float inner = smoothstep(0.0, 0.3, v);
+    const float phase = 0.8 * u + 0.3 * v + 0.06 * P.Time;
+    const float3 pearl = float3(0.84, 0.82, 0.95)
+        + 0.13 * cos(2.0 * Pi * (phase + float3(0.0, 0.36, 0.64)));
+
+    float alpha;
+    float bright;
+    if (P.Extra.x > 0.5)
+    {
+        const float cutSpeed = 1.7; // The edge reaches the far side at 58.8% of its lifetime.
+        const float lead = cutSpeed * P.T;
+        const float behind = lead - u;
+        const float swept = step(0.0, behind);
+        const float edge = (1.0 - smoothstep(0.0, 0.035, abs(behind))) * step(u, 1.0);
+        const float body = swept * (1.0 - smoothstep(0.0, 0.55, behind)) * 0.2;
+        const float sweptRim = rim * swept * (1.0 - smoothstep(0.1, 0.8, behind));
+        alpha = (0.95 * edge + body + 0.8 * sweptRim) * inner;
+        bright = edge;
+    }
+    else
+    {
+        const float noise = P.Noise(float2(1.1 * v - 0.05 * P.Time, 0.6 * u + 0.2)).r;
+        const float soft = 1.0 - 2.0 * abs(u - 0.5);
+        const float spine = 1.0 - smoothstep(0.0, 0.12, abs(u - 0.62));
+        const float mist = soft * soft * (0.16 + 0.3 * noise);
+        const float envelope = sin(Pi * min(1.0, 1.1 * P.T + 0.05));
+        alpha = (mist + 0.55 * spine + 0.6 * rim * soft) * inner * envelope;
+        bright = spine;
+    }
+
+    float3 colour = lerp(pearl, P.Team, 0.7 * P.Extra.y * max(bright, rim));
+    colour = lerp(colour, float3(1.0, 1.0, 1.0), 0.45 * bright);
+    alpha *= (1.0 - smoothstep(0.7, 1.0, P.T)) * lerp(1.0, 0.16, P.OverBody);
+    clip(alpha - 0.008);
+    return float4(colour * P.Intensity * alpha, alpha);
+}

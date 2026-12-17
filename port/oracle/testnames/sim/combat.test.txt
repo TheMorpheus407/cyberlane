@@ -1,0 +1,11 @@
+damage: mitigation by damage type
+combat: a basic attack is a projectile with flight time
+combat: attack rate is one attack per second for the base Operative
+combat: an attacker out of range closes in first
+combat: every damage instance carries its source and origin
+combat: source kinds distinguish Operatives, Drones, structures and neutrals
+combat: a projectile is lost when its target dies, and outlives its attacker
+combat: two units can kill each other in the same tick
+combat: melee hits land in the tick of the attack
+combat: no friendly fire; own Drones only with the explicit switch
+combat: damage to an invulnerable or placeholder target has no effect

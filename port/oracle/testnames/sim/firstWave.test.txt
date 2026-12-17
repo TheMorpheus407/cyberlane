@@ -1,0 +1,3 @@
+first wave (4v4): every Operative reaches the middle of its lane a few seconds before the first Drones leave
+first wave (2v2): every Operative reaches the middle of its lane a few seconds before the first Drones leave
+first wave (1v1): every Operative reaches the middle of its lane a few seconds before the first Drones leave

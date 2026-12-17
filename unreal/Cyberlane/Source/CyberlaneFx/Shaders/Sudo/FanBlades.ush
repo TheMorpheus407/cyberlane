@@ -1,0 +1,2 @@
+#include "Slashes.ush"
+float4 FxSudoFanBlades(FCyberlaneFxPixel P) { return FxSudoSlashes(P); }

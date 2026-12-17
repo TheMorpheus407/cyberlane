@@ -1,0 +1,11 @@
+world: entities are created in a fixed order and ids follow it
+world: seats, teams, spawn points and starting values
+world: what exists at the start is known to both teams under the same handles
+world: District has two Gates per team, six camps per half and both objectives
+world: the hash changes with the state and only with the state
+movement: an Operative walks to its goal at its move speed
+movement: bodies never end up inside walls or structures
+movement: a unit pushed into a wall is pushed back out
+movement: units that overlap are separated
+movement: allies arriving at the same point separate across their facing
+movement: a wave does not run into itself

@@ -1,0 +1,9 @@
+{
+  "name": "@cyberlane/botclient",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Bot interface and the default bots. Sees the match only through filtered player views.",
+  "exports": { ".": "./src/index.ts" },
+  "dependencies": { "@cyberlane/sim": "*" }
+}

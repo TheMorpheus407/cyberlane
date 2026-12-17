@@ -1,0 +1,36 @@
+{
+  "recipe": 35,
+  "class": "A dart that sticks where it lands and reveals the enemies around it in pulses for a few seconds",
+  "fidelity": "approximate",
+  "missing": ["hit.bounce and act.charge_up: the dart flies straight at a fixed speed", "cnd.line_of_sight: the pulses reveal through walls", "wld.sensor with wld.destructible: the dart cannot be shot down"],
+  "programs": [
+    {
+      "id": "scoutdart",
+      "name": "Scout Dart",
+      "root": {
+        "block": "act.active",
+        "charges": { "block": "act.charges", "max": 1, "sources": [{ "block": "rch.time", "seconds": 40 }] },
+        "cost": { "block": "res.cost", "bandwidth": 60 },
+        "do": [
+          {
+            "block": "del.line",
+            "range": 30,
+            "width": 0.4,
+            "speed": 30,
+            "affects": ["structure"],
+            "onEnd": [
+              {
+                "block": "wld.zone",
+                "radius": 9,
+                "seconds": 5,
+                "interval": 1.5,
+                "affects": ["operative"],
+                "effects": [{ "block": "vis.reveal", "seconds": 1.6 }]
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

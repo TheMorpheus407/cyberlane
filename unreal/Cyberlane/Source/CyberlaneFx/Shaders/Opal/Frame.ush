@@ -1,0 +1,5 @@
+// Opal's frame uses the shared ribbon line shader (opal.md, Pools and Files, Fx.md 5.3).
+// OpalPools supplies the elliptical band and its UVs. Browser sources are
+// opalFx/pools.ts, opalFx/geometries.ts and OPAL_LINE_FRAG in opalFx/shaders.ts.
+#include "Ribbon.ush"
+float4 FxOpalFrame(FCyberlaneFxPixel P) { return FxOpalRibbon(P); }

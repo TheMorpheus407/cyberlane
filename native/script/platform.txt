@@ -1,0 +1,7 @@
+# Platform code of native/script: the Lua binding and bytes; the generated Lua sources are not formatted.
+script/vm.cpp
+script/reader.cpp
+script/reader.h
+script/codec.cpp
+script/env.cpp
+script/stdlib.generated.cpp !format

@@ -1,0 +1,2 @@
+def.lifesteal resolver: heals for share of dealt damage by source, skips structures, and reserves while timed
+def.lifesteal price: scales with pct, Weapon Power, Fire Rate, defences and Program damage synergy

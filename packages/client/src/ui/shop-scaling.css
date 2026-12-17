@@ -1,0 +1,11 @@
+.shop .scaling-search {
+  display: block; width: 100%; padding: var(--s-1) var(--s-2);
+  background: var(--c-panel); border: 1px solid var(--c-line-strong);
+  color: var(--c-ink); font: inherit; font-size: var(--t-small);
+}
+.param-scaling-list {
+  max-height: clamp(90px, 17vh, 180px); overflow: auto; overscroll-behavior: contain;
+  scrollbar-width: thin; scrollbar-color: var(--shop-rim) var(--shop-inset);
+}
+.param-scaling-list .family-head { position: sticky; top: 0; z-index: 1; background: var(--shop-inset); }
+.effect-head .row-sub-text, .effect-drawer .row-sub-text { white-space: normal; overflow-wrap: anywhere; }

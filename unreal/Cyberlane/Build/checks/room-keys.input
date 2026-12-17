@@ -1,0 +1,19 @@
+# A match out of a room by the keyboard, and the start the server refuses: "Create room", "Stand up", "Start match"
+# without a seat (the alert "Take a seat before you start."), "Sit", OPAL chosen, then Enter, which in a room is
+# "Start match" (the same room goes to loading; no new room is made). Run as Build/checks/room.input says.
+0.0 wait home
+2.0 press Create room
+0.0 wait room
+2.0 press Stand up
+3.5 press Start match
+5.0 shot refused
+5.1 say start refused without a seat
+5.5 press Sit
+7.0 press OPAL
+8.5 shot room-opal
+9.0 key Enter tap
+0.0 wait loading
+0.0 wait match
+6.0 shot match
+6.1 say the match runs
+6.5 quit

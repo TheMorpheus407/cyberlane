@@ -1,0 +1,8 @@
+// SUDO dash ribbons use the shared stroke look from fx/sudo.md, "Stroke look" and "Files".
+// Browser references: sudoFx/sudoFxManager.ts, geometries.ts, shaders.ts and strokeShader.ts.
+#include "Slashes.ush"
+
+float4 FxSudoDashRibbons(FCyberlaneFxPixel P)
+{
+    return FxSudoSlashes(P);
+}

@@ -1,0 +1,2 @@
+innate Uplink in a script: found through the balance data, ready when charged, and the way home
+innate Uplink in a script: where the switch is off there is none, and an Uplink has to be in the build

@@ -1,0 +1,13 @@
+{
+ "set": "quick",
+ "note": "Three short matches whose recordings are committed (port/oracle/recordings/quick): something to replay at once, without recording first. Written by hand.",
+ "matches": [
+  { "name": "quick-backstreet-1v1", "map": "backstreet", "mode": "1v1", "seed": 1, "maxMinutes": 3, "why": "the default bots, three minutes" },
+  { "name": "quick-backstreet-2v2-builds", "map": "backstreet", "mode": "2v2", "seed": 2, "maxMinutes": 3,
+    "roster": [{ "type": "poke", "lane": "mid" }, { "type": "burst", "lane": "mid" }],
+    "rosterB": [{ "type": "zone", "lane": "mid" }, { "type": "lua:bot-needle", "lane": "mid", "late": 1 }],
+    "streams": [0, 3], "streamWindows": 150,
+    "why": "builds with Programs and a script, one seat's commands late; a stream of a bot and of the script" },
+  { "name": "quick-district-4v4", "map": "district", "mode": "4v4", "seed": 3, "maxMinutes": 2, "why": "the large map, two minutes" }
+ ]
+}

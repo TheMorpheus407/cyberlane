@@ -1,0 +1,5 @@
+// Magpie's trap jaw, from fx/magpie.md, "MagpieJaw" and "Scrap shader" (Fx.md 5.3).
+// The jaw uses the shared scrapShader.ts fragment registered in magpieFx/magpieKit.ts.
+// MagpiePools supplies the inward-toothed mesh, pool count and draw order. Saw shades its sweep and tooth UVs.
+#include "Saw.ush"
+float4 FxMagpieJaw(FCyberlaneFxPixel P) { return FxMagpieSaw(P); }

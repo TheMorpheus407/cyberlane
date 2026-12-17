@@ -1,0 +1,10 @@
+transaction: Programs and Augments are bought together; the cost is the difference of two whole-build prices
+transaction: a rebuild of equal value costs nothing, a smaller build refunds sellRefund times the drop
+transaction: a bound commit checks quote.refund and live empowered attacks reserve their Program
+transaction: upgrading a locked Program with a live shield only charges the incremental price
+transaction: all or nothing: an invalid Program refuses the whole build and names every reason
+transaction: only in the own base or while dead; the refusal reaches the player with its reason
+transaction: a quote names the build revision; a commit bound to it is refused when either has moved
+transaction: a live sustained effect reserves its Program's price until it ends, and releasing pays nothing
+transaction: shots in flight, delayed effects, DoTs, and zones all reserve their Program until resolved
+transaction: a rebuild does not wash away spent charges

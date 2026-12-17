@@ -1,0 +1,47 @@
+{
+ "id": "sudo",
+ "handle": "SUDO",
+ "match_bar_lift_m": 1.24,
+ "team_light": "the joints and the tip of her tail and the inner faces of the headset's cat ears",
+ "description": "the league's helpdesk admin (1.75 m with hair): apricot hair with a blunt fringe and two low twin tails, a cat-ear headset, a cropped charcoal hoodie over a white top, a pleated skirt over shorts, white thigh-high stockings, chunky sneakers, a lanyard with three cards, a stickered tablet in her left hand, and a 2 m segmented cybernetic tail ending in an eight-petal spinner; the tail is her weapon",
+ "sources": {
+  "body": [
+   "figure_bald_ultra (its own head is cut off at the neck)"
+  ],
+  "head": [
+   "head_hair_a: head, face, neck and hair in one sculpt"
+  ],
+  "headset": [
+   "headset_ultra"
+  ],
+  "tail": [
+   "tail_section_ultra"
+  ],
+  "spinner": [
+   "tail_tip_ultra"
+  ],
+  "tablet": [
+   "tablet_ultra"
+  ],
+  "lanyard": [
+   "lanyard_ultra"
+  ],
+  "face_textures": [
+   "face_grin, face_neutral, face_effort, face_blink, face_hit, face_happy (gpt_image_2_6, 4K, painted over the head's own front view)"
+  ],
+  "body_texture": [
+   "body_repaint_front, body_repaint_back (gpt_image_2_6, 4K, painted over the body's own front and back views and projected onto its texture)"
+  ]
+ },
+ "budgets": {
+  "match": {
+   "file": "sudo.glb",
+   "triangles": 40400,
+   "textures": "capped to 1024 by the client, face atlas kept",
+   "meshes": 16,
+   "joints": 134
+  }
+ },
+ "skeleton": "sudo_skeleton.json",
+ "clips": "clips/clips.json"
+}

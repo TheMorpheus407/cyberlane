@@ -1,0 +1,145 @@
+{
+ "_doc": "The match camera's wet neon night, laid over scenes/night.json. A dark neutral street that takes its colour from the lights: one coloured spot per shop front, masts that throw pools onto the road, small lights set into the kerb line; figures carry a rim and a ring in their team's colour.",
+ "env": {
+  "exposure": 0.35,
+  "moonLux": 0.4,
+  "moonColor": [
+   0.55,
+   0.66,
+   1.0
+  ],
+  "skyIntensity": 0.38,
+  "skyColor": [
+   0.34,
+   0.38,
+   0.5
+  ],
+  "fogDensity": 0.012,
+  "fogFalloff": 0.1,
+  "fogExtinction": 0.6,
+  "bloom": 0.55,
+  "bloomSize": 5.0,
+  "vignette": 0.45,
+  "localHighlights": 0.72,
+  "localShadows": 0.85,
+  "filmShoulder": 0.32,
+  "filmToe": 0.5,
+  "contrast": 1.06,
+  "saturation": 1.08
+ },
+ "materialScalars": {
+  "EmissiveStrength": 1.5
+ },
+ "assetMaterials": {
+  "fixtures_inset_beacon": {
+   "scalars": {
+    "EmissiveStrength": 0.5
+   }
+  }
+ },
+ "lightScale": 1.6,
+ "rain": "mesh",
+ "rainDrops": 3200,
+ "rainStrength": 0.8,
+ "figureToon": {
+  "scalars": {
+   "Key": 1.6
+  }
+ },
+ "frontLights": {
+  "candela": 850,
+  "range": 17,
+  "height": 4.8,
+  "out": 2.4,
+  "cone": 64,
+  "volumetric": 1.2
+ },
+ "lampLights": {
+  "streetkit_street_lamp_neon_ultra": {
+   "kind": "spot",
+   "at": 0.95,
+   "reach": 0.5,
+   "throw": 1.7,
+   "cone": 55,
+   "innerCone": 30,
+   "candela": 1200,
+   "range": 12,
+   "shadows": true,
+   "volumetric": 0.6,
+   "sourceRadius": 0.4,
+   "colors": [
+    [
+     0.4,
+     0.85,
+     1.0
+    ],
+    [
+     1.0,
+     0.62,
+     0.32
+    ]
+   ]
+  },
+  "streetkit_street_bollard_lamp_ultra": {
+   "kind": "point",
+   "at": 0.85,
+   "candela": 150,
+   "range": 7,
+   "shadows": false,
+   "volumetric": 0.3,
+   "color": [
+    1.0,
+    0.66,
+    0.34
+   ],
+   "sourceRadius": 0.08
+  },
+  "fixtures_inset_beacon": {
+   "kind": "point",
+   "at": 5.0,
+   "candela": 4,
+   "range": 2.5,
+   "shadows": false,
+   "volumetric": 0.0,
+   "color": [
+    0.4,
+    0.85,
+    1.0
+   ],
+   "sourceRadius": 0.04
+  }
+ },
+ "lights": [
+  {
+   "kind": "directional",
+   "figuresOnly": true,
+   "dir": [
+    0.68,
+    -0.58,
+    -0.45
+   ],
+   "lux": 3.6,
+   "color": [
+    1.0,
+    0.97,
+    0.92
+   ],
+   "shadows": true
+  },
+  {
+   "kind": "directional",
+   "figuresOnly": true,
+   "dir": [
+    -0.3,
+    -0.45,
+    0.84
+   ],
+   "lux": 2.2,
+   "color": [
+    0.65,
+    0.8,
+    1.0
+   ]
+  }
+ ]
+}

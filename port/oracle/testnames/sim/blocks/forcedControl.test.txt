@@ -1,0 +1,12 @@
+cc.taunt resolver: forces target to walk toward and basic-attack the taunter while unable to cast
+cc.taunt price: grows with duration
+cc.fear resolver: forces target to flee away from caster at reduced speed and respects control fatigue
+cc.fear price: grows with duration
+cc.charm resolver: pulls target slowly toward caster without attacking
+cc.charm price: grows with duration
+cc.sleep resolver: disables target until Integrity damage wakes it immediately
+cc.sleep price: cheaper per second than full stun and grows with duration
+cc.suppress resolver: ignores resilience and cannot be self-cleansed, while still subject to control fatigue
+cc.suppress price: dearer than equal-length stun and grows with duration
+cc.polymorph resolver: prevents attacks and casts while slowing movement
+cc.polymorph price: grows with duration and slow share

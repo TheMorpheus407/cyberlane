@@ -1,0 +1,3547 @@
+{
+ "set": "first",
+ "madeBy": "port/oracle/makeset.ts",
+ "matches": [
+  {
+   "name": "district-4v4-default",
+   "map": "district",
+   "mode": "4v4",
+   "seed": 1,
+   "streams": [
+    0,
+    2,
+    3
+   ],
+   "why": "the mode as shipped, to the end: lanes, jungle, structures, Gates, the Core; streams of a laner, a denier and a jungler"
+  },
+  {
+   "name": "district-4v4-human-default",
+   "map": "district",
+   "mode": "4v4-human",
+   "seed": 2,
+   "why": "the long command window (8 ticks) to the end"
+  },
+  {
+   "name": "backstreet-2v2-default",
+   "map": "backstreet",
+   "mode": "2v2",
+   "seed": 3,
+   "streams": [
+    0,
+    1
+   ],
+   "why": "the mode's balance overrides to the end"
+  },
+  {
+   "name": "backstreet-1v1-default",
+   "map": "backstreet",
+   "mode": "1v1",
+   "seed": 4,
+   "why": "the smallest match to the end"
+  },
+  {
+   "name": "district-4v4-builds",
+   "map": "district",
+   "mode": "4v4",
+   "seed": 5,
+   "roster": [
+    {
+     "type": "poke",
+     "lane": "top"
+    },
+    {
+     "type": "burst",
+     "lane": "bottom"
+    },
+    {
+     "type": "onhit",
+     "lane": "bottom"
+    },
+    {
+     "type": "tank",
+     "lane": "top"
+    }
+   ],
+   "rosterB": [
+    {
+     "type": "assassin",
+     "lane": "top"
+    },
+    {
+     "type": "zone",
+     "lane": "bottom"
+    },
+    {
+     "type": "dodger",
+     "lane": "bottom"
+    },
+    {
+     "type": "augments",
+     "lane": "top"
+    }
+   ],
+   "streams": [
+    0,
+    5,
+    6
+   ],
+   "why": "the eight builds of the league with the generic tactic, dodging included"
+  },
+  {
+   "name": "backstreet-2v2-builds-kit",
+   "map": "backstreet",
+   "mode": "2v2",
+   "seed": 6,
+   "roster": [
+    {
+     "type": "poke.kit",
+     "lane": "mid"
+    },
+    {
+     "type": "burst.kit",
+     "lane": "mid"
+    }
+   ],
+   "rosterB": [
+    {
+     "type": "onhit.kit",
+     "lane": "mid"
+    },
+    {
+     "type": "tank.kit",
+     "lane": "mid"
+    }
+   ],
+   "streams": [
+    0,
+    3
+   ],
+   "why": "builds cast by their hand-written kits"
+  },
+  {
+   "name": "district-4v4-scripts-1",
+   "map": "district",
+   "mode": "4v4",
+   "seed": 8,
+   "roster": [
+    {
+     "type": "lua:bot-needle",
+     "lane": "top"
+    },
+    {
+     "type": "lua:bot-lockdown",
+     "lane": "bottom"
+    },
+    {
+     "type": "lua:bot-stinger",
+     "lane": "bottom"
+    },
+    {
+     "type": "lua:bot-bulwark",
+     "lane": "top",
+     "role": "jungle"
+    }
+   ],
+   "rosterB": [
+    {
+     "type": "lua:bot-lunge",
+     "lane": "top"
+    },
+    {
+     "type": "lua:bot-mire",
+     "lane": "bottom"
+    },
+    {
+     "type": "lua:bot-ram",
+     "lane": "bottom"
+    },
+    {
+     "type": "lua:bot-snare",
+     "lane": "top",
+     "role": "jungle"
+    }
+   ],
+   "streams": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+   ],
+   "why": "eight example scripts in the script host, two of them in the jungle; a stream of each"
+  },
+  {
+   "name": "district-4v4-scripts-2",
+   "map": "district",
+   "mode": "4v4",
+   "seed": 9,
+   "roster": [
+    {
+     "type": "lua:bot-baseline",
+     "lane": "top"
+    },
+    {
+     "type": "lua:bot-carry",
+     "lane": "bottom"
+    },
+    {
+     "type": "lua:bot-ghost",
+     "lane": "bottom"
+    },
+    {
+     "type": "gen:poke",
+     "lane": "top"
+    }
+   ],
+   "rosterB": [
+    {
+     "type": "lua:bot-carry",
+     "lane": "top",
+     "role": "jungle"
+    },
+    {
+     "type": "gen:zone",
+     "lane": "bottom"
+    },
+    {
+     "type": "lua:bot-baseline",
+     "lane": "bottom"
+    },
+    {
+     "type": "lua:bot-ghost",
+     "lane": "top"
+    }
+   ],
+   "streams": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "why": "the other four script packages, the generic one playing a build it is handed"
+  },
+  {
+   "name": "backstreet-1v1-scripts",
+   "map": "backstreet",
+   "mode": "1v1",
+   "seed": 10,
+   "roster": [
+    {
+     "type": "lua:bot-lockdown",
+     "lane": "mid"
+    }
+   ],
+   "rosterB": [
+    {
+     "type": "lua:bot-lunge",
+     "lane": "mid"
+    }
+   ],
+   "streams": [
+    0,
+    1
+   ],
+   "why": "scripts with their 1v1 purchase orders (an upgrade that replaces a Program)"
+  },
+  {
+   "name": "backstreet-2v2-assists",
+   "map": "backstreet",
+   "mode": "2v2",
+   "seed": 11,
+   "roster": [
+    {
+     "type": "assist:assist-orbwalk",
+     "lane": "mid",
+     "pilot": "laner",
+     "hand": [
+      "move",
+      "stop",
+      "commit"
+     ]
+    },
+    {
+     "type": "assist:assist-combo",
+     "lane": "mid",
+     "pilot": "burst",
+     "hand": [
+      "move",
+      "stop",
+      "attack",
+      "commit"
+     ]
+    }
+   ],
+   "rosterB": [
+    {
+     "type": "assist:assist-dodge",
+     "lane": "mid",
+     "pilot": "poke",
+     "hand": [
+      "move",
+      "stop",
+      "attack",
+      "cast",
+      "commit"
+     ]
+    },
+    {
+     "type": "assist:assist-shop",
+     "lane": "mid",
+     "pilot": "laner",
+     "hand": [
+      "move",
+      "stop",
+      "attack"
+     ]
+    }
+   ],
+   "streams": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "why": "the four assist scripts, each beside a bot that plays the hand's part"
+  },
+  {
+   "name": "district-4v4-catalogue-1",
+   "map": "district",
+   "mode": "4v4",
+   "seed": 100,
+   "maxMinutes": 14,
+   "roster": [
+    {
+     "type": "cat",
+     "lane": "top",
+     "programs": [
+      "ex:09-barbs:barbs",
+      "smoke",
+      "ex:34-snare-wire:snarewire"
+     ],
+     "plan": [
+      "compute",
+      "integrity",
+      "weapon",
+      "bandwidth",
+      "plating",
+      "fireRate"
+     ],
+     "dodge": false
+    },
+    {
+     "type": "cat",
+     "lane": "bottom",
+     "programs": [
+      "overclock",
+      "scanner",
+      "rewind"
+     ],
+     "plan": [
+      "weapon",
+      "fireRate",
+      "integrity",
+      "critChance",
+      "lifesteal",
+      "attackRange"
+     ],
+     "dodge": true
+    },
+    {
+     "type": "cat",
+     "lane": "bottom",
+     "programs": [
+      "needle",
+      "cage",
+      "signalcopy"
+     ],
+     "plan": [
+      "integrity",
+      "plating",
+      "firewall",
+      "chassis",
+      "resilience",
+      "integrityRegen"
+     ],
+     "dodge": false
+    },
+    {
+     "type": "cat",
+     "lane": "top",
+     "programs": [
+      "sweep",
+      "siphonstat",
+      "revive"
+     ],
+     "plan": [
+      "compute",
+      "bandwidth",
+      "bandwidthRegen",
+      "energy",
+      "energyRegen",
+      "rechargeHaste"
+     ],
+     "dodge": false
+    }
+   ],
+   "rosterB": [
+    {
+     "type": "cat",
+     "lane": "top",
+     "programs": [
+      "beam",
+      "sighteye",
+      "snapback"
+     ],
+     "plan": [
+      "mobility",
+      "vision",
+      "kineticPen",
+      "techPen",
+      "healPower",
+      "projectileSpeed"
+     ],
+     "dodge": false
+    },
+    {
+     "type": "cat",
+     "lane": "bottom",
+     "programs": [
+      "pulse",
+      "barbedplate",
+      "decoy"
+     ],
+     "plan": [
+      "compute",
+      "integrity",
+      "weapon",
+      "bandwidth",
+      "plating",
+      "fireRate"
+     ],
+     "dodge": true
+    },
+    {
+     "type": "cat",
+     "lane": "bottom",
+     "programs": [
+      "contact",
+      "wall",
+      "cloak"
+     ],
+     "plan": [
+      "weapon",
+      "fireRate",
+      "integrity",
+      "critChance",
+      "lifesteal",
+      "attackRange"
+     ],
+     "dodge": false
+    },
+    {
+     "type": "cat",
+     "lane": "top",
+     "programs": [
+      "ripple",
+      "ex:08-stride:overdrive",
+      "hound"
+     ],
+     "plan": [
+      "integrity",
+      "plating",
+      "firewall",
+      "chassis",
+      "resilience",
+      "integrityRegen"
+     ],
+     "dodge": false
+    }
+   ],
+   "balancePatch": {
+    "credits": {
+     "start": 9000,
+     "passivePerSecond": 12
+    },
+    "structures": {
+     "outer": {
+      "integrity": 5000
+     },
+     "middle": {
+      "integrity": 6000
+     },
+     "gate": {
+      "integrity": 7000
+     },
+     "core": {
+      "integrity": 10000
+     }
+    }
+   },
+   "why": "a part of the 87 Programs of the catalogue and the examples that cost up to 6000 Credits alone, three to a seat, bought and cast by the generic tactic; a balance patch gives the Credits and hardens the structures so the match lasts"
+  },
+  {
+   "name": "district-4v4-catalogue-2",
+   "map": "district",
+   "mode": "4v4-human",
+   "seed": 101,
+   "maxMinutes": 14,
+   "roster": [
+    {
+     "type": "cat",
+     "lane": "top",
+     "programs": [
+      "overdrive",
+      "safetynet",
+      "ex:04-cold-arrow:coldarrow"
+     ],
+     "plan": [
+      "weapon",
+      "fireRate",
+      "integrity",
+      "critChance",
+      "lifesteal",
+      "attackRange"
+     ],
+     "dodge": false
+    },
+    {
+     "type": "cat",
+     "lane": "bottom",
+     "programs": [
+      "arcsurge",
+      "rescue",
+      "ex:03-breach-arrest:breach"
+     ],
+     "plan": [
+      "integrity",
+      "plating",
+      "firewall",
+      "chassis",
+      "resilience",
+      "integrityRegen"
+     ],
+     "dodge": true
+    },
+    {
+     "type": "cat",
+     "lane": "bottom",
+     "programs": [
+      "spark",
+      "purge",
+      "ex:29-two-tracks:mendtrack"
+     ],
+     "plan": [
+      "compute",
+      "bandwidth",
+      "bandwidthRegen",
+      "energy",
+      "energyRegen",
+      "rechargeHaste"
+     ],
+     "dodge": false
+    },
+    {
+     "type": "cat",
+     "lane": "top",
+     "programs": [
+      "stride",
+      "stasis",
+      "timestop"
+     ],
+     "plan": [
+      "mobility",
+      "vision",
+      "kineticPen",
+      "techPen",
+      "healPower",
+      "projectileSpeed"
+     ],
+     "dodge": false
+    }
+   ],
+   "rosterB": [
+    {
+     "type": "cat",
+     "lane": "top",
+     "programs": [
+      "snare",
+      "ex:16-send-off:sendoff",
+      "ex:39-bolt-variants:bolt"
+     ],
+     "plan": [
+      "compute",
+      "integrity",
+      "weapon",
+      "bandwidth",
+      "plating",
+      "fireRate"
+     ],
+     "dodge": false
+    },
+    {
+     "type": "cat",
+     "lane": "bottom",
+     "programs": [
+      "trophy",
+      "gate",
+      "ex:39-bolt-variants:boltseeker"
+     ],
+     "plan": [
+      "weapon",
+      "fireRate",
+      "integrity",
+      "critChance",
+      "lifesteal",
+      "attackRange"
+     ],
+     "dodge": true
+    },
+    {
+     "type": "cat",
+     "lane": "bottom",
+     "programs": [
+      "buffer",
+      "ex:08-stride:stride",
+      "banish"
+     ],
+     "plan": [
+      "integrity",
+      "plating",
+      "firewall",
+      "chassis",
+      "resilience",
+      "integrityRegen"
+     ],
+     "dodge": false
+    },
+    {
+     "type": "cat",
+     "lane": "top",
+     "programs": [
+      "echo",
+      "mirror",
+      "ex:10-anchor-line:anchorline"
+     ],
+     "plan": [
+      "compute",
+      "bandwidth",
+      "bandwidthRegen",
+      "energy",
+      "energyRegen",
+      "rechargeHaste"
+     ],
+     "dodge": false
+    }
+   ],
+   "balancePatch": {
+    "credits": {
+     "start": 9000,
+     "passivePerSecond": 12
+    },
+    "structures": {
+     "outer": {
+      "integrity": 5000
+     },
+     "middle": {
+      "integrity": 6000
+     },
+     "gate": {
+      "integrity": 7000
+     },
+     "core": {
+      "integrity": 10000
+     }
+    }
+   },
+   "why": "a part of the 87 Programs of the catalogue and the examples that cost up to 6000 Credits alone, three to a seat, bought and cast by the generic tactic; a balance patch gives the Credits and hardens the structures so the match lasts"
+  },
+  {
+   "name": "district-4v4-catalogue-3",
+   "map": "district",
+   "mode": "4v4",
+   "seed": 102,
+   "maxMinutes": 14,
+   "roster": [
+    {
+     "type": "cat",
+     "lane": "top",
+     "programs": [
+      "blight",
+      "ex:07-third-mark:thirdmark",
+      "ex:20-grid-surge:gridsurge"
+     ],
+     "plan": [
+      "integrity",
+      "plating",
+      "firewall",
+      "chassis",
+      "resilience",
+      "integrityRegen"
+     ],
+     "dodge": false
+    },
+    {
+     "type": "cat",
+     "lane": "bottom",
+     "programs": [
+      "sharpshot",
+      "ex:02-long-bore:longbore",
+      "ex:05-implosion:implosion"
+     ],
+     "plan": [
+      "compute",
+      "bandwidth",
+      "bandwidthRegen",
+      "energy",
+      "energyRegen",
+      "rechargeHaste"
+     ],
+     "dodge": true
+    },
+    {
+     "type": "cat",
+     "lane": "bottom",
+     "programs": [
+      "orbit",
+      "ward",
+      "targetredirect"
+     ],
+     "plan": [
+      "mobility",
+      "vision",
+      "kineticPen",
+      "techPen",
+      "healPower",
+      "projectileSpeed"
+     ],
+     "dodge": false
+    },
+    {
+     "type": "cat",
+     "lane": "top",
+     "programs": [
+      "refresh",
+      "reaper",
+      "ex:39-bolt-variants:boltheavy"
+     ],
+     "plan": [
+      "compute",
+      "integrity",
+      "weapon",
+      "bandwidth",
+      "plating",
+      "fireRate"
+     ],
+     "dodge": false
+    }
+   ],
+   "rosterB": [
+    {
+     "type": "cat",
+     "lane": "top",
+     "programs": [
+      "signalburn",
+      "ex:17-tow-cable:towcable",
+      "chargedarc"
+     ],
+     "plan": [
+      "weapon",
+      "fireRate",
+      "integrity",
+      "critChance",
+      "lifesteal",
+      "attackRange"
+     ],
+     "dodge": false
+    },
+    {
+     "type": "cat",
+     "lane": "bottom",
+     "programs": [
+      "sticky",
+      "phasewalk",
+      "ex:09-barbs:rip"
+     ],
+     "plan": [
+      "integrity",
+      "plating",
+      "firewall",
+      "chassis",
+      "resilience",
+      "integrityRegen"
+     ],
+     "dodge": true
+    },
+    {
+     "type": "cat",
+     "lane": "bottom",
+     "programs": [
+      "ricochet",
+      "grapple",
+      "ex:35-scout-dart:scoutdart"
+     ],
+     "plan": [
+      "compute",
+      "bandwidth",
+      "bandwidthRegen",
+      "energy",
+      "energyRegen",
+      "rechargeHaste"
+     ],
+     "dodge": false
+    },
+    {
+     "type": "cat",
+     "lane": "top",
+     "programs": [
+      "mend",
+      "swap",
+      "ex:09-barbs:barbs"
+     ],
+     "plan": [
+      "mobility",
+      "vision",
+      "kineticPen",
+      "techPen",
+      "healPower",
+      "projectileSpeed"
+     ],
+     "dodge": false
+    }
+   ],
+   "balancePatch": {
+    "credits": {
+     "start": 9000,
+     "passivePerSecond": 12
+    },
+    "structures": {
+     "outer": {
+      "integrity": 5000
+     },
+     "middle": {
+      "integrity": 6000
+     },
+     "gate": {
+      "integrity": 7000
+     },
+     "core": {
+      "integrity": 10000
+     }
+    }
+   },
+   "why": "a part of the 87 Programs of the catalogue and the examples that cost up to 6000 Credits alone, three to a seat, bought and cast by the generic tactic; a balance patch gives the Credits and hardens the structures so the match lasts"
+  },
+  {
+   "name": "district-4v4-catalogue-4",
+   "map": "district",
+   "mode": "4v4-human",
+   "seed": 103,
+   "maxMinutes": 14,
+   "roster": [
+    {
+     "type": "cat",
+     "lane": "top",
+     "programs": [
+      "ex:01-marker-round:marker",
+      "cryo",
+      "overclock"
+     ],
+     "plan": [
+      "compute",
+      "bandwidth",
+      "bandwidthRegen",
+      "energy",
+      "energyRegen",
+      "rechargeHaste"
+     ],
+     "dodge": false
+    },
+    {
+     "type": "cat",
+     "lane": "bottom",
+     "programs": [
+      "field",
+      "stalk",
+      "needle"
+     ],
+     "plan": [
+      "mobility",
+      "vision",
+      "kineticPen",
+      "techPen",
+      "healPower",
+      "projectileSpeed"
+     ],
+     "dodge": true
+    },
+    {
+     "type": "cat",
+     "lane": "bottom",
+     "programs": [
+      "breach",
+      "ex:40-pacer:pacer",
+      "sweep"
+     ],
+     "plan": [
+      "compute",
+      "integrity",
+      "weapon",
+      "bandwidth",
+      "plating",
+      "fireRate"
+     ],
+     "dodge": false
+    },
+    {
+     "type": "cat",
+     "lane": "top",
+     "programs": [
+      "beacon",
+      "blastcore",
+      "beam"
+     ],
+     "plan": [
+      "weapon",
+      "fireRate",
+      "integrity",
+      "critChance",
+      "lifesteal",
+      "attackRange"
+     ],
+     "dodge": false
+    }
+   ],
+   "rosterB": [
+    {
+     "type": "cat",
+     "lane": "top",
+     "programs": [
+      "spellward",
+      "stance",
+      "pulse"
+     ],
+     "plan": [
+      "integrity",
+      "plating",
+      "firewall",
+      "chassis",
+      "resilience",
+      "integrityRegen"
+     ],
+     "dodge": false
+    },
+    {
+     "type": "cat",
+     "lane": "bottom",
+     "programs": [
+      "siphon",
+      "ex:38-war-banner:warbanner",
+      "contact"
+     ],
+     "plan": [
+      "compute",
+      "bandwidth",
+      "bandwidthRegen",
+      "energy",
+      "energyRegen",
+      "rechargeHaste"
+     ],
+     "dodge": true
+    },
+    {
+     "type": "cat",
+     "lane": "bottom",
+     "programs": [
+      "brush",
+      "campcommand",
+      "ripple"
+     ],
+     "plan": [
+      "mobility",
+      "vision",
+      "kineticPen",
+      "techPen",
+      "healPower",
+      "projectileSpeed"
+     ],
+     "dodge": false
+    },
+    {
+     "type": "cat",
+     "lane": "top",
+     "programs": [
+      "guise",
+      "ex:21-floor-charge:floorcharge",
+      "overdrive"
+     ],
+     "plan": [
+      "compute",
+      "integrity",
+      "weapon",
+      "bandwidth",
+      "plating",
+      "fireRate"
+     ],
+     "dodge": false
+    }
+   ],
+   "balancePatch": {
+    "credits": {
+     "start": 9000,
+     "passivePerSecond": 12
+    },
+    "structures": {
+     "outer": {
+      "integrity": 5000
+     },
+     "middle": {
+      "integrity": 6000
+     },
+     "gate": {
+      "integrity": 7000
+     },
+     "core": {
+      "integrity": 10000
+     }
+    }
+   },
+   "why": "a part of the 87 Programs of the catalogue and the examples that cost up to 6000 Credits alone, three to a seat, bought and cast by the generic tactic; a balance patch gives the Credits and hardens the structures so the match lasts"
+  },
+  {
+   "name": "district-4v4-catalogue-dear",
+   "map": "district",
+   "mode": "4v4",
+   "seed": 104,
+   "maxMinutes": 14,
+   "roster": [
+    {
+     "type": "cat",
+     "lane": "top",
+     "programs": [
+      "ex:29-two-tracks:speedtrack"
+     ],
+     "plan": [
+      "compute",
+      "integrity",
+      "weapon",
+      "bandwidth",
+      "plating",
+      "fireRate"
+     ],
+     "dodge": false
+    },
+    {
+     "type": "cat",
+     "lane": "bottom",
+     "programs": [
+      "ex:22-stasis-dome:stasisdome"
+     ],
+     "plan": [
+      "weapon",
+      "fireRate",
+      "integrity",
+      "critChance",
+      "lifesteal",
+      "attackRange"
+     ],
+     "dodge": false
+    },
+    {
+     "type": "cat",
+     "lane": "bottom",
+     "programs": [
+      "splitfire"
+     ],
+     "plan": [
+      "integrity",
+      "plating",
+      "firewall",
+      "chassis",
+      "resilience",
+      "integrityRegen"
+     ],
+     "dodge": true
+    },
+    {
+     "type": "cat",
+     "lane": "top",
+     "programs": [
+      "turret"
+     ],
+     "plan": [
+      "compute",
+      "bandwidth",
+      "bandwidthRegen",
+      "energy",
+      "energyRegen",
+      "rechargeHaste"
+     ],
+     "dodge": false
+    }
+   ],
+   "rosterB": [
+    {
+     "type": "cat",
+     "lane": "top",
+     "programs": [
+      "ex:39-bolt-variants:boltburn"
+     ],
+     "plan": [
+      "mobility",
+      "vision",
+      "kineticPen",
+      "techPen",
+      "healPower",
+      "projectileSpeed"
+     ],
+     "dodge": false
+    },
+    {
+     "type": "cat",
+     "lane": "bottom",
+     "programs": [
+      "ex:39-bolt-variants:boltfrost"
+     ],
+     "plan": [
+      "compute",
+      "integrity",
+      "weapon",
+      "bandwidth",
+      "plating",
+      "fireRate"
+     ],
+     "dodge": false
+    },
+    {
+     "type": "cat",
+     "lane": "bottom",
+     "programs": [
+      "ex:20-grid-surge:gridsurge"
+     ],
+     "plan": [
+      "weapon",
+      "fireRate",
+      "integrity",
+      "critChance",
+      "lifesteal",
+      "attackRange"
+     ],
+     "dodge": true
+    },
+    {
+     "type": "cat",
+     "lane": "top",
+     "programs": [
+      "ex:10-anchor-line:anchorline"
+     ],
+     "plan": [
+      "integrity",
+      "plating",
+      "firewall",
+      "chassis",
+      "resilience",
+      "integrityRegen"
+     ],
+     "dodge": false
+    }
+   ],
+   "balancePatch": {
+    "credits": {
+     "start": 150000,
+     "passivePerSecond": 12
+    },
+    "structures": {
+     "outer": {
+      "integrity": 200000
+     },
+     "middle": {
+      "integrity": 250000
+     },
+     "gate": {
+      "integrity": 300000
+     },
+     "core": {
+      "integrity": 500000
+     }
+    }
+   },
+   "why": "the 6 Programs that cost more than that alone (up to 110155 Credits), in a match in which every seat starts with 150000 Credits and the structures are hardened to match"
+  },
+  {
+   "name": "district-4v4-blocks",
+   "map": "district",
+   "mode": "4v4",
+   "seed": 105,
+   "maxMinutes": 14,
+   "roster": [
+    {
+     "type": "cat",
+     "lane": "top",
+     "defs": [
+      {
+       "id": "overclock00",
+       "name": "Overclock (act.channel)",
+       "proc": 0,
+       "root": {
+        "block": "act.channel",
+        "seconds": 1.5,
+        "interval": 0.5,
+        "charges": {
+         "block": "act.charges",
+         "max": 1,
+         "sources": [
+          {
+           "block": "rch.time",
+           "seconds": 12
+          }
+         ]
+        },
+        "onComplete": [
+         {
+          "block": "st.boost",
+          "amount": 0.2,
+          "seconds": 5,
+          "stat": "recharge"
+         }
+        ]
+       }
+      },
+      {
+       "id": "needle01",
+       "name": "Needle (cc.silence)",
+       "proc": 0,
+       "root": {
+        "block": "act.active",
+        "castTime": 0.15,
+        "charges": {
+         "block": "act.charges",
+         "max": 1,
+         "sources": [
+          {
+           "block": "rch.time",
+           "seconds": 16
+          }
+         ]
+        },
+        "cost": {
+         "block": "res.cost",
+         "bandwidth": 15,
+         "credits": 0,
+         "energy": 0,
+         "integrity": 0
+        },
+        "do": [
+         {
+          "block": "del.line",
+          "affects": [
+           "operative",
+           "drone",
+           "neutral"
+          ],
+          "range": 8,
+          "side": "enemy",
+          "speed": 24,
+          "width": 0.6,
+          "onHit": [
+           {
+            "block": "dmg.direct",
+            "amount": {
+             "flat": 20,
+             "compute": 0.4
+            },
+            "pct": 0,
+            "pctCap": 300,
+            "pctOf": "none",
+            "type": "tech"
+           },
+           {
+            "block": "cc.silence",
+            "seconds": 1
+           }
+          ]
+         }
+        ]
+       }
+      },
+      {
+       "id": "contact02",
+       "name": "Contact (cnd.isolation)",
+       "proc": 0,
+       "root": {
+        "block": "act.active",
+        "castTime": 0.15,
+        "charges": {
+         "block": "act.charges",
+         "max": 1,
+         "sources": [
+          {
+           "block": "rch.time",
+           "seconds": 15
+          }
+         ]
+        },
+        "cost": {
+         "block": "res.cost",
+         "bandwidth": 15,
+         "credits": 0,
+         "energy": 0,
+         "integrity": 0
+        },
+        "do": [
+         {
+          "block": "del.target_enemy",
+          "affects": [
+           "operative",
+           "drone",
+           "neutral"
+          ],
+          "range": 5,
+          "side": "enemy",
+          "speed": 0,
+          "effects": [
+           {
+            "block": "cnd.isolation",
+            "radius": 5,
+            "then": [
+             {
+              "block": "dmg.direct",
+              "amount": {
+               "flat": 20,
+               "weaponPower": 0.3
+              },
+              "pct": 0,
+              "pctCap": 300,
+              "pctOf": "none",
+              "type": "kinetic"
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       }
+      },
+      {
+       "id": "trophy03",
+       "name": "Bounty Surge (def.untargetable)",
+       "proc": 0,
+       "root": {
+        "block": "act.passive",
+        "trigger": {
+         "block": "trg.on_kill",
+         "affects": [
+          "operative",
+          "drone",
+          "neutral"
+         ],
+         "at": "self",
+         "on": "takedown",
+         "effects": [
+          {
+           "block": "def.heal",
+           "amount": {
+            "flat": 60,
+            "maxIntegrity": 0.06
+           },
+           "seconds": 0
+          },
+          {
+           "block": "mob.haste",
+           "pct": 0.25,
+           "seconds": 3
+          },
+          {
+           "block": "def.untargetable",
+           "seconds": 1
+          }
+         ]
+        }
+       }
+      },
+      {
+       "id": "needle04",
+       "name": "Needle (rch.still)",
+       "proc": 0,
+       "root": {
+        "block": "act.active",
+        "castTime": 0.15,
+        "charges": {
+         "block": "act.charges",
+         "max": 1,
+         "sources": [
+          {
+           "block": "rch.time",
+           "seconds": 16
+          },
+          {
+           "block": "rch.still",
+           "seconds": 4
+          }
+         ]
+        },
+        "cost": {
+         "block": "res.cost",
+         "bandwidth": 15,
+         "credits": 0,
+         "energy": 0,
+         "integrity": 0
+        },
+        "do": [
+         {
+          "block": "del.line",
+          "affects": [
+           "operative",
+           "drone",
+           "neutral"
+          ],
+          "range": 8,
+          "side": "enemy",
+          "speed": 24,
+          "width": 0.6,
+          "onHit": [
+           {
+            "block": "dmg.direct",
+            "amount": {
+             "flat": 20,
+             "compute": 0.4
+            },
+            "pct": 0,
+            "pctCap": 300,
+            "pctOf": "none",
+            "type": "tech"
+           }
+          ]
+         }
+        ]
+       }
+      }
+     ],
+     "plan": [
+      "compute",
+      "integrity",
+      "weapon",
+      "bandwidth",
+      "plating",
+      "fireRate"
+     ],
+     "dodge": false
+    },
+    {
+     "type": "cat",
+     "lane": "bottom",
+     "defs": [
+      {
+       "id": "snare10",
+       "name": "Snare (cc.blind)",
+       "proc": 0,
+       "root": {
+        "block": "act.active",
+        "castTime": 0.15,
+        "charges": {
+         "block": "act.charges",
+         "max": 2,
+         "sources": [
+          {
+           "block": "rch.time",
+           "seconds": 18
+          }
+         ]
+        },
+        "cost": {
+         "block": "res.cost",
+         "bandwidth": 20,
+         "credits": 0,
+         "energy": 0,
+         "integrity": 0
+        },
+        "do": [
+         {
+          "block": "wld.trap",
+          "affects": [
+           "operative",
+           "drone",
+           "neutral"
+          ],
+          "arm": 1,
+          "integrity": 0,
+          "maxActive": 3,
+          "radius": 1.5,
+          "range": 5,
+          "revealRange": 0,
+          "seconds": 60,
+          "side": "enemy",
+          "onTrigger": [
+           {
+            "block": "dmg.direct",
+            "amount": {
+             "flat": 25,
+             "compute": 0.3
+            },
+            "pct": 0,
+            "pctCap": 300,
+            "pctOf": "none",
+            "type": "tech"
+           },
+           {
+            "block": "cc.root",
+            "seconds": 0.75
+           },
+           {
+            "block": "cc.blind",
+            "seconds": 2
+           }
+          ]
+         }
+        ]
+       }
+      },
+      {
+       "id": "snare11",
+       "name": "Snare (cc.sleep)",
+       "proc": 0,
+       "root": {
+        "block": "act.active",
+        "castTime": 0.15,
+        "charges": {
+         "block": "act.charges",
+         "max": 2,
+         "sources": [
+          {
+           "block": "rch.time",
+           "seconds": 18
+          }
+         ]
+        },
+        "cost": {
+         "block": "res.cost",
+         "bandwidth": 20,
+         "credits": 0,
+         "energy": 0,
+         "integrity": 0
+        },
+        "do": [
+         {
+          "block": "wld.trap",
+          "affects": [
+           "operative",
+           "drone",
+           "neutral"
+          ],
+          "arm": 1,
+          "integrity": 0,
+          "maxActive": 3,
+          "radius": 1.5,
+          "range": 5,
+          "revealRange": 0,
+          "seconds": 60,
+          "side": "enemy",
+          "onTrigger": [
+           {
+            "block": "dmg.direct",
+            "amount": {
+             "flat": 25,
+             "compute": 0.3
+            },
+            "pct": 0,
+            "pctCap": 300,
+            "pctOf": "none",
+            "type": "tech"
+           },
+           {
+            "block": "cc.root",
+            "seconds": 0.75
+           },
+           {
+            "block": "cc.sleep",
+            "seconds": 2.5
+           }
+          ]
+         }
+        ]
+       }
+      },
+      {
+       "id": "needle12",
+       "name": "Needle (cnd.line_of_sight)",
+       "proc": 0,
+       "root": {
+        "block": "act.active",
+        "castTime": 0.15,
+        "charges": {
+         "block": "act.charges",
+         "max": 1,
+         "sources": [
+          {
+           "block": "rch.time",
+           "seconds": 16
+          }
+         ]
+        },
+        "cost": {
+         "block": "res.cost",
+         "bandwidth": 15,
+         "credits": 0,
+         "energy": 0,
+         "integrity": 0
+        },
+        "do": [
+         {
+          "block": "del.line",
+          "affects": [
+           "operative",
+           "drone",
+           "neutral"
+          ],
+          "range": 8,
+          "side": "enemy",
+          "speed": 24,
+          "width": 0.6,
+          "onHit": [
+           {
+            "block": "cnd.line_of_sight",
+            "from": "caster",
+            "then": [
+             {
+              "block": "dmg.direct",
+              "amount": {
+               "flat": 20,
+               "compute": 0.4
+              },
+              "pct": 0,
+              "pctCap": 300,
+              "pctOf": "none",
+              "type": "tech"
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       }
+      },
+      {
+       "id": "ricochet13",
+       "name": "Ricochet (hit.first)",
+       "proc": 0,
+       "root": {
+        "block": "act.active",
+        "castTime": 0.15,
+        "charges": {
+         "block": "act.charges",
+         "max": 1,
+         "sources": [
+          {
+           "block": "rch.time",
+           "seconds": 14
+          }
+         ]
+        },
+        "cost": {
+         "block": "res.cost",
+         "bandwidth": 20,
+         "credits": 0,
+         "energy": 0,
+         "integrity": 0
+        },
+        "do": [
+         {
+          "block": "del.line",
+          "affects": [
+           "operative",
+           "drone",
+           "neutral"
+          ],
+          "range": 8,
+          "side": "enemy",
+          "speed": 24,
+          "width": 0.6,
+          "hit": {
+           "block": "hit.first"
+          },
+          "onHit": [
+           {
+            "block": "dmg.direct",
+            "amount": {
+             "flat": 25,
+             "weaponPower": 0.35
+            },
+            "pct": 0,
+            "pctCap": 300,
+            "pctOf": "none",
+            "type": "kinetic"
+           }
+          ]
+         }
+        ]
+       }
+      },
+      {
+       "id": "needle14",
+       "name": "Needle (st.vulnerable)",
+       "proc": 0,
+       "root": {
+        "block": "act.active",
+        "castTime": 0.15,
+        "charges": {
+         "block": "act.charges",
+         "max": 1,
+         "sources": [
+          {
+           "block": "rch.time",
+           "seconds": 16
+          }
+         ]
+        },
+        "cost": {
+         "block": "res.cost",
+         "bandwidth": 15,
+         "credits": 0,
+         "energy": 0,
+         "integrity": 0
+        },
+        "do": [
+         {
+          "block": "del.line",
+          "affects": [
+           "operative",
+           "drone",
+           "neutral"
+          ],
+          "range": 8,
+          "side": "enemy",
+          "speed": 24,
+          "width": 0.6,
+          "onHit": [
+           {
+            "block": "dmg.direct",
+            "amount": {
+             "flat": 20,
+             "compute": 0.4
+            },
+            "pct": 0,
+            "pctCap": 300,
+            "pctOf": "none",
+            "type": "tech"
+           },
+           {
+            "block": "st.vulnerable",
+            "pct": 0.15,
+            "seconds": 3
+           }
+          ]
+         }
+        ]
+       }
+      }
+     ],
+     "plan": [
+      "weapon",
+      "fireRate",
+      "integrity",
+      "critChance",
+      "lifesteal",
+      "attackRange"
+     ],
+     "dodge": false
+    },
+    {
+     "type": "cat",
+     "lane": "bottom",
+     "defs": [
+      {
+       "id": "snare20",
+       "name": "Snare (cc.break)",
+       "proc": 0,
+       "root": {
+        "block": "act.active",
+        "castTime": 0.15,
+        "charges": {
+         "block": "act.charges",
+         "max": 2,
+         "sources": [
+          {
+           "block": "rch.time",
+           "seconds": 18
+          }
+         ]
+        },
+        "cost": {
+         "block": "res.cost",
+         "bandwidth": 20,
+         "credits": 0,
+         "energy": 0,
+         "integrity": 0
+        },
+        "do": [
+         {
+          "block": "wld.trap",
+          "affects": [
+           "operative",
+           "drone",
+           "neutral"
+          ],
+          "arm": 1,
+          "integrity": 0,
+          "maxActive": 3,
+          "radius": 1.5,
+          "range": 5,
+          "revealRange": 0,
+          "seconds": 60,
+          "side": "enemy",
+          "onTrigger": [
+           {
+            "block": "dmg.direct",
+            "amount": {
+             "flat": 25,
+             "compute": 0.3
+            },
+            "pct": 0,
+            "pctCap": 300,
+            "pctOf": "none",
+            "type": "tech"
+           },
+           {
+            "block": "cc.root",
+            "seconds": 0.75
+           },
+           {
+            "block": "cc.break",
+            "seconds": 3
+           }
+          ]
+         }
+        ]
+       }
+      },
+      {
+       "id": "snare21",
+       "name": "Snare (cc.suppress)",
+       "proc": 0,
+       "root": {
+        "block": "act.active",
+        "castTime": 0.15,
+        "charges": {
+         "block": "act.charges",
+         "max": 2,
+         "sources": [
+          {
+           "block": "rch.time",
+           "seconds": 18
+          }
+         ]
+        },
+        "cost": {
+         "block": "res.cost",
+         "bandwidth": 20,
+         "credits": 0,
+         "energy": 0,
+         "integrity": 0
+        },
+        "do": [
+         {
+          "block": "wld.trap",
+          "affects": [
+           "operative",
+           "drone",
+           "neutral"
+          ],
+          "arm": 1,
+          "integrity": 0,
+          "maxActive": 3,
+          "radius": 1.5,
+          "range": 5,
+          "revealRange": 0,
+          "seconds": 60,
+          "side": "enemy",
+          "onTrigger": [
+           {
+            "block": "dmg.direct",
+            "amount": {
+             "flat": 25,
+             "compute": 0.3
+            },
+            "pct": 0,
+            "pctCap": 300,
+            "pctOf": "none",
+            "type": "tech"
+           },
+           {
+            "block": "cc.root",
+            "seconds": 0.75
+           },
+           {
+            "block": "cc.suppress",
+            "seconds": 1
+           }
+          ]
+         }
+        ]
+       }
+      },
+      {
+       "id": "needle22",
+       "name": "Needle (cnd.target_status)",
+       "proc": 0,
+       "root": {
+        "block": "act.active",
+        "castTime": 0.15,
+        "charges": {
+         "block": "act.charges",
+         "max": 1,
+         "sources": [
+          {
+           "block": "rch.time",
+           "seconds": 16
+          }
+         ]
+        },
+        "cost": {
+         "block": "res.cost",
+         "bandwidth": 15,
+         "credits": 0,
+         "energy": 0,
+         "integrity": 0
+        },
+        "do": [
+         {
+          "block": "del.line",
+          "affects": [
+           "operative",
+           "drone",
+           "neutral"
+          ],
+          "range": 8,
+          "side": "enemy",
+          "speed": 24,
+          "width": 0.6,
+          "onHit": [
+           {
+            "block": "cnd.target_status",
+            "status": "cc",
+            "then": [
+             {
+              "block": "dmg.direct",
+              "amount": {
+               "flat": 20,
+               "compute": 0.4
+              },
+              "pct": 0,
+              "pctCap": 300,
+              "pctOf": "none",
+              "type": "tech"
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       }
+      },
+      {
+       "id": "needle23",
+       "name": "Needle (hit.return)",
+       "proc": 0,
+       "root": {
+        "block": "act.active",
+        "castTime": 0.15,
+        "charges": {
+         "block": "act.charges",
+         "max": 1,
+         "sources": [
+          {
+           "block": "rch.time",
+           "seconds": 16
+          }
+         ]
+        },
+        "cost": {
+         "block": "res.cost",
+         "bandwidth": 15,
+         "credits": 0,
+         "energy": 0,
+         "integrity": 0
+        },
+        "do": [
+         {
+          "block": "del.line",
+          "affects": [
+           "operative",
+           "drone",
+           "neutral"
+          ],
+          "range": 8,
+          "side": "enemy",
+          "speed": 24,
+          "width": 0.6,
+          "onHit": [
+           {
+            "block": "dmg.direct",
+            "amount": {
+             "flat": 20,
+             "compute": 0.4
+            },
+            "pct": 0,
+            "pctCap": 300,
+            "pctOf": "none",
+            "type": "tech"
+           }
+          ],
+          "hit": {
+           "block": "hit.return",
+           "max": 2,
+           "factor": 0.5
+          }
+         }
+        ]
+       }
+      },
+      {
+       "id": "overclock24",
+       "name": "Overclock (trg.chance)",
+       "proc": 0,
+       "root": {
+        "block": "act.passive",
+        "trigger": {
+         "block": "trg.chance",
+         "on": "attack",
+         "pct": 0.25,
+         "affects": [
+          "operative",
+          "drone",
+          "neutral"
+         ],
+         "effects": [
+          {
+           "block": "st.boost",
+           "amount": 0.2,
+           "seconds": 5,
+           "stat": "recharge"
+          }
+         ]
+        }
+       }
+      }
+     ],
+     "plan": [
+      "integrity",
+      "plating",
+      "firewall",
+      "chassis",
+      "resilience",
+      "integrityRegen"
+     ],
+     "dodge": false
+    },
+    {
+     "type": "cat",
+     "lane": "top",
+     "defs": [
+      {
+       "id": "snare30",
+       "name": "Snare (cc.charm)",
+       "proc": 0,
+       "root": {
+        "block": "act.active",
+        "castTime": 0.15,
+        "charges": {
+         "block": "act.charges",
+         "max": 2,
+         "sources": [
+          {
+           "block": "rch.time",
+           "seconds": 18
+          }
+         ]
+        },
+        "cost": {
+         "block": "res.cost",
+         "bandwidth": 20,
+         "credits": 0,
+         "energy": 0,
+         "integrity": 0
+        },
+        "do": [
+         {
+          "block": "wld.trap",
+          "affects": [
+           "operative",
+           "drone",
+           "neutral"
+          ],
+          "arm": 1,
+          "integrity": 0,
+          "maxActive": 3,
+          "radius": 1.5,
+          "range": 5,
+          "revealRange": 0,
+          "seconds": 60,
+          "side": "enemy",
+          "onTrigger": [
+           {
+            "block": "dmg.direct",
+            "amount": {
+             "flat": 25,
+             "compute": 0.3
+            },
+            "pct": 0,
+            "pctCap": 300,
+            "pctOf": "none",
+            "type": "tech"
+           },
+           {
+            "block": "cc.root",
+            "seconds": 0.75
+           },
+           {
+            "block": "cc.charm",
+            "seconds": 1,
+            "slowPct": 0.35
+           }
+          ]
+         }
+        ]
+       }
+      },
+      {
+       "id": "snare31",
+       "name": "Snare (cc.taunt)",
+       "proc": 0,
+       "root": {
+        "block": "act.active",
+        "castTime": 0.15,
+        "charges": {
+         "block": "act.charges",
+         "max": 2,
+         "sources": [
+          {
+           "block": "rch.time",
+           "seconds": 18
+          }
+         ]
+        },
+        "cost": {
+         "block": "res.cost",
+         "bandwidth": 20,
+         "credits": 0,
+         "energy": 0,
+         "integrity": 0
+        },
+        "do": [
+         {
+          "block": "wld.trap",
+          "affects": [
+           "operative",
+           "drone",
+           "neutral"
+          ],
+          "arm": 1,
+          "integrity": 0,
+          "maxActive": 3,
+          "radius": 1.5,
+          "range": 5,
+          "revealRange": 0,
+          "seconds": 60,
+          "side": "enemy",
+          "onTrigger": [
+           {
+            "block": "dmg.direct",
+            "amount": {
+             "flat": 25,
+             "compute": 0.3
+            },
+            "pct": 0,
+            "pctCap": 300,
+            "pctOf": "none",
+            "type": "tech"
+           },
+           {
+            "block": "cc.root",
+            "seconds": 0.75
+           },
+           {
+            "block": "cc.taunt",
+            "seconds": 1
+           }
+          ]
+         }
+        ]
+       }
+      },
+      {
+       "id": "contact32",
+       "name": "Contact (cnd.terrain)",
+       "proc": 0,
+       "root": {
+        "block": "act.active",
+        "castTime": 0.15,
+        "charges": {
+         "block": "act.charges",
+         "max": 1,
+         "sources": [
+          {
+           "block": "rch.time",
+           "seconds": 15
+          }
+         ]
+        },
+        "cost": {
+         "block": "res.cost",
+         "bandwidth": 15,
+         "credits": 0,
+         "energy": 0,
+         "integrity": 0
+        },
+        "do": [
+         {
+          "block": "del.target_enemy",
+          "affects": [
+           "operative",
+           "drone",
+           "neutral"
+          ],
+          "range": 5,
+          "side": "enemy",
+          "speed": 0,
+          "effects": [
+           {
+            "block": "cnd.terrain",
+            "who": "target",
+            "near": "wall",
+            "radius": 1.5,
+            "then": [
+             {
+              "block": "dmg.direct",
+              "amount": {
+               "flat": 20,
+               "weaponPower": 0.3
+              },
+              "pct": 0,
+              "pctCap": 300,
+              "pctOf": "none",
+              "type": "kinetic"
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       }
+      },
+      {
+       "id": "needle33",
+       "name": "Needle (mob.leap)",
+       "proc": 0,
+       "root": {
+        "block": "act.active",
+        "castTime": 0.15,
+        "charges": {
+         "block": "act.charges",
+         "max": 1,
+         "sources": [
+          {
+           "block": "rch.time",
+           "seconds": 16
+          }
+         ]
+        },
+        "cost": {
+         "block": "res.cost",
+         "bandwidth": 15,
+         "credits": 0,
+         "energy": 0,
+         "integrity": 0
+        },
+        "do": [
+         {
+          "block": "del.line",
+          "affects": [
+           "operative",
+           "drone",
+           "neutral"
+          ],
+          "range": 8,
+          "side": "enemy",
+          "speed": 24,
+          "width": 0.6,
+          "onHit": [
+           {
+            "block": "dmg.direct",
+            "amount": {
+             "flat": 20,
+             "compute": 0.4
+            },
+            "pct": 0,
+            "pctCap": 300,
+            "pctOf": "none",
+            "type": "tech"
+           }
+          ]
+         },
+         {
+          "block": "mob.leap",
+          "distance": 3
+         }
+        ]
+       }
+      },
+      {
+       "id": "overclock34",
+       "name": "Overclock (trg.on_death)",
+       "proc": 0,
+       "root": {
+        "block": "act.passive",
+        "trigger": {
+         "block": "trg.on_death",
+         "effects": [
+          {
+           "block": "st.boost",
+           "amount": 0.2,
+           "seconds": 5,
+           "stat": "recharge"
+          }
+         ]
+        }
+       }
+      }
+     ],
+     "plan": [
+      "compute",
+      "bandwidth",
+      "bandwidthRegen",
+      "energy",
+      "energyRegen",
+      "rechargeHaste"
+     ],
+     "dodge": false
+    }
+   ],
+   "rosterB": [
+    {
+     "type": "cat",
+     "lane": "top",
+     "defs": [
+      {
+       "id": "snare40",
+       "name": "Snare (cc.disarm)",
+       "proc": 0,
+       "root": {
+        "block": "act.active",
+        "castTime": 0.15,
+        "charges": {
+         "block": "act.charges",
+         "max": 2,
+         "sources": [
+          {
+           "block": "rch.time",
+           "seconds": 18
+          }
+         ]
+        },
+        "cost": {
+         "block": "res.cost",
+         "bandwidth": 20,
+         "credits": 0,
+         "energy": 0,
+         "integrity": 0
+        },
+        "do": [
+         {
+          "block": "wld.trap",
+          "affects": [
+           "operative",
+           "drone",
+           "neutral"
+          ],
+          "arm": 1,
+          "integrity": 0,
+          "maxActive": 3,
+          "radius": 1.5,
+          "range": 5,
+          "revealRange": 0,
+          "seconds": 60,
+          "side": "enemy",
+          "onTrigger": [
+           {
+            "block": "dmg.direct",
+            "amount": {
+             "flat": 25,
+             "compute": 0.3
+            },
+            "pct": 0,
+            "pctCap": 300,
+            "pctOf": "none",
+            "type": "tech"
+           },
+           {
+            "block": "cc.root",
+            "seconds": 0.75
+           },
+           {
+            "block": "cc.disarm",
+            "seconds": 2
+           }
+          ]
+         }
+        ]
+       }
+      },
+      {
+       "id": "snare41",
+       "name": "Snare (cc.tether)",
+       "proc": 0,
+       "root": {
+        "block": "act.active",
+        "castTime": 0.15,
+        "charges": {
+         "block": "act.charges",
+         "max": 2,
+         "sources": [
+          {
+           "block": "rch.time",
+           "seconds": 18
+          }
+         ]
+        },
+        "cost": {
+         "block": "res.cost",
+         "bandwidth": 20,
+         "credits": 0,
+         "energy": 0,
+         "integrity": 0
+        },
+        "do": [
+         {
+          "block": "wld.trap",
+          "affects": [
+           "operative",
+           "drone",
+           "neutral"
+          ],
+          "arm": 1,
+          "integrity": 0,
+          "maxActive": 3,
+          "radius": 1.5,
+          "range": 5,
+          "revealRange": 0,
+          "seconds": 60,
+          "side": "enemy",
+          "onTrigger": [
+           {
+            "block": "dmg.direct",
+            "amount": {
+             "flat": 25,
+             "compute": 0.3
+            },
+            "pct": 0,
+            "pctCap": 300,
+            "pctOf": "none",
+            "type": "tech"
+           },
+           {
+            "block": "cc.root",
+            "seconds": 0.75
+           },
+           {
+            "block": "cc.tether",
+            "to": "caster",
+            "seconds": 1.5,
+            "breakRange": 6,
+            "onHold": [
+             {
+              "block": "cc.root",
+              "seconds": 1.5
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       }
+      },
+      {
+       "id": "needle42",
+       "name": "Needle (def.damage_reduction)",
+       "proc": 0,
+       "root": {
+        "block": "act.active",
+        "castTime": 0.15,
+        "charges": {
+         "block": "act.charges",
+         "max": 1,
+         "sources": [
+          {
+           "block": "rch.time",
+           "seconds": 16
+          }
+         ]
+        },
+        "cost": {
+         "block": "res.cost",
+         "bandwidth": 15,
+         "credits": 0,
+         "energy": 0,
+         "integrity": 0
+        },
+        "do": [
+         {
+          "block": "del.line",
+          "affects": [
+           "operative",
+           "drone",
+           "neutral"
+          ],
+          "range": 8,
+          "side": "enemy",
+          "speed": 24,
+          "width": 0.6,
+          "onHit": [
+           {
+            "block": "dmg.direct",
+            "amount": {
+             "flat": 20,
+             "compute": 0.4
+            },
+            "pct": 0,
+            "pctCap": 300,
+            "pctOf": "none",
+            "type": "tech"
+           }
+          ]
+         },
+         {
+          "block": "def.damage_reduction",
+          "pct": 0.3,
+          "flat": 0,
+          "seconds": 3
+         }
+        ]
+       }
+      },
+      {
+       "id": "needle43",
+       "name": "Needle (mob.teleport)",
+       "proc": 0,
+       "root": {
+        "block": "act.active",
+        "castTime": 0.15,
+        "charges": {
+         "block": "act.charges",
+         "max": 1,
+         "sources": [
+          {
+           "block": "rch.time",
+           "seconds": 16
+          }
+         ]
+        },
+        "cost": {
+         "block": "res.cost",
+         "bandwidth": 15,
+         "credits": 0,
+         "energy": 0,
+         "integrity": 0
+        },
+        "do": [
+         {
+          "block": "del.line",
+          "affects": [
+           "operative",
+           "drone",
+           "neutral"
+          ],
+          "range": 8,
+          "side": "enemy",
+          "speed": 24,
+          "width": 0.6,
+          "onHit": [
+           {
+            "block": "dmg.direct",
+            "amount": {
+             "flat": 20,
+             "compute": 0.4
+            },
+            "pct": 0,
+            "pctCap": 300,
+            "pctOf": "none",
+            "type": "tech"
+           }
+          ]
+         },
+         {
+          "block": "mob.teleport",
+          "to": "base"
+         }
+        ]
+       }
+      },
+      {
+       "id": "refresh44",
+       "name": "System Reboot (wld.pickup)",
+       "proc": 0,
+       "root": {
+        "block": "act.active",
+        "castTime": 0,
+        "charges": {
+         "block": "act.charges",
+         "max": 1,
+         "sources": [
+          {
+           "block": "rch.time",
+           "seconds": 90
+          }
+         ]
+        },
+        "cost": {
+         "block": "res.cost",
+         "bandwidth": 45,
+         "credits": 0,
+         "energy": 0,
+         "integrity": 0
+        },
+        "do": [
+         {
+          "block": "cd.reset",
+          "charges": 1
+         },
+         {
+          "block": "wld.pickup",
+          "range": 6,
+          "radius": 1.2,
+          "seconds": 10,
+          "who": "ally",
+          "onPickup": [
+           {
+            "block": "def.heal",
+            "amount": 60
+           },
+           {
+            "block": "mob.haste",
+            "pct": 0.2,
+            "seconds": 2
+           }
+          ]
+         }
+        ]
+       }
+      }
+     ],
+     "plan": [
+      "mobility",
+      "vision",
+      "kineticPen",
+      "techPen",
+      "healPower",
+      "projectileSpeed"
+     ],
+     "dodge": false
+    },
+    {
+     "type": "cat",
+     "lane": "bottom",
+     "defs": [
+      {
+       "id": "snare50",
+       "name": "Snare (cc.fear)",
+       "proc": 0,
+       "root": {
+        "block": "act.active",
+        "castTime": 0.15,
+        "charges": {
+         "block": "act.charges",
+         "max": 2,
+         "sources": [
+          {
+           "block": "rch.time",
+           "seconds": 18
+          }
+         ]
+        },
+        "cost": {
+         "block": "res.cost",
+         "bandwidth": 20,
+         "credits": 0,
+         "energy": 0,
+         "integrity": 0
+        },
+        "do": [
+         {
+          "block": "wld.trap",
+          "affects": [
+           "operative",
+           "drone",
+           "neutral"
+          ],
+          "arm": 1,
+          "integrity": 0,
+          "maxActive": 3,
+          "radius": 1.5,
+          "range": 5,
+          "revealRange": 0,
+          "seconds": 60,
+          "side": "enemy",
+          "onTrigger": [
+           {
+            "block": "dmg.direct",
+            "amount": {
+             "flat": 25,
+             "compute": 0.3
+            },
+            "pct": 0,
+            "pctCap": 300,
+            "pctOf": "none",
+            "type": "tech"
+           },
+           {
+            "block": "cc.root",
+            "seconds": 0.75
+           },
+           {
+            "block": "cc.fear",
+            "seconds": 1,
+            "slowPct": 0.3
+           }
+          ]
+         }
+        ]
+       }
+      },
+      {
+       "id": "pulse51",
+       "name": "Pulse (cnd.distance)",
+       "proc": 0,
+       "root": {
+        "block": "act.active",
+        "castTime": 0.15,
+        "charges": {
+         "block": "act.charges",
+         "max": 1,
+         "sources": [
+          {
+           "block": "rch.time",
+           "seconds": 14
+          }
+         ]
+        },
+        "cost": {
+         "block": "res.cost",
+         "bandwidth": 15,
+         "credits": 0,
+         "energy": 0,
+         "integrity": 0
+        },
+        "do": [
+         {
+          "block": "del.nova",
+          "affects": [
+           "operative",
+           "drone",
+           "neutral"
+          ],
+          "radius": 3,
+          "side": "enemy",
+          "effects": [
+           {
+            "block": "cnd.distance",
+            "from": "caster",
+            "below": 1.5,
+            "then": [
+             {
+              "block": "dmg.direct",
+              "amount": {
+               "flat": 25,
+               "compute": 0.35
+              },
+              "pct": 0,
+              "pctCap": 300,
+              "pctOf": "none",
+              "type": "tech"
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       }
+      },
+      {
+       "id": "trophy52",
+       "name": "Bounty Surge (def.evasion)",
+       "proc": 0,
+       "root": {
+        "block": "act.passive",
+        "trigger": {
+         "block": "trg.on_kill",
+         "affects": [
+          "operative",
+          "drone",
+          "neutral"
+         ],
+         "at": "self",
+         "on": "takedown",
+         "effects": [
+          {
+           "block": "def.heal",
+           "amount": {
+            "flat": 60,
+            "maxIntegrity": 0.06
+           },
+           "seconds": 0
+          },
+          {
+           "block": "mob.haste",
+           "pct": 0.25,
+           "seconds": 3
+          },
+          {
+           "block": "def.evasion",
+           "seconds": 2.5,
+           "hits": 0
+          }
+         ]
+        }
+       }
+      },
+      {
+       "id": "needle53",
+       "name": "Needle (rch.cover)",
+       "proc": 0,
+       "root": {
+        "block": "act.active",
+        "castTime": 0.15,
+        "charges": {
+         "block": "act.charges",
+         "max": 1,
+         "sources": [
+          {
+           "block": "rch.time",
+           "seconds": 16
+          },
+          {
+           "block": "rch.cover",
+           "seconds": 4
+          }
+         ]
+        },
+        "cost": {
+         "block": "res.cost",
+         "bandwidth": 15,
+         "credits": 0,
+         "energy": 0,
+         "integrity": 0
+        },
+        "do": [
+         {
+          "block": "del.line",
+          "affects": [
+           "operative",
+           "drone",
+           "neutral"
+          ],
+          "range": 8,
+          "side": "enemy",
+          "speed": 24,
+          "width": 0.6,
+          "onHit": [
+           {
+            "block": "dmg.direct",
+            "amount": {
+             "flat": 20,
+             "compute": 0.4
+            },
+            "pct": 0,
+            "pctCap": 300,
+            "pctOf": "none",
+            "type": "tech"
+           }
+          ]
+         }
+        ]
+       }
+      }
+     ],
+     "plan": [
+      "compute",
+      "integrity",
+      "weapon",
+      "bandwidth",
+      "plating",
+      "fireRate"
+     ],
+     "dodge": false
+    },
+    {
+     "type": "cat",
+     "lane": "bottom",
+     "defs": [
+      {
+       "id": "snare60",
+       "name": "Snare (cc.ground)",
+       "proc": 0,
+       "root": {
+        "block": "act.active",
+        "castTime": 0.15,
+        "charges": {
+         "block": "act.charges",
+         "max": 2,
+         "sources": [
+          {
+           "block": "rch.time",
+           "seconds": 18
+          }
+         ]
+        },
+        "cost": {
+         "block": "res.cost",
+         "bandwidth": 20,
+         "credits": 0,
+         "energy": 0,
+         "integrity": 0
+        },
+        "do": [
+         {
+          "block": "wld.trap",
+          "affects": [
+           "operative",
+           "drone",
+           "neutral"
+          ],
+          "arm": 1,
+          "integrity": 0,
+          "maxActive": 3,
+          "radius": 1.5,
+          "range": 5,
+          "revealRange": 0,
+          "seconds": 60,
+          "side": "enemy",
+          "onTrigger": [
+           {
+            "block": "dmg.direct",
+            "amount": {
+             "flat": 25,
+             "compute": 0.3
+            },
+            "pct": 0,
+            "pctCap": 300,
+            "pctOf": "none",
+            "type": "tech"
+           },
+           {
+            "block": "cc.root",
+            "seconds": 0.75
+           },
+           {
+            "block": "cc.ground",
+            "seconds": 2
+           }
+          ]
+         }
+        ]
+       }
+      },
+      {
+       "id": "contact61",
+       "name": "Contact (cnd.facing)",
+       "proc": 0,
+       "root": {
+        "block": "act.active",
+        "castTime": 0.15,
+        "charges": {
+         "block": "act.charges",
+         "max": 1,
+         "sources": [
+          {
+           "block": "rch.time",
+           "seconds": 15
+          }
+         ]
+        },
+        "cost": {
+         "block": "res.cost",
+         "bandwidth": 15,
+         "credits": 0,
+         "energy": 0,
+         "integrity": 0
+        },
+        "do": [
+         {
+          "block": "del.target_enemy",
+          "affects": [
+           "operative",
+           "drone",
+           "neutral"
+          ],
+          "range": 5,
+          "side": "enemy",
+          "speed": 0,
+          "effects": [
+           {
+            "block": "cnd.facing",
+            "relation": "behind",
+            "then": [
+             {
+              "block": "dmg.direct",
+              "amount": {
+               "flat": 20,
+               "weaponPower": 0.3
+              },
+              "pct": 0,
+              "pctCap": 300,
+              "pctOf": "none",
+              "type": "kinetic"
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       }
+      },
+      {
+       "id": "trophy62",
+       "name": "Bounty Surge (def.health_floor)",
+       "proc": 0,
+       "root": {
+        "block": "act.passive",
+        "trigger": {
+         "block": "trg.on_kill",
+         "affects": [
+          "operative",
+          "drone",
+          "neutral"
+         ],
+         "at": "self",
+         "on": "takedown",
+         "effects": [
+          {
+           "block": "def.heal",
+           "amount": {
+            "flat": 60,
+            "maxIntegrity": 0.06
+           },
+           "seconds": 0
+          },
+          {
+           "block": "mob.haste",
+           "pct": 0.25,
+           "seconds": 3
+          },
+          {
+           "block": "def.health_floor",
+           "minPct": 0.05,
+           "seconds": 3
+          }
+         ]
+        }
+       }
+      },
+      {
+       "id": "needle63",
+       "name": "Needle (rch.damage_taken)",
+       "proc": 0,
+       "root": {
+        "block": "act.active",
+        "castTime": 0.15,
+        "charges": {
+         "block": "act.charges",
+         "max": 1,
+         "sources": [
+          {
+           "block": "rch.time",
+           "seconds": 16
+          },
+          {
+           "block": "rch.damage_taken",
+           "amount": 250,
+           "classes": [
+            "enemyOperative",
+            "enemyDrone",
+            "neutral"
+           ]
+          }
+         ]
+        },
+        "cost": {
+         "block": "res.cost",
+         "bandwidth": 15,
+         "credits": 0,
+         "energy": 0,
+         "integrity": 0
+        },
+        "do": [
+         {
+          "block": "del.line",
+          "affects": [
+           "operative",
+           "drone",
+           "neutral"
+          ],
+          "range": 8,
+          "side": "enemy",
+          "speed": 24,
+          "width": 0.6,
+          "onHit": [
+           {
+            "block": "dmg.direct",
+            "amount": {
+             "flat": 20,
+             "compute": 0.4
+            },
+            "pct": 0,
+            "pctCap": 300,
+            "pctOf": "none",
+            "type": "tech"
+           }
+          ]
+         }
+        ]
+       }
+      }
+     ],
+     "plan": [
+      "weapon",
+      "fireRate",
+      "integrity",
+      "critChance",
+      "lifesteal",
+      "attackRange"
+     ],
+     "dodge": false
+    },
+    {
+     "type": "cat",
+     "lane": "top",
+     "defs": [
+      {
+       "id": "snare70",
+       "name": "Snare (cc.polymorph)",
+       "proc": 0,
+       "root": {
+        "block": "act.active",
+        "castTime": 0.15,
+        "charges": {
+         "block": "act.charges",
+         "max": 2,
+         "sources": [
+          {
+           "block": "rch.time",
+           "seconds": 18
+          }
+         ]
+        },
+        "cost": {
+         "block": "res.cost",
+         "bandwidth": 20,
+         "credits": 0,
+         "energy": 0,
+         "integrity": 0
+        },
+        "do": [
+         {
+          "block": "wld.trap",
+          "affects": [
+           "operative",
+           "drone",
+           "neutral"
+          ],
+          "arm": 1,
+          "integrity": 0,
+          "maxActive": 3,
+          "radius": 1.5,
+          "range": 5,
+          "revealRange": 0,
+          "seconds": 60,
+          "side": "enemy",
+          "onTrigger": [
+           {
+            "block": "dmg.direct",
+            "amount": {
+             "flat": 25,
+             "compute": 0.3
+            },
+            "pct": 0,
+            "pctCap": 300,
+            "pctOf": "none",
+            "type": "tech"
+           },
+           {
+            "block": "cc.root",
+            "seconds": 0.75
+           },
+           {
+            "block": "cc.polymorph",
+            "seconds": 1.5,
+            "slowPct": 0.4
+           }
+          ]
+         }
+        ]
+       }
+      },
+      {
+       "id": "contact71",
+       "name": "Contact (cnd.hp)",
+       "proc": 0,
+       "root": {
+        "block": "act.active",
+        "castTime": 0.15,
+        "charges": {
+         "block": "act.charges",
+         "max": 1,
+         "sources": [
+          {
+           "block": "rch.time",
+           "seconds": 15
+          }
+         ]
+        },
+        "cost": {
+         "block": "res.cost",
+         "bandwidth": 15,
+         "credits": 0,
+         "energy": 0,
+         "integrity": 0
+        },
+        "do": [
+         {
+          "block": "cnd.hp",
+          "who": "self",
+          "below": 0.5,
+          "then": [
+           {
+            "block": "del.target_enemy",
+            "affects": [
+             "operative",
+             "drone",
+             "neutral"
+            ],
+            "range": 5,
+            "side": "enemy",
+            "speed": 0,
+            "effects": [
+             {
+              "block": "dmg.direct",
+              "amount": {
+               "flat": 20,
+               "weaponPower": 0.3
+              },
+              "pct": 0,
+              "pctCap": 300,
+              "pctOf": "none",
+              "type": "kinetic"
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       }
+      },
+      {
+       "id": "trophy72",
+       "name": "Bounty Surge (def.invulnerable)",
+       "proc": 0,
+       "root": {
+        "block": "act.passive",
+        "trigger": {
+         "block": "trg.on_kill",
+         "affects": [
+          "operative",
+          "drone",
+          "neutral"
+         ],
+         "at": "self",
+         "on": "takedown",
+         "effects": [
+          {
+           "block": "def.heal",
+           "amount": {
+            "flat": 60,
+            "maxIntegrity": 0.06
+           },
+           "seconds": 0
+          },
+          {
+           "block": "mob.haste",
+           "pct": 0.25,
+           "seconds": 3
+          },
+          {
+           "block": "def.invulnerable",
+           "seconds": 1.5
+          }
+         ]
+        }
+       }
+      },
+      {
+       "id": "needle73",
+       "name": "Needle (rch.last_hit)",
+       "proc": 0,
+       "root": {
+        "block": "act.active",
+        "castTime": 0.15,
+        "charges": {
+         "block": "act.charges",
+         "max": 1,
+         "sources": [
+          {
+           "block": "rch.time",
+           "seconds": 16
+          },
+          {
+           "block": "rch.last_hit",
+           "count": 3,
+           "classes": [
+            "enemyDrone",
+            "neutral"
+           ]
+          }
+         ]
+        },
+        "cost": {
+         "block": "res.cost",
+         "bandwidth": 15,
+         "credits": 0,
+         "energy": 0,
+         "integrity": 0
+        },
+        "do": [
+         {
+          "block": "del.line",
+          "affects": [
+           "operative",
+           "drone",
+           "neutral"
+          ],
+          "range": 8,
+          "side": "enemy",
+          "speed": 24,
+          "width": 0.6,
+          "onHit": [
+           {
+            "block": "dmg.direct",
+            "amount": {
+             "flat": 20,
+             "compute": 0.4
+            },
+            "pct": 0,
+            "pctCap": 300,
+            "pctOf": "none",
+            "type": "tech"
+           }
+          ]
+         }
+        ]
+       }
+      }
+     ],
+     "plan": [
+      "integrity",
+      "plating",
+      "firewall",
+      "chassis",
+      "resilience",
+      "integrityRegen"
+     ],
+     "dodge": false
+    }
+   ],
+   "balancePatch": {
+    "credits": {
+     "start": 9000,
+     "passivePerSecond": 12
+    },
+    "structures": {
+     "outer": {
+      "integrity": 5000
+     },
+     "middle": {
+      "integrity": 6000
+     },
+     "gate": {
+      "integrity": 7000
+     },
+     "core": {
+      "integrity": 10000
+     }
+    }
+   },
+   "why": "37 blocks that no Program of the catalogue or the examples contains (act.channel, cc.blind, cc.break, cc.charm, cc.disarm, cc.fear, cc.ground, cc.polymorph, cc.silence, cc.sleep, cc.suppress, cc.taunt, cc.tether, cnd.distance, cnd.facing, cnd.hp, cnd.isolation, cnd.line_of_sight, cnd.target_status, cnd.terrain, def.damage_reduction, def.evasion, def.health_floor, def.invulnerable, def.untargetable, hit.first, hit.return, mob.leap, mob.teleport, rch.cover, rch.damage_taken, rch.last_hit, rch.still, st.vulnerable, trg.chance, trg.on_death, wld.pickup), each in a Program that one step of the shop makes from a catalogue Program; not reachable that way: rch.catch"
+  },
+  {
+   "name": "backstreet-2v2-shoppers",
+   "map": "backstreet",
+   "mode": "2v2",
+   "seed": 17,
+   "maxMinutes": 12,
+   "roster": [
+    {
+     "type": "shopper",
+     "lane": "mid"
+    },
+    {
+     "type": "laner",
+     "lane": "mid"
+    }
+   ],
+   "rosterB": [
+    {
+     "type": "shopper",
+     "lane": "mid",
+     "late": 1,
+     "shopper": {
+      "every": 4,
+      "maxPrograms": 6
+     }
+    },
+    {
+     "type": "denier",
+     "lane": "mid",
+     "late": 2
+    }
+   ],
+   "balancePatch": {
+    "credits": {
+     "start": 40000
+    }
+   },
+   "why": "two shoppers with a full purse walk every kind of shop step up and down, quote, sell, and send what must be refused; the commands of team B arrive inside the window, one and two ticks late"
+  },
+  {
+   "name": "backstreet-1v1-shopper",
+   "map": "backstreet",
+   "mode": "1v1",
+   "seed": 18,
+   "maxMinutes": 10,
+   "roster": [
+    {
+     "type": "shopper",
+     "lane": "mid",
+     "shopper": {
+      "every": 10,
+      "maxPrograms": 2
+     }
+    }
+   ],
+   "rosterB": [
+    {
+     "type": "laner",
+     "lane": "mid"
+    }
+   ],
+   "why": "a shopper with the purse the game ships with: steps it cannot pay, refunds, the end of a match it loses"
+  },
+  {
+   "name": "district-4v4-objectives",
+   "map": "district",
+   "mode": "4v4",
+   "seed": 19,
+   "maxMinutes": 30,
+   "roster": [
+    {
+     "type": "jungler",
+     "lane": "top"
+    },
+    {
+     "type": "jungler",
+     "lane": "bottom"
+    },
+    {
+     "type": "tank",
+     "lane": "bottom"
+    },
+    {
+     "type": "laner",
+     "lane": "top"
+    }
+   ],
+   "rosterB": [
+    {
+     "type": "jungler",
+     "lane": "top"
+    },
+    {
+     "type": "jungler",
+     "lane": "bottom"
+    },
+    {
+     "type": "onhit",
+     "lane": "bottom"
+    },
+    {
+     "type": "denier",
+     "lane": "top"
+    }
+   ],
+   "balancePatch": {
+    "structures": {
+     "outer": {
+      "integrity": 6000
+     },
+     "middle": {
+      "integrity": 7000
+     },
+     "gate": {
+      "integrity": 8000
+     },
+     "core": {
+      "integrity": 12000
+     }
+    }
+   },
+   "streams": [
+    0
+   ],
+   "why": "a long match with hard structures and two junglers a team: camps, buffs and their pickups, the Relay, the Wrecker and its mech"
+  },
+  {
+   "name": "district-4v4-human-mixed",
+   "map": "district",
+   "mode": "4v4-human",
+   "seed": 20,
+   "maxMinutes": 12,
+   "roster": [
+    {
+     "type": "poke",
+     "lane": "top"
+    },
+    {
+     "type": "burst.kit",
+     "lane": "bottom"
+    },
+    {
+     "type": "denier",
+     "lane": "bottom",
+     "late": 5
+    },
+    {
+     "type": "jungler",
+     "lane": "top"
+    }
+   ],
+   "rosterB": [
+    {
+     "type": "zone.kit",
+     "lane": "top"
+    },
+    {
+     "type": "assassin.kit",
+     "lane": "bottom"
+    },
+    {
+     "type": "laner",
+     "lane": "bottom",
+     "late": 3
+    },
+    {
+     "type": "tank",
+     "lane": "top"
+    }
+   ],
+   "why": "builds, the other kits and default bots together in the long window (a mode played by hand runs no scripts), two seats with commands that arrive inside the window, stopped by the limit instead of ending"
+  }
+ ]
+}

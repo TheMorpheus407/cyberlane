@@ -1,0 +1,12 @@
+{
+  "name": "assist-combo",
+  "version": "1.1.0",
+  "description": "Fires your control Program and then your damage Programs into the held target, each at the earliest moment it will land. Space: full engage on the nearest enemy Operative. V: push the lane.",
+  "api": 1,
+  "automation": "full",
+  "main": "main.lua",
+  "keys": [
+    { "id": "engage", "key": "Space", "title": "Engage the nearest enemy Operative" },
+    { "id": "push", "key": "KeyV", "title": "Push the lane (again: stop)" }
+  ]
+}

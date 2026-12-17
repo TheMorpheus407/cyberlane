@@ -1,0 +1,26 @@
+# Run `native/build.sh format-check` to check our C++ sources and `native/build.sh format` to rewrite them.
+# Both skip build output, vendored code and generated Lua. Long lines keep translated TypeScript lines together.
+BasedOnStyle: Google
+Language: Cpp
+Standard: c++20
+ColumnLimit: 150
+IndentWidth: 2
+AccessModifierOffset: -1
+PointerAlignment: Left
+DerivePointerAlignment: false
+AllowShortFunctionsOnASingleLine: Inline
+AllowShortIfStatementsOnASingleLine: WithoutElse
+AllowShortLoopsOnASingleLine: true
+AllowShortLambdasOnASingleLine: Inline
+AllowShortBlocksOnASingleLine: Never
+AllowShortCaseLabelsOnASingleLine: false
+BinPackArguments: true
+BinPackParameters: true
+ReflowComments: false
+SortIncludes: CaseSensitive
+IncludeBlocks: Preserve
+InsertBraces: false
+InsertNewlineAtEOF: true
+KeepEmptyLinesAtTheStartOfBlocks: false
+MaxEmptyLinesToKeep: 1
+SpacesBeforeTrailingComments: 2

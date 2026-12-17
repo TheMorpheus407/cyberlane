@@ -1,0 +1,31 @@
+// material: soft
+// Shared particle column, from fx/shared.md, "The shared particles" (Column), and Fx.md 5.3.
+// Browser references for the shared shape: G/vfx.ts, G/vfxParticle.ts and G/vfxShaders.ts.
+float4 FxSharedParticleColumn(FCyberlaneFxPixel P)
+{
+    const float EdgePixels = 1.5;
+    const float MinFootprint = 0.00001;
+    const float Up = P.UV.y;
+    const float Across = abs(2.0 * P.UV.x - 1.0);
+    const float HalfWidth = lerp(0.75, 0.22, P.T) * lerp(1.0, 0.55, Up);
+    const float SideDistance = HalfWidth - Across;
+    const float SideFilter = max(EdgePixels * fwidth(SideDistance), MinFootprint);
+    const float Silhouette = saturate(0.5 + SideDistance / SideFilter);
+
+    const float LitFraction = 0.66;
+    const float Phase = 7.0 * Up - 5.0 * P.Extra.x * P.T + P.Extra.y;
+    const float BandFilter = max(EdgePixels * fwidth(Phase), MinFootprint);
+    // Integrate the lit portion across the pixel, including any band boundaries it crosses.
+    const float2 Bounds = Phase + float2(-0.5, 0.5) * BandFilter;
+    const float2 LitIntegral = floor(Bounds) * LitFraction + max(frac(Bounds) - (1.0 - LitFraction), 0.0);
+    const float Bands = saturate((LitIntegral.y - LitIntegral.x) / BandFilter);
+
+    const float TopFade = 1.0 - smoothstep(0.55, 1.0, Up);
+    const float Alpha = Silhouette * Bands * TopFade * (1.0 - P.T * P.T) * P.Extra.z;
+    const float CoreDistance = 0.30 * HalfWidth - Across;
+    const float CoreFilter = max(EdgePixels * fwidth(CoreDistance), MinFootprint);
+    const float Core = saturate(0.5 + CoreDistance / CoreFilter);
+    const float3 Colour = lerp(P.Team, float3(1.0, 1.0, 1.0), 0.5 * Core);
+    clip(Alpha - 0.004);
+    return float4(Colour * Alpha, Alpha);
+}

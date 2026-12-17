@@ -1,0 +1,9 @@
+{
+  "name": "assist-shop",
+  "version": "1.0.0",
+  "description": "Buys a build order whenever you stand in your base or wait for a respawn, and decides three things by price quote.",
+  "api": 1,
+  "automation": "base",
+  "main": "main.lua",
+  "modules": ["kit.lua"]
+}

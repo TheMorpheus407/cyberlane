@@ -1,0 +1,206 @@
+// HUSH's six road marks, from docs/unreal/modules/fx/hush.md, Pools / HushPlates.
+// Browser counterparts in hushFx: pools.ts, shaderCommon.ts, groundShader.ts and
+// palette.ts. The sibling slabShader.ts and flameShader.ts shade upright pieces.
+// HushPools owns the mesh, count and draw order. All distances below are metres.
+
+static float PlateBox(float2 p, float2 h)
+{
+    float2 d = abs(p) - h;
+    return max(d.x, d.y);
+}
+
+struct FHushPlatePixel
+{
+    float PixelWidth;
+
+    float Fill(float d)
+    {
+        float w = max(0.7 * PixelWidth, 1e-4);
+        return 1.0 - smoothstep(-w, w, d);
+    }
+
+    float Line(float d, float halfWidth)
+    {
+        return Fill(abs(d) - max(halfWidth, 1.1 * PixelWidth));
+    }
+
+    // The stronger lattice stroke supplies both coverage and the segment's hash.
+    float2 Lattice(float2 p, float pitch, float halfWidth)
+    {
+        float2 q = p / pitch;
+        float2 d = (0.5 - abs(frac(q) - 0.5)) * pitch;
+        float onX = Line(d.x, halfWidth);
+        float onY = Line(d.y, halfWidth);
+        // HushPlates lattice assigns a distinct hash coordinate to each axis and segment.
+        float2 segment = onX > onY ? float2(3.1 * floor(q.x + 0.5), floor(q.y) + 17)
+                                   : float2(floor(q.x) + 41, 5.3 * floor(q.y + 0.5));
+        return float2(max(onX, onY), frac(sin(dot(segment, float2(127.1, 311.7))) * 43758.5453));
+    }
+};
+
+static float PlateFlame(float2 q)
+{
+    const float baseRadius = 0.30, tipRadius = 0.05, height = 0.82;
+    float2 p = float2(abs(q.x), q.y + baseRadius);
+    float b = (baseRadius - tipRadius) / height;
+    float a = sqrt(1.0 - b * b);
+    float k = dot(p, float2(-b, a));
+    if (k < 0) return length(p) - baseRadius;
+    if (k > a * height) return length(p - float2(0, height)) - tipRadius;
+    return dot(p, float2(a, b)) - baseRadius;
+}
+
+static float3 PlateElectricTeam(float3 c)
+{
+    float peak = max(c.r, max(c.g, c.b));
+    float grey = min(c.r, min(c.g, c.b));
+    float3 pure = max(c - 0.92 * grey, 0);
+    float strongest = max(pure.r, max(pure.g, pure.b));
+    if (strongest >= 1e-4) c = pure * (peak / strongest);
+    // The Pools electricTeam rule boosts blue for red-violet teams.
+    if (c.r > 2 * c.g && c.b > 1.5 * c.g) c.b = min(1, 1.38 * c.b);
+    return c;
+}
+
+float4 FxHushPlates(FCyberlaneFxPixel P)
+{
+    // The sheet's local X/Z plane is Unreal X/Y. V decreases along the cast.
+    float2 h = 0.5 * P.Size.xy;
+    float2 m = float2(P.UV.x - 0.5, 0.5 - P.UV.y) * P.Size.xy;
+    FHushPlatePixel platePixel;
+    platePixel.PixelWidth = max(length(ddx(m)), length(ddy(m)));
+    float edge = -PlateBox(m, h);
+    float age = P.T;
+    float mask = 0, warm = 0, teamMix = 0, glow = 0;
+
+    switch ((int)P.P1)
+    {
+    case 0: // Stamp
+    {
+        float press = lerp(1.12, 1.0, smoothstep(0, 0.12, age));
+        float2 hp = 0.94 * h / press;
+        float d = -PlateBox(m, hp);
+        float outer = platePixel.Line(d, 0.030);
+        float inner = platePixel.Line(d - 0.13, 0.014);
+        float2 cornerOffset = abs(m) - (hp - 0.13);
+        float corner = platePixel.Fill(PlateBox(cornerOffset, 0.05));
+        float lattice = platePixel.Lattice(m, max(P.Extra.x, 0.2), 0.008).x;
+        float inside = step(0.2, d) * (1 - smoothstep(0.1, 0.5, age));
+        mask = max(max(outer, inner), max(corner, 0.5 * lattice * inside));
+        teamMix = inner;
+        warm = max(corner, P.Extra.w * (1 - smoothstep(0, 0.25, age)));
+        glow = step(0, d) * (1 - smoothstep(0, 0.3, age)) * 0.10 * P.Extra.w;
+        break;
+    }
+    case 1: // Crack
+    {
+        float pitch = max(P.Extra.x, 0.15);
+        float2 extent = abs(m) / h;
+        float reach = max(extent.x, extent.y);
+        float2 lattice = platePixel.Lattice(m, pitch, 0.012);
+        float grown = step(reach, 1.05 * smoothstep(0, 0.16, age));
+        float broke = step(lattice.y, max(P.Extra.y, 0.2) * (1.15 - reach));
+        float middle = platePixel.Line(PlateBox(m, pitch / 2), 0.022);
+        mask = max(lattice.x * broke * grown * (0.85 - 0.45 * reach), middle);
+        warm = (1 - smoothstep(0, 0.55, reach)) * (1 - smoothstep(0.1, 0.7, age));
+        glow = (1 - smoothstep(0, 0.6, reach)) * (1 - smoothstep(0, 0.35, age)) * 0.08;
+        break;
+    }
+    case 2: // Circle
+    {
+        float r = length(m) / h.x;
+        bool bReleased = P.Extra.x >= 0.5;
+        float closing = bReleased ? 1 : lerp(1.25, 1.0, smoothstep(0, 0.7, age));
+        float rim = platePixel.Line((r - closing) * h.x, 0.034);
+        float rim2 = bReleased ? platePixel.Line((r - 0.93) * h.x, 0.010) : 0;
+        float square = platePixel.Line(PlateBox(m, 0.66 * h.x), 0.018);
+        float lattice = platePixel.Lattice(m, 0.22 * h.x, 0.009).x;
+        float field = step(r, 0.9) * smoothstep(0.30, 0.75, r);
+        float wave = 0;
+        if (bReleased)
+        {
+            float waveSize = h.x * lerp(0.1, 0.92, smoothstep(0, 0.3, age));
+            wave = platePixel.Line(PlateBox(m, waveSize), 0.03) * (1 - smoothstep(0.2, 0.4, age)) * step(r, 0.95);
+            glow = step(r, 1) * (1 - smoothstep(0, 0.3, age)) * 0.10;
+        }
+        teamMix = max(rim, rim2);
+        mask = max(max(teamMix, square * step(r, 0.98)), max(wave, lattice * field * (bReleased ? 0.6 : 0.25)));
+        warm = max(wave, 0.5 * square);
+        break;
+    }
+    case 3: // Sector
+    {
+        // The sector rib sine uses a quarter turn in radians.
+        const float halfPi = 1.57079632679;
+        float halfAngle = max(P.Extra.x, 0.1);
+        float radius = length(m);
+        float r = radius / h.y;
+        float angle = radius > 0 ? atan2(m.x, m.y) : 0;
+        float inAngle = step(abs(angle), halfAngle);
+        float inside = inAngle * step(r, 1);
+        float side = platePixel.Line((abs(angle) - halfAngle) * radius, 0.028) * step(0.08, r) * step(r, 1);
+        float arc = platePixel.Line((r - 1) * h.y, 0.030) * inAngle;
+        float k = floor(5 * r);
+        float laid = step(k / 5, 3.5 * age);
+        float tread = platePixel.Line((frac(5 * r) - 0.5) * h.y / 5, 0.012) * inside * laid * step(0.15, r);
+        float rib = 0.5 * platePixel.Line(sin(2.5 * angle / halfAngle * halfPi) * radius * 0.4, 0.008) * inside * step(0.4, r);
+        teamMix = max(side, arc);
+        mask = max(teamMix, max(tread, rib));
+        warm = tread * step(3.5, k);
+        glow = inside * (1 - smoothstep(0, 0.35, age)) * 0.07;
+        break;
+    }
+    case 4: // Lane
+    {
+        float side = platePixel.Line(h.x - abs(m.x), 0.026);
+        float cap = platePixel.Line(h.y - m.y, 0.026) * step(abs(m.x), h.x);
+        float v = m.y + h.y;
+        float wipe = step(v, smoothstep(0, 0.25, age) * 2 * h.y + 0.01);
+        const float slabPitch = 0.9;
+        float s = frac((v - P.Time * P.Extra.x) / slabPitch);
+        float inWidth = step(abs(m.x), h.x - 0.10);
+        float slab = step(s, 0.55) * inWidth;
+        float slabEdge = platePixel.Line(slabPitch * min(s, 0.55 - s), 0.010) * step(s, 0.56) * inWidth;
+        teamMix = max(side, cap);
+        mask = max(teamMix, max(0.7 * slabEdge, 0.10 * slab)) * wipe * step(-0.03, edge);
+        warm = 0.4 * slabEdge;
+        break;
+    }
+    case 5: // Plaque
+    {
+        float outer = platePixel.Line(edge, 0.028);
+        float inner = platePixel.Line(edge - 0.10, 0.010);
+        float lit = lerp(P.Extra.x, P.Extra.y, smoothstep(0.15, 0.8, age));
+        float cellWidth = (2 * h.x - 0.4) / 5;
+        float slot = clamp(floor((m.x + h.x - 0.2) / cellWidth), 0, 4);
+        float centre = -h.x + 0.2 + (slot + 0.5) * cellWidth;
+        float size = min(0.42 * cellWidth, h.y - 0.2);
+        float2 q = float2(m.x - centre, -m.y) / size;
+        float boxLine = platePixel.Line(PlateBox(q, 0.92) * size, 0.012);
+        float fd = PlateFlame(1.25 * q) * size / 1.25;
+        float on = saturate(lit - slot);
+        warm = platePixel.Fill(fd) * on;
+        float flame = max(warm, 0.7 * platePixel.Line(fd, 0.010));
+        mask = max(max(outer, inner), max(0.8 * boxLine, flame));
+        teamMix = inner;
+        glow = platePixel.Fill(fd - 0.25 * size) * on * 0.12;
+        break;
+    }
+    }
+
+    // MeshPools supplies the budgeted ground fade in the Mode slot (Fx.md 5.2).
+    float fade = P.Mode;
+    mask = saturate(mask);
+    float coverage = max(mask, glow);
+    float body = coverage * fade;
+    clip(body - 0.01);
+
+    const float3 bone = float3(0.85, 0.79, 0.68);
+    const float3 candle = float3(1.0, 0.50, 0.11);
+    float3 colour = lerp(bone * 1.1, PlateElectricTeam(P.Team) * 1.3, teamMix);
+    float3 hot = lerp(candle * 1.9, float3(1, 0.9, 0.75) * 2.0, 0.4 * warm);
+    colour = lerp(colour, hot, saturate(warm));
+    colour = lerp(candle * 0.9, colour, mask > 0.001 ? mask / coverage : 0);
+    float open = lerp(0.1, 1, 1 - max(P.OverBody, P.OverRing));
+    return float4(colour * body * P.Intensity * open, clamp(0.42 * mask, 0, 0.5) * fade * open);
+}

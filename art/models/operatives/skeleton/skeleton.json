@@ -1,0 +1,283 @@
+{
+ "bones": [
+  {
+   "name": "root",
+   "parent": null,
+   "rest": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "name": "hips",
+   "parent": "root",
+   "rest": [
+    0.0,
+    1.04213,
+    0.0
+   ]
+  },
+  {
+   "name": "spine",
+   "parent": "hips",
+   "rest": [
+    0.0,
+    1.15335,
+    -0.0031
+   ]
+  },
+  {
+   "name": "chest",
+   "parent": "spine",
+   "rest": [
+    0.0,
+    1.26458,
+    -0.00621
+   ]
+  },
+  {
+   "name": "upperChest",
+   "parent": "chest",
+   "rest": [
+    0.0,
+    1.37917,
+    -0.0094
+   ]
+  },
+  {
+   "name": "neck",
+   "parent": "upperChest",
+   "rest": [
+    0.0,
+    1.45162,
+    -0.01142
+   ]
+  },
+  {
+   "name": "head",
+   "parent": "neck",
+   "rest": [
+    0.0,
+    1.52362,
+    -0.01343
+   ]
+  },
+  {
+   "name": "leftShoulder",
+   "parent": "upperChest",
+   "rest": [
+    0.03107,
+    1.41453,
+    -0.01042
+   ]
+  },
+  {
+   "name": "leftUpperArm",
+   "parent": "leftShoulder",
+   "rest": [
+    0.15533,
+    1.41453,
+    -0.01388
+   ]
+  },
+  {
+   "name": "leftLowerArm",
+   "parent": "leftUpperArm",
+   "rest": [
+    0.24076,
+    1.20872,
+    -0.01546
+   ]
+  },
+  {
+   "name": "leftHand",
+   "parent": "leftLowerArm",
+   "rest": [
+    0.36836,
+    0.99399,
+    0.02903
+   ]
+  },
+  {
+   "name": "rightShoulder",
+   "parent": "upperChest",
+   "rest": [
+    -0.03107,
+    1.41453,
+    -0.01042
+   ]
+  },
+  {
+   "name": "rightUpperArm",
+   "parent": "rightShoulder",
+   "rest": [
+    -0.15533,
+    1.41453,
+    -0.01388
+   ]
+  },
+  {
+   "name": "rightLowerArm",
+   "parent": "rightUpperArm",
+   "rest": [
+    -0.24076,
+    1.20872,
+    -0.01546
+   ]
+  },
+  {
+   "name": "rightHand",
+   "parent": "rightLowerArm",
+   "rest": [
+    -0.36836,
+    0.99399,
+    0.02903
+   ]
+  },
+  {
+   "name": "leftUpperLeg",
+   "parent": "hips",
+   "rest": [
+    0.09764,
+    0.94885,
+    0.0
+   ]
+  },
+  {
+   "name": "leftLowerLeg",
+   "parent": "leftUpperLeg",
+   "rest": [
+    0.14174,
+    0.57575,
+    0.02602
+   ]
+  },
+  {
+   "name": "leftFoot",
+   "parent": "leftLowerLeg",
+   "rest": [
+    0.18822,
+    0.14587,
+    0.00832
+   ]
+  },
+  {
+   "name": "leftToes",
+   "parent": "leftFoot",
+   "rest": [
+    0.20882,
+    0.03355,
+    0.08616
+   ]
+  },
+  {
+   "name": "rightUpperLeg",
+   "parent": "hips",
+   "rest": [
+    -0.09764,
+    0.94885,
+    0.0
+   ]
+  },
+  {
+   "name": "rightLowerLeg",
+   "parent": "rightUpperLeg",
+   "rest": [
+    -0.14174,
+    0.57575,
+    0.02602
+   ]
+  },
+  {
+   "name": "rightFoot",
+   "parent": "rightLowerLeg",
+   "rest": [
+    -0.18822,
+    0.14587,
+    0.00832
+   ]
+  },
+  {
+   "name": "rightToes",
+   "parent": "rightFoot",
+   "rest": [
+    -0.20882,
+    0.03355,
+    0.08616
+   ]
+  }
+ ],
+ "extra": {
+  "head_end": [
+   0.01632,
+   1.72557,
+   0.01693
+  ],
+  "headfront": [
+   -0.0,
+   1.52362,
+   0.08188
+  ],
+  "leftHeel": [
+   0.18822,
+   0.0,
+   -0.05668
+  ],
+  "leftToeTip": [
+   0.21382,
+   0.0,
+   0.15616
+  ],
+  "rightHeel": [
+   -0.18822,
+   0.0,
+   -0.05668
+  ],
+  "rightToeTip": [
+   -0.21382,
+   0.0,
+   0.15616
+  ]
+ },
+ "legLength": 0.80935,
+ "hipHeight": 1.04213,
+ "conventions": "glTF axes (+Y up, +Z forward, +X = character's left), metres; every joint has an identity rest rotation; clips are rotation tracks for every bone plus a hips translation delta in canonical metres that a figure scales by legScale = figure legLength / canonical legLength",
+ "sockets": [
+  {
+   "name": "socket_hand_r",
+   "parent": "rightHand",
+   "purpose": "weapon in the right hand, muzzle effects"
+  },
+  {
+   "name": "socket_hand_l",
+   "parent": "leftHand",
+   "purpose": "left-hand effects"
+  },
+  {
+   "name": "socket_shoulder_l",
+   "parent": "leftShoulder",
+   "purpose": "shoulder pieces (LUX: PIP)"
+  },
+  {
+   "name": "socket_head_top",
+   "parent": "head",
+   "purpose": "top of the head: status icons, hats"
+  },
+  {
+   "name": "socket_back",
+   "parent": "upperChest",
+   "purpose": "back pieces, backpacks, back effects"
+  },
+  {
+   "name": "socket_tail",
+   "parent": "hips",
+   "purpose": "tail base at the coccyx"
+  },
+  {
+   "name": "socket_ground",
+   "parent": "root",
+   "purpose": "floor under the figure: rings, ground effects"
+  }
+ ]
+}

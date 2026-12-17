@@ -1,0 +1,594 @@
+{
+ "carry": {
+  "name": "carry",
+  "idea": "The twin: the same Augment plan without a Program.",
+  "opening": [
+   {
+    "augment": "weapon"
+   }
+  ],
+  "kit": [],
+  "plans": [
+   [
+    "weapon",
+    "fireRate",
+    "integrity",
+    "weapon",
+    "fireRate",
+    "plating"
+   ]
+  ],
+  "dodge": false,
+  "uplink": null
+ },
+ "wall-all-none": {
+  "name": "wall-all-none",
+  "idea": "The Wall from before the ruling: stops everyone walking, no projectile.",
+  "opening": [
+   {
+    "augment": "weapon"
+   },
+   {
+    "program": {
+     "id": "wall",
+     "name": "Wall",
+     "root": {
+      "block": "act.active",
+      "castTime": 0.2,
+      "charges": {
+       "block": "act.charges",
+       "max": 1,
+       "sources": [
+        {
+         "block": "rch.time",
+         "seconds": 18
+        }
+       ]
+      },
+      "cost": {
+       "block": "res.cost",
+       "bandwidth": 20
+      },
+      "do": [
+       {
+        "block": "wld.wall",
+        "range": 9,
+        "width": 4,
+        "seconds": 4,
+        "integrity": 0,
+        "stopsMove": "all",
+        "stopsShots": "none"
+       }
+      ]
+     }
+    }
+   }
+  ],
+  "kit": [],
+  "plans": [
+   [
+    "weapon",
+    "fireRate",
+    "integrity",
+    "weapon",
+    "fireRate",
+    "plating"
+   ]
+  ],
+  "dodge": false,
+  "uplink": null
+ },
+ "wall-enemy-none": {
+  "name": "wall-enemy-none",
+  "idea": "Stops only the enemy team walking.",
+  "opening": [
+   {
+    "augment": "weapon"
+   },
+   {
+    "program": {
+     "id": "wall",
+     "name": "Wall",
+     "root": {
+      "block": "act.active",
+      "castTime": 0.2,
+      "charges": {
+       "block": "act.charges",
+       "max": 1,
+       "sources": [
+        {
+         "block": "rch.time",
+         "seconds": 18
+        }
+       ]
+      },
+      "cost": {
+       "block": "res.cost",
+       "bandwidth": 20
+      },
+      "do": [
+       {
+        "block": "wld.wall",
+        "range": 9,
+        "width": 4,
+        "seconds": 4,
+        "integrity": 0,
+        "stopsMove": "enemy",
+        "stopsShots": "none"
+       }
+      ]
+     }
+    }
+   }
+  ],
+  "kit": [],
+  "plans": [
+   [
+    "weapon",
+    "fireRate",
+    "integrity",
+    "weapon",
+    "fireRate",
+    "plating"
+   ]
+  ],
+  "dodge": false,
+  "uplink": null
+ },
+ "wall-none-all": {
+  "name": "wall-none-all",
+  "idea": "A screen: stops every projectile, nobody walking.",
+  "opening": [
+   {
+    "augment": "weapon"
+   },
+   {
+    "program": {
+     "id": "wall",
+     "name": "Wall",
+     "root": {
+      "block": "act.active",
+      "castTime": 0.2,
+      "charges": {
+       "block": "act.charges",
+       "max": 1,
+       "sources": [
+        {
+         "block": "rch.time",
+         "seconds": 18
+        }
+       ]
+      },
+      "cost": {
+       "block": "res.cost",
+       "bandwidth": 20
+      },
+      "do": [
+       {
+        "block": "wld.wall",
+        "range": 9,
+        "width": 4,
+        "seconds": 4,
+        "integrity": 0,
+        "stopsMove": "none",
+        "stopsShots": "all"
+       }
+      ]
+     }
+    }
+   }
+  ],
+  "kit": [],
+  "plans": [
+   [
+    "weapon",
+    "fireRate",
+    "integrity",
+    "weapon",
+    "fireRate",
+    "plating"
+   ]
+  ],
+  "dodge": false,
+  "uplink": null
+ },
+ "wall-none-enemy": {
+  "name": "wall-none-enemy",
+  "idea": "A screen that stops only enemy projectiles.",
+  "opening": [
+   {
+    "augment": "weapon"
+   },
+   {
+    "program": {
+     "id": "wall",
+     "name": "Wall",
+     "root": {
+      "block": "act.active",
+      "castTime": 0.2,
+      "charges": {
+       "block": "act.charges",
+       "max": 1,
+       "sources": [
+        {
+         "block": "rch.time",
+         "seconds": 18
+        }
+       ]
+      },
+      "cost": {
+       "block": "res.cost",
+       "bandwidth": 20
+      },
+      "do": [
+       {
+        "block": "wld.wall",
+        "range": 9,
+        "width": 4,
+        "seconds": 4,
+        "integrity": 0,
+        "stopsMove": "none",
+        "stopsShots": "enemy"
+       }
+      ]
+     }
+    }
+   }
+  ],
+  "kit": [],
+  "plans": [
+   [
+    "weapon",
+    "fireRate",
+    "integrity",
+    "weapon",
+    "fireRate",
+    "plating"
+   ]
+  ],
+  "dodge": false,
+  "uplink": null
+ },
+ "wall-all-all": {
+  "name": "wall-all-all",
+  "idea": "Stops everyone and every projectile.",
+  "opening": [
+   {
+    "augment": "weapon"
+   },
+   {
+    "program": {
+     "id": "wall",
+     "name": "Wall",
+     "root": {
+      "block": "act.active",
+      "castTime": 0.2,
+      "charges": {
+       "block": "act.charges",
+       "max": 1,
+       "sources": [
+        {
+         "block": "rch.time",
+         "seconds": 18
+        }
+       ]
+      },
+      "cost": {
+       "block": "res.cost",
+       "bandwidth": 20
+      },
+      "do": [
+       {
+        "block": "wld.wall",
+        "range": 9,
+        "width": 4,
+        "seconds": 4,
+        "integrity": 0,
+        "stopsMove": "all",
+        "stopsShots": "all"
+       }
+      ]
+     }
+    }
+   }
+  ],
+  "kit": [],
+  "plans": [
+   [
+    "weapon",
+    "fireRate",
+    "integrity",
+    "weapon",
+    "fireRate",
+    "plating"
+   ]
+  ],
+  "dodge": false,
+  "uplink": null
+ },
+ "wall-enemy-enemy": {
+  "name": "wall-enemy-enemy",
+  "idea": "The dearest Wall: stops only the enemy, bodies and projectiles.",
+  "opening": [
+   {
+    "augment": "weapon"
+   },
+   {
+    "program": {
+     "id": "wall",
+     "name": "Wall",
+     "root": {
+      "block": "act.active",
+      "castTime": 0.2,
+      "charges": {
+       "block": "act.charges",
+       "max": 1,
+       "sources": [
+        {
+         "block": "rch.time",
+         "seconds": 18
+        }
+       ]
+      },
+      "cost": {
+       "block": "res.cost",
+       "bandwidth": 20
+      },
+      "do": [
+       {
+        "block": "wld.wall",
+        "range": 9,
+        "width": 4,
+        "seconds": 4,
+        "integrity": 0,
+        "stopsMove": "enemy",
+        "stopsShots": "enemy"
+       }
+      ]
+     }
+    }
+   }
+  ],
+  "kit": [],
+  "plans": [
+   [
+    "weapon",
+    "fireRate",
+    "integrity",
+    "weapon",
+    "fireRate",
+    "plating"
+   ]
+  ],
+  "dodge": false,
+  "uplink": null
+ },
+ "cage-all-none": {
+  "name": "cage-all-none",
+  "idea": "The Enclosure from before the ruling.",
+  "opening": [
+   {
+    "augment": "weapon"
+   },
+   {
+    "program": {
+     "id": "cage",
+     "name": "Cage",
+     "root": {
+      "block": "act.active",
+      "castTime": 0.2,
+      "charges": {
+       "block": "act.charges",
+       "max": 1,
+       "sources": [
+        {
+         "block": "rch.time",
+         "seconds": 28
+        }
+       ]
+      },
+      "cost": {
+       "block": "res.cost",
+       "bandwidth": 25
+      },
+      "do": [
+       {
+        "block": "wld.enclosure",
+        "range": 8,
+        "radius": 3.5,
+        "seconds": 3.5,
+        "integrity": 0,
+        "stopsMove": "all",
+        "stopsShots": "none"
+       }
+      ]
+     }
+    }
+   }
+  ],
+  "kit": [],
+  "plans": [
+   [
+    "weapon",
+    "fireRate",
+    "integrity",
+    "weapon",
+    "fireRate",
+    "plating"
+   ]
+  ],
+  "dodge": false,
+  "uplink": null
+ },
+ "cage-enemy-none": {
+  "name": "cage-enemy-none",
+  "idea": "A ring only the enemy cannot leave.",
+  "opening": [
+   {
+    "augment": "weapon"
+   },
+   {
+    "program": {
+     "id": "cage",
+     "name": "Cage",
+     "root": {
+      "block": "act.active",
+      "castTime": 0.2,
+      "charges": {
+       "block": "act.charges",
+       "max": 1,
+       "sources": [
+        {
+         "block": "rch.time",
+         "seconds": 28
+        }
+       ]
+      },
+      "cost": {
+       "block": "res.cost",
+       "bandwidth": 25
+      },
+      "do": [
+       {
+        "block": "wld.enclosure",
+        "range": 8,
+        "radius": 3.5,
+        "seconds": 3.5,
+        "integrity": 0,
+        "stopsMove": "enemy",
+        "stopsShots": "none"
+       }
+      ]
+     }
+    }
+   }
+  ],
+  "kit": [],
+  "plans": [
+   [
+    "weapon",
+    "fireRate",
+    "integrity",
+    "weapon",
+    "fireRate",
+    "plating"
+   ]
+  ],
+  "dodge": false,
+  "uplink": null
+ },
+ "cage-none-enemy": {
+  "name": "cage-none-enemy",
+  "idea": "A ring of cover: enemy projectiles do not cross it.",
+  "opening": [
+   {
+    "augment": "weapon"
+   },
+   {
+    "program": {
+     "id": "cage",
+     "name": "Cage",
+     "root": {
+      "block": "act.active",
+      "castTime": 0.2,
+      "charges": {
+       "block": "act.charges",
+       "max": 1,
+       "sources": [
+        {
+         "block": "rch.time",
+         "seconds": 28
+        }
+       ]
+      },
+      "cost": {
+       "block": "res.cost",
+       "bandwidth": 25
+      },
+      "do": [
+       {
+        "block": "wld.enclosure",
+        "range": 8,
+        "radius": 3.5,
+        "seconds": 3.5,
+        "integrity": 0,
+        "stopsMove": "none",
+        "stopsShots": "enemy"
+       }
+      ]
+     }
+    }
+   }
+  ],
+  "kit": [],
+  "plans": [
+   [
+    "weapon",
+    "fireRate",
+    "integrity",
+    "weapon",
+    "fireRate",
+    "plating"
+   ]
+  ],
+  "dodge": false,
+  "uplink": null
+ },
+ "cage-enemy-enemy": {
+  "name": "cage-enemy-enemy",
+  "idea": "The dearest Enclosure.",
+  "opening": [
+   {
+    "augment": "weapon"
+   },
+   {
+    "program": {
+     "id": "cage",
+     "name": "Cage",
+     "root": {
+      "block": "act.active",
+      "castTime": 0.2,
+      "charges": {
+       "block": "act.charges",
+       "max": 1,
+       "sources": [
+        {
+         "block": "rch.time",
+         "seconds": 28
+        }
+       ]
+      },
+      "cost": {
+       "block": "res.cost",
+       "bandwidth": 25
+      },
+      "do": [
+       {
+        "block": "wld.enclosure",
+        "range": 8,
+        "radius": 3.5,
+        "seconds": 3.5,
+        "integrity": 0,
+        "stopsMove": "enemy",
+        "stopsShots": "enemy"
+       }
+      ]
+     }
+    }
+   }
+  ],
+  "kit": [],
+  "plans": [
+   [
+    "weapon",
+    "fireRate",
+    "integrity",
+    "weapon",
+    "fireRate",
+    "plating"
+   ]
+  ],
+  "dodge": false,
+  "uplink": null
+ }
+}

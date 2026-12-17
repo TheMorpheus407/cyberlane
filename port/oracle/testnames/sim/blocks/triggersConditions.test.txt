@@ -1,0 +1,25 @@
+trg.on_kill resolver: fires on takedown/kill and heals owner
+trg.on_kill price: takedown costs more than kill, and last_hit costs more than kill
+trg.on_death resolver: explodes at owner's death location
+trg.on_death price: grows with payload strength
+trg.on_cast resolver: triggers every n-th active cast and empowers next attack
+trg.on_cast price: cheaper with higher every and synergises with equipped active Programs
+trg.on_program_hit resolver: fires on active Program direct hits without looping on itself
+trg.on_program_hit price: scales with every and active Programs
+trg.low_health resolver: grants emergency shield once when dropping below threshold and respects charges
+trg.low_health price: grows with threshold share
+trg.chance resolver: deterministic carry accumulator fires at exact rhythm
+trg.chance price: grows monotonically with pct
+helpful effects a trigger runs land on the owner: on hit, on damage taken, on a Program hit, through a delay, on a slain target
+cnd.target_status resolver: branches on active target CC/debuff status
+cnd.target_status price: conditional damage costs less than unconditional damage
+cnd.facing resolver: detects attacks from behind vs front
+cnd.facing price: conditional damage costs less than unconditional
+cnd.isolation resolver: fires then when no ally is within radius, else when ally stands nearby
+cnd.isolation price: smaller isolation radius is easier to satisfy and costs more
+cnd.line_of_sight resolver: checks unobstructed wall line of sight
+cnd.line_of_sight price: conditional damage costs less than unconditional
+cnd.distance resolver: branches on distance below/above threshold
+cnd.distance price: looser threshold costs more (higher below / lower above)
+cnd.terrain resolver: checks proximity to wall and standing inside cover
+cnd.terrain price: grows with wall search radius

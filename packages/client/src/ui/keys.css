@@ -1,0 +1,14 @@
+/* The key list of the settings (menu tile and match menu). */
+.key-settings { display: grid; gap: var(--s-3); }
+.key-list {
+  display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--s-1) var(--s-3);
+  align-items: center; margin: 0; max-width: 460px;
+}
+.key-name { font-size: var(--t-small); color: var(--c-ink-2); }
+.key-group { grid-column: 1 / -1; margin-top: var(--s-2); font-size: var(--t-small); color: var(--c-ink); }
+.key-cell { margin: 0; justify-self: end; }
+.key-bind { min-width: 64px; height: 24px; padding: 0 var(--s-2); cursor: pointer; }
+.key-bind:hover, .key-bind:focus-visible { border-color: var(--c-accent); }
+.key-bind.is-waiting { border-color: var(--c-accent); color: var(--c-accent); }
+.key-reset { justify-self: start; }
+.key-note { max-width: 460px; }

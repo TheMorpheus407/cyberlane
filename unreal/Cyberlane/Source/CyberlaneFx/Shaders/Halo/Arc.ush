@@ -1,0 +1,78 @@
+// Halo arc material, from docs/unreal/modules/fx/halo.md, Pools / HaloArc.
+// Browser references under haloFx/: draw.ts, geometries.ts, shaders.ts and stageShaders.ts.
+// HaloPools supplies the band mesh, UVs, instance count and draw order. HaloCable
+// reuses the cable mode on its strip, with the wrist-to-mic width supplied per instance.
+float4 FxHaloArc(FCyberlaneFxPixel P)
+{
+    const float3 Silver = float3(0.86, 0.92, 1.0);
+    const float u = P.UV.x;
+    const float v = 2.0 * P.UV.y - 1.0;
+    const bool held = P.Extra.x >= 0.5;
+    const float reach = 1.04 * (held ? 1.0 : smoothstep(0.0, 0.3, P.T));
+    const float lead = 1.0 - smoothstep(reach - 0.04, reach, u);
+
+    // electricTeam (halo.md, Pools) subtracts most of the minimum channel,
+    // restores the original peak and lifts blue in red-and-blue team colours.
+    const float peak = max(P.Team.r, max(P.Team.g, P.Team.b));
+    const float floorChannel = min(P.Team.r, min(P.Team.g, P.Team.b));
+    const float3 pure = max(P.Team - 0.92 * floorChannel, 0.0);
+    const float purePeak = max(pure.r, max(pure.g, pure.b));
+    float3 team = purePeak < 1e-4 ? P.Team : pure * (peak / max(purePeak, 1e-4));
+    if (team.r > 2.0 * team.g && team.b > 1.5 * team.g)
+        team.b = min(1.0, team.b * 1.38);
+
+    float3 colour;
+    float alpha;
+    if (P.Mode >= 0.5)
+    {
+        const float Pi = 3.14159265359;
+        const float fade = 1.0 - smoothstep(0.5, 1.0, P.T);
+        const float ends = sqrt(max(0.0, sin(Pi * u)));
+        const float y = 0.55 * ends * sin(2.0 * Pi * P.P1 * u - 22.0 * P.T);
+        const float body = step(min(0.0, y), v) * step(v, max(0.0, y));
+        colour = team * 0.9 * body;
+        alpha = 0.24 * body;
+
+        // Signed distances for the outer edge, cobalt sheath and silver core.
+        const float3 field = float3(abs(v) - 0.92, v - y, v - y);
+        const float3 dx = ddx(field);
+        const float3 dy = ddy(field);
+        const float3 distancePx = abs(field) / max(sqrt(dx * dx + dy * dy), 1e-5);
+        const float3 halfWidthPx = float3(0.9, 3.4, 1.3);
+        const float3 coverage = 1.0 - smoothstep(halfWidthPx - 0.75, halfWidthPx + 0.75, distancePx);
+        const float edge = 0.6 * coverage.x;
+        colour = lerp(colour, team * 1.15, edge * (1.0 - alpha));
+        alpha = max(alpha, 0.7 * edge);
+        colour = lerp(colour, P.Accent * 1.5, coverage.y);
+        alpha = max(alpha, 0.8 * coverage.y);
+        colour = lerp(colour, Silver * 2.1, coverage.z);
+        alpha = max(alpha, coverage.z) * lead * fade;
+    }
+    else
+    {
+        const float release = held ? -1.0 : 1.05 * smoothstep(0.45, 1.0, P.T);
+        const float span = lead * smoothstep(release - 0.02, release + 0.05, u);
+        const float taper = held ? P.Extra.y : lerp(0.72, 0.36, u);
+        const float cord = 1.0 - smoothstep(taper - 0.12, taper, abs(v));
+        const float wind = frac(u * P.P1 + 0.35 * v);
+        const float groove = smoothstep(0.0, 0.18, wind) * (1.0 - smoothstep(0.82, 1.0, wind));
+        const float shine = (1.0 - smoothstep(0.0, 0.25, abs(v + 0.12))) * groove;
+        const float tip = held ? 0.0 : smoothstep(reach - 0.07, reach, u) * lead;
+        colour = lerp(P.Accent * 0.35, P.Accent * 1.25, groove);
+        colour = lerp(colour, Silver * 1.7, 0.8 * shine);
+        colour = lerp(colour, Silver * 2.6, tip);
+        alpha = cord * span * lerp(0.92, 1.0, groove);
+        if (!held)
+        {
+            const float rim = (1.0 - smoothstep(0.0, 0.1, abs(abs(v) - 0.7)))
+                            * span * (1.0 - smoothstep(0.5, 0.9, P.T));
+            colour = lerp(colour, team * 1.2, rim * (1.0 - alpha));
+            alpha = max(alpha, 0.8 * rim);
+        }
+    }
+
+    const float open = 1.0 - max(P.OverBody, P.OverRing);
+    alpha *= lerp(held ? 0.7 : 0.2, 1.0, open);
+    clip(alpha - 0.012);
+    return float4(colour * P.Intensity * alpha, alpha);
+}

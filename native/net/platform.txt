@@ -1,0 +1,4 @@
+# Platform code of native/net (sockets): exempt from the pattern rules of port/check.sh; the four public headers follow the guide.
+net/*.cpp
+net/detail.h
+net/stream.h

@@ -1,0 +1,13 @@
+{
+ "_about": "Square face box per splash in pixels of the 1536x2048 file: [x0, y0, x1, y1], for the HUD portrait crop. Set by eye.",
+ "lux": [414, 220, 854, 660],
+ "hush": [479, 68, 879, 468],
+ "magpie": [623, 133, 963, 473],
+ "halo": [476, 150, 816, 490],
+ "afk": [650, 200, 990, 540],
+ "oma": [463, 260, 823, 620],
+ "opal": [524, 215, 912, 603],
+ "volty": [478, 322, 1298, 1142],
+ "mvp": [486, 310, 866, 690],
+ "sudo": [325, 220, 765, 660]
+}

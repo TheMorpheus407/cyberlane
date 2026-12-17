@@ -1,0 +1,58 @@
+// Halo equaliser material, docs/unreal/modules/fx/halo.md, Pools / HaloBars.
+// Browser references: haloFx/draw.ts, geometries.ts, shaders.ts and stageShaders.ts.
+// HaloPools supplies the circle mesh, UVs, pool capacity and draw order.
+// BarRow uses this same material function with its own mesh and bar count.
+float4 FxHaloBars(FCyberlaneFxPixel P)
+{
+    const float index = floor(P.UV.x);
+    const float across = frac(P.UV.x);
+    const float height = P.UV.y;
+    const float circleBarCount = 28.0;
+    const float barCount = P.P1 >= 1.0 ? P.P1 : circleBarCount;
+    const float position = (index + 0.5) / barCount;
+    const float distanceFromCentre = abs(2.0 * position - 1.0);
+    const float smile = 0.34 + 0.66 * pow(distanceFromCentre, 1.4);
+    const float mound = 0.25 + 0.75 * pow(saturate(1.0 - distanceFromCentre), 1.2);
+    const float envelope = P.Extra.y >= 0.5 ? mound : smile;
+
+    // Independent, repeatable hashes for dance speed, beat onset and beat decay.
+    const float3 seeds = index + float3(0.0, 3.0, 7.0);
+    const float3 hashes = frac(sin(seeds * 127.1) * 43758.5453);
+    const float dance = 0.55 + 0.45 * sin(P.Time * (7.0 + 5.0 * hashes.x) + 2.4 * index);
+    float level = envelope * dance;
+    float live = 1.0;
+    float fade = 1.0;
+    if (P.Mode == 0.0)
+    {
+        const float rise = smoothstep(0.0, 0.16, P.T - 0.06 * hashes.y);
+        const float fall = 1.0 - smoothstep(0.62, 0.96, P.T + 0.08 * hashes.z);
+        level *= rise * fall;
+    }
+    else if (P.Mode == 1.0)
+    {
+        live = step(position, P.Extra.x);
+        level = lerp(0.07, level, live);
+    }
+    else if (P.Mode == 2.0)
+    {
+        level = lerp(level, 0.035, smoothstep(0.05, 0.55, P.T));
+        fade = 1.0 - smoothstep(0.75, 1.0, P.T);
+    }
+
+    level = max(level, 0.03);
+    const float bar = smoothstep(0.14, 0.2, across) * (1.0 - smoothstep(0.8, 0.86, across));
+    const float body = bar * step(height, level);
+    const float cap = bar * (1.0 - smoothstep(0.0, 0.045, abs(height - level)));
+    clip((body + cap) * fade - 0.02);
+
+    const float3 team = P.Team;
+    const float3 silver = float3(0.86, 0.92, 1.0);
+    const float3 shoulder = lerp(team, P.Accent * 1.3, 0.5);
+    float3 colour = lerp(team * 0.45, shoulder, smoothstep(0.0, max(level, 0.05), height));
+    colour = lerp(team * 0.35, colour, live);
+    colour = lerp(colour, silver * 2.0, cap * live);
+
+    float alpha = max(body * lerp(0.3, 0.74, live), cap * lerp(0.4, 1.0, live)) * fade;
+    alpha *= lerp(1.0, 0.12, P.OverBody);
+    return float4(colour * P.Intensity * alpha, alpha);
+}

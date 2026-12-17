@@ -1,0 +1,1830 @@
+{
+ "base_floor": {
+  "size": [
+   4096,
+   2048
+  ],
+  "cells": [
+   {
+    "name": "base_floor_00",
+    "kind": "base_floor",
+    "x": 1642,
+    "y": 12,
+    "w": 720,
+    "h": 675,
+    "metres": [
+     4.0,
+     3.75
+    ]
+   },
+   {
+    "name": "base_floor_01",
+    "kind": "base_floor",
+    "x": 12,
+    "y": 1382,
+    "w": 997,
+    "h": 233,
+    "metres": [
+     5.539,
+     1.294
+    ]
+   },
+   {
+    "name": "base_floor_02",
+    "kind": "base_floor",
+    "x": 882,
+    "y": 12,
+    "w": 736,
+    "h": 729,
+    "metres": [
+     4.089,
+     4.05
+    ]
+   },
+   {
+    "name": "base_floor_03",
+    "kind": "base_floor",
+    "x": 935,
+    "y": 834,
+    "w": 1616,
+    "h": 401,
+    "metres": [
+     8.978,
+     2.228
+    ]
+   },
+   {
+    "name": "base_floor_04",
+    "kind": "base_floor",
+    "x": 12,
+    "y": 12,
+    "w": 846,
+    "h": 798,
+    "metres": [
+     4.7,
+     4.433
+    ]
+   },
+   {
+    "name": "base_floor_05",
+    "kind": "base_floor",
+    "x": 3084,
+    "y": 12,
+    "w": 684,
+    "h": 605,
+    "metres": [
+     3.8,
+     3.361
+    ]
+   },
+   {
+    "name": "base_floor_06",
+    "kind": "base_floor",
+    "x": 12,
+    "y": 834,
+    "w": 528,
+    "h": 524,
+    "metres": [
+     2.933,
+     2.911
+    ]
+   },
+   {
+    "name": "base_floor_07",
+    "kind": "base_floor",
+    "x": 564,
+    "y": 834,
+    "w": 347,
+    "h": 438,
+    "metres": [
+     1.928,
+     2.433
+    ]
+   },
+   {
+    "name": "base_floor_08",
+    "kind": "base_floor",
+    "x": 2575,
+    "y": 834,
+    "w": 1425,
+    "h": 293,
+    "metres": [
+     7.917,
+     1.628
+    ]
+   },
+   {
+    "name": "base_floor_09",
+    "kind": "base_floor",
+    "x": 2386,
+    "y": 12,
+    "w": 674,
+    "h": 673,
+    "metres": [
+     3.744,
+     3.739
+    ]
+   }
+  ]
+ },
+ "graffiti": {
+  "size": [
+   4096,
+   4096
+  ],
+  "cells": [
+   {
+    "name": "graffiti_a_00",
+    "kind": "graffiti",
+    "x": 789,
+    "y": 12,
+    "w": 843,
+    "h": 856,
+    "metres": [
+     2.634,
+     2.675
+    ]
+   },
+   {
+    "name": "graffiti_a_01",
+    "kind": "graffiti",
+    "x": 549,
+    "y": 901,
+    "w": 995,
+    "h": 695,
+    "metres": [
+     3.109,
+     2.172
+    ]
+   },
+   {
+    "name": "graffiti_a_03",
+    "kind": "graffiti",
+    "x": 12,
+    "y": 12,
+    "w": 753,
+    "h": 865,
+    "metres": [
+     2.353,
+     2.703
+    ]
+   },
+   {
+    "name": "graffiti_a_06",
+    "kind": "graffiti",
+    "x": 2272,
+    "y": 901,
+    "w": 870,
+    "h": 676,
+    "metres": [
+     2.719,
+     2.113
+    ]
+   },
+   {
+    "name": "graffiti_a_08",
+    "kind": "graffiti",
+    "x": 1656,
+    "y": 12,
+    "w": 748,
+    "h": 846,
+    "metres": [
+     2.337,
+     2.644
+    ]
+   },
+   {
+    "name": "graffiti_a_09",
+    "kind": "graffiti",
+    "x": 2428,
+    "y": 12,
+    "w": 735,
+    "h": 832,
+    "metres": [
+     2.297,
+     2.6
+    ]
+   },
+   {
+    "name": "graffiti_a_11",
+    "kind": "graffiti",
+    "x": 1568,
+    "y": 901,
+    "w": 680,
+    "h": 695,
+    "metres": [
+     2.125,
+     2.172
+    ]
+   },
+   {
+    "name": "graffiti_a_12",
+    "kind": "graffiti",
+    "x": 12,
+    "y": 901,
+    "w": 513,
+    "h": 743,
+    "metres": [
+     1.603,
+     2.322
+    ]
+   },
+   {
+    "name": "graffiti_a_14",
+    "kind": "graffiti",
+    "x": 12,
+    "y": 2933,
+    "w": 732,
+    "h": 451,
+    "metres": [
+     2.288,
+     1.409
+    ]
+   },
+   {
+    "name": "graffiti_a_15",
+    "kind": "graffiti",
+    "x": 3187,
+    "y": 12,
+    "w": 662,
+    "h": 769,
+    "metres": [
+     2.069,
+     2.403
+    ]
+   },
+   {
+    "name": "graffiti_b_00",
+    "kind": "graffiti",
+    "x": 12,
+    "y": 2336,
+    "w": 1483,
+    "h": 573,
+    "metres": [
+     4.634,
+     1.791
+    ]
+   },
+   {
+    "name": "graffiti_b_01",
+    "kind": "graffiti",
+    "x": 2735,
+    "y": 2336,
+    "w": 973,
+    "h": 499,
+    "metres": [
+     3.041,
+     1.559
+    ]
+   },
+   {
+    "name": "graffiti_b_02",
+    "kind": "graffiti",
+    "x": 735,
+    "y": 1668,
+    "w": 699,
+    "h": 629,
+    "metres": [
+     2.184,
+     1.966
+    ]
+   },
+   {
+    "name": "graffiti_b_03",
+    "kind": "graffiti",
+    "x": 1519,
+    "y": 2336,
+    "w": 1192,
+    "h": 561,
+    "metres": [
+     3.725,
+     1.753
+    ]
+   },
+   {
+    "name": "graffiti_b_04",
+    "kind": "graffiti",
+    "x": 12,
+    "y": 1668,
+    "w": 699,
+    "h": 644,
+    "metres": [
+     2.184,
+     2.013
+    ]
+   },
+   {
+    "name": "graffiti_b_06",
+    "kind": "graffiti",
+    "x": 2021,
+    "y": 1668,
+    "w": 721,
+    "h": 613,
+    "metres": [
+     2.253,
+     1.916
+    ]
+   },
+   {
+    "name": "graffiti_b_07",
+    "kind": "graffiti",
+    "x": 3166,
+    "y": 901,
+    "w": 450,
+    "h": 646,
+    "metres": [
+     1.406,
+     2.019
+    ]
+   },
+   {
+    "name": "graffiti_b_08",
+    "kind": "graffiti",
+    "x": 768,
+    "y": 2933,
+    "w": 706,
+    "h": 425,
+    "metres": [
+     2.206,
+     1.328
+    ]
+   },
+   {
+    "name": "graffiti_b_09",
+    "kind": "graffiti",
+    "x": 1458,
+    "y": 1668,
+    "w": 539,
+    "h": 618,
+    "metres": [
+     1.684,
+     1.931
+    ]
+   },
+   {
+    "name": "graffiti_b_10",
+    "kind": "graffiti",
+    "x": 2766,
+    "y": 1668,
+    "w": 723,
+    "h": 597,
+    "metres": [
+     2.259,
+     1.866
+    ]
+   }
+  ]
+ },
+ "ground_damage": {
+  "size": [
+   4096,
+   2048
+  ],
+  "cells": [
+   {
+    "name": "ground_damage_00",
+    "kind": "ground_damage",
+    "x": 12,
+    "y": 12,
+    "w": 613,
+    "h": 745,
+    "metres": [
+     1.916,
+     2.328
+    ]
+   },
+   {
+    "name": "ground_damage_01",
+    "kind": "ground_damage",
+    "x": 1887,
+    "y": 12,
+    "w": 653,
+    "h": 606,
+    "metres": [
+     2.041,
+     1.894
+    ]
+   },
+   {
+    "name": "ground_damage_02",
+    "kind": "ground_damage",
+    "x": 1406,
+    "y": 12,
+    "w": 457,
+    "h": 609,
+    "metres": [
+     1.428,
+     1.903
+    ]
+   },
+   {
+    "name": "ground_damage_03",
+    "kind": "ground_damage",
+    "x": 649,
+    "y": 12,
+    "w": 454,
+    "h": 721,
+    "metres": [
+     1.419,
+     2.253
+    ]
+   },
+   {
+    "name": "ground_damage_04",
+    "kind": "ground_damage",
+    "x": 1259,
+    "y": 781,
+    "w": 556,
+    "h": 530,
+    "metres": [
+     1.738,
+     1.656
+    ]
+   },
+   {
+    "name": "ground_damage_05",
+    "kind": "ground_damage",
+    "x": 2564,
+    "y": 12,
+    "w": 632,
+    "h": 567,
+    "metres": [
+     1.975,
+     1.772
+    ]
+   },
+   {
+    "name": "ground_damage_06",
+    "kind": "ground_damage",
+    "x": 2535,
+    "y": 781,
+    "w": 577,
+    "h": 498,
+    "metres": [
+     1.803,
+     1.556
+    ]
+   },
+   {
+    "name": "ground_damage_07",
+    "kind": "ground_damage",
+    "x": 706,
+    "y": 781,
+    "w": 529,
+    "h": 555,
+    "metres": [
+     1.653,
+     1.734
+    ]
+   },
+   {
+    "name": "ground_damage_08",
+    "kind": "ground_damage",
+    "x": 3220,
+    "y": 12,
+    "w": 602,
+    "h": 562,
+    "metres": [
+     1.881,
+     1.756
+    ]
+   },
+   {
+    "name": "ground_damage_09",
+    "kind": "ground_damage",
+    "x": 3136,
+    "y": 781,
+    "w": 662,
+    "h": 133,
+    "metres": [
+     2.069,
+     0.416
+    ]
+   },
+   {
+    "name": "ground_damage_10",
+    "kind": "ground_damage",
+    "x": 1127,
+    "y": 12,
+    "w": 255,
+    "h": 692,
+    "metres": [
+     0.797,
+     2.163
+    ]
+   },
+   {
+    "name": "ground_damage_11",
+    "kind": "ground_damage",
+    "x": 1839,
+    "y": 781,
+    "w": 672,
+    "h": 522,
+    "metres": [
+     2.1,
+     1.631
+    ]
+   },
+   {
+    "name": "ground_damage_12",
+    "kind": "ground_damage",
+    "x": 12,
+    "y": 1361,
+    "w": 1043,
+    "h": 116,
+    "metres": [
+     3.259,
+     0.363
+    ]
+   },
+   {
+    "name": "ground_damage_13",
+    "kind": "ground_damage",
+    "x": 12,
+    "y": 781,
+    "w": 670,
+    "h": 556,
+    "metres": [
+     2.094,
+     1.738
+    ]
+   }
+  ]
+ },
+ "ground_stains": {
+  "size": [
+   4096,
+   2048
+  ],
+  "cells": [
+   {
+    "name": "ground_stains_00",
+    "kind": "ground_stains",
+    "x": 3520,
+    "y": 12,
+    "w": 490,
+    "h": 528,
+    "metres": [
+     1.844,
+     1.988
+    ]
+   },
+   {
+    "name": "ground_stains_02",
+    "kind": "ground_stains",
+    "x": 1808,
+    "y": 12,
+    "w": 587,
+    "h": 603,
+    "metres": [
+     2.209,
+     2.269
+    ]
+   },
+   {
+    "name": "ground_stains_03",
+    "kind": "ground_stains",
+    "x": 1320,
+    "y": 12,
+    "w": 464,
+    "h": 630,
+    "metres": [
+     1.747,
+     2.372
+    ]
+   },
+   {
+    "name": "ground_stains_04",
+    "kind": "ground_stains",
+    "x": 1067,
+    "y": 12,
+    "w": 229,
+    "h": 633,
+    "metres": [
+     0.863,
+     2.384
+    ]
+   },
+   {
+    "name": "ground_stains_06",
+    "kind": "ground_stains",
+    "x": 2419,
+    "y": 12,
+    "w": 519,
+    "h": 572,
+    "metres": [
+     1.956,
+     2.153
+    ]
+   },
+   {
+    "name": "ground_stains_07",
+    "kind": "ground_stains",
+    "x": 936,
+    "y": 994,
+    "w": 479,
+    "h": 490,
+    "metres": [
+     1.803,
+     1.847
+    ]
+   },
+   {
+    "name": "ground_stains_08",
+    "kind": "ground_stains",
+    "x": 2962,
+    "y": 12,
+    "w": 534,
+    "h": 558,
+    "metres": [
+     2.009,
+     2.103
+    ]
+   },
+   {
+    "name": "ground_stains_09",
+    "kind": "ground_stains",
+    "x": 12,
+    "y": 994,
+    "w": 536,
+    "h": 518,
+    "metres": [
+     2.019,
+     1.95
+    ]
+   },
+   {
+    "name": "ground_stains_11",
+    "kind": "ground_stains",
+    "x": 1439,
+    "y": 994,
+    "w": 544,
+    "h": 477,
+    "metres": [
+     2.047,
+     1.797
+    ]
+   },
+   {
+    "name": "ground_stains_12",
+    "kind": "ground_stains",
+    "x": 572,
+    "y": 994,
+    "w": 340,
+    "h": 507,
+    "metres": [
+     1.281,
+     1.909
+    ]
+   },
+   {
+    "name": "ground_stains_13",
+    "kind": "ground_stains",
+    "x": 2007,
+    "y": 994,
+    "w": 574,
+    "h": 470,
+    "metres": [
+     2.163,
+     1.769
+    ]
+   },
+   {
+    "name": "ground_stains_14",
+    "kind": "ground_stains",
+    "x": 12,
+    "y": 12,
+    "w": 1031,
+    "h": 958,
+    "metres": [
+     3.881,
+     3.606
+    ]
+   },
+   {
+    "name": "ground_stains_15",
+    "kind": "ground_stains",
+    "x": 2605,
+    "y": 994,
+    "w": 1029,
+    "h": 392,
+    "metres": [
+     3.875,
+     1.478
+    ]
+   }
+  ]
+ },
+ "litter": {
+  "size": [
+   4096,
+   2048
+  ],
+  "cells": [
+   {
+    "name": "litter_00",
+    "kind": "litter",
+    "x": 3549,
+    "y": 12,
+    "w": 349,
+    "h": 386,
+    "metres": [
+     0.218,
+     0.241
+    ]
+   },
+   {
+    "name": "litter_02",
+    "kind": "litter",
+    "x": 1469,
+    "y": 528,
+    "w": 351,
+    "h": 354,
+    "metres": [
+     0.219,
+     0.221
+    ]
+   },
+   {
+    "name": "litter_03",
+    "kind": "litter",
+    "x": 12,
+    "y": 12,
+    "w": 292,
+    "h": 492,
+    "metres": [
+     0.182,
+     0.307
+    ]
+   },
+   {
+    "name": "litter_04",
+    "kind": "litter",
+    "x": 877,
+    "y": 12,
+    "w": 463,
+    "h": 441,
+    "metres": [
+     0.289,
+     0.276
+    ]
+   },
+   {
+    "name": "litter_05",
+    "kind": "litter",
+    "x": 1364,
+    "y": 12,
+    "w": 498,
+    "h": 420,
+    "metres": [
+     0.311,
+     0.263
+    ]
+   },
+   {
+    "name": "litter_06",
+    "kind": "litter",
+    "x": 1886,
+    "y": 12,
+    "w": 463,
+    "h": 420,
+    "metres": [
+     0.289,
+     0.263
+    ]
+   },
+   {
+    "name": "litter_07",
+    "kind": "litter",
+    "x": 2910,
+    "y": 528,
+    "w": 444,
+    "h": 333,
+    "metres": [
+     0.278,
+     0.208
+    ]
+   },
+   {
+    "name": "litter_08",
+    "kind": "litter",
+    "x": 3148,
+    "y": 922,
+    "w": 559,
+    "h": 236,
+    "metres": [
+     0.349,
+     0.147
+    ]
+   },
+   {
+    "name": "litter_09",
+    "kind": "litter",
+    "x": 1104,
+    "y": 922,
+    "w": 496,
+    "h": 317,
+    "metres": [
+     0.31,
+     0.198
+    ]
+   },
+   {
+    "name": "litter_10",
+    "kind": "litter",
+    "x": 436,
+    "y": 528,
+    "w": 486,
+    "h": 359,
+    "metres": [
+     0.304,
+     0.224
+    ]
+   },
+   {
+    "name": "litter_11",
+    "kind": "litter",
+    "x": 2373,
+    "y": 12,
+    "w": 588,
+    "h": 395,
+    "metres": [
+     0.367,
+     0.247
+    ]
+   },
+   {
+    "name": "litter_12",
+    "kind": "litter",
+    "x": 328,
+    "y": 12,
+    "w": 525,
+    "h": 454,
+    "metres": [
+     0.328,
+     0.284
+    ]
+   },
+   {
+    "name": "litter_13",
+    "kind": "litter",
+    "x": 946,
+    "y": 528,
+    "w": 499,
+    "h": 359,
+    "metres": [
+     0.312,
+     0.224
+    ]
+   },
+   {
+    "name": "litter_14",
+    "kind": "litter",
+    "x": 2985,
+    "y": 12,
+    "w": 540,
+    "h": 394,
+    "metres": [
+     0.338,
+     0.246
+    ]
+   },
+   {
+    "name": "litter_15",
+    "kind": "litter",
+    "x": 12,
+    "y": 922,
+    "w": 503,
+    "h": 330,
+    "metres": [
+     0.314,
+     0.206
+    ]
+   },
+   {
+    "name": "litter_16",
+    "kind": "litter",
+    "x": 2105,
+    "y": 922,
+    "w": 546,
+    "h": 304,
+    "metres": [
+     0.341,
+     0.19
+    ]
+   },
+   {
+    "name": "litter_17",
+    "kind": "litter",
+    "x": 1844,
+    "y": 528,
+    "w": 505,
+    "h": 354,
+    "metres": [
+     0.316,
+     0.221
+    ]
+   },
+   {
+    "name": "litter_18",
+    "kind": "litter",
+    "x": 539,
+    "y": 922,
+    "w": 541,
+    "h": 319,
+    "metres": [
+     0.338,
+     0.199
+    ]
+   },
+   {
+    "name": "litter_19",
+    "kind": "litter",
+    "x": 2675,
+    "y": 922,
+    "w": 449,
+    "h": 270,
+    "metres": [
+     0.281,
+     0.169
+    ]
+   },
+   {
+    "name": "litter_20",
+    "kind": "litter",
+    "x": 1624,
+    "y": 922,
+    "w": 457,
+    "h": 309,
+    "metres": [
+     0.286,
+     0.193
+    ]
+   },
+   {
+    "name": "litter_21",
+    "kind": "litter",
+    "x": 12,
+    "y": 528,
+    "w": 400,
+    "h": 370,
+    "metres": [
+     0.25,
+     0.231
+    ]
+   },
+   {
+    "name": "litter_22",
+    "kind": "litter",
+    "x": 3378,
+    "y": 528,
+    "w": 565,
+    "h": 332,
+    "metres": [
+     0.353,
+     0.208
+    ]
+   },
+   {
+    "name": "litter_23",
+    "kind": "litter",
+    "x": 2373,
+    "y": 528,
+    "w": 513,
+    "h": 352,
+    "metres": [
+     0.321,
+     0.22
+    ]
+   }
+  ]
+ },
+ "posters": {
+  "size": [
+   4096,
+   2048
+  ],
+  "cells": [
+   {
+    "name": "posters_00",
+    "kind": "posters",
+    "x": 12,
+    "y": 910,
+    "w": 511,
+    "h": 707,
+    "metres": [
+     0.844,
+     1.168
+    ]
+   },
+   {
+    "name": "posters_01",
+    "kind": "posters",
+    "x": 2223,
+    "y": 910,
+    "w": 493,
+    "h": 683,
+    "metres": [
+     0.815,
+     1.129
+    ]
+   },
+   {
+    "name": "posters_02",
+    "kind": "posters",
+    "x": 1021,
+    "y": 910,
+    "w": 528,
+    "h": 698,
+    "metres": [
+     0.872,
+     1.152
+    ]
+   },
+   {
+    "name": "posters_03",
+    "kind": "posters",
+    "x": 2740,
+    "y": 910,
+    "w": 485,
+    "h": 683,
+    "metres": [
+     0.802,
+     1.127
+    ]
+   },
+   {
+    "name": "posters_04",
+    "kind": "posters",
+    "x": 1296,
+    "y": 12,
+    "w": 503,
+    "h": 741,
+    "metres": [
+     0.831,
+     1.224
+    ]
+   },
+   {
+    "name": "posters_05",
+    "kind": "posters",
+    "x": 2377,
+    "y": 12,
+    "w": 499,
+    "h": 736,
+    "metres": [
+     0.824,
+     1.215
+    ]
+   },
+   {
+    "name": "posters_06",
+    "kind": "posters",
+    "x": 1823,
+    "y": 12,
+    "w": 530,
+    "h": 737,
+    "metres": [
+     0.875,
+     1.218
+    ]
+   },
+   {
+    "name": "posters_07",
+    "kind": "posters",
+    "x": 2900,
+    "y": 12,
+    "w": 508,
+    "h": 723,
+    "metres": [
+     0.84,
+     1.194
+    ]
+   },
+   {
+    "name": "posters_08",
+    "kind": "posters",
+    "x": 3432,
+    "y": 12,
+    "w": 421,
+    "h": 713,
+    "metres": [
+     0.696,
+     1.178
+    ]
+   },
+   {
+    "name": "posters_09",
+    "kind": "posters",
+    "x": 1573,
+    "y": 910,
+    "w": 626,
+    "h": 692,
+    "metres": [
+     1.034,
+     1.143
+    ]
+   },
+   {
+    "name": "posters_10",
+    "kind": "posters",
+    "x": 3249,
+    "y": 910,
+    "w": 698,
+    "h": 489,
+    "metres": [
+     1.154,
+     0.808
+    ]
+   },
+   {
+    "name": "posters_11",
+    "kind": "posters",
+    "x": 547,
+    "y": 910,
+    "w": 450,
+    "h": 703,
+    "metres": [
+     0.744,
+     1.161
+    ]
+   },
+   {
+    "name": "higgsfield_poster_real",
+    "kind": "higgsfield",
+    "x": 12,
+    "y": 12,
+    "w": 618,
+    "h": 874,
+    "metres": [
+     0.6,
+     0.849
+    ]
+   },
+   {
+    "name": "higgsfield_poster_district",
+    "kind": "higgsfield",
+    "x": 654,
+    "y": 12,
+    "w": 618,
+    "h": 874,
+    "metres": [
+     0.6,
+     0.849
+    ]
+   }
+  ]
+ },
+ "wall_grime": {
+  "size": [
+   4096,
+   2048
+  ],
+  "cells": [
+   {
+    "name": "wall_grime_00",
+    "kind": "wall_grime",
+    "x": 12,
+    "y": 12,
+    "w": 566,
+    "h": 777,
+    "metres": [
+     1.572,
+     2.158
+    ]
+   },
+   {
+    "name": "wall_grime_01",
+    "kind": "wall_grime",
+    "x": 602,
+    "y": 12,
+    "w": 552,
+    "h": 742,
+    "metres": [
+     1.533,
+     2.061
+    ]
+   },
+   {
+    "name": "wall_grime_02",
+    "kind": "wall_grime",
+    "x": 1178,
+    "y": 12,
+    "w": 540,
+    "h": 739,
+    "metres": [
+     1.5,
+     2.053
+    ]
+   },
+   {
+    "name": "wall_grime_03",
+    "kind": "wall_grime",
+    "x": 1742,
+    "y": 12,
+    "w": 573,
+    "h": 700,
+    "metres": [
+     1.592,
+     1.944
+    ]
+   },
+   {
+    "name": "wall_grime_04",
+    "kind": "wall_grime",
+    "x": 12,
+    "y": 813,
+    "w": 542,
+    "h": 611,
+    "metres": [
+     1.506,
+     1.697
+    ]
+   },
+   {
+    "name": "wall_grime_05",
+    "kind": "wall_grime",
+    "x": 12,
+    "y": 1448,
+    "w": 627,
+    "h": 310,
+    "metres": [
+     1.742,
+     0.861
+    ]
+   },
+   {
+    "name": "wall_grime_06",
+    "kind": "wall_grime",
+    "x": 2339,
+    "y": 12,
+    "w": 512,
+    "h": 674,
+    "metres": [
+     1.422,
+     1.872
+    ]
+   },
+   {
+    "name": "wall_grime_07",
+    "kind": "wall_grime",
+    "x": 2875,
+    "y": 12,
+    "w": 588,
+    "h": 621,
+    "metres": [
+     1.633,
+     1.725
+    ]
+   },
+   {
+    "name": "wall_grime_08",
+    "kind": "wall_grime",
+    "x": 3487,
+    "y": 12,
+    "w": 569,
+    "h": 619,
+    "metres": [
+     1.581,
+     1.719
+    ]
+   },
+   {
+    "name": "wall_grime_09",
+    "kind": "wall_grime",
+    "x": 1124,
+    "y": 813,
+    "w": 541,
+    "h": 516,
+    "metres": [
+     1.503,
+     1.433
+    ]
+   },
+   {
+    "name": "wall_grime_10",
+    "kind": "wall_grime",
+    "x": 578,
+    "y": 813,
+    "w": 522,
+    "h": 583,
+    "metres": [
+     1.45,
+     1.619
+    ]
+   },
+   {
+    "name": "wall_grime_11",
+    "kind": "wall_grime",
+    "x": 1689,
+    "y": 813,
+    "w": 570,
+    "h": 494,
+    "metres": [
+     1.583,
+     1.372
+    ]
+   },
+   {
+    "name": "wall_grime_12",
+    "kind": "wall_grime",
+    "x": 2920,
+    "y": 813,
+    "w": 533,
+    "h": 345,
+    "metres": [
+     1.481,
+     0.958
+    ]
+   },
+   {
+    "name": "wall_grime_13",
+    "kind": "wall_grime",
+    "x": 2283,
+    "y": 813,
+    "w": 613,
+    "h": 390,
+    "metres": [
+     1.703,
+     1.083
+    ]
+   }
+  ]
+ },
+ "wall_leaks": {
+  "size": [
+   4096,
+   2048
+  ],
+  "cells": [
+   {
+    "name": "wall_leaks_00",
+    "kind": "wall_leaks",
+    "x": 1342,
+    "y": 12,
+    "w": 188,
+    "h": 1172,
+    "metres": [
+     0.489,
+     3.031
+    ]
+   },
+   {
+    "name": "wall_leaks_01",
+    "kind": "wall_leaks",
+    "x": 827,
+    "y": 12,
+    "w": 241,
+    "h": 1174,
+    "metres": [
+     0.625,
+     3.036
+    ]
+   },
+   {
+    "name": "wall_leaks_02",
+    "kind": "wall_leaks",
+    "x": 1554,
+    "y": 12,
+    "w": 342,
+    "h": 1159,
+    "metres": [
+     0.885,
+     2.997
+    ]
+   },
+   {
+    "name": "wall_leaks_03",
+    "kind": "wall_leaks",
+    "x": 12,
+    "y": 12,
+    "w": 321,
+    "h": 1234,
+    "metres": [
+     0.831,
+     3.191
+    ]
+   },
+   {
+    "name": "wall_leaks_04",
+    "kind": "wall_leaks",
+    "x": 1092,
+    "y": 12,
+    "w": 226,
+    "h": 1174,
+    "metres": [
+     0.586,
+     3.036
+    ]
+   },
+   {
+    "name": "wall_leaks_05",
+    "kind": "wall_leaks",
+    "x": 594,
+    "y": 12,
+    "w": 209,
+    "h": 1194,
+    "metres": [
+     0.542,
+     3.089
+    ]
+   },
+   {
+    "name": "wall_leaks_06",
+    "kind": "wall_leaks",
+    "x": 357,
+    "y": 12,
+    "w": 213,
+    "h": 1197,
+    "metres": [
+     0.552,
+     3.097
+    ]
+   },
+   {
+    "name": "wall_leaks_07",
+    "kind": "wall_leaks",
+    "x": 3040,
+    "y": 12,
+    "w": 221,
+    "h": 1086,
+    "metres": [
+     0.574,
+     2.81
+    ]
+   },
+   {
+    "name": "wall_leaks_08",
+    "kind": "wall_leaks",
+    "x": 3285,
+    "y": 12,
+    "w": 300,
+    "h": 1068,
+    "metres": [
+     0.778,
+     2.764
+    ]
+   },
+   {
+    "name": "wall_leaks_09",
+    "kind": "wall_leaks",
+    "x": 2616,
+    "y": 12,
+    "w": 400,
+    "h": 1114,
+    "metres": [
+     1.035,
+     2.883
+    ]
+   },
+   {
+    "name": "wall_leaks_10",
+    "kind": "wall_leaks",
+    "x": 2406,
+    "y": 12,
+    "w": 186,
+    "h": 1119,
+    "metres": [
+     0.481,
+     2.895
+    ]
+   },
+   {
+    "name": "wall_leaks_11",
+    "kind": "wall_leaks",
+    "x": 3609,
+    "y": 12,
+    "w": 249,
+    "h": 1052,
+    "metres": [
+     0.644,
+     2.722
+    ]
+   },
+   {
+    "name": "wall_leaks_12",
+    "kind": "wall_leaks",
+    "x": 2142,
+    "y": 12,
+    "w": 240,
+    "h": 1125,
+    "metres": [
+     0.622,
+     2.909
+    ]
+   },
+   {
+    "name": "wall_leaks_13",
+    "kind": "wall_leaks",
+    "x": 1920,
+    "y": 12,
+    "w": 198,
+    "h": 1136,
+    "metres": [
+     0.513,
+     2.939
+    ]
+   }
+  ]
+ },
+ "wear_metal": {
+  "size": [
+   2048,
+   2048
+  ],
+  "seamless": true,
+  "seam_before": 0.062,
+  "step_inside": 0.0439,
+  "blended": false,
+  "metres": [
+   4.0,
+   4.0
+  ]
+ },
+ "wear_concrete": {
+  "size": [
+   2048,
+   2048
+  ],
+  "seamless": true,
+  "seam_before": 0.0675,
+  "step_inside": 0.0641,
+  "blended": false,
+  "metres": [
+   4.0,
+   4.0
+  ]
+ },
+ "stickers": {
+  "size": [
+   4096,
+   2048
+  ],
+  "cells": [
+   {
+    "name": "stickers_00",
+    "kind": "stickers",
+    "x": 1541,
+    "y": 12,
+    "w": 520,
+    "h": 435,
+    "metres": [
+     0.361,
+     0.302
+    ]
+   },
+   {
+    "name": "stickers_01",
+    "kind": "stickers",
+    "x": 503,
+    "y": 918,
+    "w": 447,
+    "h": 396,
+    "metres": [
+     0.31,
+     0.275
+    ]
+   },
+   {
+    "name": "stickers_02",
+    "kind": "stickers",
+    "x": 12,
+    "y": 12,
+    "w": 454,
+    "h": 882,
+    "metres": [
+     0.315,
+     0.613
+    ]
+   },
+   {
+    "name": "stickers_03",
+    "kind": "stickers",
+    "x": 1021,
+    "y": 1353,
+    "w": 562,
+    "h": 267,
+    "metres": [
+     0.39,
+     0.185
+    ]
+   },
+   {
+    "name": "stickers_04",
+    "kind": "stickers",
+    "x": 3237,
+    "y": 12,
+    "w": 393,
+    "h": 413,
+    "metres": [
+     0.273,
+     0.287
+    ]
+   },
+   {
+    "name": "stickers_05",
+    "kind": "stickers",
+    "x": 501,
+    "y": 1353,
+    "w": 496,
+    "h": 294,
+    "metres": [
+     0.344,
+     0.204
+    ]
+   },
+   {
+    "name": "stickers_06",
+    "kind": "stickers",
+    "x": 2825,
+    "y": 12,
+    "w": 388,
+    "h": 423,
+    "metres": [
+     0.269,
+     0.294
+    ]
+   },
+   {
+    "name": "stickers_07",
+    "kind": "stickers",
+    "x": 1871,
+    "y": 918,
+    "w": 399,
+    "h": 381,
+    "metres": [
+     0.277,
+     0.265
+    ]
+   },
+   {
+    "name": "stickers_08",
+    "kind": "stickers",
+    "x": 12,
+    "y": 1353,
+    "w": 465,
+    "h": 346,
+    "metres": [
+     0.323,
+     0.24
+    ]
+   },
+   {
+    "name": "stickers_09",
+    "kind": "stickers",
+    "x": 2085,
+    "y": 12,
+    "w": 325,
+    "h": 433,
+    "metres": [
+     0.226,
+     0.301
+    ]
+   },
+   {
+    "name": "stickers_10",
+    "kind": "stickers",
+    "x": 2294,
+    "y": 918,
+    "w": 490,
+    "h": 374,
+    "metres": [
+     0.34,
+     0.26
+    ]
+   },
+   {
+    "name": "stickers_11",
+    "kind": "stickers",
+    "x": 1387,
+    "y": 918,
+    "w": 460,
+    "h": 385,
+    "metres": [
+     0.319,
+     0.267
+    ]
+   },
+   {
+    "name": "stickers_12",
+    "kind": "stickers",
+    "x": 12,
+    "y": 918,
+    "w": 467,
+    "h": 411,
+    "metres": [
+     0.324,
+     0.285
+    ]
+   },
+   {
+    "name": "stickers_13",
+    "kind": "stickers",
+    "x": 974,
+    "y": 918,
+    "w": 389,
+    "h": 391,
+    "metres": [
+     0.27,
+     0.272
+    ]
+   },
+   {
+    "name": "stickers_14",
+    "kind": "stickers",
+    "x": 1607,
+    "y": 1353,
+    "w": 516,
+    "h": 245,
+    "metres": [
+     0.358,
+     0.17
+    ]
+   },
+   {
+    "name": "stickers_15",
+    "kind": "stickers",
+    "x": 2434,
+    "y": 12,
+    "w": 367,
+    "h": 430,
+    "metres": [
+     0.255,
+     0.299
+    ]
+   },
+   {
+    "name": "stickers_16",
+    "kind": "stickers",
+    "x": 1334,
+    "y": 12,
+    "w": 183,
+    "h": 436,
+    "metres": [
+     0.127,
+     0.303
+    ]
+   },
+   {
+    "name": "stickers_17",
+    "kind": "stickers",
+    "x": 490,
+    "y": 12,
+    "w": 379,
+    "h": 863,
+    "metres": [
+     0.263,
+     0.599
+    ]
+   },
+   {
+    "name": "stickers_18",
+    "kind": "stickers",
+    "x": 3218,
+    "y": 918,
+    "w": 391,
+    "h": 363,
+    "metres": [
+     0.272,
+     0.252
+    ]
+   },
+   {
+    "name": "stickers_20",
+    "kind": "stickers",
+    "x": 893,
+    "y": 12,
+    "w": 417,
+    "h": 812,
+    "metres": [
+     0.29,
+     0.564
+    ]
+   },
+   {
+    "name": "stickers_21",
+    "kind": "stickers",
+    "x": 2808,
+    "y": 918,
+    "w": 386,
+    "h": 367,
+    "metres": [
+     0.268,
+     0.255
+    ]
+   },
+   {
+    "name": "higgsfield_sticker",
+    "kind": "higgsfield",
+    "x": 3633,
+    "y": 918,
+    "w": 360,
+    "h": 360,
+    "metres": [
+     0.16,
+     0.16
+    ]
+   }
+  ]
+ }
+}

@@ -1,0 +1,509 @@
+{
+ "set": "first",
+ "content": "6a17bacb0b7af7890a7919e8ca4dd07817a37e833328770f3a443a56fb0d3d31",
+ "matches": [
+  {
+   "name": "district-4v4-default",
+   "why": "the mode as shipped, to the end: lanes, jungle, structures, Gates, the Core; streams of a laner, a denier and a jungler",
+   "map": "district",
+   "mode": "4v4",
+   "seed": 1,
+   "ticks": 37528,
+   "windows": 12510,
+   "winner": "A",
+   "stopped": false,
+   "finalHash": "b930e933458dec81",
+   "sha256": "961950492a43f687370ec647d85631134b3feeafad27b7697ac524949fcbd4c3",
+   "bytes": 3793031,
+   "xzBytes": 1528644,
+   "streams": [
+    {
+     "file": "district-4v4-default.seat0.stream.jsonl.xz",
+     "sha256": "5fe6fbcdee31e22dfeba4e983bee1a4117ddda47b6ff602692780267bd9eb713",
+     "bytes": 23464149,
+     "xzBytes": 517768
+    },
+    {
+     "file": "district-4v4-default.seat2.stream.jsonl.xz",
+     "sha256": "ee00ca33f298dad4fc0b7200645af07df3f75b4c23993695c718e64e7da6316a",
+     "bytes": 23459001,
+     "xzBytes": 519868
+    },
+    {
+     "file": "district-4v4-default.seat3.stream.jsonl.xz",
+     "sha256": "c176b3ff0645164b67602f5d5e4e14586e11e94f9c6fd73d09152eeb5ab7768f",
+     "bytes": 23480632,
+     "xzBytes": 520572
+    }
+   ]
+  },
+  {
+   "name": "district-4v4-human-default",
+   "why": "the long command window (8 ticks) to the end",
+   "map": "district",
+   "mode": "4v4-human",
+   "seed": 2,
+   "ticks": 50804,
+   "windows": 6351,
+   "winner": "B",
+   "stopped": false,
+   "finalHash": "1c9e0df89a9e51e0",
+   "sha256": "5e97f91fa65434673e63fbe546c8d22f9cc651bfa9225ba59c32c3d503f2d173",
+   "bytes": 2730063,
+   "xzBytes": 1125448,
+   "streams": []
+  },
+  {
+   "name": "backstreet-2v2-default",
+   "why": "the mode's balance overrides to the end",
+   "map": "backstreet",
+   "mode": "2v2",
+   "seed": 3,
+   "ticks": 31735,
+   "windows": 10579,
+   "winner": "A",
+   "stopped": false,
+   "finalHash": "bc24a207f411816c",
+   "sha256": "a0c6126112d3b5720ef89a18fdcd7a8bf0b856210fc64ec48ddf551167f86c51",
+   "bytes": 2064504,
+   "xzBytes": 797620,
+   "streams": [
+    {
+     "file": "backstreet-2v2-default.seat0.stream.jsonl.xz",
+     "sha256": "d315c774fc368f5dbcdbc3acc19f48bcce5a2d75ac95d05f70fbfa5d1b387293",
+     "bytes": 13814542,
+     "xzBytes": 277752
+    },
+    {
+     "file": "backstreet-2v2-default.seat1.stream.jsonl.xz",
+     "sha256": "dce89022da123af53d9e1931287dbc3bb97c555b2830ee2ba9fa3eeb97361ec4",
+     "bytes": 13811660,
+     "xzBytes": 277284
+    }
+   ]
+  },
+  {
+   "name": "backstreet-1v1-default",
+   "why": "the smallest match to the end",
+   "map": "backstreet",
+   "mode": "1v1",
+   "seed": 4,
+   "ticks": 31181,
+   "windows": 10394,
+   "winner": "B",
+   "stopped": false,
+   "finalHash": "7bff61b3bfd662eb",
+   "sha256": "bbc4bfca3aa5961f5d9d55bb8f0cf98b67c8777e95f7da359796b1bbfd8a716c",
+   "bytes": 1477205,
+   "xzBytes": 567624,
+   "streams": []
+  },
+  {
+   "name": "district-4v4-builds",
+   "why": "the eight builds of the league with the generic tactic, dodging included",
+   "map": "district",
+   "mode": "4v4",
+   "seed": 5,
+   "ticks": 41521,
+   "windows": 13841,
+   "winner": "B",
+   "stopped": false,
+   "finalHash": "1664df3dee11a554",
+   "sha256": "678f63632e913a76d4c3ced033df143da5e46b7e140634b5c52971356bfe1866",
+   "bytes": 4397689,
+   "xzBytes": 1730708,
+   "streams": [
+    {
+     "file": "district-4v4-builds.seat0.stream.jsonl.xz",
+     "sha256": "e7c2868b73f9789554f3e123cf76146e32c2fa991dbf8cb02e5b6eb525ed13f3",
+     "bytes": 27987765,
+     "xzBytes": 533400
+    },
+    {
+     "file": "district-4v4-builds.seat5.stream.jsonl.xz",
+     "sha256": "b30295c2df9a853b9f3275ef5466e89589951b32b977cbb59fa58a9fbc9e4007",
+     "bytes": 27397267,
+     "xzBytes": 529804
+    },
+    {
+     "file": "district-4v4-builds.seat6.stream.jsonl.xz",
+     "sha256": "4de54c92ec01c024ff14910dcee11fe763d76f361a602380e827a5da1bd66b50",
+     "bytes": 26604085,
+     "xzBytes": 526424
+    }
+   ]
+  },
+  {
+   "name": "backstreet-2v2-builds-kit",
+   "why": "builds cast by their hand-written kits",
+   "map": "backstreet",
+   "mode": "2v2",
+   "seed": 6,
+   "ticks": 28792,
+   "windows": 9598,
+   "winner": "A",
+   "stopped": false,
+   "finalHash": "486dfe908721a3c8",
+   "sha256": "21f352238c1301b9f9d25ebe069bd0193e97a9c674d99650eaf9e9115c0d607c",
+   "bytes": 1917675,
+   "xzBytes": 733512,
+   "streams": [
+    {
+     "file": "backstreet-2v2-builds-kit.seat0.stream.jsonl.xz",
+     "sha256": "3b2f4589d51c6f31844d431ba3be1fbfa84320cb1a11bc615373a7029e6d54fc",
+     "bytes": 16799309,
+     "xzBytes": 294904
+    },
+    {
+     "file": "backstreet-2v2-builds-kit.seat3.stream.jsonl.xz",
+     "sha256": "ee124638d0c1db469a83ba5ec1fd2f2dc7d0dab2a4dfd4b00d838ad5ca23b7d0",
+     "bytes": 16443180,
+     "xzBytes": 282464
+    }
+   ]
+  },
+  {
+   "name": "district-4v4-scripts-1",
+   "why": "eight example scripts in the script host, two of them in the jungle; a stream of each",
+   "map": "district",
+   "mode": "4v4",
+   "seed": 8,
+   "ticks": 51148,
+   "windows": 17050,
+   "winner": "A",
+   "stopped": false,
+   "finalHash": "5b3648520f0fd885",
+   "sha256": "69becef7f57dd8bf3c0f647b28b749aa1e657a4bd0363166b07ee829cabc0e90",
+   "bytes": 5781186,
+   "xzBytes": 2137916,
+   "streams": [
+    {
+     "file": "district-4v4-scripts-1.seat0.stream.jsonl.xz",
+     "sha256": "2104cd87a2ea254c2c14657f38f110388f643eae4234c6772b88e6a3bb79e214",
+     "bytes": 28554017,
+     "xzBytes": 529636
+    },
+    {
+     "file": "district-4v4-scripts-1.seat1.stream.jsonl.xz",
+     "sha256": "61031c93793c9f434c08ddf0c7de1a7aae5c619b970141a3de9e35cb194ddf63",
+     "bytes": 28523450,
+     "xzBytes": 532736
+    },
+    {
+     "file": "district-4v4-scripts-1.seat2.stream.jsonl.xz",
+     "sha256": "7f64befba7e55b3f5a2f44be17720f7f2a122599f0b31d3365baed521e9ae5c9",
+     "bytes": 28416103,
+     "xzBytes": 528604
+    },
+    {
+     "file": "district-4v4-scripts-1.seat3.stream.jsonl.xz",
+     "sha256": "762fe9370bab1b922cccff2efb0b7070dafc16fea81a3cb4870bbff4ed4b81fe",
+     "bytes": 28385720,
+     "xzBytes": 525960
+    },
+    {
+     "file": "district-4v4-scripts-1.seat4.stream.jsonl.xz",
+     "sha256": "d6ceada8a3095e4b160b84ae517008d469b09e3ec965d3be3b58eb591cf09aed",
+     "bytes": 29148401,
+     "xzBytes": 556952
+    },
+    {
+     "file": "district-4v4-scripts-1.seat5.stream.jsonl.xz",
+     "sha256": "11f98b9fb31239b317703ee6fe682b8392d85b2dedffdac995ab86b1ece1cff7",
+     "bytes": 29120330,
+     "xzBytes": 561112
+    },
+    {
+     "file": "district-4v4-scripts-1.seat6.stream.jsonl.xz",
+     "sha256": "b389ea36569190a31babe28e68dc855d51e0ed02bf64e4f4c58e451eae5e516b",
+     "bytes": 29082105,
+     "xzBytes": 557636
+    },
+    {
+     "file": "district-4v4-scripts-1.seat7.stream.jsonl.xz",
+     "sha256": "0c9d64e15453adab981789b2718b20a9fd99f75c7ad5cb1dd0650daa0e962241",
+     "bytes": 29076594,
+     "xzBytes": 553720
+    }
+   ]
+  },
+  {
+   "name": "district-4v4-scripts-2",
+   "why": "the other four script packages, the generic one playing a build it is handed",
+   "map": "district",
+   "mode": "4v4",
+   "seed": 9,
+   "ticks": 32621,
+   "windows": 10874,
+   "winner": "A",
+   "stopped": false,
+   "finalHash": "20fc9ea63e41816c",
+   "sha256": "86ffb330cef5b11123e51da4b0df982fcbb2ae0362e18849adff08296cc4db5a",
+   "bytes": 3673671,
+   "xzBytes": 1373052,
+   "streams": [
+    {
+     "file": "district-4v4-scripts-2.seat0.stream.jsonl.xz",
+     "sha256": "0baaacac4182e4ff32dfe6d770caba8237220e48e8dd9f4d943840b54b0f721d",
+     "bytes": 24331014,
+     "xzBytes": 536296
+    },
+    {
+     "file": "district-4v4-scripts-2.seat1.stream.jsonl.xz",
+     "sha256": "59e54d80682f2e3c7edbcfe19971468b3d5441fd2bb36e91d8cd1ef33edf4282",
+     "bytes": 24351563,
+     "xzBytes": 535704
+    },
+    {
+     "file": "district-4v4-scripts-2.seat2.stream.jsonl.xz",
+     "sha256": "9402ec266a871b1096ac3c8d55a59cc6f98584bc82391de491f32bf5e2e01511",
+     "bytes": 24363063,
+     "xzBytes": 536752
+    },
+    {
+     "file": "district-4v4-scripts-2.seat3.stream.jsonl.xz",
+     "sha256": "b0dc20db041bc4fdc043aa58d17f7b59f3f6c4a1cad32dfb68847b5b3e3b48cf",
+     "bytes": 25096892,
+     "xzBytes": 544928
+    }
+   ]
+  },
+  {
+   "name": "backstreet-1v1-scripts",
+   "why": "scripts with their 1v1 purchase orders (an upgrade that replaces a Program)",
+   "map": "backstreet",
+   "mode": "1v1",
+   "seed": 10,
+   "ticks": 53245,
+   "windows": 17749,
+   "winner": "A",
+   "stopped": false,
+   "finalHash": "25acb67756d4a777",
+   "sha256": "e536970b17b023c6ec7e2bbf7f78bd8ddb5785c67c104ef33c6bd116ac3bafc3",
+   "bytes": 2688389,
+   "xzBytes": 977864,
+   "streams": [
+    {
+     "file": "backstreet-1v1-scripts.seat0.stream.jsonl.xz",
+     "sha256": "9bca9b7e9df802d18c1bd70caeae62d0d803191cf7fec9874ea5044e53c264d2",
+     "bytes": 12939375,
+     "xzBytes": 232072
+    },
+    {
+     "file": "backstreet-1v1-scripts.seat1.stream.jsonl.xz",
+     "sha256": "7606aace45cdaee951812be34605ee913a3591afcd903dcc9c07238e7429bd8a",
+     "bytes": 12999566,
+     "xzBytes": 218436
+    }
+   ]
+  },
+  {
+   "name": "backstreet-2v2-assists",
+   "why": "the four assist scripts, each beside a bot that plays the hand's part",
+   "map": "backstreet",
+   "mode": "2v2",
+   "seed": 11,
+   "ticks": 50206,
+   "windows": 16736,
+   "winner": "B",
+   "stopped": false,
+   "finalHash": "aa0d18dbfe4707e4",
+   "sha256": "cb76f27bd5ffb4dcaf1d6d33912f2a503a04c511745f248b238eb11b0e8af30b",
+   "bytes": 3300634,
+   "xzBytes": 1255920,
+   "streams": [
+    {
+     "file": "backstreet-2v2-assists.seat0.stream.jsonl.xz",
+     "sha256": "a42a53ca5d70ca6726dba3eb3a83189501929ce5e630364e4589d60d49c00f68",
+     "bytes": 15366830,
+     "xzBytes": 288712
+    },
+    {
+     "file": "backstreet-2v2-assists.seat1.stream.jsonl.xz",
+     "sha256": "7f254f542b0740f8dbab10e1ac010b91aa2727580b2e03f91a809fb7aa238bce",
+     "bytes": 16082908,
+     "xzBytes": 291352
+    },
+    {
+     "file": "backstreet-2v2-assists.seat2.stream.jsonl.xz",
+     "sha256": "9aeab6d2d471f46c80d9b50bd1b7d7ca5d1dd5b08a246738fcb0598baff9f0e4",
+     "bytes": 16235647,
+     "xzBytes": 300736
+    },
+    {
+     "file": "backstreet-2v2-assists.seat3.stream.jsonl.xz",
+     "sha256": "596f9733a9103b89d88403915564a6bc32e72fd7277b9fa64d59a7e10865a55a",
+     "bytes": 16195397,
+     "xzBytes": 294320
+    }
+   ]
+  },
+  {
+   "name": "district-4v4-catalogue-1",
+   "why": "a part of the 87 Programs of the catalogue and the examples that cost up to 6000 Credits alone, three to a seat, bought and cast by the generic tactic; a balance patch gives the Credits and hardens the structures so the match lasts",
+   "map": "district",
+   "mode": "4v4",
+   "seed": 100,
+   "ticks": 17701,
+   "windows": 5901,
+   "winner": "B",
+   "stopped": false,
+   "finalHash": "04370401242fdcac",
+   "sha256": "e1171d321a0fe836e71fe5458315527bc4eacc0980336362ef29fd409af92525",
+   "bytes": 2021090,
+   "xzBytes": 741300,
+   "streams": []
+  },
+  {
+   "name": "district-4v4-catalogue-2",
+   "why": "a part of the 87 Programs of the catalogue and the examples that cost up to 6000 Credits alone, three to a seat, bought and cast by the generic tactic; a balance patch gives the Credits and hardens the structures so the match lasts",
+   "map": "district",
+   "mode": "4v4-human",
+   "seed": 101,
+   "ticks": 25200,
+   "windows": 3150,
+   "winner": null,
+   "stopped": true,
+   "finalHash": "cbb8bc2d99c938a7",
+   "sha256": "adda8ebf3e471a61357b64b5243e6b1de345ac7dfbca231c5df55c266fb83702",
+   "bytes": 1881423,
+   "xzBytes": 599532,
+   "streams": []
+  },
+  {
+   "name": "district-4v4-catalogue-3",
+   "why": "a part of the 87 Programs of the catalogue and the examples that cost up to 6000 Credits alone, three to a seat, bought and cast by the generic tactic; a balance patch gives the Credits and hardens the structures so the match lasts",
+   "map": "district",
+   "mode": "4v4",
+   "seed": 102,
+   "ticks": 25200,
+   "windows": 8400,
+   "winner": null,
+   "stopped": true,
+   "finalHash": "2b18ef4434cea6ea",
+   "sha256": "c0a0aa8676175b8b55da1f3fcf1d07f77fbf4ab2b3cf5e5c44fb048c9b85e7cf",
+   "bytes": 3047729,
+   "xzBytes": 1069572,
+   "streams": []
+  },
+  {
+   "name": "district-4v4-catalogue-4",
+   "why": "a part of the 87 Programs of the catalogue and the examples that cost up to 6000 Credits alone, three to a seat, bought and cast by the generic tactic; a balance patch gives the Credits and hardens the structures so the match lasts",
+   "map": "district",
+   "mode": "4v4-human",
+   "seed": 103,
+   "ticks": 17904,
+   "windows": 2238,
+   "winner": "A",
+   "stopped": false,
+   "finalHash": "567ad4951b162cd3",
+   "sha256": "26d862a3f4cecdbe4451866676b5e772a065bd2c053a743200586add604813de",
+   "bytes": 1469139,
+   "xzBytes": 426448,
+   "streams": []
+  },
+  {
+   "name": "district-4v4-catalogue-dear",
+   "why": "the 6 Programs that cost more than that alone (up to 110155 Credits), in a match in which every seat starts with 150000 Credits and the structures are hardened to match",
+   "map": "district",
+   "mode": "4v4",
+   "seed": 104,
+   "ticks": 25200,
+   "windows": 8400,
+   "winner": null,
+   "stopped": true,
+   "finalHash": "72e3f944ce19de96",
+   "sha256": "ceb1015aa472d8d80142e7e0fc087b042ed94cb4df8c7b1ad4e0514d01da0073",
+   "bytes": 2623276,
+   "xzBytes": 1016176,
+   "streams": []
+  },
+  {
+   "name": "district-4v4-blocks",
+   "why": "37 blocks that no Program of the catalogue or the examples contains (act.channel, cc.blind, cc.break, cc.charm, cc.disarm, cc.fear, cc.ground, cc.polymorph, cc.silence, cc.sleep, cc.suppress, cc.taunt, cc.tether, cnd.distance, cnd.facing, cnd.hp, cnd.isolation, cnd.line_of_sight, cnd.target_status, cnd.terrain, def.damage_reduction, def.evasion, def.health_floor, def.invulnerable, def.untargetable, hit.first, hit.return, mob.leap, mob.teleport, rch.cover, rch.damage_taken, rch.last_hit, rch.still, st.vulnerable, trg.chance, trg.on_death, wld.pickup), each in a Program that one step of the shop makes from a catalogue Program; not reachable that way: rch.catch",
+   "map": "district",
+   "mode": "4v4",
+   "seed": 105,
+   "ticks": 20044,
+   "windows": 6682,
+   "winner": "A",
+   "stopped": false,
+   "finalHash": "bb3cd1a63cda0868",
+   "sha256": "d42a141b83113622767b91d45b9a8f881de39f26343159433af273ba18e7e6e1",
+   "bytes": 2520752,
+   "xzBytes": 846420,
+   "streams": []
+  },
+  {
+   "name": "backstreet-2v2-shoppers",
+   "why": "two shoppers with a full purse walk every kind of shop step up and down, quote, sell, and send what must be refused; the commands of team B arrive inside the window, one and two ticks late",
+   "map": "backstreet",
+   "mode": "2v2",
+   "seed": 17,
+   "ticks": 12772,
+   "windows": 4258,
+   "winner": "B",
+   "stopped": false,
+   "finalHash": "eeaa5e30fe4be200",
+   "sha256": "6674f7418a3b4134cafe6a0f5111c4b2e234d2b07a173d20bdbc8179165e6bcf",
+   "bytes": 1906048,
+   "xzBytes": 332740,
+   "streams": []
+  },
+  {
+   "name": "backstreet-1v1-shopper",
+   "why": "a shopper with the purse the game ships with: steps it cannot pay, refunds, the end of a match it loses",
+   "map": "backstreet",
+   "mode": "1v1",
+   "seed": 18,
+   "ticks": 9763,
+   "windows": 3255,
+   "winner": "B",
+   "stopped": false,
+   "finalHash": "d8747a276f968577",
+   "sha256": "422596191170f74b7c43d33ec6363a81170b365bbf4eafcf572a56af73f51990",
+   "bytes": 660971,
+   "xzBytes": 183848,
+   "streams": []
+  },
+  {
+   "name": "district-4v4-objectives",
+   "why": "a long match with hard structures and two junglers a team: camps, buffs and their pickups, the Relay, the Wrecker and its mech",
+   "map": "district",
+   "mode": "4v4",
+   "seed": 19,
+   "ticks": 48024,
+   "windows": 16008,
+   "winner": "B",
+   "stopped": false,
+   "finalHash": "2548feb8a56a219d",
+   "sha256": "cba7e3f1f68f0f7961d1306b6d414eb0c1ce9d469997d32c3485bf3b0ff03cdc",
+   "bytes": 4759422,
+   "xzBytes": 1923284,
+   "streams": [
+    {
+     "file": "district-4v4-objectives.seat0.stream.jsonl.xz",
+     "sha256": "c8d41bfacac16733ed96da213225108d850b978e7619cb9d0db3e1ee184f741c",
+     "bytes": 24333401,
+     "xzBytes": 470304
+    }
+   ]
+  },
+  {
+   "name": "district-4v4-human-mixed",
+   "why": "builds, the other kits and default bots together in the long window (a mode played by hand runs no scripts), two seats with commands that arrive inside the window, stopped by the limit instead of ending",
+   "map": "district",
+   "mode": "4v4-human",
+   "seed": 20,
+   "ticks": 21600,
+   "windows": 2700,
+   "winner": null,
+   "stopped": true,
+   "finalHash": "d8534e2f724be280",
+   "sha256": "65daa37535b17c104202903e1bd16a41aaf24c8ed7ab9894f7140b0414c6b859",
+   "bytes": 1220430,
+   "xzBytes": 494276,
+   "streams": []
+  }
+ ]
+}

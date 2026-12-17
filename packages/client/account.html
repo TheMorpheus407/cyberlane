@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="referrer" content="no-referrer" />
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'self' ws: wss:; img-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'none'" />
+    <title>Cyberlane account (try-out page)</title>
+  </head>
+  <body>
+    <main>
+      <h1>Cyberlane account</h1>
+      <p class="demo-lead">A small page to try the account module on its own: passkey, account overview, party and queue. It is not the game; a match found here is played by the server while this page shows what it is told.</p>
+      <div id="account"></div>
+      <section class="demo-card">
+        <h2>Connection</h2>
+        <p id="connection" data-text="connection">not connected</p>
+        <p id="match" data-text="match"></p>
+        <pre id="log" data-text="log" aria-label="Messages from the server"></pre>
+      </section>
+    </main>
+    <script type="module" src="/src/account/demo.ts"></script>
+  </body>
+</html>

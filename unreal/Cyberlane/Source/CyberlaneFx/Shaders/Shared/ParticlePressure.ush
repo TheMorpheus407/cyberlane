@@ -1,0 +1,16 @@
+// Shared pressure particle (Fx.md 5.3, fx/shared.md "The shared particles", Pressure).
+// G/vfxParticle.ts:1-52 defines Pressure (shape 18); G/vfxShaders.ts:1-161 draws its dust front.
+float4 FxSharedParticlePressure(FCyberlaneFxPixel P)
+{
+    const float2 p = P.UV * 2.0 - 1.0;
+    const float r = length(p);
+    const float angle = r > 0.0 ? atan2(p.y, p.x) : 0.0;
+    const float front = 0.18 + 0.65 * P.T + 0.028 * sin(7.0 * angle + P.Extra.y);
+    const float d = r - front;
+    const float remaining = 1.0 - P.T;
+    const float alpha = exp(-48.0 * d * d) * (1.0 - smoothstep(0.64, 1.0, r))
+                      * remaining * remaining * P.Extra.z;
+
+    clip(alpha - 0.004);
+    return float4(P.Team * alpha, alpha);
+}

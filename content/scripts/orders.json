@@ -1,0 +1,591 @@
+{
+ "note": "Purchase orders of the example scripts by team size. The scripts read common/orders.lua, which is made from this file (npm run orders -- --write writes both). Balance round 3: the 1v1 orders of the ten older scripts are those shipped before the round (round 2's, opening purchases checked after hunt run 11), because the orders searched under the round's prices bought bodies of attack without defence and halved the time to kill (docs/balance/round-03.md, section 9.4); bot-carry's was searched in the round (state f2). The madeFor fingerprints record the original league runs.",
+ "madeFor": {
+  "1": "b59cdf4454dffaeace367bda1c463162",
+  "4": "9eb92375ab7672e8bd68193aad98401d"
+ },
+ "orders": {
+  "1": {
+   "needle": {
+    "opening": [
+     {
+      "program": "needle"
+     },
+     {
+      "augment": "weapon"
+     },
+     {
+      "augment": "mobility"
+     },
+     {
+      "program": "lance"
+     }
+    ],
+    "cycle": [
+     "fireRate",
+     "integrity",
+     "plating",
+     "plating",
+     "weapon",
+     "plating"
+    ]
+   },
+   "lockdown": {
+    "opening": [
+     {
+      "program": "spike"
+     },
+     {
+      "augment": "compute"
+     },
+     {
+      "augment": "mobility"
+     },
+     {
+      "program": "lock"
+     },
+     {
+      "replace": "lock",
+      "program": "clamp",
+      "at": 9000
+     },
+     {
+      "augment": "integrity"
+     }
+    ],
+    "cycle": [
+     "compute",
+     "integrity",
+     "compute",
+     "weapon",
+     "plating"
+    ]
+   },
+   "stinger": {
+    "opening": [
+     {
+      "program": "sting"
+     },
+     {
+      "augment": "fireRate"
+     },
+     {
+      "augment": "compute"
+     },
+     {
+      "augment": "energy"
+     },
+     {
+      "augment": "integrity"
+     },
+     {
+      "augment": "weapon"
+     },
+     {
+      "program": "third"
+     },
+     {
+      "augment": "mobility"
+     },
+     {
+      "program": "quicken"
+     }
+    ],
+    "cycle": [
+     "fireRate",
+     "plating",
+     "weapon",
+     "integrity",
+     "integrity",
+     "fireRate",
+     "plating"
+    ]
+   },
+   "bulwark": {
+    "opening": [
+     {
+      "program": "bulwark"
+     },
+     {
+      "augment": "plating"
+     },
+     {
+      "augment": "mobility"
+     },
+     {
+      "augment": "weapon"
+     },
+     {
+      "augment": "weapon"
+     },
+     {
+      "program": "patch"
+     },
+     {
+      "augment": "mobility"
+     }
+    ],
+    "cycle": [
+     "plating",
+     "weapon",
+     "weapon",
+     "integrity"
+    ]
+   },
+   "lunge": {
+    "opening": [
+     {
+      "program": "lunge"
+     },
+     {
+      "augment": "weapon"
+     },
+     {
+      "augment": "plating"
+     },
+     {
+      "program": "slip"
+     },
+     {
+      "augment": "plating"
+     },
+     {
+      "augment": "plating"
+     },
+     {
+      "program": "finish"
+     }
+    ],
+    "cycle": [
+     "weapon",
+     "weapon",
+     "fireRate",
+     "integrity",
+     "mobility",
+     "weapon",
+     "plating"
+    ]
+   },
+   "mire": {
+    "opening": [
+     {
+      "program": "pulse"
+     },
+     {
+      "augment": "weapon"
+     },
+     {
+      "augment": "compute"
+     },
+     {
+      "augment": "firewall"
+     },
+     {
+      "program": "mire"
+     },
+     {
+      "augment": "energy"
+     }
+    ],
+    "cycle": [
+     "plating",
+     "integrity",
+     "compute",
+     "weapon",
+     "weapon",
+     "compute",
+     "plating"
+    ]
+   },
+   "ghost": {
+    "opening": [
+     {
+      "augment": "energy"
+     },
+     {
+      "augment": "mobility"
+     },
+     {
+      "augment": "weapon"
+     },
+     {
+      "augment": "weapon"
+     },
+     {
+      "augment": "mobility"
+     }
+    ],
+    "cycle": [
+     "integrity",
+     "weapon",
+     "plating",
+     "weapon",
+     "plating"
+    ]
+   },
+   "baseline": {
+    "opening": [
+     {
+      "augment": "weapon"
+     },
+     {
+      "augment": "mobility"
+     },
+     {
+      "augment": "mobility"
+     }
+    ],
+    "cycle": [
+     "integrity",
+     "plating",
+     "weapon",
+     "plating",
+     "weapon"
+    ]
+   },
+   "snare": {
+    "opening": [
+     {
+      "program": "spear"
+     },
+     {
+      "augment": "mobility"
+     },
+     {
+      "program": "snare"
+     }
+    ],
+    "cycle": [
+     "plating",
+     "weapon",
+     "integrity",
+     "weapon",
+     "plating",
+     "bandwidth"
+    ]
+   },
+   "ram": {
+    "opening": [
+     {
+      "program": "ram"
+     },
+     {
+      "augment": "mobility"
+     },
+     {
+      "augment": "integrity"
+     },
+     {
+      "program": "aegis"
+     },
+     {
+      "augment": "integrity"
+     },
+     {
+      "augment": "plating"
+     },
+     {
+      "program": "stride"
+     },
+     {
+      "augment": "mobility"
+     }
+    ],
+    "cycle": [
+     "plating",
+     "weapon",
+     "integrity",
+     "weapon",
+     "plating",
+     "weapon",
+     "weapon"
+    ]
+   },
+   "carry": {
+    "opening": [],
+    "cycle": [
+     "weapon",
+     "fireRate",
+     "weapon",
+     "fireRate",
+     "weapon",
+     "critChance"
+    ]
+   }
+  },
+  "4": {
+   "needle": {
+    "opening": [
+     {
+      "program": "needle"
+     },
+     {
+      "augment": "firewall"
+     },
+     {
+      "augment": "mobility"
+     },
+     {
+      "program": "lance"
+     },
+     {
+      "augment": "integrity"
+     },
+     {
+      "augment": "weapon"
+     }
+    ],
+    "cycle": [
+     "bandwidth",
+     "weapon",
+     "compute",
+     "plating",
+     "integrity",
+     "integrity",
+     "compute"
+    ]
+   },
+   "lockdown": {
+    "opening": [
+     {
+      "program": "spike"
+     },
+     {
+      "program": "lock"
+     },
+     {
+      "augment": "compute"
+     },
+     {
+      "augment": "integrity"
+     },
+     {
+      "augment": "plating"
+     },
+     {
+      "replace": "lock",
+      "program": "clamp",
+      "at": 12000
+     },
+     {
+      "augment": "compute"
+     }
+    ],
+    "cycle": [
+     "compute",
+     "integrity",
+     "compute",
+     "weapon",
+     "plating",
+     "bandwidth"
+    ]
+   },
+   "stinger": {
+    "opening": [
+     {
+      "program": "sting"
+     },
+     {
+      "augment": "fireRate"
+     },
+     {
+      "program": "quicken"
+     },
+     {
+      "augment": "fireRate"
+     },
+     {
+      "augment": "integrity"
+     },
+     {
+      "program": "third"
+     }
+    ],
+    "cycle": [
+     "fireRate",
+     "weapon",
+     "integrity",
+     "fireRate",
+     "plating",
+     "mobility",
+     "plating"
+    ]
+   },
+   "bulwark": {
+    "opening": [
+     {
+      "program": "bulwark"
+     },
+     {
+      "program": "patch"
+     },
+     {
+      "augment": "mobility"
+     }
+    ],
+    "cycle": [
+     "plating",
+     "weapon",
+     "integrity",
+     "firewall",
+     "weapon"
+    ]
+   },
+   "lunge": {
+    "opening": [
+     {
+      "program": "lunge"
+     },
+     {
+      "augment": "mobility"
+     },
+     {
+      "program": "finish"
+     },
+     {
+      "program": "slip"
+     }
+    ],
+    "cycle": [
+     "mobility",
+     "mobility",
+     "integrity",
+     "weapon",
+     "weapon",
+     "fireRate"
+    ]
+   },
+   "mire": {
+    "opening": [
+     {
+      "program": "pulse"
+     },
+     {
+      "augment": "bandwidth"
+     },
+     {
+      "augment": "integrity"
+     },
+     {
+      "program": "mire"
+     },
+     {
+      "augment": "compute"
+     }
+    ],
+    "cycle": [
+     "fireRate",
+     "compute",
+     "weapon",
+     "compute",
+     "integrity",
+     "plating",
+     "integrity"
+    ]
+   },
+   "ghost": {
+    "opening": [
+     {
+      "augment": "weapon"
+     },
+     {
+      "augment": "mobility"
+     }
+    ],
+    "cycle": [
+     "weapon",
+     "integrity",
+     "mobility",
+     "mobility",
+     "weapon",
+     "integrity",
+     "plating"
+    ]
+   },
+   "baseline": {
+    "opening": [
+     {
+      "augment": "mobility"
+     },
+     {
+      "augment": "bandwidth"
+     }
+    ],
+    "cycle": [
+     "fireRate",
+     "integrity",
+     "weapon",
+     "weapon",
+     "integrity",
+     "plating"
+    ]
+   },
+   "snare": {
+    "opening": [
+     {
+      "program": "spear"
+     },
+     {
+      "program": "snare"
+     },
+     {
+      "augment": "integrity"
+     },
+     {
+      "augment": "compute"
+     },
+     {
+      "augment": "integrity"
+     }
+    ],
+    "cycle": [
+     "compute",
+     "bandwidth",
+     "compute",
+     "plating",
+     "weapon"
+    ]
+   },
+   "ram": {
+    "opening": [
+     {
+      "program": "ram"
+     },
+     {
+      "augment": "mobility"
+     },
+     {
+      "augment": "mobility"
+     },
+     {
+      "augment": "integrity"
+     },
+     {
+      "augment": "mobility"
+     },
+     {
+      "program": "aegis"
+     },
+     {
+      "program": "stride"
+     },
+     {
+      "augment": "fireRate"
+     },
+     {
+      "augment": "integrity"
+     }
+    ],
+    "cycle": [
+     "plating",
+     "fireRate",
+     "integrity",
+     "weapon",
+     "weapon",
+     "compute",
+     "compute"
+    ]
+   }
+  }
+ }
+}

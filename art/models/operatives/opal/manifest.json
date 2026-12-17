@@ -1,0 +1,181 @@
+{
+ "id": "opal",
+ "handle": "OPAL",
+ "description": "a tall synthetic model (1.925 m incl. 7-plate fan opal crest) with a smooth porcelain head, rigid-paneled pastel lilac peplum tunic with high stand-up collar and glowing oval opal Team LED, ball-jointed porcelain upper arms with long lilac opera gloves, wide straight-leg pearl-cream trousers, flat seamless lilac boots, and a faceted crystal perfume-bottle atomiser with silver nozzle and lilac squeeze bulb",
+ "team_light": "the large opal set in her collar",
+ "concept": {
+  "jobs": [
+   "306af377-8d9e-4d62-a23c-cd149f96d989",
+   "d9af4196-4050-4243-9161-727abf004afa"
+  ]
+ },
+ "paths": {
+  "views_tag": "v2"
+ },
+ "scale": {
+  "height_m": 1.925,
+  "head_top_from_mesh": true
+ },
+ "texture": {
+  "toon_args": "--k 16 --island 3",
+  "head": {
+   "led": "ellipse",
+   "k": 18,
+   "led_scale": 1.6
+  }
+ },
+ "face": {
+  "prompt": "OPAL, smooth matte pale pearl-grey porcelain skin, a completely hairless head with a tall fan-shaped crest of iridescent opal plates (lilac, pale blue and pale pink bands) rising from the forehead; a calm serene face with blank pale lilac eyes without pupils, dark lashes, thin dark eyebrows and lilac lips, fine seam lines along the jaw."
+ },
+ "fit": {
+  "drop_islands_below": 40,
+  "hem_to_foot": true,
+  "split_legs": true
+ },
+ "hands": {
+  "right": {
+   "grip_deg": 55,
+   "holds": "atomiser"
+  },
+  "left": {
+   "grip_deg": 15
+  }
+ },
+ "attachments": [
+  {
+   "name": "atomiser",
+   "kind": "glb",
+   "socket": "socket_hand_r",
+   "length": 0.14,
+   "grip": 0.4,
+   "aim_hand": "-curl_axis",
+   "front_hand": "palm_normal"
+  }
+ ],
+ "extra_bones": [],
+ "palette": {
+  "black": {
+   "hex": "#16161a"
+  },
+  "screen": {
+   "hex": "#202634"
+  }
+ },
+ "spring": {},
+ "colliders": [],
+ "clips": {
+  "variants": {
+   "attack_ranged": {
+    "file": "clips/attack_ranged.json",
+    "why": "OPAL 60 FPS Combo Hit 1: serene diagonal atomiser presentation"
+   },
+   "attack_melee": {
+    "file": "clips/attack_melee.json",
+    "why": "OPAL 60 FPS melee: motionless-torso horizontal geometric plane slice"
+   },
+   "cast_line": {
+    "file": "clips/cast_line.json",
+    "why": "OPAL 60 FPS cast_line: symmetrical 180-deg opposite-arm runway line"
+   },
+   "cast_cone": {
+    "file": "clips/cast_cone.json",
+    "why": "OPAL 60 FPS cast_cone: constant-velocity 140-deg perfume mist fan"
+   },
+   "cast_point": {
+    "file": "clips/cast_point.json",
+    "why": "OPAL 60 FPS cast_point: serene motionless-torso overhead atomiser drop"
+   },
+   "cast_target": {
+    "file": "clips/cast_target.json",
+    "why": "OPAL 60 FPS cast_target: billboard perfume-bottle presentation"
+   },
+   "dash": {
+    "file": "clips/dash.json",
+    "why": "OPAL 60 FPS dash: frictionless upright mannequin hover-glide"
+   },
+   "cast_self": {
+    "file": "clips/cast_self.json",
+    "why": "OPAL 60 FPS cast_self: symmetrical oval mirror framing opal crest"
+   },
+   "uplink": {
+    "file": "clips/uplink.json",
+    "why": "OPAL 60 FPS uplink: living sculptural mannequin pedestal pose"
+   },
+   "uplink_depart": {
+    "file": "clips/uplink_depart.json",
+    "why": "OPAL 60 FPS uplink_depart: frictionless vertical wire-hoist"
+   },
+   "uplink_arrive": {
+    "file": "clips/uplink_arrive.json",
+    "why": "OPAL 60 FPS uplink_arrive: effortless vertical pedestal descent"
+   },
+   "attack_ranged_2": {
+    "file": "clips/attack_ranged_2.json",
+    "why": "OPAL 60 FPS Combo Hit 2: editorial cross-body haute-couture sweep"
+   },
+   "attack_ranged_3": {
+    "file": "clips/attack_ranged_3.json",
+    "why": "OPAL 60 FPS Combo Hit 3: high crown-salute descending to center aim"
+   },
+   "channel": {
+    "file": "clips/channel.json",
+    "why": "OPAL 60 FPS channel: serene prism-focus resonance loop"
+   },
+   "hit": {
+    "file": "clips/hit.json",
+    "why": "OPAL 60 FPS hit: porcelain recoil flinch paired with startled face"
+   }
+  },
+  "params": {
+   "mirror": [
+    "uplink"
+   ]
+  }
+ },
+ "derived": {
+  "legScale": 1.03304,
+  "runSpeed": 4.36,
+  "height_m": 1.925,
+  "width_m": 0.9277,
+  "sockets": {
+   "socket_hand_r": [
+    -0.40218,
+    0.9867,
+    0.02217
+   ],
+   "socket_hand_l": [
+    0.44942,
+    0.8491,
+    -0.04018
+   ],
+   "socket_shoulder_l": [
+    0.16,
+    1.38,
+    -0.0
+   ],
+   "socket_head_top": [
+    0.0,
+    1.925,
+    -0.0
+   ],
+   "socket_back": [
+    0.0,
+    1.36,
+    -0.12
+   ],
+   "socket_tail": [
+    0.0,
+    1.04,
+    -0.11
+   ],
+   "socket_ground": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "glb": "art/models/operatives/opal/opal.glb",
+  "skeleton": "art/models/operatives/opal/opal_skeleton.json"
+ },
+ "match_bar_lift_m": 0.42
+}

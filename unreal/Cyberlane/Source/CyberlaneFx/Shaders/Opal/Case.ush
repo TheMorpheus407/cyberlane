@@ -1,0 +1,28 @@
+// Opal's display-case glass, from fx/opal.md, Pools / OpalCase (Fx.md 5.3).
+// Browser references: opalFx/pools.ts, geometries.ts and shaders.ts.
+// OpalPools supplies the open tube and its UVs. The channel holds the case each frame.
+float4 FxOpalCase(FCyberlaneFxPixel P)
+{
+    const float height = P.UV.y;
+    const float charge = P.Extra.x;
+    const float seamDistance = abs(frac(8.0 * P.UV.x) - 0.5);
+    const float seam = 1.0 - smoothstep(0.0, 0.035, seamDistance);
+    const float climb = 1.0 - smoothstep(charge - 0.25, charge + 0.05, height);
+    const float litSeam = seam * climb;
+    const float topRim = smoothstep(0.97, 0.985, height);
+    const float foot = 1.0 - smoothstep(0.0, 0.06, height);
+    const float veil = 0.10 * (1.0 - height) * (1.0 - height);
+
+    const float twoPi = 6.283185307179586;
+    const float phase = 0.6 * height + P.UV.x + 0.04 * P.Time;
+    const float3 sheen = float3(0.84, 0.82, 0.95)
+        + 0.13 * cos(twoPi * (phase + float3(0.0, 0.36, 0.64)));
+    const float3 glass = lerp(sheen, P.Team, 0.25 + 0.4 * foot);
+    const float3 colour = lerp(glass, 1.0, 0.5 * litSeam);
+
+    const float openBody = 1.0 - P.OverBody;
+    const float alpha = (veil + 0.4 * litSeam + 0.7 * topRim * charge + 0.5 * foot)
+        * lerp(0.1, 1.0, openBody);
+    clip(alpha - 0.008);
+    return float4(colour * P.Intensity * alpha, alpha);
+}

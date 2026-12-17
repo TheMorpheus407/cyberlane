@@ -1,0 +1,3 @@
+*.tape.jsonl
+*.frames.jsonl
+failed-frame.json

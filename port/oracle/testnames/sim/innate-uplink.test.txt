@@ -1,0 +1,7 @@
+defaults: balance.json ships the innate Uplink switched on, with a legal definition under the id uplink
+innate Uplink: every Operative holds it from the first tick, empty, outside its build and outside the price
+innate Uplink: it recharges, channels and takes its owner home without a purchase
+innate Uplink: a build with it, without it and with a copy of it costs the same, and it stays in all three
+innate Uplink: a rebuild keeps its charge and its progress
+innate Uplink: its id is reserved; another Program under it is refused with a reason, and nothing changes
+innate Uplink: with the switch off a world is the world from before the switch, tick for tick

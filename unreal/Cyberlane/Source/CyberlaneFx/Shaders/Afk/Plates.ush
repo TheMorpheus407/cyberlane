@@ -1,0 +1,86 @@
+// AFK plate material, from docs/unreal/modules/fx/afk.md, Pools / afkPlates.
+// Browser references: afkFx/afkKit.ts, shapes.ts and shaders.ts. AfkPools owns
+// the instance count, draw order and ground quad; its UVs run along +x and +z.
+float4 FxAfkPlates(FCyberlaneFxPixel P)
+{
+    const float2 p = P.UV * 2.0 - 1.0;
+    const float2 side = abs(p);
+    const bool bOnXEdge = side.x > side.y;
+    const float d = max(side.x, side.y);
+    const float cornerDistance = min(side.x, side.y);
+    const float2 pixelSize = fwidth(p);
+    const float px = bOnXEdge ? pixelSize.x : pixelSize.y;
+    const float t = P.T;
+
+    float stroke = 0.0;
+    float fill = 0.0;
+    float hot = 0.0;
+    float fade = 1.0;
+    if (P.Mode == 0.0)
+    {
+        const float close = 1.0 - pow(1.0 - saturate(t / 0.42), 3.0);
+        const float radius = lerp(0.94, P.Extra.x, close);
+        const float bracket = step(abs(d - radius), 0.5 * P.Extra.y * px)
+                            * step(radius * (1.0 - P.Extra.z), cornerDistance);
+        const float PipWidthPx = 4.0;
+        const float2 pip = step(side, 0.5 * PipWidthPx * pixelSize);
+        stroke = max(bracket, pip.x * pip.y * step(0.42, t));
+        const float FlashStart = 0.36;
+        const float FlashPeak = 0.44;
+        const float FlashEnd = 0.64;
+        hot = saturate((t - FlashStart) / (FlashPeak - FlashStart))
+            * saturate((FlashEnd - t) / (FlashEnd - FlashPeak));
+        const float FadeStart = 0.72;
+        fade = saturate((1.0 - t) / (1.0 - FadeStart));
+    }
+    else
+    {
+        const float OuterEdge = 0.97;
+        const bool bSquareRing = P.Mode == 1.0;
+        const float widthPx = bSquareRing ? P.Extra.x * (1.0 - 0.5 * t) : P.Extra.y;
+        const float inside = step(d, OuterEdge);
+        stroke = inside * step(OuterEdge - widthPx * px, d);
+        if (bSquareRing)
+        {
+            if (P.Extra.y > 0.0)
+            {
+                const float along = bOnXEdge ? p.y : p.x;
+                const float phase = frac(0.5 * along * P.Extra.y + P.Time * P.Extra.z);
+                stroke *= step(1.0 - 0.55, phase);
+            }
+            fill = inside * 0.06 * (1.0 - t) * P.Extra.w;
+            hot = 0.6 * (1.0 - saturate(t / 0.2));
+            fade = 1.0 - t * t;
+        }
+        else
+        {
+            // Measure the sweep from +z toward -x, wrapping at the starting edge.
+            const float RadiansPerTurn = 6.28318530718;
+            const float turn = d > 0.0 ? frac(atan2(-p.x, p.y) / RadiansPerTurn) : 0.0;
+            const float lit = step(turn, P.Extra.x);
+            stroke *= max(step(0.62, cornerDistance), lerp(0.2, 1.0, lit));
+            hot = 0.3 * lit;
+        }
+    }
+
+    const float peak = max(P.Team.r, max(P.Team.g, P.Team.b));
+    const float floorChannel = min(P.Team.r, min(P.Team.g, P.Team.b));
+    float3 electric = max(P.Team - 0.92 * floorChannel, 0.0);
+    const float electricPeak = max(electric.r, max(electric.g, electric.b));
+    const float MinPalettePeak = 1e-4;
+    electric = electricPeak > MinPalettePeak ? electric * (peak / electricPeak) : P.Team;
+    // For a magenta the blue × 1.38.
+    const float MagentaRedToGreen = 2.0;
+    const float MagentaBlueToGreen = 1.5;
+    const float MagentaBlueBoost = 1.38;
+    const bool bMagenta = electric.r > MagentaRedToGreen * electric.g
+                       && electric.b > MagentaBlueToGreen * electric.g;
+    if (bMagenta)
+        electric.b *= MagentaBlueBoost;
+
+    const float3 KeyWhite = float3(1.0, 0.95, 0.9);
+    const float3 colour = lerp(1.15 * electric, 2.2 * KeyWhite, hot * stroke);
+    const float figureVisibility = lerp(1.0, 0.3, max(P.OverBody, P.OverRing));
+    const float alpha = (stroke + fill) * fade * figureVisibility;
+    return float4(colour * P.Intensity * alpha, alpha);
+}

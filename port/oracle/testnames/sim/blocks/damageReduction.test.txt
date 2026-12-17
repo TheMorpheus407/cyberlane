@@ -1,0 +1,2 @@
+def.damage_reduction resolver: cuts Kinetic and Tech damage by pct and flat while Override bypasses it
+def.damage_reduction price: grows with pct, flat, duration, and standing EHP

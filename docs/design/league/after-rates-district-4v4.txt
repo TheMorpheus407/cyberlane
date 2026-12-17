@@ -1,0 +1,48 @@
+district 4v4: 112 matches, 896 players (per player and match, alive at least a minute)
+                                                          all: mean median    p90 | winners: mean median    p90
+basic attacks landed, share of the attacks possible (share)     0.21   0.21   0.27 |            0.22   0.22   0.28
+basic attacks on enemyOperative, share of the attacks possible (share)     0.05   0.05   0.09 |            0.05   0.05   0.09
+basic attacks on enemyDrone, share of the attacks possible (share)     0.14   0.14   0.18 |            0.14   0.14   0.19
+basic attacks on ownDrone, share of the attacks possible (share)     0.00   0.00   0.00 |            0.00   0.00   0.00
+basic attacks on neutral, share of the attacks possible (share)     0.00   0.00   0.00 |            0.00   0.00   0.00
+basic attacks on structure, share of the attacks possible (share)     0.02   0.02   0.04 |            0.03   0.02   0.04
+basic attack hits on enemyOperative (per minute)               3.63   3.51   5.69 |            3.53   3.32   5.69
+basic attack hits on enemyDrone (per minute)                   8.98   9.06   12.0 |            9.17   9.22   12.0
+basic attack hits on ownDrone (per minute)                     0.00   0.00   0.00 |            0.00   0.00   0.00
+basic attack hits on neutral (per minute)                      0.00   0.00   0.00 |            0.00   0.00   0.00
+basic attack hits on structure (per minute)                    1.38   1.27   2.38 |            1.63   1.44   2.75
+Program hits on enemyOperative (per minute)                    2.82   1.83   7.53 |            2.70   2.84   5.55
+Program hits on enemyDrone (per minute)                        4.18   0.00   18.0 |            3.22   0.00   8.39
+Program hits on ownDrone (per minute)                          0.00   0.00   0.00 |            0.00   0.00   0.00
+Program hits on neutral (per minute)                           0.00   0.00   0.00 |            0.00   0.00   0.00
+Program hits on structure (per minute)                         0.00   0.00   0.00 |            0.00   0.00   0.00
+share of basic attack damage on enemyOperative (share)         0.19   0.19   0.29 |            0.18   0.18   0.27
+share of basic attack damage on enemyDrone (share)             0.70   0.70   0.79 |            0.69   0.69   0.79
+share of basic attack damage on ownDrone (share)               0.00   0.00   0.00 |            0.00   0.00   0.00
+share of basic attack damage on neutral (share)                0.00   0.00   0.00 |            0.00   0.00   0.00
+share of basic attack damage on structure (share)              0.11   0.10   0.19 |            0.13   0.12   0.21
+share of Program damage on enemyOperative (share)              0.63   0.54   1.00 |            0.71   1.00   1.00
+share of Program damage on enemyDrone (share)                  0.37   0.46   0.78 |            0.29   0.00   0.77
+share of Program damage on ownDrone (share)                    0.00   0.00   0.00 |            0.00   0.00   0.00
+share of Program damage on neutral (share)                     0.00   0.00   0.00 |            0.00   0.00   0.00
+share of Program damage on structure (share)                   0.00   0.00   0.00 |            0.00   0.00   0.00
+last hits on enemy Drones (per minute)                         3.73   3.68   4.96 |            3.74   3.61   4.86
+last hits on enemy Drones by Programs (per minute)             0.43   0.29   1.20 |            0.38   0.00   1.23
+denies (per minute)                                            0.00   0.00   0.00 |            0.00   0.00   0.00
+takedowns (kills and assists) (per minute)                     0.18   0.15   0.38 |            0.22   0.20   0.42
+metres walked (per minute)                                      205    199    241 |             201    195    237
+Integrity lost to enemyOperative, in pools (per minute)        0.41   0.38   0.64 |            0.35   0.34   0.53
+Integrity lost to enemyDrone, in pools (per minute)            0.23   0.23   0.34 |            0.23   0.22   0.32
+Integrity lost to neutral, in pools (per minute)               0.00   0.00   0.00 |            0.00   0.00   0.00
+Integrity lost to structure, in pools (per minute)             0.08   0.08   0.15 |            0.10   0.09   0.16
+casts (per minute)                                             2.87   3.16   5.62 |            3.23   3.58   6.20
+engagements with enemy Operatives (per minute)                 1.46   1.47   1.83 |            1.45   1.46   1.80
+time in engagements (share)                                    0.16   0.15   0.23 |            0.16   0.15   0.22
+length of an engagement (seconds)                              6.59   6.32   9.09 |            6.55   6.24   9.30
+time standing still (share)                                    0.32   0.34   0.40 |            0.34   0.35   0.42
+time in cover (share)                                          0.00   0.00   0.00 |            0.00   0.00   0.00
+8 worker threads, 112 matches played (318 s of simulation), 0 from the journal
+
+real	0m41,205s
+user	5m38,320s
+sys	0m2,067s

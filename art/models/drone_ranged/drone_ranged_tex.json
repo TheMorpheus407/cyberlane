@@ -1,0 +1,49 @@
+{
+ "source_size": [
+  2048,
+  2048
+ ],
+ "size": 512,
+ "k": 9,
+ "led_share_full": 0.03506898880004883,
+ "led_share_small": 0.05025482177734375,
+ "highlight_texels_reassigned": 32302,
+ "palette_hex": [
+  "#252626",
+  "#323132",
+  "#444344",
+  "#fbfbfa",
+  "#5b5b5b",
+  "#1e191e",
+  "#8c898b",
+  "#cdc6ca",
+  "#000000"
+ ],
+ "palette_share": [
+  0.3209,
+  0.2089,
+  0.1822,
+  0.0941,
+  0.0896,
+  0.0707,
+  0.0211,
+  0.0126,
+  0.0
+ ],
+ "params": {
+  "out_dir": "art/models/drone_ranged",
+  "name": "drone_ranged",
+  "size": 512,
+  "k": 9,
+  "hue": [
+   285,
+   345
+  ],
+  "sat": 0.45,
+  "val": 0.45,
+  "island": 3,
+  "led_grow": 2,
+  "majority": 5,
+  "seed": 7
+ }
+}

@@ -1,0 +1,14 @@
+def.revive resolver: prevents death (no bounty, no death count, no trg.on_death), enters stasis, restores hpPct
+def.revive price: very expensive and scales with hpPct and window duration
+def.rewind resolver: restores past position and higher Integrity, cleanses debuffs
+def.rewind price: scales with look-back seconds, keepHigherHp, and Integrity synergy
+cc.time_stop resolver: freezes enemies inside dome while caster moves and acts freely
+cc.time_stop price: grows with radius, duration, and exempting allies
+cc.banish resolver: places enemy in hostile stasis (invulnerable + unable to act) and runs onEnd on return
+cc.banish price: grows with duration and onEnd payload
+frm.stance resolver: raises gainStat while lowering tradeStat simultaneously
+frm.stance price: grows with gainAmount and lowers with larger tradeAmount
+st.steal resolver: drains stat from target and adds equal bonus to caster
+st.steal price: grows with pct, flat and duration
+cd.reset resolver: restores charges on other Programs without resetting itself or another cd.reset
+cd.reset price: synergises across the build's other active Programs

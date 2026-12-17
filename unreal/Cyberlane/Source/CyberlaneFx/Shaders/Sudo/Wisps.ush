@@ -1,0 +1,8 @@
+// Sudo's wisps share the painted bands, wipe, dissolve and figure window of sudo.md's "Stroke look".
+// Browser references in sudoFx/: sudoFxManager.ts, geometries.ts, shaders.ts and strokeShader.ts.
+#include "Slashes.ush"
+
+float4 FxSudoWisps(FCyberlaneFxPixel P)
+{
+    return FxSudoSlashes(P);
+}

@@ -1,0 +1,309 @@
+{
+ "_doc": "District, the bottom lane's middle at the match camera: the ten Operatives between two waves of Drones.",
+ "include": "lane-look.json",
+ "camera": {
+  "focusX": 120,
+  "focusY": 124.4,
+  "distance": 24,
+  "aspect": 2.3889
+ },
+ "radius": 75,
+ "figures": [
+  {
+   "id": "sudo",
+   "x": 117.2,
+   "y": 124.6,
+   "facing": 90,
+   "team": "A"
+  },
+  {
+   "id": "halo",
+   "x": 114.6,
+   "y": 122.2,
+   "facing": 100,
+   "team": "A"
+  },
+  {
+   "id": "lux",
+   "x": 113.8,
+   "y": 126.8,
+   "facing": 80,
+   "team": "A"
+  },
+  {
+   "id": "oma",
+   "x": 111.2,
+   "y": 124.2,
+   "facing": 90,
+   "team": "A"
+  },
+  {
+   "id": "volty",
+   "x": 116.6,
+   "y": 128.0,
+   "facing": 70,
+   "team": "A"
+  },
+  {
+   "id": "hush",
+   "x": 123.0,
+   "y": 124.6,
+   "facing": 270,
+   "team": "B"
+  },
+  {
+   "id": "magpie",
+   "x": 125.4,
+   "y": 122.2,
+   "facing": 260,
+   "team": "B"
+  },
+  {
+   "id": "mvp",
+   "x": 126.2,
+   "y": 126.8,
+   "facing": 280,
+   "team": "B"
+  },
+  {
+   "id": "opal",
+   "x": 128.8,
+   "y": 124.2,
+   "facing": 270,
+   "team": "B"
+  },
+  {
+   "id": "afk",
+   "x": 123.4,
+   "y": 128.0,
+   "facing": 290,
+   "team": "B"
+  },
+  {
+   "id": "drone_melee",
+   "x": 107.6,
+   "y": 123.1,
+   "facing": 90,
+   "team": "A",
+   "clip": "move",
+   "ring": 0.5
+  },
+  {
+   "id": "drone_melee",
+   "x": 107.6,
+   "y": 124.6,
+   "facing": 90,
+   "team": "A",
+   "clip": "move",
+   "ring": 0.5
+  },
+  {
+   "id": "drone_melee",
+   "x": 107.6,
+   "y": 126.1,
+   "facing": 90,
+   "team": "A",
+   "clip": "move",
+   "ring": 0.5
+  },
+  {
+   "id": "drone_ranged",
+   "x": 105.6,
+   "y": 123.19999999999999,
+   "facing": 90,
+   "team": "A",
+   "clip": "move",
+   "ring": 0.45
+  },
+  {
+   "id": "drone_ranged",
+   "x": 105.6,
+   "y": 124.89999999999999,
+   "facing": 90,
+   "team": "A",
+   "clip": "move",
+   "ring": 0.45
+  },
+  {
+   "id": "drone_ranged",
+   "x": 105.6,
+   "y": 126.6,
+   "facing": 90,
+   "team": "A",
+   "clip": "move",
+   "ring": 0.45
+  },
+  {
+   "id": "drone_siege",
+   "x": 103.19999999999999,
+   "y": 124.6,
+   "facing": 90,
+   "team": "A",
+   "clip": "move",
+   "ring": 0.8
+  },
+  {
+   "id": "drone_melee",
+   "x": 132.4,
+   "y": 123.1,
+   "facing": 270,
+   "team": "B",
+   "clip": "move",
+   "ring": 0.5
+  },
+  {
+   "id": "drone_melee",
+   "x": 132.4,
+   "y": 124.6,
+   "facing": 270,
+   "team": "B",
+   "clip": "move",
+   "ring": 0.5
+  },
+  {
+   "id": "drone_melee",
+   "x": 132.4,
+   "y": 126.1,
+   "facing": 270,
+   "team": "B",
+   "clip": "move",
+   "ring": 0.5
+  },
+  {
+   "id": "drone_ranged",
+   "x": 134.4,
+   "y": 123.19999999999999,
+   "facing": 270,
+   "team": "B",
+   "clip": "move",
+   "ring": 0.45
+  },
+  {
+   "id": "drone_ranged",
+   "x": 134.4,
+   "y": 124.89999999999999,
+   "facing": 270,
+   "team": "B",
+   "clip": "move",
+   "ring": 0.45
+  },
+  {
+   "id": "drone_ranged",
+   "x": 134.4,
+   "y": 126.6,
+   "facing": 270,
+   "team": "B",
+   "clip": "move",
+   "ring": 0.45
+  },
+  {
+   "id": "drone_siege",
+   "x": 136.8,
+   "y": 124.6,
+   "facing": 270,
+   "team": "B",
+   "clip": "move",
+   "ring": 0.8
+  }
+ ],
+ "props": [
+  {
+   "asset": "fixtures_inset_beacon",
+   "x": 107.0,
+   "y": 119.15,
+   "facing": 0,
+   "onRoad": true
+  },
+  {
+   "asset": "fixtures_inset_beacon",
+   "x": 111.0,
+   "y": 119.15,
+   "facing": 0,
+   "onRoad": true
+  },
+  {
+   "asset": "fixtures_inset_beacon",
+   "x": 127.0,
+   "y": 119.15,
+   "facing": 0,
+   "onRoad": true
+  },
+  {
+   "asset": "fixtures_inset_beacon",
+   "x": 131.0,
+   "y": 119.15,
+   "facing": 0,
+   "onRoad": true
+  },
+  {
+   "asset": "fixtures_inset_beacon",
+   "x": 135.0,
+   "y": 118.65,
+   "facing": 0,
+   "onRoad": true
+  },
+  {
+   "asset": "fixtures_inset_beacon",
+   "x": 105.0,
+   "y": 129.75,
+   "facing": 0,
+   "onRoad": true
+  },
+  {
+   "asset": "fixtures_inset_beacon",
+   "x": 109.0,
+   "y": 130.25,
+   "facing": 0,
+   "onRoad": true
+  },
+  {
+   "asset": "fixtures_inset_beacon",
+   "x": 113.0,
+   "y": 130.25,
+   "facing": 0,
+   "onRoad": true
+  },
+  {
+   "asset": "fixtures_inset_beacon",
+   "x": 117.0,
+   "y": 130.25,
+   "facing": 0,
+   "onRoad": true
+  },
+  {
+   "asset": "fixtures_inset_beacon",
+   "x": 121.0,
+   "y": 130.25,
+   "facing": 0,
+   "onRoad": true
+  },
+  {
+   "asset": "fixtures_inset_beacon",
+   "x": 125.0,
+   "y": 130.25,
+   "facing": 0,
+   "onRoad": true
+  },
+  {
+   "asset": "fixtures_inset_beacon",
+   "x": 129.0,
+   "y": 130.25,
+   "facing": 0,
+   "onRoad": true
+  },
+  {
+   "asset": "fixtures_inset_beacon",
+   "x": 133.0,
+   "y": 129.75,
+   "facing": 0,
+   "onRoad": true
+  },
+  {
+   "asset": "fixtures_inset_beacon",
+   "x": 137.0,
+   "y": 129.75,
+   "facing": 0,
+   "onRoad": true
+  }
+ ]
+}

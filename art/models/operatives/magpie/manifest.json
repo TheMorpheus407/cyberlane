@@ -1,0 +1,83 @@
+{
+ "id": "magpie",
+ "handle": "MAGPIE",
+ "match_bar_lift_m": 0.0,
+ "team_light": "the seams of DOLORES, her cybernetic right arm",
+ "description": "a tall scrapyard mechanic (1.945 m with her mohawk of black cable dreadlocks): torn off-white tank top, rust-orange boiler-suit trousers tied at the waist, tool belt, steel-capped boots, a brass optic plate with three green lenses, and DOLORES, her oversized cybernetic right arm with a shark mouth painted on it; DOLORES is her weapon",
+ "sources": {
+  "figure": [
+   "magpie_full_rigged: mesh, materials, skeleton and skin weights in one Meshy 7 Ultra job"
+  ],
+  "view": [
+   "figure_front.png (gpt_image_2_6, 4K, from her illustration and sheet)"
+  ]
+ },
+ "budgets": {
+  "match": {
+   "file": "magpie.glb",
+   "triangles": 46684,
+   "meshes": 3,
+   "joints": 23,
+   "textures": {
+    "base": [
+     2048,
+     2048
+    ],
+    "orm": [
+     2048,
+     2048
+    ],
+    "normal": [
+     2048,
+     2048
+    ]
+   }
+  }
+ },
+ "skeleton": "magpie_skeleton.json",
+ "clips": "clips/",
+ "derived": {
+  "legScale": 0.98889,
+  "runSpeed": 4.05,
+  "height_m": 1.945,
+  "sockets": {
+   "socket_hand_r": [
+    -0.58028,
+    0.60945,
+    0.02812
+   ],
+   "socket_hand_l": [
+    0.60712,
+    0.76449,
+    -0.0021
+   ],
+   "socket_shoulder_l": [
+    0.19302,
+    1.48407,
+    -0.07837
+   ],
+   "socket_head_top": [
+    -0.0042,
+    1.945,
+    -0.08411
+   ],
+   "socket_back": [
+    -0.0021,
+    1.41462,
+    -0.23176
+   ],
+   "socket_tail": [
+    0.0,
+    1.05474,
+    -0.18392
+   ],
+   "socket_ground": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "glb": "art/models/operatives/magpie/magpie.glb",
+  "skeleton": "art/models/operatives/magpie/magpie_skeleton.json"
+ }
+}

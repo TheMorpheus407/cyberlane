@@ -1,0 +1,43 @@
+// The pixel record every effect shader file receives (docs/unreal/modules/Fx.md, 5.3), as the material's glue
+// declares it (Build/make_fx_materials.py includes this file before the pool's own). A pool's file uses these
+// names and nothing else of the material. The noise is bound by the glue before the pool's function is called.
+#pragma once
+static Texture2D CyberlaneNoiseTexture;
+static SamplerState CyberlaneNoiseSampler;
+
+struct FCyberlaneFxPixel {
+  float2 UV;         // the unit shape's texture coordinates
+  float3 Local;      // the shape's own coordinates
+  float3 World;      // world position, centimetres
+  float T;           // age / life, 0..1
+  float3 Team;       // linear colour
+  float3 Accent;     // linear colour
+  float Intensity;   // Intensity x (0.72 + 0.28 x Budget)
+  float Mode;        // the instance's Mode
+  float P1;          // the instance's P1
+  float4 Extra;      // the instance's Extra
+  float3 Size;       // the instance's size per axis in metres
+  float Time;        // seconds of the effect clock
+  float OverBody;    // 0..1: inside a figure's screen capsule (5.4)
+  float OverRing;    // 0..1: inside a figure's team ring
+  float Facing;      // |N.V|: 1 facing the camera, 0 edge-on
+  float4 Noise(float2 uv) { return CyberlaneNoiseTexture.SampleLevel(CyberlaneNoiseSampler, uv, 0); }
+};
+
+// The two palette functions every shared shader's colours go through (fx/shared.md, "The shared shaders"; the
+// kits' sheets refer to them as electricTeam and fieryAccent).
+float3 CyberlanePureColour(float3 c, float neutralShare) {
+  float largest = max(c.r, max(c.g, c.b));
+  float3 pure = max(c - neutralShare * min(c.r, min(c.g, c.b)), 0.0);
+  float pureLargest = max(pure.r, max(pure.g, pure.b));
+  // A grey has no pure part: it stays as it is.
+  return pureLargest > 0.0 ? pure * (largest / pureLargest) : c;
+}
+// The team colour without 92 % of its grey part, at its old brightness; a pink is pushed towards violet.
+float3 CyberlaneElectricTeam(float3 c) {
+  float3 result = CyberlanePureColour(c, 0.92);
+  if (result.r > 2.0 * result.g && result.b > 1.5 * result.g) result.b = min(1.0, 1.38 * result.b);
+  return result;
+}
+// A kit's accent without 86 % of its grey part, at its old brightness.
+float3 CyberlaneFieryAccent(float3 a) { return CyberlanePureColour(a, 0.86); }

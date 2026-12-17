@@ -1,0 +1,49 @@
+{
+ "source_size": [
+  2048,
+  2048
+ ],
+ "size": 512,
+ "k": 9,
+ "led_share_full": 0.02982163429260254,
+ "led_share_small": 0.044399261474609375,
+ "highlight_texels_reassigned": 91068,
+ "palette_hex": [
+  "#1d1d1c",
+  "#282827",
+  "#3a3a39",
+  "#fbfbfa",
+  "#545351",
+  "#7b7976",
+  "#aea9a8",
+  "#d6d3d2",
+  "#000000"
+ ],
+ "palette_share": [
+  0.4839,
+  0.2428,
+  0.0962,
+  0.0561,
+  0.0556,
+  0.03,
+  0.0189,
+  0.0165,
+  0.0
+ ],
+ "params": {
+  "out_dir": "art/models/drone_siege",
+  "name": "drone_siege",
+  "size": 512,
+  "k": 9,
+  "hue": [
+   285,
+   345
+  ],
+  "sat": 0.45,
+  "val": 0.45,
+  "island": 3,
+  "led_grow": 2,
+  "majority": 5,
+  "seed": 7
+ }
+}

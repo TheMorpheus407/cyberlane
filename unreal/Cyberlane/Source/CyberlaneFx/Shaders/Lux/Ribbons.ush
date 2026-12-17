@@ -1,0 +1,78 @@
+// Lux S-curve and socket trail material, from “Ribbon look” in docs/unreal/modules/fx/lux.md.
+// Browser references: luxFx/ribbonShader.ts (stroke) and luxFx/palette.ts (linear colours).
+float4 FxLuxRibbons(FCyberlaneFxPixel P)
+{
+    const float Pi = 3.141592653589793;
+    const float3 Pearl = float3(1.0, 0.905, 0.775);
+    const float3 White = float3(1.0, 0.97, 0.93);
+    const float3 Ink = float3(0.010, 0.008, 0.014);
+    float3 gold = P.Accent * float3(1.0, 0.86, 0.62);
+
+    float s = saturate(P.UV.x);
+    float c = P.UV.y * 2.0 - 1.0;
+    bool wipesIn = P.P1 > 0.001;
+    float head = wipesIn ? smoothstep(0.0, P.P1, P.T) * 1.06 : 1.06;
+    float erase = smoothstep(0.58, 1.0, P.T) * 1.1 - 0.1;
+    float along = smoothstep(erase, erase + 0.12, s) * (1.0 - smoothstep(head - 0.05, head, s));
+    float width = pow(max(0.0, sin(Pi * s)), 0.55) * lerp(1.0, 0.35, smoothstep(0.62, 1.0, P.T));
+    float q = c / max(width, 0.03);
+    float aa = fwidth(q) * 1.2 + 0.02;
+    float body = (1.0 - smoothstep(1.0 - aa, 1.0, abs(q))) * along;
+    clip(body - 0.01);
+
+    float3 colour;
+    float alpha;
+    if (P.Mode == 0) // Gloss
+    {
+        colour = Pearl * 1.05;
+        colour = lerp(colour, gold * 1.15, 1.0 - smoothstep(-0.46, -0.40, q));
+        colour = lerp(colour, Ink, 1.0 - smoothstep(-0.70, -0.64, q));
+        colour = lerp(colour, gold * 1.3, smoothstep(0.80, 0.86, q));
+
+        // The highlight follows the wipe, then runs off the tip. Socket trails hold it in place.
+        float departure = P.P1 < 1.0 ? smoothstep(P.P1, 1.0, P.T) : 0.0;
+        float at = wipesIn ? lerp(head - 0.2, 1.2, departure) : 0.72;
+        float offset = (s - at) * 7.0;
+        float shine = exp(-offset * offset) * smoothstep(0.02, 0.10, q) * (1.0 - smoothstep(0.42, 0.52, q));
+        colour = lerp(colour, White * 2.3, shine);
+        // Free (Fx.md 2, "how a piece is shaded"): the lacquer is lit like a studio surface. Under the engine's film
+        // curve the sheet's pearl at 1.05 is a flat off-white; lifted, it is the glowing cream the browser showed
+        // (its frame bloomed from 1.14). The ink edge stays black.
+        colour *= lerp(1.0, 1.9, smoothstep(-0.70, -0.60, q));
+        alpha = body * 0.94;
+    }
+    else if (P.Mode == 1) // Fibre
+    {
+        float strand = 0.0;
+        [unroll]
+        for (int i = -1; i <= 1; ++i)
+        {
+            strand = max(strand, 1.0 - smoothstep(0.10, 0.22, abs(q - i * 0.58)));
+        }
+        float points = pow(max(0.0, sin(s * 46 - P.Time * 11 + q * 5)), 10);
+
+        // The shared electric(Team) recipe in the Lux Pools preamble supplies the neutral
+        // subtraction and the blue boost for magenta LEDs.
+        float peak = max(P.Team.r, max(P.Team.g, P.Team.b));
+        float minimum = min(P.Team.r, min(P.Team.g, P.Team.b));
+        float3 primary = max(P.Team - 0.92 * minimum, 0.0);
+        float primaryPeak = max(primary.r, max(primary.g, primary.b));
+        float3 led = primaryPeak > 1e-4 ? primary * peak / primaryPeak : P.Team;
+        if (led.r > 2 * led.g && led.b > 1.5 * led.g)
+        {
+            led.b = min(1.0, 1.38 * led.b);
+        }
+        colour = lerp(led * 1.5, White * 2.4, points);
+        alpha = body * strand * (0.55 + 0.45 * s);
+    }
+    else // Mode 2: light
+    {
+        float rim = smoothstep(0.80, 0.90, abs(q));
+        colour = lerp(Pearl * 1.2, gold * 1.4, rim) * 1.6;  // lifted as the gloss above
+        alpha = body * lerp(0.20, 0.85, rim);
+    }
+
+    alpha *= lerp(0.14, 1.0, 1.0 - P.OverBody);
+    clip(alpha - 0.008);
+    return float4(colour * P.Intensity * alpha, alpha);
+}

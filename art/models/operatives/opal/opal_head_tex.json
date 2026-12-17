@@ -1,0 +1,28 @@
+{
+ "triangles_head_neck": 5321,
+ "triangles_region": 1356,
+ "redraw": {
+  "scale": 0.9887,
+  "shift_px": [
+   6.8,
+   5.7
+  ],
+  "silhouette_iou": 0.9805,
+  "interior_share": 0.949
+ },
+ "led_shapes": [
+  {
+   "centre_px": [
+    519.4,
+    869.8
+   ],
+   "semi_axes_px": [
+    15.4,
+    33.2
+   ]
+  }
+ ],
+ "palette_k": 18,
+ "led_mode": "ellipse",
+ "texels_per_metre": 2042
+}

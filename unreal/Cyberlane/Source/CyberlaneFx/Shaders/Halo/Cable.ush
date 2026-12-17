@@ -1,0 +1,10 @@
+// Halo's microphone cable, from fx/halo.md, Pools / HaloCable, and Fx.md section 5.3.
+// Browser references in haloFx/: draw.ts, geometries.ts, shaders.ts and stageShaders.ts.
+// The pool supplies the strip and draw order. The emitter selects held cable mode
+// and supplies the winding count and cord width to the shared arc shader.
+#include "Arc.ush"
+
+float4 FxHaloCable(FCyberlaneFxPixel P)
+{
+    return FxHaloArc(P);
+}

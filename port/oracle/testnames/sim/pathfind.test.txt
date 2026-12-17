@@ -1,0 +1,7 @@
+pathfind: a clear line needs no search and ends exactly at the goal
+pathfind: routes around a wall and is smoothed to a few corners
+pathfind: passes a structure on the lane instead of walking through it
+pathfind: a goal inside a structure or wall is snapped to the near side
+pathfind: no route to a point far from any ground
+pathfind: the same query gives the same path, whatever was searched before
+pathfind: long routes across District are walkable

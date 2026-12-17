@@ -1,0 +1,13 @@
+invariant (a, d): Credit conservation across random buy/cast/wait/sell/rebuy sequences (sellRefund 1.0 and 0.7)
+invariant (b): randomized AST sweep — no Program lowers build price, monotonicity holds, no zero-rate source
+invariant (c): purchase price is completely independent of transient combat state
+invariant (e): Seat 0 flood never drops Seat 1 spells and respects hard entity caps
+invariant (f): adversarial AST fuzz rejected cleanly without throwing
+invariant (g): vis.disguise hides real handle, matches Drone archetype stats, and blocks real-alias probes
+invariant (h, i): charge scaling prevents transmutation and hashWorld covers Wave 5-8 fields
+invariant (g): automatic targeting (split/chain/bounce), bound objects, illusions, attackCharge, and intra-tick relocations never leak private state
+invariant (h): hashWorld detects single-field perturbations across entities, history, objects, statuses, queues, and player state
+invariant (i): spec-excluded mechanics are unreachable from registry and catalogue
+invariant (j): 8-player spam across all entity-spawning blocks stays bounded and spatial index retains zero removed entities
+invariant (k): 24-Program buildCatalogue, findStep, and quoteBuild stay fast and price-identical
+simultaneous carry_ally, swap, banish, enclosure, rewind, revive, portal, and terrain_pass near walls stay finite, bounded, and deterministic

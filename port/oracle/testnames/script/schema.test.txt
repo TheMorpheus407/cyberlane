@@ -1,0 +1,3 @@
+round trip: a script reads exactly the view the rules core built
+coverage: the schema knows every field and every event of real views
+schema: every field has a description and a known kind

@@ -1,0 +1,3 @@
+# The host's own test programs (files, xz, bytes).
+tests/script/vm.test.cpp
+tests/script/streams.test.cpp

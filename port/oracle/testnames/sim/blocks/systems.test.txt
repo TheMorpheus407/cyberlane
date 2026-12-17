@@ -1,0 +1,37 @@
+rch.time resolver: a charge every so many seconds, also while dead
+rch.time price: time is the most expensive source
+rch.hit resolver: counts direct hits on the named classes, by attacks, Programs or both; pulses do not count
+rch.hit price: the rate follows the purchased fire rate and how deniable the class is
+rch.last_hit resolver: killing blows on the named classes; a deny is a last hit on an own Drone
+rch.last_hit price: the rate is bounded by the Drones a lane delivers
+rch.takedown resolver: kills and assists on enemy Operatives
+rch.takedown price: takedowns are rare and deniable, so the source is cheap
+rch.damage_taken resolver: actual Integrity lost to the named classes (excludes shield absorption)
+rch.damage_taken price: the rate follows the Integrity the build can lose
+rch.distance resolver: metres walked on its own feet; a dash does not count
+rch.distance price: the rate follows the purchased speed
+rch.still resolver: seconds without moving; moving stops the clock
+rch.still price: standing still is dangerous and deniable, so it is cheap
+rch.cover resolver: seconds spent inside a cover patch
+rch.cover price: cover is scarce, so the source is the cheapest of the timed ones
+rch.catch resolver: catching the own returning shot recharges; a shot whose owner died is lost
+rch.catch price: catching feeds on the Program's own uses and raises its rate, up to one use per round trip
+trg.on_attack_hit resolver: fires when a basic attack lands, on every n-th hit if asked, without any dice
+trg.on_attack_hit resolver: Program hits trigger it in proportion to their proc coefficient; a self-trigger needs a finite chain
+trg.on_attack_hit price: follows the purchased fire rate; Program hits with a proc coefficient cost extra
+trg.periodic resolver: fires on its interval while the owner lives
+trg.periodic price: a shorter interval costs more
+stk.stack resolver: stacks add up, decay, reach a threshold, and can be consumed by another Program
+stk.stack price: a threshold divides the price by the hits it takes; a consumer pays for its cap
+cd.reduce resolver: adds a share of a charge or seconds of time recharge to the Programs in scope
+cd.reduce price: worth the extra uses of the Programs it reaches
+cnd.hp resolver: checked when it resolves, on the target or on the owner
+cnd.hp price: a hit kept for a low target pays the threshold plus the execute share of the rest
+cnd.time_in_state resolver: true after the owner has gone undamaged, stood still or sat in cover for long enough
+cnd.time_in_state price: priced by how often the state holds
+wld.zone resolver: pulses on the units inside for its lifetime; as an aura it follows its owner
+wld.zone price: what a unit can walk out of is priced for the time it needs to do so; the ground it takes is priced on its own
+wld.trap resolver: armed after a moment, goes off on the first enemy that touches it; the oldest goes when there are too many
+wld.trap price: a hidden trap costs more than a visible one, both less than the direct effect
+stk.stack onAdd + perStack: ramps fire rate on self and shreds plating on target, priced by cap and perStack
+amount scaling: plating and firewall parts resolve from live stats and price with their Augments

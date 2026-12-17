@@ -1,0 +1,3 @@
+programs: quote, a commit bound to it, a stale quote refused with fresh numbers, all over the connection
+programs: a cast is acknowledged, perceived, spends the charge, and its refusals come back with the core's reason
+programs: attack-move over the connection, and a 24-Program build in one message

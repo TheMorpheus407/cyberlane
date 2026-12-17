@@ -1,0 +1,11 @@
+// A trial pool for Build/make_fx_materials.py: a team-coloured disc that fades with its age, flow noise inside,
+// thinner over a figure. No kit uses it; it proves the glue (the record's every field is read).
+float4 FxTrialDisc(FCyberlaneFxPixel P) {
+  float r = length(P.UV - 0.5) * 2.0;
+  float edge = smoothstep(1.0, 0.92, r);
+  float flow = P.Noise(P.UV * 2.0 + float2(P.Time * 0.2, 0.0)).r;
+  float a = edge * (1.0 - P.T) * (0.35 + 0.65 * flow) * lerp(1.0, 0.2, max(P.OverBody, P.OverRing)) * saturate(0.3 + P.Facing);
+  float3 c = lerp(P.Team, P.Accent, saturate(P.Mode)) * P.Intensity * (1.0 + P.P1) + P.Extra.rgb * P.Extra.a;
+  c *= 1.0 + 0.0 * (P.Local.x + P.World.x + P.Size.x);
+  return float4(c * a, a);
+}

@@ -1,0 +1,4 @@
+api: reading the view through the module
+api: every action function hands the rules core the command it names
+api: the rules core's answers come back as events
+api: catalogue, step and describe_amount expose the core shop catalogue to Lua

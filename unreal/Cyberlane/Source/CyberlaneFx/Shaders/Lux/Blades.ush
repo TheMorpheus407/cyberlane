@@ -1,0 +1,9 @@
+// Lux's Blades pool shares the "Light look" in docs/unreal/modules/fx/lux.md.
+// In the browser, luxFxManager.ts assigns lightShader.ts to the blade from geometries.ts.
+// Cones.ush owns both profiles and selects between them using the supplied pixel's Mode.
+#include "Cones.ush"
+
+float4 FxLuxBlades(FCyberlaneFxPixel P)
+{
+    return FxLuxCones(P);
+}

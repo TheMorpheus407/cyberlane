@@ -1,0 +1,4 @@
+// Sudo corner brackets share the lance shader described in sudo.md, "Beam look" (Fx.md 5.3).
+// Browser references in sudoFx/: sudoFxManager.ts, geometries.ts, shaders.ts and strokeShader.ts.
+#include "Lances.ush"
+float4 FxSudoCornerBrackets(FCyberlaneFxPixel P) { return FxSudoLances(P); }

@@ -1,0 +1,8 @@
+// SUDO's overhead whip uses the shared stroke look in fx/sudo.md, "Stroke look" and "Files".
+// Browser references: sudoFx/sudoFxManager.ts, geometries.ts, shaders.ts and strokeShader.ts.
+#include "Slashes.ush"
+
+float4 FxSudoWhips(FCyberlaneFxPixel P)
+{
+    return FxSudoSlashes(P);
+}

@@ -1,0 +1,70 @@
+{
+ "source_size": [
+  4096,
+  4096
+ ],
+ "size": 1024,
+ "k": 16,
+ "led_share_full": 0.0,
+ "led_share_small": 0.0,
+ "highlight_texels_reassigned": 199512,
+ "palette_hex": [
+  "#262523",
+  "#c68b64",
+  "#1e1e1d",
+  "#f2eee5",
+  "#faf7ee",
+  "#141414",
+  "#36332f",
+  "#c1985b",
+  "#e3caa9",
+  "#d7b074",
+  "#8c704b",
+  "#dad4c7",
+  "#b4986f",
+  "#5a4a36",
+  "#7d776c",
+  "#b5ad9e"
+ ],
+ "palette_share": [
+  0.1977,
+  0.1708,
+  0.1401,
+  0.1065,
+  0.1022,
+  0.0629,
+  0.0379,
+  0.0324,
+  0.0233,
+  0.0226,
+  0.0216,
+  0.019,
+  0.0175,
+  0.0174,
+  0.0141,
+  0.014
+ ],
+ "params": {
+  "out_dir": "art/models/operatives/lux",
+  "name": "lux",
+  "size": 1024,
+  "k": 16,
+  "hue": [
+   285,
+   345
+  ],
+  "sat": 0.45,
+  "val": 0.45,
+  "island": 3,
+  "led_grow": 2,
+  "majority": 5,
+  "seed": 7,
+  "taint_hue": [
+   280,
+   345
+  ],
+  "palette": null,
+  "keep_colour": false,
+  "led_groups": null
+ }
+}

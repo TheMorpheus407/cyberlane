@@ -1,0 +1,1 @@
+naming: zero foreign game names or banned trademarks in content, rules docs, and sim sources

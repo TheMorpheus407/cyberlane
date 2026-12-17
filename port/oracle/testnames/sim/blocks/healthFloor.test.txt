@@ -1,0 +1,2 @@
+def.health_floor resolver: refuses lethal damage and executes down to the floor while active
+def.health_floor price: grows with duration, floor share, and offence

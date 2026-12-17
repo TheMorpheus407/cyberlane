@@ -1,0 +1,19 @@
+{
+  "name": "bot-lunge",
+  "version": "1.0.0",
+  "description": "Dash assassin: jumps on a weakened enemy, finishes it, and dashes out again.",
+  "api": 1,
+  "automation": "full",
+  "main": "main.lua",
+  "modules": [
+    "kit.lua",
+    "common/pilot.lua",
+    "common/lane.lua",
+    "common/jungle.lua",
+    "common/objectives.lua",
+    "common/home.lua",
+    "common/tactics.lua",
+    "common/orders.lua",
+    "common/uplink.lua"
+  ]
+}

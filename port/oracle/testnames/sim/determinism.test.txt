@@ -1,0 +1,5 @@
+determinism: the same commands give the same state hash at every window boundary
+determinism: replaying the recorded envelopes reproduces every hash
+determinism: one changed command changes the hashes from its window on
+determinism: a full District world steps identically twice
+determinism: the rules core uses no clock, no random source and no forbidden math

@@ -1,0 +1,266 @@
+// Oma's ground drafting sheets, from fx/oma.md, Pools / oma:sheets.
+// Browser references: omaFx/draft.ts (quad and pool), omaFx/shaders.ts (ink and motifs).
+// OmaPools owns the quad, capacity and draw order. OmaDraft supplies its height, yaw and scale.
+static const float OmaSheetTau = 6.28318530718;
+// Numerical floor for smoothstep spans and colour normalization at zero coverage.
+static const float OmaSheetPrecision = 0.00001;
+
+static const float OmaSheetLineHalfWidthM = 0.042;
+static const float OmaSheetMinStrokeWidthPixels = 1.5;
+static const float OmaSheetEdgeSoftnessPixels = 1.25;
+static const float OmaSheetGlowSpread = 2.6;
+static const float OmaSheetGlowStrength = 0.3;
+static const float OmaSheetGlowAccentMix = 0.5;
+static const float OmaSheetGlowColourGain = 1.3;
+static const float OmaSheetGlowAlpha = 0.35;
+static const float OmaSheetLineGain = 1.45;
+static const float OmaSheetAccentGain = 1.7;
+static const float OmaSheetWashGain = 0.9;
+static const float OmaSheetWashAlpha = 0.45;
+static const float OmaSheetCoverageCutoff = 0.004;
+
+static float SheetStroke(float distanceToCentre, float width)
+{
+    float d = abs(distanceToCentre);
+    float pixel = max(fwidth(d), OmaSheetPrecision);
+    float core = max(width, OmaSheetMinStrokeWidthPixels * pixel / 2);
+    return 1 - smoothstep(core, core + OmaSheetEdgeSoftnessPixels * pixel, d);
+}
+
+static float SheetFill(float d)
+{
+    return 1 - smoothstep(0, OmaSheetEdgeSoftnessPixels * max(fwidth(d), OmaSheetPrecision), d);
+}
+
+static float SheetGaussian(float x)
+{
+    return exp(-x * x);
+}
+
+static float SheetGlow(float d, float w, float mask, out float halo)
+{
+    halo = mask * SheetGaussian(d / (OmaSheetGlowSpread * w));
+    return mask * SheetStroke(d, w);
+}
+
+static float SheetEase(float x)
+{
+    float left = 1 - saturate(x);
+    return 1 - left * left * left;
+}
+
+static float SheetPen(float angle, float progress)
+{
+    return step(frac(angle / OmaSheetTau + 0.5), progress);
+}
+
+static float SheetBand(float x, float low, float high)
+{
+    return step(low, x) * step(x, high);
+}
+
+static float SheetGrid(float2 metres)
+{
+    const float spacing = 0.5;
+    float2 d = abs(frac(metres / spacing + 0.5) - 0.5) * spacing;
+    return max(SheetStroke(d.x, 0.35 * OmaSheetLineHalfWidthM), SheetStroke(d.y, 0.35 * OmaSheetLineHalfWidthM));
+}
+
+static float SheetTicks(float a, float r, float count, float low, float high, float w)
+{
+    float arc = abs(frac(a * count / OmaSheetTau) - 0.5) * (OmaSheetTau / count) * r;
+    return SheetStroke(arc, w) * SheetBand(r, low, high);
+}
+
+static float SheetKnit(float a, float r, float row, float count, float w)
+{
+    float pitch = OmaSheetTau / count;
+    float offset = (frac(a / pitch) - 0.5) * pitch;
+    // Fold onto the nearest stitch and measure its circle in the plane.
+    float2 fromCentre = float2(r * sin(offset), r * cos(offset) - row);
+    return SheetStroke(length(fromCentre) - 0.36 * pitch * row, w);
+}
+
+static float SheetWoolBall(float2 q, float w)
+{
+    float r = length(q);
+    float rim = SheetStroke(r - 0.5, 1.3 * w);
+    float2 sq = q * q;
+    float threads = max(SheetStroke(q.y - 0.2 + 0.5 * sq.x, w),
+                    max(SheetStroke(q.y + 0.1 + 0.4 * sq.x - 0.12 * q.x, w),
+                        SheetStroke(q.x - 0.08 - 0.6 * sq.y, w)));
+    float needles = SheetStroke((abs(q.x) - abs(q.y)) * rsqrt(2.0), 1.2 * w);
+    float caps = SheetFill(length(float2(abs(q.x), q.y) - float2(0.7, 0.7)) - 0.08);
+    return max(max(rim, threads * step(r, 0.5)), max(caps, needles * SheetBand(r, 0.5, 0.98)));
+}
+
+float4 FxOmaSheets(FCyberlaneFxPixel P)
+{
+    float2 p = 2 * P.UV - 1;
+    float r = length(p);
+    float angle = r > 0 ? atan2(p.x, p.y) : 0;
+    float t = saturate(P.T);
+    float radiusM = max(P.Extra.y, 0.2);
+    float lw = OmaSheetLineHalfWidthM / radiusM;
+    float mainInk = 0, accent = 0, hot = 0, wash = 0, halo = 0;
+
+    switch ((int)round(P.Mode))
+    {
+    case 0: // Stamp
+    case 1: // Compass: the penned perimeter, graduations and squared paper share the sweep.
+    {
+        bool compass = P.Mode == 1;
+        float halfAngle = max(P.Extra.x, 0.2);
+        if (r > 1.03 || (compass && abs(angle) > halfAngle + 0.1)) return 0;
+        float armAngle = P.P1 < 0 ? -angle : angle;
+        float sweep = lerp(-halfAngle - 0.02, halfAngle + 0.02, smoothstep(0, 0.26, t));
+        float sectorEdge = (abs(angle) - halfAngle) * r;
+        float inside = SheetFill(sectorEdge) * SheetFill(r - 0.985);
+        // "drawn" covers the part of the sector already passed by the compass arm.
+        float drawn = compass ? inside * step(armAngle, sweep) : SheetPen(angle, 1.02 * smoothstep(0, 0.2, t));
+        float rim = compass ? 0.97 : 0.975;
+        mainInk = SheetGlow(r - rim, 1.3 * lw, drawn, halo);
+        accent = drawn * max(SheetTicks(angle, r, 72, compass ? 0.925 : 0.93, rim, 0.5 * lw),
+                             SheetTicks(angle, r, 24, 0.86, rim, 0.7 * lw));
+        wash = drawn * (0.1 + 0.55 * SheetGrid(p * radiusM)) * (1 - 0.5 * t);
+        if (!compass)
+        {
+            accent = max(accent, drawn * SheetStroke(r - 0.9, 0.6 * lw));
+            float2 axes = abs(p);
+            float crossMark = SheetStroke(min(axes.x, axes.y), 0.6 * lw) * step(max(axes.x, axes.y), 0.16);
+            accent = max(accent, max(crossMark, SheetStroke(r - 0.07, 0.6 * lw)));
+            wash *= step(r, 0.9);
+            if (P.P1 == 1)
+            {
+                float shock = lerp(0.12, 0.97, SheetEase(4 * t));
+                hot = 0.8 * SheetGaussian((r - shock) * 15) * (1 - smoothstep(0, 0.4, t));
+                hot = max(hot, SheetStroke(r - rim, 1.6 * lw) * (1 - smoothstep(0, 0.22, t)));
+            }
+        }
+        else
+        {
+            mainInk = max(mainInk, SheetStroke(sectorEdge, lw) * SheetBand(r, 0.05, 0.985));
+            float dash = step(0.5, frac(9 * angle));
+            accent = max(accent, drawn * dash * SheetStroke(r - 0.52, 0.5 * lw));
+            accent = max(accent, inside * SheetStroke(r - 0.17, 0.6 * lw));
+            float arm = SheetStroke((armAngle - sweep) * r, 0.8 * lw) * SheetBand(r, 0.03, 0.985);
+            hot = max(SheetFill(r - 0.035), arm * (1 - smoothstep(0.26, 0.42, t)));
+        }
+        break;
+    }
+    case 2: // Plan
+    {
+        float grow = 0.25 + 0.75 * SheetEase(2.6 * t);
+        float rq = r / grow;
+        if (rq > 1.03) return 0;
+        mainInk = SheetGlow(rq - 0.975, 1.4 * lw, 1, halo);
+        accent = max(SheetStroke(rq - 0.80, 0.6 * lw), SheetStroke(rq - 0.42, 0.8 * lw));
+        accent = max(accent, 0.7 * SheetTicks(angle, rq, 12, 0.42, 0.80, 0.6 * lw));
+        float turn = P.Time * 0.25;
+        accent = max(accent, SheetKnit(angle + turn, rq, 0.885, 60, 0.5 * lw));
+        hot = 0.7 * SheetGaussian((rq - 0.975) * 14) * (1 - smoothstep(0, 0.5, t));
+        wash = step(rq, 0.975) * (0.05 + 0.32 * SheetGrid(p * radiusM) * step(0.42, rq)) * (1 - 0.6 * t);
+        if (P.P1 == 1)
+        {
+            accent = max(accent, 0.8 * SheetKnit(angle - turn, rq, 0.35, 30, 0.5 * lw));
+            const float emblemPitch = radians(120.0);
+            float localAngle = (frac((angle + 0.12 * P.Time) / emblemPitch) - 0.5) * emblemPitch;
+            float2 emblem = rq * float2(sin(localAngle), cos(localAngle)) - float2(0, 0.61);
+            hot = max(hot, SheetWoolBall(emblem / 0.2, 3.2 * lw));
+            mainInk = max(mainInk, SheetTicks(angle + 0.5 * OmaSheetTau / 24, rq, 24, 0.80, 0.975, 0.9 * lw));
+        }
+        break;
+    }
+    case 3: // Tape
+    {
+        float along = (p.y + 1) / 2;
+        const float rolloutRate = 3.2;
+        float head = rolloutRate * t;
+        float shown = step(along, head) * (1 - smoothstep(1 - 0.06, 1, along));
+        float across = abs(p.x);
+        float halfWidthM = P.Extra.z;
+        float s = (p.y + 1) * P.Extra.y;
+        mainInk = SheetGlow((across - 0.82) * halfWidthM, 0.045, shown, halo);
+        float shortTick = SheetStroke(abs(frac(s / 0.5) * 0.5 - 0.25), 0.03) * SheetBand(across, 0.58, 0.82);
+        float longTick = SheetStroke(abs(frac(s) - 0.5), 0.04) * SheetBand(across, 0.34, 0.82);
+        float centre = SheetStroke(p.x * halfWidthM, 0.035) * step(0.5, frac(s / (2 * 0.2)));
+        accent = shown * max(centre, max(shortTick, longTick));
+        float headDistanceM = (along - head) * 2 * P.Extra.y;
+        // Soften the leading stroke as it reaches the end of the tape.
+        float headVisibility = 1 - smoothstep(0.31, 1.0 / rolloutRate, t);
+        hot = SheetStroke(headDistanceM, OmaSheetLineHalfWidthM) * step(across, 0.82) * headVisibility;
+        wash = 0.1 * shown * step(across, 0.82);
+        break;
+    }
+    case 4: // Countdown
+    {
+        if (r > 1.03) return 0;
+        float progress = saturate(P.Extra.x);
+        float anticipation = saturate(P.Extra.z);
+        float lit = SheetPen(angle, progress);
+        mainInk = SheetGlow(r - 0.95, lw * (1 + 0.6 * lit), 1, halo);
+        accent = max(SheetTicks(angle, r, 60, 0.86, 0.95, 0.5 * lw) * lerp(0.35, 1, lit),
+                     SheetStroke(r - 0.62, 0.6 * lw));
+        float turn = P.Time * (0.4 + 1.6 * anticipation);
+        hot = SheetKnit(angle - turn, r, 0.74, 36, 0.55 * lw) * lerp(0.45, 1, lit);
+        hot = max(hot, SheetStroke(r - 0.95, 2 * lw) * lit * anticipation);
+        wash = step(r, 0.95) * (0.05 + 0.25 * SheetGrid(p * radiusM)) * (0.4 + 0.6 * progress);
+        break;
+    }
+    case 5: // Seal
+    {
+        float2 q = p * lerp(1.5, 1, SheetEase(5 * t));
+        float rq = length(q);
+        if (rq > 1.05) return 0;
+        int kind = (int)round(P.Extra.x);
+        float pieces = kind == 1 ? step(0.18, frac(9 * angle / OmaSheetTau + 0.4 * t)) : 1;
+        float rings = kind == 2 ? SheetPen(angle, smoothstep(0, 0.3, t)) : pieces;
+        mainInk = SheetGlow(rq - 0.96, 1.4 * lw, rings, halo);
+        mainInk = max(mainInk, rings * SheetStroke(rq - 0.86, 0.7 * lw));
+        accent = pieces * SheetKnit(angle + 0.2 * P.Time, rq, 0.91, 40, 0.5 * lw);
+        wash = step(rq, 0.86) * (kind == 1 ? 0.03 : 0.08);
+        float2 diagonal = float2(q.x + q.y, q.x - q.y) * rsqrt(2.0);
+        if (kind == 0)
+        {
+            float first = max(abs(diagonal.x + 0.02) - 0.02, abs(diagonal.y + 0.55) - 0.12);
+            float second = max(abs(diagonal.y + 0.43) - 0.02, abs(diagonal.x - 0.2) - 0.24);
+            mainInk = max(mainInk, SheetFill(min(first, second)) * step(0.5, rq));
+        }
+        else if (kind == 1)
+        {
+            mainInk = max(mainInk, SheetStroke(diagonal.x, 2 * lw) * SheetBand(rq, 0.5, 1));
+        }
+        else if (kind == 2)
+        {
+            hot = SheetWoolBall(float2(q.x, -q.y) / 0.62, 1.1 * lw);
+        }
+        break;
+    }
+    case 6: // Mark
+    {
+        float settle = SheetEase(4 * t);
+        float rq = r * lerp(1.45, 1, settle);
+        float a = angle + 1.2 * (1 - settle);
+        float segments = step(0.12, frac(4 * a / OmaSheetTau + 0.12 / 2));
+        mainInk = SheetGlow(rq - 0.9, 1.3 * lw, segments, halo);
+        accent = max(SheetTicks(a, rq, 4, 0.66, 1, 0.9 * lw), SheetTicks(a, rq, 36, 0.82, 0.9, 0.5 * lw));
+        hot = SheetStroke(rq - 0.9, 1.4 * lw) * (1 - smoothstep(0, 0.3, t));
+        break;
+    }
+    }
+
+    float window = 1 - max(P.OverBody, P.OverRing);
+    float seen = 0.25 + 0.75 * window;
+    float ink = saturate(max(mainInk, max(accent, hot)));
+    float inkWeight = ink * seen;
+    float glowWeight = halo * (1 - ink) * OmaSheetGlowStrength * seen;
+    float washWeight = wash * window;
+    if (inkWeight + glowWeight + washWeight < OmaSheetCoverageCutoff) return 0;
+
+    float norm = max(ink, OmaSheetPrecision);
+    float3 colour = lerp(OmaSheetLineGain * P.Team, OmaSheetAccentGain * P.Accent, saturate(accent / norm));
+    colour = lerp(colour, 2.5 * float3(1.0, 0.93, 0.80), saturate(hot / norm));
+    float3 glow = OmaSheetGlowColourGain * lerp(P.Team, P.Accent, OmaSheetGlowAccentMix);
+    float3 rgb = (colour * inkWeight + glow * glowWeight) * P.Intensity + OmaSheetWashGain * P.Accent * washWeight;
+    return float4(rgb, saturate(inkWeight + OmaSheetGlowAlpha * glowWeight + OmaSheetWashAlpha * washWeight));
+}

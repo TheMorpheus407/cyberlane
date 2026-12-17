@@ -1,0 +1,19 @@
+# The real client against a match server: from the menu into a match against bots, through loading and the common
+# start, then one right click beside the own Operative. Run:
+#   remote.sh server start 8787
+#   remote.sh play <scene> none <out dir> Build/checks/first-move.input -- -CyberlaneServer=ws://127.0.0.1:8787/ws
+#   remote.sh server stop
+0.0 wait home
+1.0 key Enter tap
+0.0 wait loading
+0.5 shot loading
+0.0 wait match
+1.5 say at the start
+1.6 shot start
+2.0 key Y tap
+2.4 beside 6 3
+2.6 key RightMouseButton tap
+5.6 say three seconds after the click
+5.7 shot moved
+6.0 key S tap
+6.5 quit

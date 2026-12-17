@@ -1,0 +1,4 @@
+// Sudo arc lines use the complete Stroke look from fx/sudo.md, shared through Slashes.ush (Fx.md §5.3).
+// Browser references: sudoFxManager.ts, geometries.ts, shaders.ts and strokeShader.ts.
+#include "Slashes.ush"
+float4 FxSudoArcLines(FCyberlaneFxPixel P) { return FxSudoSlashes(P); }

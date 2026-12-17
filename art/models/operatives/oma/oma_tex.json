@@ -1,0 +1,71 @@
+{
+ "source_size": [
+  2048,
+  2048
+ ],
+ "size": 1024,
+ "k": 16,
+ "led_share_full": 0.002948284149169922,
+ "led_share_small": 0.0039386749267578125,
+ "highlight_texels_reassigned": 78529,
+ "palette_hex": [
+  "#2f2f2e",
+  "#282827",
+  "#5d9cd5",
+  "#5591cb",
+  "#efe6db",
+  "#3a3938",
+  "#f3e4d0",
+  "#edc1a1",
+  "#4b7db2",
+  "#d7cec2",
+  "#3d6293",
+  "#b7aea2",
+  "#8e8881",
+  "#374e6d",
+  "#605c58",
+  "#be9a83"
+ ],
+ "palette_share": [
+  0.2863,
+  0.1379,
+  0.1038,
+  0.1003,
+  0.0629,
+  0.06,
+  0.0502,
+  0.0469,
+  0.0449,
+  0.0249,
+  0.0204,
+  0.0163,
+  0.016,
+  0.0114,
+  0.0105,
+  0.0073
+ ],
+ "params": {
+  "name": "oma_body",
+  "size": 1024,
+  "k": 16,
+  "hue": [
+   285,
+   345
+  ],
+  "sat": 0.45,
+  "val": 0.45,
+  "island": 3,
+  "led_grow": 2,
+  "majority": 5,
+  "seed": 7,
+  "taint_hue": [
+   280,
+   345
+  ],
+  "palette": null,
+  "keep_colour": false,
+  "led_groups": null,
+  "max_src": 2048,
+  "led_off": false
+ }
+}

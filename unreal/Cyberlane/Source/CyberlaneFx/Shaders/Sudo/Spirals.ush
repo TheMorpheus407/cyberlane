@@ -1,0 +1,2 @@
+#include "Slashes.ush"
+float4 FxSudoSpirals(FCyberlaneFxPixel P) { return FxSudoSlashes(P); }

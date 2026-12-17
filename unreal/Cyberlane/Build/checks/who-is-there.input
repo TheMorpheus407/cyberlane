@@ -1,0 +1,19 @@
+# The real client against a match server: who stands at the spawn in the first second of the match, and after five.
+#   remote.sh server start 8787
+#   remote.sh play <scene> none <out dir> Build/checks/who-is-there.input -- -CyberlaneServer=ws://127.0.0.1:8787/ws
+#   remote.sh server stop
+0.0 wait home
+1.0 key Enter tap
+0.0 wait loading
+0.0 wait match
+0.1 say at the first frame
+0.2 shot first
+1.0 say after one second
+1.0 shot one
+2.4 beside 6 3
+2.6 key RightMouseButton tap
+5.0 say after five seconds
+5.0 shot five
+12.0 say after twelve seconds
+12.0 shot twelve
+12.5 quit

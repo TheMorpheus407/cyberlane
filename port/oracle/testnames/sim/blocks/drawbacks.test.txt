@@ -1,0 +1,11 @@
+mob.blink resolver: a blink is possible while rooted and impossible while stunned or knocked up
+res.cost resolver: Credits per use are taken from the owner, told privately, and a use without them is refused
+res.cost price: Credits per use lower the price by the expected uses, capped at a quarter of the Program
+cc.silence resolver: no Program casts for its duration; walking, attacking and Daemons go on
+cc.silence price: a silence costs less than a stun; on oneself it is worth what it keeps the build from casting
+st.vulnerable resolver: the unit takes more damage of every kind for the duration; the strongest applies
+st.vulnerable price: stronger and longer cost more; on oneself it lowers the price within the cap
+vis.reveal resolver: inside del.self the owner gives its position away to the other team
+vis.reveal price: giving the own position away is a small drawback
+pricing: a drawback that costs its owner nothing earns no discount
+cc.stun resolver: control fatigue is on by default (6 s, 0.5x) and can be switched off in balance data

@@ -1,0 +1,90 @@
+// AFK's pixel floor and emote display, from docs/unreal/modules/fx/afk.md, "afkPixels".
+// Browser references: afkFx/afkKit.ts, shapes.ts and shaders.ts. AfkPools.cpp owns
+// the square mesh, pool count and draw order.
+namespace Pixels
+{
+    static const float3 KeyWhite = float3(1.0, 0.95, 0.9);
+    static const float InnerRadius = 0.62;
+    static const float GlyphCellWidth = 0.80;
+    // afkFx/shaders.ts imports electricTeam from the SUDO palette (fx/sudo.md).
+    static const float MinElectricPeak = 1e-4;
+    static const float MagentaRedToGreen = 2.0;
+    static const float MagentaBlueToGreen = 1.5;
+
+    // Each byte runs left to right from its high bit. Row zero faces the top at v = 0.
+    static const uint GlyphRows[4][8] = {
+        {0b00000000, 0b00100100, 0b00100100, 0b00000000, 0b01000010, 0b00111100, 0b00000000, 0b00000000}, // smile
+        {0b00000000, 0b10100101, 0b01000010, 0b10100101, 0b00000000, 0b00111100, 0b00000000, 0b00000000}, // dead
+        {0b00011000, 0b00011000, 0b00011000, 0b00011000, 0b00000000, 0b00011000, 0b00000000, 0b00000000}, // alert
+        {0b00100000, 0b00110000, 0b00111000, 0b00111100, 0b00111000, 0b00110000, 0b00100000, 0b00000000}  // play
+    };
+}
+
+float4 FxAfkPixels(FCyberlaneFxPixel P)
+{
+    float peak = max(P.Team.r, max(P.Team.g, P.Team.b));
+    float base = min(P.Team.r, min(P.Team.g, P.Team.b));
+    float3 team = max(P.Team - 0.92 * base, 0.0);
+    float electricPeak = max(team.r, max(team.g, team.b));
+    team = electricPeak > Pixels::MinElectricPeak ? team * (peak / electricPeak) : P.Team;
+    if (team.r > Pixels::MagentaRedToGreen * team.g && team.b > Pixels::MagentaBlueToGreen * team.g)
+        team.b = min(1.0, 1.38 * team.b);
+
+    if (P.Mode == 0)
+    {
+        float cellsPerSide = max(2.0, P.Extra.x);
+        float2 grid = P.UV * cellsPerSide;
+        float2 cell = floor(grid);
+        float2 within = frac(grid);
+        float2 centre = (cell + 0.5) * (2.0 / cellsPerSide) - 1.0;
+        float radius = P.Extra.z == 1 ? length(centre) : max(abs(centre.x), abs(centre.y));
+        // The interval between these two edges covers 72 percent of the cell.
+        if (any(within < 0.14) || any(within > 0.86) || radius > 1.0)
+            return 0;
+        // Both rim patterns leave the centre clear, including cells with a high hash.
+        if ((P.Extra.y == 1 || P.Extra.y == 2) && radius < Pixels::InnerRadius)
+            return 0;
+        if (P.Extra.w > 0 && radius > 0 && abs(atan2(centre.x, centre.y)) > P.Extra.w)
+            return 0;
+
+        float2 seededCell = cell + 17.0 * P.P1;
+        float h = frac(sin(dot(seededCell, float2(127.1, 311.7))) * 43758.5453);
+        float on = step(1.2 * P.T, h);
+        float bright = 1.0 - P.T;
+        if (P.Extra.y == 1)
+        {
+            // The linear edge reaches its limit at about 0.63 of life.
+            float rim = max(Pixels::InnerRadius, 1.0 - 0.6 * P.T);
+            on = step(rim, radius + 0.2 * h) * (1.0 - smoothstep(0.85, 1.0, P.T));
+            bright = 0.3;
+        }
+        else if (P.Extra.y == 2)
+            on *= step(Pixels::InnerRadius, radius + 0.12 * h);
+
+        float figureFactor = lerp(1.0, 0.15, max(P.OverBody, P.OverRing));
+        float alpha = on * (0.12 + 0.45 * bright) * figureFactor;
+        float3 colour = h >= 0.82 ? P.Accent : team;
+        colour = lerp(colour, 1.8 * Pixels::KeyWhite, step(0.94, h) * bright);
+        return float4(colour * P.Intensity * alpha, alpha);
+    }
+
+    float2 display = P.UV * 10.0 - 1.0;
+    int2 cell = int2(floor(display));
+    float2 within = frac(display);
+    float lit = 0;
+    if (all(cell >= 0) && all(cell < 8) && all(abs(within - 0.5) <= 0.5 * Pixels::GlyphCellWidth))
+    {
+        int glyph = int(clamp(P.Extra.x, 0.0, 3.0));
+        lit = (Pixels::GlyphRows[glyph][cell.y] >> (7 - cell.x)) & 1u;
+        if (P.T < 0.1)
+            lit *= step(0.5, frac(P.Time * 28.0));
+    }
+
+    float2 panel = abs(P.UV * 2.0 - 1.0);
+    float border = step(0.92, max(panel.x, panel.y));
+    float fade = 1.0 - smoothstep(0.78, 1.0, P.T);
+    float alpha = lerp(0.78, 1.0, border) * fade;
+    float3 colour = team * 0.9 * border + lerp(team, Pixels::KeyWhite, 0.6) * lit;
+    // The black panel supplies opacity; its lit cells emit at full strength.
+    return float4(colour * P.Intensity * fade, alpha);
+}

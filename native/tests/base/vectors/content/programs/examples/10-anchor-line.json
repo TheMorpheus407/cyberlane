@@ -1,0 +1,32 @@
+{
+  "recipe": 10,
+  "class": "Wide, fast hook: the first unit hit and the owner are pulled toward each other, the unit is stunned and damaged",
+  "fidelity": "approximate",
+  "missing": ["mob.grapple onto terrain: a shot that hits a wall does not pull its owner there", "res.refund and the recharge discount for a wall hit"],
+  "programs": [
+    {
+      "id": "anchorline",
+      "name": "Anchor Line",
+      "root": {
+        "block": "act.active",
+        "castTime": 0.25,
+        "charges": { "block": "act.charges", "max": 1, "sources": [{ "block": "rch.time", "seconds": 12 }] },
+        "cost": { "block": "res.cost", "bandwidth": 60 },
+        "do": [
+          {
+            "block": "del.line",
+            "range": 11,
+            "width": 1.8,
+            "speed": 20,
+            "onHit": [
+              { "block": "cc.pull", "to": "caster", "distance": 5.5, "gap": 1, "speed": 22 },
+              { "block": "mob.dash", "distance": 5.5, "speed": 22, "toward": "target" },
+              { "block": "cc.stun", "seconds": 1 },
+              { "block": "dmg.direct", "amount": { "flat": 90, "compute": 0.9 } }
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,1 @@
+information: each client's messages hold exactly what its team sees, over a real connection, with Programs

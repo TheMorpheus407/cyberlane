@@ -1,0 +1,61 @@
+# Static analysis of native/: a short set of rules, each one an error. The rules are the ones that catch what a
+# hurried translation gets wrong and the compiler lets through; style is the formatter's business, names come from
+# the TypeScript.
+#
+#   bugprone-*                                 real mistakes: use after move, suspicious semicolons, integer division
+#                                              in a floating context, swapped arguments (branches that are clones are
+#                                              left on: the source has them, and the translation keeps them)
+#   cppcoreguidelines-init-variables           a local without a value (its content would differ from run to run)
+#                                              (records are aggregates: a literal that leaves out a field is a compile
+#                                              error through -Wmissing-field-initializers, so pro-type-member-init,
+#                                              which wants a default on every field and would silence that, is off)
+#   readability-implicit-bool-conversion       `if (count)` on a number: in JavaScript NaN is false, here it is true;
+#                                              write `base::truthy(count)` or the comparison that is meant
+#   misc-definitions-in-headers                a header defines nothing that is not inline or a template
+#   misc-unused-using-decls, misc-redundant-expression, misc-misplaced-const
+#   modernize-use-nullptr, modernize-use-override
+#   performance-move-const-arg, performance-inefficient-string-concatenation
+#   google-explicit-constructor                a one-argument constructor converts silently unless it says `explicit`
+#   cppcoreguidelines-owning-memory, cppcoreguidelines-no-malloc, cppcoreguidelines-pro-type-reinterpret-cast,
+#   cppcoreguidelines-pro-type-const-cast      no manual memory and no casts around the type system outside base
+#
+# Switched off inside bugprone-*:
+#   easily-swappable-parameters                the TypeScript signatures are kept as they are
+#   signed-bitwise                             only base uses bit operators, on the 32-bit integers JavaScript defines
+#   throwing-static-initialization             a module-level text constant is a std::string (guide: `inline const std::string`)
+#   float-loop-counter                         a `number` is a double here, also when it counts (port/guide.md)
+#   narrowing-conversions                      the compiler's -Wconversion already makes these errors
+#   exception-escape, empty-catch              judged in review; the translation keeps the TypeScript's handling
+#   unchecked-optional-access                  about std::optional, which translated code does not use
+Checks: >
+  -*,
+  bugprone-*,
+  -bugprone-branch-clone,
+  -bugprone-easily-swappable-parameters,
+  -bugprone-float-loop-counter,
+  -bugprone-signed-bitwise,
+  -bugprone-throwing-static-initialization,
+  -bugprone-narrowing-conversions,
+  -bugprone-exception-escape,
+  -bugprone-empty-catch,
+  -bugprone-unchecked-optional-access,
+  cppcoreguidelines-init-variables,
+  cppcoreguidelines-owning-memory,
+  cppcoreguidelines-no-malloc,
+  cppcoreguidelines-pro-type-reinterpret-cast,
+  cppcoreguidelines-pro-type-const-cast,
+  readability-implicit-bool-conversion,
+  misc-definitions-in-headers,
+  misc-unused-using-decls,
+  misc-redundant-expression,
+  misc-misplaced-const,
+  modernize-use-nullptr,
+  modernize-use-override,
+  performance-move-const-arg,
+  performance-inefficient-string-concatenation,
+  google-explicit-constructor
+WarningsAsErrors: '*'
+HeaderFilterRegex: '.*/native/.*'
+CheckOptions:
+  - key: readability-implicit-bool-conversion.AllowPointerConditions
+    value: true

@@ -1,0 +1,101 @@
+// Hush's bare and boxed candles, from fx/hush.md, Pools / HushFlames.
+// Browser counterparts in hushFx/: pools.ts, shaderCommon.ts, flameShader.ts and palette.ts.
+// HushPools owns the quad, pool capacity and draw order. The emitter supplies its scaled dimensions.
+static float HushFlameDistance(float2 q)
+{
+    const float baseRadius = 0.30;
+    const float tipRadius = 0.05;
+    const float height = 0.82;
+    float2 p = float2(abs(q.x), q.y + baseRadius);
+    float b = (baseRadius - tipRadius) / height;
+    float a = sqrt(1.0 - b * b);
+    float along = dot(p, float2(-b, a));
+    if (along < 0.0)
+        return length(p) - baseRadius;
+    if (along > a * height)
+        return length(p - float2(0.0, height)) - tipRadius;
+    return dot(p, float2(a, b)) - baseRadius;
+}
+
+static float HushFlameBox(float2 m, float2 halfSize)
+{
+    float2 edges = abs(m) - halfSize;
+    return max(edges.x, edges.y);
+}
+
+static float HushFlameFill(float distanceM, float feather)
+{
+    return 1.0 - smoothstep(-feather, feather, distanceM);
+}
+
+static float HushFlameLine(float distanceM, float halfWidth, float pixelM, float feather)
+{
+    return HushFlameFill(abs(distanceM) - max(halfWidth, 1.1 * pixelM), feather);
+}
+
+static float3 HushFlameTeam(float3 team)
+{
+    float peak = max(team.r, max(team.g, team.b));
+    float floorChannel = min(team.r, min(team.g, team.b));
+    float3 pure = max(team - 0.92 * floorChannel, 0.0);
+    float purePeak = max(pure.r, max(pure.g, pure.b));
+    if (purePeak >= 1e-4)
+        team = pure * (peak / purePeak);
+    // Blue lift for a magenta team, from the Pools section's electricTeam rule.
+    const float magentaBlueGain = 1.38;
+    if (team.r > 2.0 * team.g && team.b > 1.5 * team.g)
+        team.b = min(1.0, magentaBlueGain * team.b);
+    return team;
+}
+
+float4 FxHushFlames(FCyberlaneFxPixel P)
+{
+    // Quad V rises from the foot along Unreal Z. Both face coordinates are in metres.
+    float2 sizeM = P.Size.xz;
+    float2 halfSize = 0.5 * sizeM;
+    float2 m = (P.UV - 0.5) * sizeM;
+    float pixelM = max(length(ddx(m)), length(ddy(m)));
+    float feather = max(0.7 * pixelM, 1e-4);
+    if (min(halfSize.x, halfSize.y) <= 0.0)
+        return 0.0;
+
+    bool boxed = P.P1 >= 0.5;
+    bool held = P.Mode >= 0.5;
+    float seed = P.Extra.x;
+    float litFrom = P.Extra.y;
+    float litTo = P.Extra.z > 0.0 ? P.Extra.z : 2.0;
+    float lit = held ? float(litFrom < 1.0) : smoothstep(litFrom, litFrom + 0.06, P.T)
+                * (1.0 - smoothstep(litTo, litTo + 0.08, P.T));
+    float present = held ? 1.0 : smoothstep(0.0, 0.05, P.T) * (1.0 - smoothstep(0.88, 1.0, P.T));
+
+    float scale = halfSize.y * (boxed ? 0.72 : 1.0);
+    float2 q = m / scale;
+    float tip = smoothstep(-0.5, 0.7, q.y);
+    q.x += 0.07 * tip * sin(7.0 * P.Time + 6.3 * seed);
+    q.y -= 0.035 * tip * sin(11.0 * P.Time + 4.1 * seed);
+    q.y *= 0.72;
+
+    float grow = lerp(0.55, 1.0, lit);
+    float d = HushFlameDistance((q - float2(0.0, 0.02)) / grow) * grow * scale;
+    float fill = HushFlameFill(d, feather);
+    float body = fill * lit;
+    float heartGrow = 0.52 * grow;
+    float heartD = HushFlameDistance((q + float2(0.0, 0.14)) / heartGrow) * heartGrow * scale;
+    float heart = HushFlameFill(heartD, feather) * lit;
+    float outline = HushFlameLine(d, 0.012, pixelM, feather) * lerp(0.55, 0.0, lit);
+    float halo = exp(-max(d, 0.0) / (0.10 * scale + 0.01)) * (1.0 - fill) * lit * 0.4
+               * smoothstep(0.0, 0.3 * halfSize.x, -HushFlameBox(m, halfSize));
+    float frame = boxed ? HushFlameLine(HushFlameBox(m, 0.94 * halfSize), 0.016, pixelM, feather) : 0.0;
+
+    const float3 candle = float3(1.0, 0.50, 0.11);
+    const float3 bone = float3(0.85, 0.79, 0.68);
+    float3 colour = lerp(HushFlameTeam(P.Team) * 1.2, candle * 1.7, body);
+    colour = lerp(colour, float3(1.0, 0.93, 0.80) * 2.3, heart);
+    float lineCoverage = max(outline, frame);
+    colour = lerp(colour, bone * 1.1, lineCoverage * (1.0 - body));
+
+    float a = max(max(body, halo), max(outline, 0.9 * frame)) * present;
+    clip(a - 0.02);
+    a *= lerp(1.0, 0.3, P.OverBody);
+    return float4(colour * P.Intensity * a, a * lerp(0.25, 1.0, max(body, lineCoverage)));
+}

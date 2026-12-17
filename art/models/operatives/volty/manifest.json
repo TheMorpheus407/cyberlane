@@ -1,0 +1,12 @@
+{
+ "id": "volty",
+ "handle": "VOLTY",
+ "team_light": "the two big round eyes of the mascot head",
+ "description": "the OVERVOLT mascot (1.9 m with the crest): a huge round cyan plush head with a fixed grin and two big round eyes that are his team light, a thick lightning-bolt crest, a can-shaped padded tunic, stubby arms with white mittens, big soft boots, a lanyard with a staff pass, and an oversized foam drink can in his right mitten; the can is his weapon",
+ "sources": {
+  "figure": "the whole figure with skeleton, rig and skin weights from Meshy 7 Ultra (enable_rigging) in one job; the delivered file is in art/models/operatives/volty/source/",
+  "can": "his Meshy 7 Ultra can sculpt of 2026-11-21 on a joint of its own under the delivered right hand"
+ },
+ "skeleton": "volty_skeleton.json",
+ "clips": "clips/clips.json"
+}

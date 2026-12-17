@@ -1,0 +1,28 @@
+{
+  "recipe": 2,
+  "class": "Piercing line skillshot behind a full second of wind-up, with less damage for every unit after the first",
+  "fidelity": "full",
+  "missing": [],
+  "programs": [
+    {
+      "id": "longbore",
+      "name": "Long Bore",
+      "root": {
+        "block": "act.active",
+        "castTime": 1,
+        "charges": { "block": "act.charges", "max": 1, "sources": [{ "block": "rch.time", "seconds": 8 }] },
+        "cost": { "block": "res.cost", "bandwidth": 50 },
+        "do": [
+          {
+            "block": "del.line",
+            "range": 13,
+            "width": 1.8,
+            "speed": 22,
+            "hit": { "block": "hit.pierce", "max": 12, "falloff": 0.67 },
+            "onHit": [{ "block": "dmg.direct", "type": "kinetic", "amount": { "flat": 50, "weaponPower": 1.5 } }]
+          }
+        ]
+      }
+    }
+  ]
+}

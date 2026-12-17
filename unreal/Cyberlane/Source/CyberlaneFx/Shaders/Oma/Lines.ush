@@ -1,0 +1,130 @@
+// Oma's drafting strokes, from fx/oma.md, Pools / oma:lines and the common ink composition.
+// Browser references: omaFx/draft.ts (strip and UVs) and omaFx/shaders.ts (line modes).
+// OmaPools supplies the flat or upright quad, pool capacity and draw order.
+
+namespace Lines
+{
+    static const float OmaLineEdgePixels = 1.25;
+    static const float OmaLineFootprintFloor = 0.0001;
+
+    static float OmaLineStroke(float distance, float halfWidth, float pixelWidth)
+    {
+        halfWidth = max(halfWidth, 0.75 * pixelWidth);
+        return 1.0 - smoothstep(halfWidth, halfWidth + Lines::OmaLineEdgePixels * pixelWidth, abs(distance));
+    }
+
+    static float OmaLineFill(float distance)
+    {
+        float pixelWidth = max(fwidth(distance), Lines::OmaLineFootprintFloor);
+        return 1.0 - smoothstep(0.0, Lines::OmaLineEdgePixels * pixelWidth, distance);
+    }
+
+    float4 Shade(FCyberlaneFxPixel P)
+    {
+        float width = P.Extra.x;
+        float span = P.Extra.y;
+        float v = P.UV.y;
+        float q = (P.UV.x - 0.5) * width;
+        float s = v * span;
+        float across = abs(q);
+        // Measure the footprint before folding the coordinates at tick and rail centres.
+        float dq = max(fwidth(q), Lines::OmaLineFootprintFloor);
+        float ds = max(fwidth(s), Lines::OmaLineFootprintFloor);
+
+        float teamLine = 0.0;
+        float accent = 0.0;
+        float hot = 0.0;
+        float glowWidth;
+        float shown = 1.0;
+        int mode = (int)round(P.Mode);
+
+        if (mode == 0) // Dotted drafting trace
+        {
+            float head = 4.0 * P.T;
+            shown = step(v, head);
+            const float spacing = 0.42;
+            float alongDot = (frac(s / spacing) - 0.5) * spacing;
+            float rim = length(float2(q, alongDot)) - 0.1;
+            float dots = Lines::OmaLineFill(rim);
+            accent = dots * shown;
+            glowWidth = 0.02;
+            teamLine = 0.8 * Lines::OmaLineStroke(q, glowWidth, dq) * shown;
+            hot = accent * step(head - 0.14, v);
+        }
+        else if (mode == 1) // Dimension, measured out from its middle
+        {
+            float remaining = 1.0 - saturate(4.0 * P.T);
+            float halfLength = 0.5 * span * (1.0 - remaining * remaining * remaining);
+            float toEnd = halfLength - abs(s - 0.5 * span);
+            shown = step(0.0, toEnd);
+            glowWidth = 0.022;
+            accent = Lines::OmaLineStroke(q, glowWidth, dq) * shown;
+            float endTick = Lines::OmaLineStroke(toEnd, 0.035, ds) * step(across, 0.5 * 0.96 * width);
+            float arrowEdge = across - 0.3 * toEnd;
+            float arrow = Lines::OmaLineFill(arrowEdge);
+            accent = max(accent, max(endTick, arrow * step(toEnd, 0.36) * shown));
+            teamLine = Lines::OmaLineStroke(frac(s) - 0.5, 0.03, ds) * step(across, 0.5 * 0.6 * width) * shown;
+        }
+        else if (mode == 2) // Sight with closing rails and outward-running ticks
+        {
+            float collapse = 1.0 - smoothstep(0.35, 1.0, P.T);
+            float rail = 0.36 * width * collapse;
+            float head = 6.0 * P.T;
+            shown = step(v, head);
+            const float sightHalfWidthMetres = 0.028;
+            teamLine = Lines::OmaLineStroke(across - rail, sightHalfWidthMetres, dq) * shown;
+            const float spacing = 0.33;
+            const float tickSpeed = 1.32;
+            float tick = (frac((s - P.Time * tickSpeed) / spacing) - 0.5) * spacing;
+            accent = Lines::OmaLineStroke(tick, sightHalfWidthMetres, ds) * step(0.4 * rail, across) * step(across, rail) * shown;
+            glowWidth = 0.018 + 0.024 * collapse;
+            hot = Lines::OmaLineStroke(q, glowWidth, dq) * shown;
+            float headStroke = Lines::OmaLineStroke(s - head * span, sightHalfWidthMetres, ds);
+            hot = max(hot, headStroke * step(across, rail) * step(head, 1.0));
+        }
+        else // Mode 3: held half-metre rule
+        {
+            glowWidth = 0.03;
+            accent = Lines::OmaLineStroke(q, glowWidth, dq);
+            const float spacing = 0.5;
+            float mark = (frac(s / spacing) - 0.5) * spacing;
+            teamLine = Lines::OmaLineStroke(mark, 0.025, ds) * step(across, 0.5 * 0.8 * width);
+            hot = Lines::OmaLineStroke(q, 0.05, dq) * smoothstep(0.75, 1.0, v);
+        }
+
+        float ends = smoothstep(0.0, 0.02, v) * (1.0 - smoothstep(0.98, 1.0, v));
+        float ink = saturate(max(teamLine, max(accent, hot)));
+        const float divisorFloor = 0.000001;
+        float peak = max(P.Team.r, max(P.Team.g, P.Team.b));
+        float neutral = 0.9 * min(P.Team.r, min(P.Team.g, P.Team.b));
+        float3 team = (P.Team - neutral) * (peak / max(peak - neutral, divisorFloor));
+        float3 colour = lerp(team * 1.45, P.Accent * 1.7, accent / max(ink, divisorFloor));
+        const float3 cream = float3(1.0, 0.93, 0.80);
+        colour = lerp(colour, cream * 2.5, hot / max(ink, divisorFloor));
+
+        ink *= ends;
+        float fade = 1.0 - smoothstep(0.7, 1.0, P.T);
+        float seen = 0.25 + 0.75 * (1.0 - P.OverBody);
+        float inkWeight = ink * fade * seen;
+        const float haloWidthScale = 2.6;
+        const float haloStrength = 0.3;
+        const float haloAlphaShare = 0.35;
+        const float haloColourGain = 1.3;
+        const float haloAccentMix = 0.5;
+        const float visibilityThreshold = 0.004;
+        float haloDistance = q / (haloWidthScale * glowWidth);
+        float halo = exp(-haloDistance * haloDistance) * shown * ends;
+        float haloWeight = halo * haloStrength * (1.0 - ink) * fade * seen;
+        if (inkWeight + haloWeight < visibilityThreshold)
+            return 0.0;
+
+        float3 glow = lerp(team, P.Accent, haloAccentMix) * haloColourGain;
+        return float4((colour * inkWeight + glow * haloWeight) * P.Intensity,
+                      saturate(inkWeight + haloAlphaShare * haloWeight));
+    }
+}
+
+float4 FxOmaLines(FCyberlaneFxPixel P)
+{
+    return Lines::Shade(P);
+}

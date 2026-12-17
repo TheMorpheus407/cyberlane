@@ -1,0 +1,449 @@
+{
+ "idle": {
+  "source": {
+   "kind": "library",
+   "src_leg_length": 0.8093,
+   "hips_scale": 1.0,
+   "src_times_s": [
+    0.033,
+    1.9
+   ],
+   "library_id": 11,
+   "library_name": "Idle_02"
+  },
+  "notes": [
+   "constant yaw -1.6 deg so that the head faces +Z at the start",
+   "horizontal root motion removed (trend)",
+   "loop seam cross-faded over the last 6 frames",
+   "both feet locked by leg IK (max residual 0.00 cm)",
+   "floor lift max 0.61 cm"
+  ],
+  "frames": 57,
+  "duration_s": 1.867,
+  "loop": true,
+  "markers": {},
+  "lowest_foot_point_m": -0.0,
+  "knee_min_deg": 13.9,
+  "knee_max_deg": 25.3,
+  "elbow_max_deg": 63.2,
+  "planted_slide_max_m_canonical": 0.0023,
+  "seam": {
+   "max_joint_gap_m": 0.0,
+   "hips_gap_m": 0.0,
+   "max_local_angle_deg": 0.0
+  }
+ },
+ "run": {
+  "source": {
+   "kind": "library",
+   "src_leg_length": 0.814,
+   "hips_scale": 0.9943,
+   "src_times_s": [
+    0.033,
+    0.733
+   ],
+   "library_id": 14,
+   "library_name": "Run_02"
+  },
+  "notes": [
+   "constant yaw -0.5 deg so that the head faces +Z at the start",
+   "horizontal root motion removed (trend)",
+   "loop seam cross-faded over the last 4 frames",
+   "authored ground speed 4.30 m/s on the canonical skeleton (stance-foot speed)",
+   "stance feet locked to the moving ground by leg IK (max residual 0.66 cm)",
+   "floor lift max 1.18 cm"
+  ],
+  "frames": 22,
+  "duration_s": 0.7,
+  "loop": true,
+  "markers": {
+   "authored_speed_mps": 4.302
+  },
+  "lowest_foot_point_m": -0.0,
+  "knee_min_deg": 0.2,
+  "knee_max_deg": 135.3,
+  "elbow_max_deg": 105.3,
+  "planted_slide_max_m_canonical": 0.0,
+  "seam": {
+   "max_joint_gap_m": 0.0,
+   "hips_gap_m": 0.0,
+   "max_local_angle_deg": 0.0
+  }
+ },
+ "attack_ranged": {
+  "source": {
+   "kind": "scripted",
+   "base": "idle",
+   "version": "cast run rework"
+  },
+  "notes": [
+   "scripted on the idle: coil and cock (0-0.12 s), snap to full extension with torso uncoil and weight shift (fire 0.2 s), recoil, recovery; left arm counter-swing away from the chest"
+  ],
+  "frames": 21,
+  "duration_s": 0.667,
+  "loop": false,
+  "markers": {
+   "fire": 0.2,
+   "muzzle_canonical": [
+    -0.11,
+    1.477,
+    0.714
+   ]
+  },
+  "lowest_foot_point_m": -0.0,
+  "knee_min_deg": 13.9,
+  "knee_max_deg": 43.9,
+  "elbow_max_deg": 133.8,
+  "planted_slide_max_m_canonical": 0.0001
+ },
+ "attack_melee": {
+  "source": {
+   "kind": "library",
+   "src_leg_length": 0.8152,
+   "hips_scale": 0.9928,
+   "src_times_s": [
+    0.033,
+    1.533
+   ],
+   "library_id": 219,
+   "library_name": "Right_Hand_Sword_Slash"
+  },
+  "notes": [
+   "constant yaw +2.6 deg so that the head faces +Z at the start",
+   "horizontal root motion removed (start)",
+   "cut 0.25-1.25 s of the library clip",
+   "planted phases locked by leg IK (max residual 0.00 cm)",
+   "floor lift 1.23 cm",
+   "hit marker = fastest right hand"
+  ],
+  "frames": 31,
+  "duration_s": 1.0,
+  "loop": false,
+  "markers": {
+   "hit": 0.25
+  },
+  "lowest_foot_point_m": -0.0,
+  "knee_min_deg": 27.1,
+  "knee_max_deg": 85.1,
+  "elbow_max_deg": 86.1,
+  "planted_slide_max_m_canonical": 0.0169
+ },
+ "cast_point": {
+  "source": {
+   "kind": "scripted",
+   "base": "idle",
+   "version": "cast run rework"
+  },
+  "notes": [
+   "scripted: hand raised above the shoulder (0-0.2 s), strike down to a ground spot 5 m ahead with forward bend and hip drop (cast 0.34 s), hold, recovery; left arm counterweight"
+  ],
+  "frames": 27,
+  "duration_s": 0.867,
+  "loop": false,
+  "markers": {
+   "cast": 0.34
+  },
+  "lowest_foot_point_m": -0.0,
+  "knee_min_deg": 15.5,
+  "knee_max_deg": 54.3,
+  "elbow_max_deg": 125.7,
+  "planted_slide_max_m_canonical": 0.0001
+ },
+ "cast_line": {
+  "source": {
+   "kind": "scripted",
+   "base": "idle",
+   "version": "cast run rework"
+  },
+  "notes": [
+   "scripted: hands drawn back to the waist beside the body with a backward lean (0-0.18 s), straight-arm thrust from the shoulders with a deep hip lunge (cast 0.32 s), hold, recovery"
+  ],
+  "frames": 27,
+  "duration_s": 0.867,
+  "loop": false,
+  "markers": {
+   "cast": 0.32
+  },
+  "lowest_foot_point_m": -0.0,
+  "knee_min_deg": 15.8,
+  "knee_max_deg": 65.8,
+  "elbow_max_deg": 119.3,
+  "planted_slide_max_m_canonical": 0.0001
+ },
+ "cast_cone": {
+  "source": {
+   "kind": "scripted",
+   "base": "idle"
+  },
+  "notes": [
+   "shared cast_cone: compact gather -> wide horizontal sweep"
+  ],
+  "frames": 26,
+  "duration_s": 0.833,
+  "loop": false,
+  "markers": {
+   "cast": 0.3
+  }
+ },
+ "cast_target": {
+  "source": {
+   "kind": "scripted",
+   "base": "idle"
+  },
+  "notes": [
+   "shared cast_target: shoulder-level targeted snap-point"
+  ],
+  "frames": 25,
+  "duration_s": 0.8,
+  "loop": false,
+  "markers": {
+   "cast": 0.28
+  }
+ },
+ "cast_self": {
+  "source": {
+   "kind": "scripted",
+   "base": "idle"
+  },
+  "notes": [
+   "scripted: gather to the chest with crouch, burst open at the cast marker"
+  ],
+  "frames": 28,
+  "duration_s": 0.9,
+  "loop": false,
+  "markers": {
+   "cast": 0.5
+  },
+  "lowest_foot_point_m": -0.0,
+  "knee_min_deg": 13.9,
+  "knee_max_deg": 69.8,
+  "elbow_max_deg": 118.5,
+  "planted_slide_max_m_canonical": 0.0001
+ },
+ "channel": {
+  "source": {
+   "kind": "scripted",
+   "base": "idle"
+  },
+  "notes": [
+   "scripted loop: hands forward at chest height, palms in, pulse at twice the loop rate"
+  ],
+  "frames": 49,
+  "duration_s": 1.6,
+  "loop": true,
+  "markers": {},
+  "lowest_foot_point_m": -0.0,
+  "knee_min_deg": 42.4,
+  "knee_max_deg": 53.3,
+  "elbow_max_deg": 45.2,
+  "planted_slide_max_m_canonical": 0.0001,
+  "seam": {
+   "max_joint_gap_m": 0.0,
+   "hips_gap_m": 0.0,
+   "max_local_angle_deg": 0.0
+  }
+ },
+ "dash": {
+  "source": {
+   "kind": "scripted",
+   "base": "idle"
+  },
+  "notes": [
+   "scripted, in place: the game moves the figure between go and land; feet off the floor in that phase, so no foot lock there"
+  ],
+  "frames": 15,
+  "duration_s": 0.467,
+  "loop": false,
+  "markers": {
+   "go": 0.06,
+   "land": 0.3
+  },
+  "lowest_foot_point_m": 0.0,
+  "knee_min_deg": 13.9,
+  "knee_max_deg": 101.4,
+  "elbow_max_deg": 95.8,
+  "planted_slide_max_m_canonical": 0.0
+ },
+ "hit": {
+  "source": {
+   "kind": "library",
+   "src_leg_length": 0.8116,
+   "hips_scale": 0.9973,
+   "src_times_s": [
+    0.033,
+    1.233
+   ],
+   "library_id": 179,
+   "library_name": "Hit_Reaction_1"
+  },
+  "notes": [
+   "constant yaw +5.1 deg so that the head faces +Z at the start",
+   "horizontal root motion removed (start)",
+   "upper body and hips rotations x1.6 against the first frame (readability from above)",
+   "loop seam cross-faded over the last 6 frames",
+   "cut 0-0.60 s; ends on its first pose (additive reference = frame 0)",
+   "feet locked (max residual 0.00 cm)"
+  ],
+  "frames": 19,
+  "duration_s": 0.6,
+  "loop": false,
+  "markers": {
+   "peak": 0.3
+  },
+  "lowest_foot_point_m": -0.0158,
+  "knee_min_deg": 30.3,
+  "knee_max_deg": 54.5,
+  "elbow_max_deg": 129.3,
+  "planted_slide_max_m_canonical": 0.0124
+ },
+ "stun": {
+  "source": {
+   "kind": "scripted",
+   "base": "idle"
+  },
+  "notes": [
+   "scripted loop: head circle, sway, soft knees, loose arms"
+  ],
+  "frames": 37,
+  "duration_s": 1.2,
+  "loop": true,
+  "markers": {},
+  "lowest_foot_point_m": -0.0,
+  "knee_min_deg": 44.1,
+  "knee_max_deg": 56.6,
+  "elbow_max_deg": 74.2,
+  "planted_slide_max_m_canonical": 0.0001,
+  "seam": {
+   "max_joint_gap_m": 0.0,
+   "hips_gap_m": 0.0,
+   "max_local_angle_deg": 0.0
+  }
+ },
+ "death": {
+  "source": {
+   "kind": "library",
+   "src_leg_length": 0.8113,
+   "hips_scale": 0.9976,
+   "src_times_s": [
+    0.033,
+    2.233
+   ],
+   "library_id": 189,
+   "library_name": "dying_backwards"
+  },
+  "notes": [
+   "constant yaw +4.0 deg so that the head faces +Z at the start",
+   "horizontal root motion removed (start)",
+   "standing phase feet locked (max residual 0.00 cm)",
+   "floor lift 2.75 cm"
+  ],
+  "frames": 67,
+  "duration_s": 2.2,
+  "loop": false,
+  "markers": {
+   "down": 1.2
+  },
+  "lowest_foot_point_m": -0.0,
+  "knee_min_deg": 31.8,
+  "knee_max_deg": 103.4,
+  "elbow_max_deg": 84.4,
+  "planted_slide_max_m_canonical": 0.0204
+ },
+ "respawn": {
+  "source": {
+   "kind": "library",
+   "src_leg_length": 0.8166,
+   "hips_scale": 0.9911,
+   "src_times_s": [
+    0.033,
+    1.867
+   ],
+   "library_id": 3,
+   "library_name": "Arise"
+  },
+  "notes": [
+   "constant yaw +1.2 deg so that the head faces +Z at the end",
+   "standing phase feet locked (max residual 0.00 cm)",
+   "floor lift 0.76 cm",
+   "ends at the origin facing +Z (starts on the floor)"
+  ],
+  "frames": 56,
+  "duration_s": 1.833,
+  "loop": false,
+  "markers": {},
+  "lowest_foot_point_m": -0.0,
+  "knee_min_deg": 33.0,
+  "knee_max_deg": 144.5,
+  "elbow_max_deg": 84.7,
+  "planted_slide_max_m_canonical": 0.0214
+ },
+ "uplink": {
+  "source": {
+   "kind": "library",
+   "src_leg_length": 0.8461,
+   "hips_scale": 0.9566,
+   "src_times_s": [
+    0.033,
+    10.067
+   ],
+   "library_id": 50,
+   "library_name": "Phone_Call_Gesture"
+  },
+  "notes": [
+   "constant yaw +0.3 deg so that the head faces +Z at the start",
+   "horizontal root motion removed (trend)",
+   "loop seam cross-faded over the last 10 frames",
+   "segment 6.0-7.5 s of the library clip: right hand at the ear (calling the base)",
+   "both feet locked (max residual 0.00 cm)",
+   "floor lift 1.34 cm"
+  ],
+  "frames": 46,
+  "duration_s": 1.5,
+  "loop": true,
+  "markers": {},
+  "lowest_foot_point_m": -0.0,
+  "knee_min_deg": 16.3,
+  "knee_max_deg": 33.1,
+  "elbow_max_deg": 134.5,
+  "planted_slide_max_m_canonical": 0.0174,
+  "seam": {
+   "max_joint_gap_m": 0.0,
+   "hips_gap_m": 0.0,
+   "max_local_angle_deg": 0.0
+  }
+ },
+ "victory": {
+  "source": {
+   "kind": "library",
+   "src_leg_length": 0.8284,
+   "hips_scale": 0.977,
+   "src_times_s": [
+    0.033,
+    8.567
+   ],
+   "segment_s": [
+    0.9,
+    3.0
+   ],
+   "library_id": 412,
+   "library_name": "victory"
+  },
+  "notes": [
+   "constant yaw +1.6 deg so that the head faces +Z at the start",
+   "horizontal root motion removed (start)",
+   "segment 0.9-3.0 s of the library clip: both arms raised, held",
+   "planted phases locked (max residual 0.00 cm)",
+   "floor lift 0.73 cm",
+   "one-shot, hold the last frame"
+  ],
+  "frames": 64,
+  "duration_s": 2.1,
+  "loop": false,
+  "markers": {},
+  "lowest_foot_point_m": -0.0,
+  "knee_min_deg": 31.1,
+  "knee_max_deg": 35.6,
+  "elbow_max_deg": 86.5,
+  "planted_slide_max_m_canonical": 0.0003
+ }
+}

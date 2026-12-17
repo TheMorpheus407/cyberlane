@@ -1,0 +1,55 @@
+// AFK rail material, from docs/unreal/modules/fx/afk.md, Pools / afkRails.
+// Browser references: afkFx/afkKit.ts, afkFx/shapes.ts and afkFx/shaders.ts.
+// AfkPools supplies the crossed quads, pool capacity and draw order. Both faces
+// run U along the rail and V across it, so their pulses meet on the centre line.
+namespace Rails
+{
+    // afkFx/shaders.ts uses electricTeam from sudoFx/shaders.ts:26-35 (cd6137c0).
+    // Its magenta ratios apply after the team colour has been rescaled.
+    static const float MinElectricPeak = 1e-4;
+    static const float MagentaRedToGreen = 2.0;
+    static const float MagentaBlueToGreen = 1.5;
+}
+
+float4 FxAfkRails(FCyberlaneFxPixel P)
+{
+    const float Across = abs(2.0 * P.UV.y - 1.0);
+    const float Metres = P.UV.x * P.Extra.x - P.Time * P.Extra.z;
+    const float Cell = P.Extra.y > 0.0 ? frac(Metres / P.Extra.y) : 0.0;
+    const float Growth = P.Extra.w;
+    if (Growth > 0.0 && P.UV.x > P.T * Growth)
+        return 0.0;
+
+    const float Width = 1.0 - smoothstep(0.4, 1.0, P.T);
+    float BodyWidth;
+    float CoreWidth;
+    if (P.Mode < 0.5)
+    {
+        if (Cell > 0.55)
+            return 0.0;
+        BodyWidth = 0.62;
+        CoreWidth = 0.22;
+    }
+    else
+    {
+        BodyWidth = 0.5;
+        CoreWidth = Cell <= 0.30 ? 0.36 : 0.14;
+    }
+
+    if (Width <= 0.0 || Across > BodyWidth * Width)
+        return 0.0;
+
+    const float Alpha = 0.9 * lerp(1.0, 0.4, P.OverBody);
+    const float Peak = max(P.Team.r, max(P.Team.g, P.Team.b));
+    const float Floor = min(P.Team.r, min(P.Team.g, P.Team.b)) * 0.92;
+    const float ChromaPeak = Peak - Floor;
+    float3 ElectricTeam = ChromaPeak > Rails::MinElectricPeak
+        ? max(P.Team - Floor, 0.0) * (Peak / ChromaPeak) : P.Team;
+    if (ElectricTeam.r > Rails::MagentaRedToGreen * ElectricTeam.g &&
+        ElectricTeam.b > Rails::MagentaBlueToGreen * ElectricTeam.g)
+        ElectricTeam.b *= 1.38;
+
+    const float3 KeyWhite = float3(1.0, 0.95, 0.9);
+    const float3 Colour = Across <= CoreWidth * Width ? KeyWhite * 2.3 : ElectricTeam;
+    return float4(Colour * P.Intensity * Alpha, Alpha);
+}

@@ -1,0 +1,111 @@
+{
+ "_doc": "District, base A at the match camera: the Core, the shop bay, the respawn cradle, five Operatives at the spawn points and a wave leaving for the lane.",
+ "include": "lane-look.json",
+ "camera": {
+  "focusX": 14.5,
+  "focusY": 70.8,
+  "distance": 27,
+  "aspect": 2.3889
+ },
+ "radius": 80,
+ "figures": [
+  {
+   "id": "sudo",
+   "x": 15.0,
+   "y": 75.0,
+   "facing": 90,
+   "team": "A"
+  },
+  {
+   "id": "halo",
+   "x": 12.0,
+   "y": 70.0,
+   "facing": 80,
+   "team": "A"
+  },
+  {
+   "id": "lux",
+   "x": 12.0,
+   "y": 80.0,
+   "facing": 100,
+   "team": "A"
+  },
+  {
+   "id": "oma",
+   "x": 9.0,
+   "y": 73.0,
+   "facing": 90,
+   "team": "A"
+  },
+  {
+   "id": "volty",
+   "x": 9.0,
+   "y": 77.0,
+   "facing": 90,
+   "team": "A"
+  },
+  {
+   "id": "drone_melee",
+   "x": 30.5,
+   "y": 82.0,
+   "facing": 90,
+   "team": "A",
+   "clip": "move",
+   "ring": 0.5
+  },
+  {
+   "id": "drone_melee",
+   "x": 30.5,
+   "y": 83.5,
+   "facing": 90,
+   "team": "A",
+   "clip": "move",
+   "ring": 0.5
+  },
+  {
+   "id": "drone_melee",
+   "x": 30.5,
+   "y": 85.0,
+   "facing": 90,
+   "team": "A",
+   "clip": "move",
+   "ring": 0.5
+  },
+  {
+   "id": "drone_ranged",
+   "x": 28.5,
+   "y": 82.1,
+   "facing": 90,
+   "team": "A",
+   "clip": "move",
+   "ring": 0.45
+  },
+  {
+   "id": "drone_ranged",
+   "x": 28.5,
+   "y": 83.8,
+   "facing": 90,
+   "team": "A",
+   "clip": "move",
+   "ring": 0.45
+  },
+  {
+   "id": "drone_ranged",
+   "x": 28.5,
+   "y": 85.5,
+   "facing": 90,
+   "team": "A",
+   "clip": "move",
+   "ring": 0.45
+  },
+  {
+   "id": "drone_siege",
+   "x": 26.1,
+   "y": 83.5,
+   "facing": 90,
+   "team": "A",
+   "clip": "move",
+   "ring": 0.8
+  }
+ ]
+}

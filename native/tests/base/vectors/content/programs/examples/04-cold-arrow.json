@@ -1,0 +1,32 @@
+{
+  "recipe": 4,
+  "class": "Map-wide line skillshot that only Operatives stop: damage, a stun that grows with the distance travelled, and a slow around the impact",
+  "fidelity": "approximate",
+  "missing": ["accelerating shots (v2 section 22): the speed is constant"],
+  "programs": [
+    {
+      "id": "coldarrow",
+      "name": "Cold Arrow",
+      "root": {
+        "block": "act.active",
+        "castTime": 0.25,
+        "charges": { "block": "act.charges", "max": 1, "sources": [{ "block": "rch.time", "seconds": 80 }] },
+        "cost": { "block": "res.cost", "bandwidth": 100 },
+        "do": [
+          {
+            "block": "del.line",
+            "range": 300,
+            "width": 2.6,
+            "speed": 18,
+            "affects": ["operative"],
+            "onHit": [
+              { "block": "dmg.direct", "amount": { "flat": 200, "compute": 1 } },
+              { "block": "cc.stun", "seconds": 1, "perMetre": 0.1, "maxSeconds": 3.5 },
+              { "block": "del.nova", "radius": 3.5, "effects": [{ "block": "cc.slow", "pct": 0.5, "seconds": 3 }] }
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

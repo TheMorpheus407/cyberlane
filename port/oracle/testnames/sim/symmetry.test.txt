@@ -1,0 +1,3 @@
+symmetry: a route for team B is the exact mirror image of team A's route in the mirrored situation
+symmetry: waves spawn and march as mirror images, slot by slot
+symmetry: camps on both halves are mirror images, member by member

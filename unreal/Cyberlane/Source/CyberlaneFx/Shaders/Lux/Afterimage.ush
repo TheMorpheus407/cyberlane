@@ -1,0 +1,27 @@
+// Lux's frozen dash exposure (lux:afterimage), from fx/lux.md, Pools / Afterimage.
+// Browser references: luxFx/lightShader.ts (ghost shading) and luxFx/luxFxManager.ts (ghost setup).
+// Runtime/Ghosts.cpp supplies the frozen pose, age, HDR intensity and kit colours.
+float4 FxLuxAfterimage(FCyberlaneFxPixel P)
+{
+    const float Rim = pow(saturate(1.0 - P.Facing), 1.6);
+    const float Fade = 1.0 - smoothstep(0.3, 1.0, P.T);
+    const float Mask = (0.22 + 0.78 * Rim) * Fade;
+
+    const float3 Gold = P.Accent * float3(1.0, 0.86, 0.62);
+    const float3 White = float3(1.0, 0.97, 0.93);
+    float3 Colour = lerp(Gold * 0.8, White * 1.9, smoothstep(0.35, 0.85, Rim));
+
+    // The shared electric(Team) formula in lux.md, Pools, specifies the neutral subtraction and blue boost.
+    const float TeamMax = max(P.Team.r, max(P.Team.g, P.Team.b));
+    const float TeamMin = min(P.Team.r, min(P.Team.g, P.Team.b));
+    const float3 Chroma = max(P.Team - 0.92 * TeamMin, 0.0);
+    const float ChromaMax = max(Chroma.r, max(Chroma.g, Chroma.b));
+    float3 Led = P.Team;
+    if (ChromaMax > 1e-4)
+        Led = Chroma * (TeamMax / ChromaMax);
+    if (Led.r > 2.0 * Led.g && Led.b > 1.5 * Led.g)
+        Led.b = min(1.0, 1.38 * Led.b);
+
+    Colour = lerp(Colour, Led * 1.4, smoothstep(0.75, 1.0, Rim) * 0.35);
+    return float4(Colour * Mask * P.Intensity, clamp(Mask * 0.30, 0.0, 0.4));
+}

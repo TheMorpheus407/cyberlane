@@ -1,0 +1,16 @@
+{
+ "_doc": "Backstreet, the whole map for a match that plays: the match camera's look; figures and structures come from the frame. No kit added yet.",
+ "include": "lane-look.json",
+ "camera": {
+  "focusX": 120,
+  "focusY": 41,
+  "distance": 24,
+  "aspect": 2.3889
+ },
+ "radius": 400,
+ "rigged": false,
+ "dress": {
+  "reach": 400,
+  "map": "backstreet"
+ }
+}

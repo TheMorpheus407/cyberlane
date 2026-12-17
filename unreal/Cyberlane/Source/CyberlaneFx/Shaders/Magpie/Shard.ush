@@ -1,0 +1,9 @@
+// MagpieShard uses the scrap fragment from scrapShader.ts:14-86 through Saw.ush.
+// Saw, gear, jaw and shard share this fragment in magpieKit.ts:24-27.
+// MagpiePools supplies the crossed blades and their UVs from geometries.ts:86-118.
+#include "Saw.ush"
+
+float4 FxMagpieShard(FCyberlaneFxPixel P)
+{
+    return FxMagpieSaw(P);
+}

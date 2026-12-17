@@ -1,0 +1,221 @@
+{
+  "version": 1,
+  "tickRate": 30,
+  "mitigation": { "base": 100 },
+  "operative": {
+    "integrity": 600,
+    "regenPerSecond": 2,
+    "moveSpeed": 5,
+    "radius": 0.5,
+    "visionRange": 14,
+    "plating": 20,
+    "firewall": 20,
+    "compute": 0,
+    "bandwidth": 300,
+    "bandwidthRegenPerSecond": 3,
+    "energy": 100,
+    "energyRegenPerSecond": 10,
+    "critMultiplier": 1.75,
+    "revealAfterActSeconds": 2,
+    "guard": { "leash": 5, "answerSeconds": 3, "pauseSeconds": 2 },
+    "lifesteal": { "basicAttack": 1, "program": 0.5, "daemon": 0.5, "dot": 0.33, "droneFactor": 0.5 },
+    "attack": { "damage": 50, "type": "kinetic", "range": 6, "attacksPerSecond": 1, "projectileSpeed": 25 }
+  },
+  "programs": {
+    "structureDamageFactor": 0.5,
+    "maxProgramsPerBuild": 24,
+    "maxNodesPerProgram": 120,
+    "expansionLimit": 20000,
+    "controlFatigueSeconds": 6,
+    "controlFatigueFactor": 0.5
+  },
+  "innateUplink": {
+    "enabled": true,
+    "definition": {
+      "id": "uplink",
+      "name": "Uplink",
+      "root": {
+        "block": "act.channel",
+        "seconds": 4,
+        "breaksOnDamage": true,
+        "charges": { "block": "act.charges", "max": 1, "sources": [{ "block": "rch.time", "seconds": 40 }] },
+        "onComplete": [{ "block": "mob.teleport", "to": "base" }]
+      }
+    }
+  },
+  "waveRules": {
+    "programDroneDamageFactor": 1,
+    "areaDroneHits": 1,
+    "structureSplashRadius": 0,
+    "structureSplashShare": 1,
+    "reinforceFrontShare": 0,
+    "reinforceDrones": { "melee": 1, "ranged": 1, "siege": 0 },
+    "droneStructureDamageFactor": 1,
+    "droneOperativeDamageFactor": 0.85,
+    "loneStructureCooldownFactor": 1,
+    "guardRange": 12
+  },
+  "drones": {
+    "waveIntervalSeconds": 30,
+    "firstWaveSeconds": 30,
+    "siegeEveryNthWave": 3,
+    "moveSpeed": 3.5,
+    "acquisitionRange": 8,
+    "visionRange": 9,
+    "growthPerMinute": 0,
+    "wave": { "melee": 3, "ranged": 3 },
+    "types": {
+      "melee": {
+        "integrity": 300, "radius": 0.4, "plating": 0, "firewall": 0, "prefersStructures": false, "lastHitCredits": 20,
+        "attack": { "damage": 12, "type": "kinetic", "range": 1.5, "attacksPerSecond": 1, "projectileSpeed": 0 }
+      },
+      "ranged": {
+        "integrity": 200, "radius": 0.4, "plating": 0, "firewall": 0, "prefersStructures": false, "lastHitCredits": 16,
+        "attack": { "damage": 20, "type": "kinetic", "range": 6, "attacksPerSecond": 1, "projectileSpeed": 20 }
+      },
+      "siege": {
+        "integrity": 700, "radius": 0.5, "plating": 0, "firewall": 0, "prefersStructures": true, "lastHitCredits": 45,
+        "attack": { "damage": 40, "type": "kinetic", "range": 9, "attacksPerSecond": 1, "projectileSpeed": 20 }
+      }
+    }
+  },
+  "structures": {
+    "visionRange": 12,
+    "outer": {
+      "integrity": 2500, "radius": 1.5, "plating": 0, "firewall": 0, "credits": 150,
+      "attack": { "damage": 140, "type": "kinetic", "range": 9, "attacksPerSecond": 0.9, "projectileSpeed": 30 }
+    },
+    "middle": {
+      "integrity": 3000, "radius": 1.5, "plating": 0, "firewall": 0, "credits": 150,
+      "attack": { "damage": 170, "type": "kinetic", "range": 9, "attacksPerSecond": 0.9, "projectileSpeed": 30 }
+    },
+    "gate": {
+      "integrity": 3500, "radius": 2, "plating": 0, "firewall": 0, "credits": 250,
+      "attack": { "damage": 200, "type": "kinetic", "range": 9.5, "attacksPerSecond": 0.9, "projectileSpeed": 30 },
+      "downSeconds": 240, "returnIntegrityFraction": 0.5, "reinforcementSiegeDrones": 1
+    },
+    "core": {
+      "integrity": 5000, "radius": 3, "plating": 0, "firewall": 0, "credits": 0,
+      "attack": { "damage": 220, "type": "kinetic", "range": 10, "attacksPerSecond": 0.9, "projectileSpeed": 30 },
+      "allGatesDownAttackRateFactor": 0.5
+    }
+  },
+  "credits": {
+    "start": 1100,
+    "passivePerSecond": 3,
+    "denyShare": 0.4,
+    "denyRewardRange": 14,
+    "kill": 300,
+    "assistShared": 150,
+    "assistWindowSeconds": 10,
+    "sellRefund": 1,
+    "usedProgramLockSeconds": 45
+  },
+  "respawn": { "baseSeconds": 8, "perMinuteSeconds": 2, "maxSeconds": 40 },
+  "base": { "regenFractionPerSecond": 0.2, "sortie": { "haste": 1, "seconds": 8 } },
+  "augments": {
+    "weapon": { "stat": "attackDamage", "perLevel": 15, "maxLevel": 30 },
+    "fireRate": { "stat": "attacksPerSecond", "perLevel": 0.1, "maxLevel": 20 },
+    "attackRange": { "stat": "attackRange", "perLevel": 0.5, "maxLevel": 12 },
+    "projectileSpeed": { "stat": "projectileSpeed", "perLevel": 5, "maxLevel": 10 },
+    "critChance": { "stat": "critChance", "perLevel": 5, "maxLevel": 20 },
+    "lifesteal": { "stat": "lifesteal", "perLevel": 2, "maxLevel": 15 },
+    "kineticPen": { "stat": "kineticPen", "perLevel": 3, "maxLevel": 15 },
+    "techPen": { "stat": "techPen", "perLevel": 3, "maxLevel": 15 },
+    "integrity": { "stat": "integrity", "perLevel": 150, "maxLevel": 30 },
+    "integrityRegen": { "stat": "regen", "perLevel": 1, "maxLevel": 30 },
+    "plating": { "stat": "plating", "perLevel": 10, "maxLevel": 20 },
+    "firewall": { "stat": "firewall", "perLevel": 10, "maxLevel": 20 },
+    "chassis": { "stat": "radius", "perLevel": 0.05, "integrityPerLevel": 40, "maxLevel": 15 },
+    "resilience": { "stat": "resilience", "perLevel": 5, "maxLevel": 10 },
+    "healPower": { "stat": "healPower", "perLevel": 5, "maxLevel": 12 },
+    "mobility": { "stat": "moveSpeed", "perLevel": 0.25, "maxLevel": 6 },
+    "vision": { "stat": "visionRange", "perLevel": 1, "maxLevel": 10 },
+    "compute": { "stat": "compute", "perLevel": 20, "maxLevel": 30 },
+    "bandwidth": { "stat": "bandwidth", "perLevel": 100, "maxLevel": 10 },
+    "bandwidthRegen": { "stat": "bandwidthRegen", "perLevel": 2, "maxLevel": 15 },
+    "energy": { "stat": "energy", "perLevel": 25, "maxLevel": 10 },
+    "energyRegen": { "stat": "energyRegen", "perLevel": 2.5, "maxLevel": 15 },
+    "rechargeHaste": { "stat": "rechargeHaste", "perLevel": 5, "maxLevel": 12 }
+  },
+  "camps": {
+    "firstSpawnSeconds": 30,
+    "respawnSeconds": 90,
+    "leashRange": 10,
+    "resetRegenFractionPerSecond": 0.2,
+    "pickupSeconds": 30,
+    "types": {
+      "strays": {
+        "count": 2, "integrity": 350, "radius": 0.5, "moveSpeed": 4, "plating": 0, "firewall": 0, "credits": 35,
+        "attack": { "damage": 18, "type": "kinetic", "range": 1.5, "attacksPerSecond": 1, "projectileSpeed": 0 }
+      },
+      "discs": {
+        "count": 3, "respawnSeconds": 150, "integrity": 220, "radius": 0.4, "moveSpeed": 4, "plating": 0, "firewall": 0, "credits": 25,
+        "attack": { "damage": 14, "type": "kinetic", "range": 5, "attacksPerSecond": 1, "projectileSpeed": 18 }
+      },
+      "hounds": {
+        "count": 2, "respawnSeconds": 150, "integrity": 450, "radius": 0.5, "moveSpeed": 4.5, "plating": 0, "firewall": 0, "credits": 40,
+        "attack": { "damage": 24, "type": "kinetic", "range": 1.5, "attacksPerSecond": 1, "projectileSpeed": 0 }
+      },
+      "vendor": {
+        "count": 1, "respawnSeconds": 150, "integrity": 900, "radius": 0.6, "moveSpeed": 3.5, "plating": 0, "firewall": 0, "credits": 90,
+        "attack": { "damage": 40, "type": "kinetic", "range": 4, "attacksPerSecond": 1, "projectileSpeed": 18 }
+      }
+    }
+  },
+  "buffs": {
+    "ESCORT": {
+      "implemented": true, "durationSeconds": 120,
+      "note": "Two discs circle the holder as Sensors: vision sources of the holder's team that also see into cover and reveal hidden traps. Enemies can shoot them down.",
+      "programs": [
+        { "id": "escort", "name": "ESCORT", "root": { "block": "act.passive", "standing": [
+          { "block": "wld.sensor", "count": 2, "vision": 12, "distance": 4, "integrity": 150, "speed": 10, "orbitSeconds": 6 }
+        ] } }
+      ]
+    },
+    "BITE": {
+      "implemented": true, "durationSeconds": 120,
+      "note": "Basic attacks slow what they hit and set it burning.",
+      "programs": [
+        { "id": "bite", "name": "BITE", "root": { "block": "act.passive", "trigger": { "block": "trg.on_attack_hit", "affects": ["operative", "drone", "neutral"], "effects": [
+          { "block": "cc.slow", "pct": 0.2, "seconds": 1.5 },
+          { "block": "dmg.dot", "amount": { "flat": 6, "weaponPower": 0.1 }, "seconds": 3, "interval": 0.5, "type": "tech" }
+        ] } } }
+      ]
+    },
+    "OVERCLOCK": {
+      "implemented": true, "durationSeconds": 120,
+      "note": "Bandwidth and Energy regenerate faster and every recharge source of the holder's Programs fills faster.",
+      "programs": [
+        { "id": "overclock", "name": "OVERCLOCK", "root": { "block": "act.passive", "standing": [
+          { "block": "st.boost", "stat": "resourceRegen", "amount": 1 },
+          { "block": "st.boost", "stat": "recharge", "amount": 0.3 }
+        ] } }
+      ]
+    }
+  },
+  "objectives": {
+    "relay": {
+      "implemented": true, "radius": 1.5,
+      "note": "Held by standing at it. While held: the team sees the trench and its pits (not into cover) and every member earns extra Credits.",
+      "firstSeconds": 120, "captureRadius": 6, "captureSeconds": 8, "lockSeconds": 90,
+      "incomePerSecond": 0.5, "visionTags": ["trench", "pit"]
+    },
+    "wrecker": {
+      "implemented": true,
+      "note": "A neutral machine in its pit. The team that lands the killing blow gets it as a mech that walks to a lane and pushes it.",
+      "firstSpawnSeconds": 300, "respawnSeconds": 300, "leashRange": 10.5, "resetRegenFractionPerSecond": 0.2,
+      "retargetSeconds": 4, "teamCredits": 50,
+      "neutral": {
+        "integrity": 4000, "radius": 2, "moveSpeed": 3, "plating": 0, "firewall": 0,
+        "attack": { "damage": 70, "type": "kinetic", "range": 5, "attacksPerSecond": 1, "projectileSpeed": 20 }
+      },
+      "joinDelaySeconds": 5,
+      "mech": {
+        "integrity": 3000, "radius": 1.2, "moveSpeed": 3.2, "plating": 0, "firewall": 0,
+        "visionRange": 9, "killCredits": 120,
+        "attack": { "damage": 110, "type": "kinetic", "range": 2.5, "attacksPerSecond": 1, "projectileSpeed": 0 }
+      }
+    }
+  }
+}

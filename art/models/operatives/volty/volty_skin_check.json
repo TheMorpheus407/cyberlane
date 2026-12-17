@@ -1,0 +1,78 @@
+{
+ "clips": [
+  "victory",
+  "cast_self",
+  "uplink",
+  "attack_ranged",
+  "cast_point",
+  "cast_line",
+  "channel",
+  "attack_melee",
+  "run",
+  "respawn"
+ ],
+ "meshy_weights": {
+  "left_shoulder": {
+   "radius_ratio_p2": 0.381,
+   "share_below_0_75": 0.1941,
+   "flipped_triangle_share": 0.2162
+  },
+  "left_elbow": {
+   "radius_ratio_p2": 1.0,
+   "share_below_0_75": 0.0,
+   "flipped_triangle_share": 0.0
+  },
+  "left_knee": {
+   "radius_ratio_p2": 1.0,
+   "share_below_0_75": 0.0,
+   "flipped_triangle_share": 0.0
+  },
+  "right_shoulder": {
+   "radius_ratio_p2": 0.358,
+   "share_below_0_75": 0.2248,
+   "flipped_triangle_share": 0.18435
+  },
+  "right_elbow": {
+   "radius_ratio_p2": 1.0,
+   "share_below_0_75": 0.0,
+   "flipped_triangle_share": 0.0
+  },
+  "right_knee": {
+   "radius_ratio_p2": 0.742,
+   "share_below_0_75": 0.022,
+   "flipped_triangle_share": 0.0
+  }
+ },
+ "corrected": {
+  "left_shoulder": {
+   "radius_ratio_p2": 0.372,
+   "share_below_0_75": 0.1624,
+   "flipped_triangle_share": 0.19398
+  },
+  "left_elbow": {
+   "radius_ratio_p2": 1.0,
+   "share_below_0_75": 0.0,
+   "flipped_triangle_share": 0.0
+  },
+  "left_knee": {
+   "radius_ratio_p2": 1.0,
+   "share_below_0_75": 0.0,
+   "flipped_triangle_share": 0.0
+  },
+  "right_shoulder": {
+   "radius_ratio_p2": 0.38,
+   "share_below_0_75": 0.1858,
+   "flipped_triangle_share": 0.14932
+  },
+  "right_elbow": {
+   "radius_ratio_p2": 1.0,
+   "share_below_0_75": 0.0,
+   "flipped_triangle_share": 0.0
+  },
+  "right_knee": {
+   "radius_ratio_p2": 0.87,
+   "share_below_0_75": 0.0008,
+   "flipped_triangle_share": 0.00532
+  }
+ }
+}

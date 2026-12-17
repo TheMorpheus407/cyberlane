@@ -1,0 +1,5 @@
+// Hush's upright panels share all six pictures from hush.md, “Slab shader” and “HushPanels”.
+// HushPools registers the quad, instance count and draw order. Slabs.ush shades its face in metres.
+// Browser sources in hushFx/: pools.ts, shaderCommon.ts, slabShader.ts and palette.ts.
+#include "Slabs.ush"
+float4 FxHushPanels(FCyberlaneFxPixel P) { return FxHushSlabs(P); }

@@ -1,0 +1,49 @@
+{
+ "source_size": [
+  2048,
+  2048
+ ],
+ "size": 1024,
+ "k": 9,
+ "led_share_full": 0.07180094718933105,
+ "led_share_small": 0.08890819549560547,
+ "highlight_texels_reassigned": 25060,
+ "palette_hex": [
+  "#3d3c3b",
+  "#363635",
+  "#2a2929",
+  "#1a1719",
+  "#494847",
+  "#e6e2d9",
+  "#cdc9c0",
+  "#7e7876",
+  "#b3a9a7"
+ ],
+ "palette_share": [
+  0.3398,
+  0.324,
+  0.1187,
+  0.0693,
+  0.0634,
+  0.0482,
+  0.013,
+  0.0119,
+  0.0117
+ ],
+ "params": {
+  "out_dir": "art/models/defense_node",
+  "name": "defense_node",
+  "size": 1024,
+  "k": 9,
+  "hue": [
+   285,
+   345
+  ],
+  "sat": 0.45,
+  "val": 0.45,
+  "island": 3,
+  "led_grow": 2,
+  "majority": 5,
+  "seed": 7
+ }
+}

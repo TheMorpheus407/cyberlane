@@ -1,0 +1,1 @@
+first wave: every mode the menu offers sends its first Drones at the stated time in a real server match

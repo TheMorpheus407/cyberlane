@@ -1,0 +1,306 @@
+{
+ "_doc": "Runtime table of the structures (Node, Gate, Core). GLBs: glTF axes (+Y up), metres, origin on the floor in the middle of the footprint, +Z is the camera side. aimBone: set rotation.y to the yaw towards the target; pitchBone: set rotation.x to the angle below the horizon towards the target, at most pitchMax degrees (the clips never key either). muzzles: bones whose world position is where shots leave. range: proof value in metres, the real one comes from the rules. clips: duration (s), loop, hit (s, when the shot leaves), layer (clips of different layers key different bones and play together). Light mask (emissive texture): R = team light, R = 128 = core light with its own corePower, G = sequenced light lit while B <= level (level = Integrity, or recharge progress while a Gate is down). states: which clips, level and light powers show a state.",
+ "node": {
+  "label": "Defense Node",
+  "kind": "node",
+  "glb": "structures/node/node.glb",
+  "height": 5.712,
+  "radius": 1.36,
+  "dims": [
+   2.6,
+   5.712,
+   2.603
+  ],
+  "range": 8.0,
+  "aimBone": "aim",
+  "pitchBone": "pitch",
+  "pitchMax": 20,
+  "muzzles": [
+   "muzzle"
+  ],
+  "sockets": {
+   "muzzle": [
+    0.0,
+    5.4681,
+    1.3515
+   ]
+  },
+  "hitPoint": [
+   0,
+   2.22,
+   0
+  ],
+  "tris": 10263,
+  "bones": 39,
+  "bytes": 977544,
+  "clips": {
+   "idle": {
+    "duration": 4.0,
+    "loop": true,
+    "layer": "function"
+   },
+   "attack": {
+    "duration": 1.2,
+    "loop": false,
+    "hit": 0.45,
+    "layer": "function"
+   },
+   "damaged": {
+    "duration": 1.4,
+    "loop": false,
+    "layer": "plates"
+   },
+   "destroyed": {
+    "duration": 2.6,
+    "loop": false,
+    "layer": "all"
+   }
+  },
+  "states": {
+   "intact": {
+    "clips": [
+     "idle"
+    ],
+    "level": "Integrity",
+    "ledPower": 1,
+    "seqPower": 1
+   },
+   "damaged": {
+    "clips": [
+     "idle",
+     "damaged:end"
+    ],
+    "level": "Integrity",
+    "ledPower": 1,
+    "seqPower": 1,
+    "enter": "play damaged once when Integrity falls below 50 %"
+   },
+   "destroyed": {
+    "clips": [
+     "destroyed:end"
+    ],
+    "level": 0,
+    "ledPower": "1 -> 0 between 10 % and 45 % of the clip",
+    "seqPower": "as ledPower",
+    "enter": "stop every other clip, play destroyed once"
+   }
+  }
+ },
+ "gate": {
+  "label": "Gate",
+  "kind": "gate",
+  "glb": "structures/gate/gate.glb",
+  "height": 5.263,
+  "radius": 3.303,
+  "dims": [
+   6.4,
+   5.263,
+   5.785
+  ],
+  "range": 9.0,
+  "aimBone": "aim",
+  "pitchBone": "pitch",
+  "pitchMax": 32,
+  "muzzles": [
+   "muzzle_L",
+   "muzzle_R"
+  ],
+  "sockets": {
+   "muzzle_L": [
+    0.4723,
+    4.4558,
+    3.0477
+   ],
+   "muzzle_R": [
+    -0.4723,
+    4.4558,
+    3.0477
+   ]
+  },
+  "hitPoint": [
+   0,
+   2.08,
+   0
+  ],
+  "tris": 15160,
+  "bones": 58,
+  "bytes": 1152880,
+  "clips": {
+   "idle": {
+    "duration": 5.0,
+    "loop": true,
+    "layer": "function"
+   },
+   "attack": {
+    "duration": 1.4,
+    "loop": false,
+    "hit": 0.3,
+    "layer": "function"
+   },
+   "damaged": {
+    "duration": 1.4,
+    "loop": false,
+    "layer": "plates"
+   },
+   "shutdown": {
+    "duration": 1.8,
+    "loop": false,
+    "layer": "lift"
+   },
+   "reboot": {
+    "duration": 1.7,
+    "loop": false,
+    "layer": "lift"
+   }
+  },
+  "states": {
+   "intact": {
+    "clips": [
+     "idle"
+    ],
+    "level": "Integrity",
+    "ledPower": 1,
+    "seqPower": 1
+   },
+   "damaged": {
+    "clips": [
+     "idle",
+     "damaged:end"
+    ],
+    "level": "Integrity",
+    "ledPower": 1,
+    "seqPower": 1
+   },
+   "down": {
+    "clips": [
+     "shutdown:end",
+     "damaged:end"
+    ],
+    "level": "recharge progress x Integrity it returns with",
+    "ledPower": 0,
+    "seqPower": "pulsing 0.55 +- 0.45 at 0.8 Hz",
+    "enter": "play shutdown once; ledPower 1 -> 0 over the first 70 % of the clip"
+   },
+   "back online": {
+    "clips": [
+     "reboot"
+    ],
+    "level": "Integrity it returns with",
+    "ledPower": "0 -> 1 over the second half of the clip",
+    "seqPower": 1,
+    "enter": "stop damaged (the plates are back), play reboot once, then idle"
+   }
+  }
+ },
+ "core": {
+  "label": "Core",
+  "kind": "core",
+  "glb": "structures/core/core.glb",
+  "height": 8.385,
+  "radius": 4.205,
+  "dims": [
+   8.4,
+   8.385,
+   7.798
+  ],
+  "range": 10.0,
+  "aimBone": "aim",
+  "pitchBone": "pitch",
+  "pitchMax": 30,
+  "muzzles": [
+   "muzzle_L",
+   "muzzle_R"
+  ],
+  "sockets": {
+   "muzzle_L": [
+    1.2997,
+    7.7876,
+    2.5582
+   ],
+   "muzzle_R": [
+    -1.2997,
+    7.7876,
+    2.5582
+   ]
+  },
+  "hitPoint": [
+   0,
+   3.82,
+   0
+  ],
+  "tris": 24954,
+  "bones": 97,
+  "bytes": 2123760,
+  "clips": {
+   "idle": {
+    "duration": 6.0,
+    "loop": true,
+    "layer": "function"
+   },
+   "attack": {
+    "duration": 1.2,
+    "loop": false,
+    "hit": 0.3,
+    "layer": "function"
+   },
+   "open": {
+    "duration": 1.7,
+    "loop": false,
+    "layer": "petals"
+   },
+   "close": {
+    "duration": 1.4,
+    "loop": false,
+    "layer": "petals"
+   },
+   "damaged": {
+    "duration": 1.4,
+    "loop": false,
+    "layer": "plates"
+   },
+   "destroyed": {
+    "duration": 3.2,
+    "loop": false,
+    "layer": "all"
+   }
+  },
+  "states": {
+   "protected": {
+    "clips": [
+     "idle"
+    ],
+    "level": "Integrity",
+    "ledPower": 1,
+    "seqPower": 1,
+    "corePower": 0.12
+   },
+   "vulnerable": {
+    "clips": [
+     "idle",
+     "open:end"
+    ],
+    "level": "Integrity",
+    "ledPower": 1,
+    "seqPower": 1,
+    "corePower": 1,
+    "enter": "play open once when a Gate falls; corePower 0.12 -> 1 over the clip; play close (and corePower back to 0.12) when every Gate is online again"
+   },
+   "damaged": {
+    "clips": [
+     "+ damaged:end"
+    ],
+    "note": "added to protected or vulnerable below 50 % Integrity"
+   },
+   "destroyed": {
+    "clips": [
+     "destroyed:end"
+    ],
+    "level": 0,
+    "ledPower": "1 -> 0 between 10 % and 45 % of the clip",
+    "seqPower": "as ledPower",
+    "corePower": "as ledPower",
+    "enter": "stop every other clip, play destroyed once (it starts from the open, damaged pose)"
+   }
+  }
+ }
+}

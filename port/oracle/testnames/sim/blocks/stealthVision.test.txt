@@ -1,0 +1,12 @@
+vis.stealth resolver: hides unit from enemy vision with byte-identical fog view, spotted by tower true sight, breaks on cast
+vis.stealth price: grows with duration
+vis.camouflage resolver: hidden outside detectRadius, spotted inside detectRadius
+vis.camouflage price: smaller detectRadius and longer duration cost more
+vis.true_sight resolver: reveals stealthed enemies and cover-hidden enemies within radius
+vis.true_sight price: grows with radius and duration
+wld.decoy resolver: spawns walking hologram that fires onDeath when expired or destroyed
+wld.decoy price: grows with integrity, duration and onDeath burst
+vis.disguise resolver: shows Operative as Drone to enemies and breaks on damage
+vis.disguise price: grows with duration
+vis.remote_view resolver: grants vision at remote point, sees cover when placed inside, enforces maxActive, and expires
+vis.remote_view price: grows with vision radius, lifetime, range, integrity and maxActive

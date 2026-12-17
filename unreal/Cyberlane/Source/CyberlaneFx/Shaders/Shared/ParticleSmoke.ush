@@ -1,0 +1,21 @@
+// material: soft
+// Shared smoke puff from fx/shared.md, "The shared particles", Smoke (16), for Fx.md 5.3.
+// Browser references for the shape and its inputs: G/vfxShaders.ts, G/vfxParticle.ts and G/vfx.ts.
+namespace ParticleSmoke
+{
+    static const float Pi = 3.141592653589793;
+}
+
+float4 FxSharedParticleSmoke(FCyberlaneFxPixel P)
+{
+    const float2 Position = 2.0 * P.UV - 1.0;
+    const float SeedPhase = 2.0 * ParticleSmoke::Pi * P.Extra.y;
+    const float Radius = length(Position);
+    // The centre is inside the core for every angle.
+    const float Angle = atan2(Position.y, Radius > 0.0 ? Position.x : 1.0);
+    const float Lobes = 0.07 * sin(5.0 * Angle + SeedPhase) + 0.04 * sin(9.0 * Angle);
+    const float Coverage = 1.0 - smoothstep(0.35, 0.92, Radius + Lobes);
+    const float Alpha = Coverage * sin(ParticleSmoke::Pi * P.T) * P.Extra.z;
+    clip(Alpha - 0.004);
+    return float4(P.Team * Alpha, Alpha);
+}

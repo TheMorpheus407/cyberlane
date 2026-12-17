@@ -1,0 +1,10 @@
+{
+  // Browser code: DOM types, no Node types. Checked as its own project (see the root package.json, typecheck).
+  "extends": "../../tsconfig.json",
+  "compilerOptions": {
+    "lib": ["ES2022", "DOM", "DOM.Iterable"],
+    "types": ["vite/client"]
+  },
+  "include": ["src/**/*.ts"],
+  "exclude": []
+}

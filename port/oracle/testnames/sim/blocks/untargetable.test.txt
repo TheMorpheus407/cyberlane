@@ -1,0 +1,2 @@
+def.untargetable resolver: disjoints homing shots and evades areas while existing DoT still ticks
+def.untargetable price: grows with duration and armour

@@ -1,0 +1,25 @@
+delayed shield cannot print Credits via buy -> cast -> sell -> rebuy -> sell
+un-toggled act.toggle with negative stats never subsidises Augments
+standing wld.zone prices spec.price children honestly and reserves spawned finite statuses/clones
+zero-rate recharge sources, drone-only triggers, and recharge boosts cannot collapse payload prices
+cnd.hp else branch and nested/tautological conditions respect conditionFloor
+vis.disguise hides real Operative alias and impersonates Drone stats
+per-seat tick isolation keeps opponent spells resolving under heavy Seat 0 trigger spam
+snapshotted Augment levels remain reserved while shield or summon lives
+chargeKey swap cannot transmute a cheap battery into a pre-charged ultimate
+hashWorld reflects zones, summons, stealth, and disguise state
+Compute is Augment-only (st.buff compute rejected) and periodic WP/FR is priced near Augment parity
+flat DR applies before pct DR with a 15% post-mitigation floor and pricing reflects full EHP
+trg.on_cast prices actual equipped active cast rate rather than a flat constant
+act.channel.onStart pays no channel-duration or breakable discount
+controlFatigueSeconds is active by default, cc.time_stop respects counterplay, and cc.time_stop/cc.banish stack convexly
+usableWhileDisabled rejects hostile riders and checkAimless catches nested aimless deliveries
+act.used is scoped per seat and reflected damage never bounces between thorns
+permanent immunity, stealth, and passive revive carry steep convex surcharges or require charges
+the shop locks a used Program for 45 seconds, then refunds the full price
+chassis prices higher per HP than raw Integrity
+bound commit rejects omitted quote.refund when actual refund is nonzero
+frm.stance clamps phantom-stat discount and enforces single active stance per caster
+homing min speed, def.heal min HoT duration, no summon-in-onDeath, and max tree depth
+dmg.echo prices Program burst synergy & single mark; wld.trap.revealRange is smooth monotonic
+cnd.target_status sees statuses applied earlier in the same cast

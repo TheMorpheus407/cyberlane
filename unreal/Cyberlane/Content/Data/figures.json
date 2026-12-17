@@ -1,0 +1,3447 @@
+{
+ "_doc": "Written by unreal/Cyberlane/Build/write_figure_data.py; do not edit.",
+ "operatives": {
+  "afk": {
+   "clips": {
+    "attack_melee": {
+     "asset": "/Game/Figures/afk/afk/SkeletalMeshes/afkattack_melee.afkattack_melee",
+     "fadeIn": 0.05,
+     "loop": false,
+     "markers": {
+      "hit": 0.25
+     }
+    },
+    "attack_melee_2": {
+     "asset": "/Game/Figures/afk/afk/SkeletalMeshes/afkattack_melee_2.afkattack_melee_2",
+     "fadeIn": 0.05,
+     "loop": false,
+     "markers": {}
+    },
+    "attack_ranged": {
+     "asset": "/Game/Figures/afk/afk/SkeletalMeshes/afkattack_ranged.afkattack_ranged",
+     "fadeIn": 0.05,
+     "loop": false,
+     "markers": {
+      "fire": 0.2
+     }
+    },
+    "attack_ranged_2": {
+     "asset": "/Game/Figures/afk/afk/SkeletalMeshes/afkattack_ranged_2.afkattack_ranged_2",
+     "fadeIn": 0.05,
+     "loop": false,
+     "markers": {}
+    },
+    "attack_ranged_3": {
+     "asset": "/Game/Figures/afk/afk/SkeletalMeshes/afkattack_ranged_3.afkattack_ranged_3",
+     "fadeIn": 0.05,
+     "loop": false,
+     "markers": {}
+    },
+    "cast_cone": {
+     "asset": "/Game/Figures/afk/afk/SkeletalMeshes/afkcast_cone.afkcast_cone",
+     "fadeIn": 0.05,
+     "loop": false,
+     "markers": {
+      "cast": 0.3
+     }
+    },
+    "cast_line": {
+     "asset": "/Game/Figures/afk/afk/SkeletalMeshes/afkcast_line.afkcast_line",
+     "fadeIn": 0.05,
+     "loop": false,
+     "markers": {
+      "cast": 0.32
+     }
+    },
+    "cast_point": {
+     "asset": "/Game/Figures/afk/afk/SkeletalMeshes/afkcast_point.afkcast_point",
+     "fadeIn": 0.05,
+     "loop": false,
+     "markers": {
+      "cast": 0.34
+     }
+    },
+    "cast_self": {
+     "asset": "/Game/Figures/afk/afk/SkeletalMeshes/afkcast_self.afkcast_self",
+     "fadeIn": 0.06,
+     "loop": false,
+     "markers": {
+      "cast": 0.5
+     }
+    },
+    "cast_target": {
+     "asset": "/Game/Figures/afk/afk/SkeletalMeshes/afkcast_target.afkcast_target",
+     "fadeIn": 0.05,
+     "loop": false,
+     "markers": {
+      "cast": 0.28
+     }
+    },
+    "channel": {
+     "asset": "/Game/Figures/afk/afk/SkeletalMeshes/afkchannel.afkchannel",
+     "fadeIn": 0.18,
+     "loop": true,
+     "markers": {}
+    },
+    "dash": {
+     "asset": "/Game/Figures/afk/afk/SkeletalMeshes/afkdash.afkdash",
+     "fadeIn": 0.04,
+     "loop": false,
+     "markers": {
+      "go": 0.06,
+      "land": 0.3
+     }
+    },
+    "death": {
+     "asset": "/Game/Figures/afk/afk/SkeletalMeshes/afkdeath.afkdeath",
+     "fadeIn": 0.1,
+     "loop": false,
+     "markers": {
+      "down": 1.2
+     }
+    },
+    "hit": {
+     "asset": "/Game/Figures/afk/afk/SkeletalMeshes/afkhit.afkhit",
+     "fadeIn": 0.1,
+     "loop": false,
+     "markers": {
+      "peak": 0.3
+     }
+    },
+    "idle": {
+     "asset": "/Game/Figures/afk/afk/SkeletalMeshes/afkidle.afkidle",
+     "fadeIn": 0.2,
+     "loop": true,
+     "markers": {}
+    },
+    "respawn": {
+     "asset": "/Game/Figures/afk/afk/SkeletalMeshes/afkrespawn.afkrespawn",
+     "fadeIn": 0.0,
+     "loop": false,
+     "markers": {}
+    },
+    "run": {
+     "asset": "/Game/Figures/afk/afk/SkeletalMeshes/afkrun.afkrun",
+     "fadeIn": 0.15,
+     "loop": true,
+     "markers": {}
+    },
+    "stun": {
+     "asset": "/Game/Figures/afk/afk/SkeletalMeshes/afkstun.afkstun",
+     "fadeIn": 0.08,
+     "loop": true,
+     "markers": {}
+    },
+    "uplink": {
+     "asset": "/Game/Figures/afk/afk/SkeletalMeshes/afkuplink.afkuplink",
+     "fadeIn": 0.16,
+     "loop": true,
+     "markers": {}
+    },
+    "uplink_arrive": {
+     "asset": "/Game/Figures/afk/afk/SkeletalMeshes/afkuplink_arrive.afkuplink_arrive",
+     "fadeIn": 0.04,
+     "loop": false,
+     "markers": {
+      "land": 0.14
+     }
+    },
+    "uplink_depart": {
+     "asset": "/Game/Figures/afk/afk/SkeletalMeshes/afkuplink_depart.afkuplink_depart",
+     "fadeIn": 0.08,
+     "loop": false,
+     "markers": {
+      "snap": 0.18
+     }
+    },
+    "victory": {
+     "asset": "/Game/Figures/afk/afk/SkeletalMeshes/afkvictory.afkvictory",
+     "fadeIn": 0.25,
+     "loop": false,
+     "markers": {}
+    }
+   },
+   "gait": {
+    "clip": "run",
+    "legs": [
+     {
+      "carrier": "hips",
+      "foot": "leftFoot",
+      "length": 0.8023,
+      "lower": "leftLowerLeg",
+      "rest": [
+       0.1478,
+       0.1756,
+       0.0419
+      ],
+      "stances": [
+       {
+        "covered": 0.4796,
+        "down": [
+         0.025,
+         0.1111
+        ],
+        "from": 0.6796,
+        "speed": 3.045,
+        "to": 0.8371,
+        "up": [
+         0.049,
+         -0.3679
+        ]
+       }
+      ],
+      "upper": "leftUpperLeg"
+     },
+     {
+      "carrier": "hips",
+      "foot": "rightFoot",
+      "length": 0.8054,
+      "lower": "rightLowerLeg",
+      "rest": [
+       -0.1632,
+       0.1742,
+       0.0533
+      ],
+      "stances": [
+       {
+        "covered": 0.4692,
+        "down": [
+         -0.0169,
+         0.1004
+        ],
+        "from": 0.3529,
+        "speed": 3.035,
+        "to": 0.5075,
+        "up": [
+         -0.0156,
+         -0.3688
+        ]
+       }
+      ],
+      "upper": "rightUpperLeg"
+     }
+    ],
+    "length": 0.7,
+    "planted": 3.04,
+    "reach": 1.368
+   },
+   "height": 1.835,
+   "mesh": "/Game/Figures/afk/afk/SkeletalMeshes/body.body",
+   "parts": [
+    "/Game/Figures/afk/afk/SkeletalMeshes/noodles.noodles",
+    "/Game/Figures/afk/afk/SkeletalMeshes/phone.phone"
+   ],
+   "runSpeed": 2.92
+  },
+  "halo": {
+   "clips": {
+    "attack_melee": {
+     "asset": "/Game/Figures/halo/halo/SkeletalMeshes/haloattack_melee.haloattack_melee",
+     "fadeIn": 0.05,
+     "loop": false,
+     "markers": {
+      "hit": 0.25
+     }
+    },
+    "attack_melee_2": {
+     "asset": "/Game/Figures/halo/halo/SkeletalMeshes/haloattack_melee_2.haloattack_melee_2",
+     "fadeIn": 0.05,
+     "loop": false,
+     "markers": {}
+    },
+    "attack_ranged": {
+     "asset": "/Game/Figures/halo/halo/SkeletalMeshes/haloattack_ranged.haloattack_ranged",
+     "fadeIn": 0.05,
+     "loop": false,
+     "markers": {
+      "fire": 0.2
+     }
+    },
+    "attack_ranged_2": {
+     "asset": "/Game/Figures/halo/halo/SkeletalMeshes/haloattack_ranged_2.haloattack_ranged_2",
+     "fadeIn": 0.05,
+     "loop": false,
+     "markers": {}
+    },
+    "attack_ranged_3": {
+     "asset": "/Game/Figures/halo/halo/SkeletalMeshes/haloattack_ranged_3.haloattack_ranged_3",
+     "fadeIn": 0.05,
+     "loop": false,
+     "markers": {}
+    },
+    "cast_cone": {
+     "asset": "/Game/Figures/halo/halo/SkeletalMeshes/halocast_cone.halocast_cone",
+     "fadeIn": 0.05,
+     "loop": false,
+     "markers": {
+      "cast": 0.3
+     }
+    },
+    "cast_line": {
+     "asset": "/Game/Figures/halo/halo/SkeletalMeshes/halocast_line.halocast_line",
+     "fadeIn": 0.05,
+     "loop": false,
+     "markers": {
+      "cast": 0.32
+     }
+    },
+    "cast_point": {
+     "asset": "/Game/Figures/halo/halo/SkeletalMeshes/halocast_point.halocast_point",
+     "fadeIn": 0.05,
+     "loop": false,
+     "markers": {
+      "cast": 0.34
+     }
+    },
+    "cast_self": {
+     "asset": "/Game/Figures/halo/halo/SkeletalMeshes/halocast_self.halocast_self",
+     "fadeIn": 0.06,
+     "loop": false,
+     "markers": {
+      "cast": 0.5
+     }
+    },
+    "cast_target": {
+     "asset": "/Game/Figures/halo/halo/SkeletalMeshes/halocast_target.halocast_target",
+     "fadeIn": 0.05,
+     "loop": false,
+     "markers": {
+      "cast": 0.28
+     }
+    },
+    "channel": {
+     "asset": "/Game/Figures/halo/halo/SkeletalMeshes/halochannel.halochannel",
+     "fadeIn": 0.18,
+     "loop": true,
+     "markers": {}
+    },
+    "dash": {
+     "asset": "/Game/Figures/halo/halo/SkeletalMeshes/halodash.halodash",
+     "fadeIn": 0.04,
+     "loop": false,
+     "markers": {
+      "go": 0.06,
+      "land": 0.3
+     }
+    },
+    "death": {
+     "asset": "/Game/Figures/halo/halo/SkeletalMeshes/halodeath.halodeath",
+     "fadeIn": 0.1,
+     "loop": false,
+     "markers": {
+      "down": 1.2
+     }
+    },
+    "hit": {
+     "asset": "/Game/Figures/halo/halo/SkeletalMeshes/halohit.halohit",
+     "fadeIn": 0.1,
+     "loop": false,
+     "markers": {
+      "peak": 0.3
+     }
+    },
+    "idle": {
+     "asset": "/Game/Figures/halo/halo/SkeletalMeshes/haloidle.haloidle",
+     "fadeIn": 0.2,
+     "loop": true,
+     "markers": {}
+    },
+    "respawn": {
+     "asset": "/Game/Figures/halo/halo/SkeletalMeshes/halorespawn.halorespawn",
+     "fadeIn": 0.0,
+     "loop": false,
+     "markers": {}
+    },
+    "run": {
+     "asset": "/Game/Figures/halo/halo/SkeletalMeshes/halorun.halorun",
+     "fadeIn": 0.15,
+     "loop": true,
+     "markers": {}
+    },
+    "stun": {
+     "asset": "/Game/Figures/halo/halo/SkeletalMeshes/halostun.halostun",
+     "fadeIn": 0.08,
+     "loop": true,
+     "markers": {}
+    },
+    "uplink": {
+     "asset": "/Game/Figures/halo/halo/SkeletalMeshes/halouplink.halouplink",
+     "fadeIn": 0.16,
+     "loop": true,
+     "markers": {}
+    },
+    "uplink_arrive": {
+     "asset": "/Game/Figures/halo/halo/SkeletalMeshes/halouplink_arrive.halouplink_arrive",
+     "fadeIn": 0.04,
+     "loop": false,
+     "markers": {
+      "land": 0.14
+     }
+    },
+    "uplink_depart": {
+     "asset": "/Game/Figures/halo/halo/SkeletalMeshes/halouplink_depart.halouplink_depart",
+     "fadeIn": 0.08,
+     "loop": false,
+     "markers": {
+      "snap": 0.18
+     }
+    },
+    "victory": {
+     "asset": "/Game/Figures/halo/halo/SkeletalMeshes/halovictory.halovictory",
+     "fadeIn": 0.25,
+     "loop": false,
+     "markers": {}
+    }
+   },
+   "gait": {
+    "clip": "run",
+    "legs": [
+     {
+      "carrier": "hips",
+      "foot": "leftFoot",
+      "length": 0.8519,
+      "lower": "leftLowerLeg",
+      "rest": [
+       0.2235,
+       0.1667,
+       -0.075
+      ],
+      "stances": [
+       {
+        "covered": 0.5932,
+        "down": [
+         0.1322,
+         0.2566
+        ],
+        "from": 0.2829,
+        "speed": 3.988,
+        "to": 0.4317,
+        "up": [
+         0.133,
+         -0.3366
+        ]
+       }
+      ],
+      "upper": "leftUpperLeg"
+     },
+     {
+      "carrier": "hips",
+      "foot": "rightFoot",
+      "length": 0.8616,
+      "lower": "rightLowerLeg",
+      "rest": [
+       -0.2315,
+       0.1587,
+       -0.075
+      ],
+      "stances": [
+       {
+        "covered": 0.5943,
+        "down": [
+         -0.14,
+         0.2571
+        ],
+        "from": 0.6329,
+        "speed": 3.996,
+        "to": 0.7817,
+        "up": [
+         -0.1407,
+         -0.3372
+        ]
+       }
+      ],
+      "upper": "rightUpperLeg"
+     }
+    ],
+    "length": 0.7,
+    "planted": 3.99,
+    "reach": 1.381
+   },
+   "height": 1.85,
+   "mesh": "/Game/Figures/halo/halo/SkeletalMeshes/body.body",
+   "parts": [
+    "/Game/Figures/halo/halo/SkeletalMeshes/mic_pistol.mic_pistol"
+   ],
+   "runSpeed": 4.2
+  },
+  "hush": {
+   "clips": {
+    "attack_melee": {
+     "asset": "/Game/Figures/hush/hush/SkeletalMeshes/hushattack_melee.hushattack_melee",
+     "fadeIn": 0.05,
+     "loop": false,
+     "markers": {
+      "hit": 0.25
+     }
+    },
+    "attack_melee_2": {
+     "asset": "/Game/Figures/hush/hush/SkeletalMeshes/hushattack_melee_2.hushattack_melee_2",
+     "fadeIn": 0.05,
+     "loop": false,
+     "markers": {}
+    },
+    "attack_ranged": {
+     "asset": "/Game/Figures/hush/hush/SkeletalMeshes/hushattack_ranged.hushattack_ranged",
+     "fadeIn": 0.05,
+     "loop": false,
+     "markers": {
+      "fire": 0.2
+     }
+    },
+    "attack_ranged_2": {
+     "asset": "/Game/Figures/hush/hush/SkeletalMeshes/hushattack_ranged_2.hushattack_ranged_2",
+     "fadeIn": 0.05,
+     "loop": false,
+     "markers": {}
+    },
+    "attack_ranged_3": {
+     "asset": "/Game/Figures/hush/hush/SkeletalMeshes/hushattack_ranged_3.hushattack_ranged_3",
+     "fadeIn": 0.05,
+     "loop": false,
+     "markers": {}
+    },
+    "cast_cone": {
+     "asset": "/Game/Figures/hush/hush/SkeletalMeshes/hushcast_cone.hushcast_cone",
+     "fadeIn": 0.05,
+     "loop": false,
+     "markers": {
+      "cast": 0.3
+     }
+    },
+    "cast_line": {
+     "asset": "/Game/Figures/hush/hush/SkeletalMeshes/hushcast_line.hushcast_line",
+     "fadeIn": 0.05,
+     "loop": false,
+     "markers": {
+      "cast": 0.32
+     }
+    },
+    "cast_point": {
+     "asset": "/Game/Figures/hush/hush/SkeletalMeshes/hushcast_point.hushcast_point",
+     "fadeIn": 0.05,
+     "loop": false,
+     "markers": {
+      "cast": 0.34
+     }
+    },
+    "cast_self": {
+     "asset": "/Game/Figures/hush/hush/SkeletalMeshes/hushcast_self.hushcast_self",
+     "fadeIn": 0.06,
+     "loop": false,
+     "markers": {
+      "cast": 0.5
+     }
+    },
+    "cast_target": {
+     "asset": "/Game/Figures/hush/hush/SkeletalMeshes/hushcast_target.hushcast_target",
+     "fadeIn": 0.05,
+     "loop": false,
+     "markers": {
+      "cast": 0.28
+     }
+    },
+    "channel": {
+     "asset": "/Game/Figures/hush/hush/SkeletalMeshes/hushchannel.hushchannel",
+     "fadeIn": 0.18,
+     "loop": true,
+     "markers": {}
+    },
+    "dash": {
+     "asset": "/Game/Figures/hush/hush/SkeletalMeshes/hushdash.hushdash",
+     "fadeIn": 0.04,
+     "loop": false,
+     "markers": {
+      "go": 0.06,
+      "land": 0.3
+     }
+    },
+    "death": {
+     "asset": "/Game/Figures/hush/hush/SkeletalMeshes/hushdeath.hushdeath",
+     "fadeIn": 0.1,
+     "loop": false,
+     "markers": {
+      "down": 1.2
+     }
+    },
+    "hit": {
+     "asset": "/Game/Figures/hush/hush/SkeletalMeshes/hushhit.hushhit",
+     "fadeIn": 0.1,
+     "loop": false,
+     "markers": {
+      "peak": 0.3
+     }
+    },
+    "idle": {
+     "asset": "/Game/Figures/hush/hush/SkeletalMeshes/hushidle.hushidle",
+     "fadeIn": 0.2,
+     "loop": true,
+     "markers": {}
+    },
+    "respawn": {
+     "asset": "/Game/Figures/hush/hush/SkeletalMeshes/hushrespawn.hushrespawn",
+     "fadeIn": 0.0,
+     "loop": false,
+     "markers": {}
+    },
+    "run": {
+     "asset": "/Game/Figures/hush/hush/SkeletalMeshes/hushrun.hushrun",
+     "fadeIn": 0.15,
+     "loop": true,
+     "markers": {}
+    },
+    "stun": {
+     "asset": "/Game/Figures/hush/hush/SkeletalMeshes/hushstun.hushstun",
+     "fadeIn": 0.08,
+     "loop": true,
+     "markers": {}
+    },
+    "uplink": {
+     "asset": "/Game/Figures/hush/hush/SkeletalMeshes/hushuplink.hushuplink",
+     "fadeIn": 0.16,
+     "loop": true,
+     "markers": {}
+    },
+    "uplink_arrive": {
+     "asset": "/Game/Figures/hush/hush/SkeletalMeshes/hushuplink_arrive.hushuplink_arrive",
+     "fadeIn": 0.04,
+     "loop": false,
+     "markers": {
+      "land": 0.14
+     }
+    },
+    "uplink_depart": {
+     "asset": "/Game/Figures/hush/hush/SkeletalMeshes/hushuplink_depart.hushuplink_depart",
+     "fadeIn": 0.08,
+     "loop": false,
+     "markers": {
+      "snap": 0.18
+     }
+    },
+    "victory": {
+     "asset": "/Game/Figures/hush/hush/SkeletalMeshes/hushvictory.hushvictory",
+     "fadeIn": 0.25,
+     "loop": false,
+     "markers": {}
+    }
+   },
+   "gait": {
+    "clip": "run",
+    "legs": [
+     {
+      "carrier": "hips",
+      "foot": "leftFoot",
+      "length": 0.9456,
+      "lower": "leftLowerLeg",
+      "rest": [
+       0.2169,
+       0.2157,
+       0.1023
+      ],
+      "stances": [
+       {
+        "covered": 0.9099,
+        "down": [
+         0.1999,
+         0.5013
+        ],
+        "from": 0.7281,
+        "speed": 4.282,
+        "to": 0.9406,
+        "up": [
+         0.2001,
+         -0.4085
+        ]
+       }
+      ],
+      "upper": "leftUpperLeg"
+     },
+     {
+      "carrier": "hips",
+      "foot": "rightFoot",
+      "length": 0.9548,
+      "lower": "rightLowerLeg",
+      "rest": [
+       -0.2366,
+       0.2059,
+       0.0904
+      ],
+      "stances": [
+       {
+        "covered": 0.9074,
+        "down": [
+         -0.2,
+         0.5243
+        ],
+        "from": 0.3469,
+        "speed": 4.27,
+        "to": 0.5594,
+        "up": [
+         -0.2001,
+         -0.3831
+        ]
+       }
+      ],
+      "upper": "rightUpperLeg"
+     }
+    ],
+    "length": 0.75,
+    "planted": 4.276,
+    "reach": 1.195
+   },
+   "height": 2.285,
+   "mesh": "/Game/Figures/hush/hush/SkeletalMeshes/boots.boots",
+   "parts": [
+    "/Game/Figures/hush/hush/SkeletalMeshes/coat.coat",
+    "/Game/Figures/hush/hush/SkeletalMeshes/cranes.cranes",
+    "/Game/Figures/hush/hush/SkeletalMeshes/forearms.forearms",
+    "/Game/Figures/hush/hush/SkeletalMeshes/head_skin.head_skin",
+    "/Game/Figures/hush/hush/SkeletalMeshes/plates.plates",
+    "/Game/Figures/hush/hush/SkeletalMeshes/respirator.respirator",
+    "/Game/Figures/hush/hush/SkeletalMeshes/stole.stole",
+    "/Game/Figures/hush/hush/SkeletalMeshes/trousers.trousers"
+   ],
+   "runSpeed": 5.0
+  },
+  "lux": {
+   "clips": {
+    "attack_melee": {
+     "asset": "/Game/Figures/lux/lux/SkeletalMeshes/luxattack_melee.luxattack_melee",
+     "fadeIn": 0.05,
+     "loop": false,
+     "markers": {
+      "hit": 0.25
+     }
+    },
+    "attack_melee_2": {
+     "asset": "/Game/Figures/lux/lux/SkeletalMeshes/luxattack_melee_2.luxattack_melee_2",
+     "fadeIn": 0.05,
+     "loop": false,
+     "markers": {}
+    },
+    "attack_ranged": {
+     "asset": "/Game/Figures/lux/lux/SkeletalMeshes/luxattack_ranged.luxattack_ranged",
+     "fadeIn": 0.05,
+     "loop": false,
+     "markers": {
+      "fire": 0.2
+     }
+    },
+    "attack_ranged_2": {
+     "asset": "/Game/Figures/lux/lux/SkeletalMeshes/luxattack_ranged_2.luxattack_ranged_2",
+     "fadeIn": 0.05,
+     "loop": false,
+     "markers": {}
+    },
+    "attack_ranged_3": {
+     "asset": "/Game/Figures/lux/lux/SkeletalMeshes/luxattack_ranged_3.luxattack_ranged_3",
+     "fadeIn": 0.05,
+     "loop": false,
+     "markers": {}
+    },
+    "cast_cone": {
+     "asset": "/Game/Figures/lux/lux/SkeletalMeshes/luxcast_cone.luxcast_cone",
+     "fadeIn": 0.05,
+     "loop": false,
+     "markers": {
+      "cast": 0.3
+     }
+    },
+    "cast_line": {
+     "asset": "/Game/Figures/lux/lux/SkeletalMeshes/luxcast_line.luxcast_line",
+     "fadeIn": 0.05,
+     "loop": false,
+     "markers": {
+      "cast": 0.32
+     }
+    },
+    "cast_point": {
+     "asset": "/Game/Figures/lux/lux/SkeletalMeshes/luxcast_point.luxcast_point",
+     "fadeIn": 0.05,
+     "loop": false,
+     "markers": {
+      "cast": 0.34
+     }
+    },
+    "cast_self": {
+     "asset": "/Game/Figures/lux/lux/SkeletalMeshes/luxcast_self.luxcast_self",
+     "fadeIn": 0.06,
+     "loop": false,
+     "markers": {
+      "cast": 0.5
+     }
+    },
+    "cast_target": {
+     "asset": "/Game/Figures/lux/lux/SkeletalMeshes/luxcast_target.luxcast_target",
+     "fadeIn": 0.05,
+     "loop": false,
+     "markers": {
+      "cast": 0.28
+     }
+    },
+    "channel": {
+     "asset": "/Game/Figures/lux/lux/SkeletalMeshes/luxchannel.luxchannel",
+     "fadeIn": 0.18,
+     "loop": true,
+     "markers": {}
+    },
+    "dash": {
+     "asset": "/Game/Figures/lux/lux/SkeletalMeshes/luxdash.luxdash",
+     "fadeIn": 0.04,
+     "loop": false,
+     "markers": {
+      "go": 0.06,
+      "land": 0.3
+     }
+    },
+    "death": {
+     "asset": "/Game/Figures/lux/lux/SkeletalMeshes/luxdeath.luxdeath",
+     "fadeIn": 0.1,
+     "loop": false,
+     "markers": {
+      "down": 1.2
+     }
+    },
+    "hit": {
+     "asset": "/Game/Figures/lux/lux/SkeletalMeshes/luxhit.luxhit",
+     "fadeIn": 0.1,
+     "loop": false,
+     "markers": {
+      "peak": 0.3
+     }
+    },
+    "idle": {
+     "asset": "/Game/Figures/lux/lux/SkeletalMeshes/luxidle.luxidle",
+     "fadeIn": 0.2,
+     "loop": true,
+     "markers": {}
+    },
+    "respawn": {
+     "asset": "/Game/Figures/lux/lux/SkeletalMeshes/luxrespawn.luxrespawn",
+     "fadeIn": 0.0,
+     "loop": false,
+     "markers": {}
+    },
+    "run": {
+     "asset": "/Game/Figures/lux/lux/SkeletalMeshes/luxrun.luxrun",
+     "fadeIn": 0.15,
+     "loop": true,
+     "markers": {}
+    },
+    "stun": {
+     "asset": "/Game/Figures/lux/lux/SkeletalMeshes/luxstun.luxstun",
+     "fadeIn": 0.08,
+     "loop": true,
+     "markers": {}
+    },
+    "uplink": {
+     "asset": "/Game/Figures/lux/lux/SkeletalMeshes/luxuplink.luxuplink",
+     "fadeIn": 0.16,
+     "loop": true,
+     "markers": {}
+    },
+    "uplink_arrive": {
+     "asset": "/Game/Figures/lux/lux/SkeletalMeshes/luxuplink_arrive.luxuplink_arrive",
+     "fadeIn": 0.04,
+     "loop": false,
+     "markers": {
+      "land": 0.14
+     }
+    },
+    "uplink_depart": {
+     "asset": "/Game/Figures/lux/lux/SkeletalMeshes/luxuplink_depart.luxuplink_depart",
+     "fadeIn": 0.08,
+     "loop": false,
+     "markers": {
+      "snap": 0.18
+     }
+    },
+    "victory": {
+     "asset": "/Game/Figures/lux/lux/SkeletalMeshes/luxvictory.luxvictory",
+     "fadeIn": 0.25,
+     "loop": false,
+     "markers": {}
+    }
+   },
+   "gait": {
+    "clip": "run",
+    "legs": [
+     {
+      "carrier": "hips",
+      "foot": "leftFoot",
+      "length": 0.878,
+      "lower": "leftLowerLeg",
+      "rest": [
+       0.2082,
+       0.1864,
+       -0.0434
+      ],
+      "stances": [
+       {
+        "covered": 0.883,
+        "down": [
+         0.0449,
+         0.4363
+        ],
+        "from": 0.6154,
+        "speed": 3.154,
+        "to": 0.8954,
+        "up": [
+         0.0448,
+         -0.4467
+        ]
+       }
+      ],
+      "upper": "leftUpperLeg"
+     },
+     {
+      "carrier": "hips",
+      "foot": "rightFoot",
+      "length": 0.8923,
+      "lower": "rightLowerLeg",
+      "rest": [
+       -0.2415,
+       0.1781,
+       -0.0611
+      ],
+      "stances": [
+       {
+        "covered": 0.8828,
+        "down": [
+         -0.045,
+         0.4361
+        ],
+        "from": 0.2683,
+        "speed": 3.186,
+        "to": 0.5454,
+        "up": [
+         -0.0448,
+         -0.4467
+        ]
+       }
+      ],
+      "upper": "rightUpperLeg"
+     }
+    ],
+    "length": 0.7,
+    "planted": 3.17,
+    "reach": 1.183
+   },
+   "height": 1.93,
+   "mesh": "/Game/Figures/lux/lux/SkeletalMeshes/applicator.applicator",
+   "parts": [
+    "/Game/Figures/lux/lux/SkeletalMeshes/body_skin.body_skin",
+    "/Game/Figures/lux/lux/SkeletalMeshes/bolero.bolero",
+    "/Game/Figures/lux/lux/SkeletalMeshes/boots.boots",
+    "/Game/Figures/lux/lux/SkeletalMeshes/cloth_dark.cloth_dark",
+    "/Game/Figures/lux/lux/SkeletalMeshes/gold.gold",
+    "/Game/Figures/lux/lux/SkeletalMeshes/hair.hair",
+    "/Game/Figures/lux/lux/SkeletalMeshes/head_skin.head_skin",
+    "/Game/Figures/lux/lux/SkeletalMeshes/pip.pip"
+   ],
+   "runSpeed": 4.3
+  },
+  "magpie": {
+   "clips": {
+    "attack_melee": {
+     "asset": "/Game/Figures/magpie/magpie/SkeletalMeshes/magpieattack_melee.magpieattack_melee",
+     "fadeIn": 0.05,
+     "loop": false,
+     "markers": {
+      "hit": 0.25
+     }
+    },
+    "attack_melee_2": {
+     "asset": "/Game/Figures/magpie/magpie/SkeletalMeshes/magpieattack_melee_2.magpieattack_melee_2",
+     "fadeIn": 0.05,
+     "loop": false,
+     "markers": {}
+    },
+    "attack_ranged": {
+     "asset": "/Game/Figures/magpie/magpie/SkeletalMeshes/magpieattack_ranged.magpieattack_ranged",
+     "fadeIn": 0.05,
+     "loop": false,
+     "markers": {
+      "fire": 0.2
+     }
+    },
+    "attack_ranged_2": {
+     "asset": "/Game/Figures/magpie/magpie/SkeletalMeshes/magpieattack_ranged_2.magpieattack_ranged_2",
+     "fadeIn": 0.05,
+     "loop": false,
+     "markers": {}
+    },
+    "attack_ranged_3": {
+     "asset": "/Game/Figures/magpie/magpie/SkeletalMeshes/magpieattack_ranged_3.magpieattack_ranged_3",
+     "fadeIn": 0.05,
+     "loop": false,
+     "markers": {}
+    },
+    "cast_cone": {
+     "asset": "/Game/Figures/magpie/magpie/SkeletalMeshes/magpiecast_cone.magpiecast_cone",
+     "fadeIn": 0.05,
+     "loop": false,
+     "markers": {
+      "cast": 0.3
+     }
+    },
+    "cast_line": {
+     "asset": "/Game/Figures/magpie/magpie/SkeletalMeshes/magpiecast_line.magpiecast_line",
+     "fadeIn": 0.05,
+     "loop": false,
+     "markers": {
+      "cast": 0.32
+     }
+    },
+    "cast_point": {
+     "asset": "/Game/Figures/magpie/magpie/SkeletalMeshes/magpiecast_point.magpiecast_point",
+     "fadeIn": 0.05,
+     "loop": false,
+     "markers": {
+      "cast": 0.34
+     }
+    },
+    "cast_self": {
+     "asset": "/Game/Figures/magpie/magpie/SkeletalMeshes/magpiecast_self.magpiecast_self",
+     "fadeIn": 0.06,
+     "loop": false,
+     "markers": {
+      "cast": 0.5
+     }
+    },
+    "cast_target": {
+     "asset": "/Game/Figures/magpie/magpie/SkeletalMeshes/magpiecast_target.magpiecast_target",
+     "fadeIn": 0.05,
+     "loop": false,
+     "markers": {
+      "cast": 0.28
+     }
+    },
+    "channel": {
+     "asset": "/Game/Figures/magpie/magpie/SkeletalMeshes/magpiechannel.magpiechannel",
+     "fadeIn": 0.18,
+     "loop": true,
+     "markers": {}
+    },
+    "dash": {
+     "asset": "/Game/Figures/magpie/magpie/SkeletalMeshes/magpiedash.magpiedash",
+     "fadeIn": 0.04,
+     "loop": false,
+     "markers": {
+      "go": 0.06,
+      "land": 0.3
+     }
+    },
+    "death": {
+     "asset": "/Game/Figures/magpie/magpie/SkeletalMeshes/magpiedeath.magpiedeath",
+     "fadeIn": 0.1,
+     "loop": false,
+     "markers": {
+      "down": 1.2
+     }
+    },
+    "hit": {
+     "asset": "/Game/Figures/magpie/magpie/SkeletalMeshes/magpiehit.magpiehit",
+     "fadeIn": 0.1,
+     "loop": false,
+     "markers": {
+      "peak": 0.3
+     }
+    },
+    "idle": {
+     "asset": "/Game/Figures/magpie/magpie/SkeletalMeshes/magpieidle.magpieidle",
+     "fadeIn": 0.2,
+     "loop": true,
+     "markers": {}
+    },
+    "respawn": {
+     "asset": "/Game/Figures/magpie/magpie/SkeletalMeshes/magpierespawn.magpierespawn",
+     "fadeIn": 0.0,
+     "loop": false,
+     "markers": {}
+    },
+    "run": {
+     "asset": "/Game/Figures/magpie/magpie/SkeletalMeshes/magpierun.magpierun",
+     "fadeIn": 0.15,
+     "loop": true,
+     "markers": {}
+    },
+    "stun": {
+     "asset": "/Game/Figures/magpie/magpie/SkeletalMeshes/magpiestun.magpiestun",
+     "fadeIn": 0.08,
+     "loop": true,
+     "markers": {}
+    },
+    "uplink": {
+     "asset": "/Game/Figures/magpie/magpie/SkeletalMeshes/magpieuplink.magpieuplink",
+     "fadeIn": 0.16,
+     "loop": true,
+     "markers": {}
+    },
+    "uplink_arrive": {
+     "asset": "/Game/Figures/magpie/magpie/SkeletalMeshes/magpieuplink_arrive.magpieuplink_arrive",
+     "fadeIn": 0.04,
+     "loop": false,
+     "markers": {
+      "land": 0.14
+     }
+    },
+    "uplink_depart": {
+     "asset": "/Game/Figures/magpie/magpie/SkeletalMeshes/magpieuplink_depart.magpieuplink_depart",
+     "fadeIn": 0.08,
+     "loop": false,
+     "markers": {
+      "snap": 0.18
+     }
+    },
+    "victory": {
+     "asset": "/Game/Figures/magpie/magpie/SkeletalMeshes/magpievictory.magpievictory",
+     "fadeIn": 0.25,
+     "loop": false,
+     "markers": {}
+    }
+   },
+   "gait": {
+    "clip": "run",
+    "legs": [
+     {
+      "carrier": "hips",
+      "foot": "leftFoot",
+      "length": 0.7965,
+      "lower": "leftLowerLeg",
+      "rest": [
+       0.2182,
+       0.1752,
+       0.0024
+      ],
+      "stances": [
+       {
+        "covered": 0.4968,
+        "down": [
+         0.1843,
+         0.2492
+        ],
+        "from": 0.6883,
+        "speed": 1.374,
+        "to": 1.05,
+        "up": [
+         0.185,
+         -0.2476
+        ]
+       }
+      ],
+      "upper": "leftUpperLeg"
+     },
+     {
+      "carrier": "hips",
+      "foot": "rightFoot",
+      "length": 0.8042,
+      "lower": "rightLowerLeg",
+      "rest": [
+       -0.2266,
+       0.1669,
+       -0.0024
+      ],
+      "stances": [
+       {
+        "covered": 0.4972,
+        "down": [
+         -0.1846,
+         0.2449
+        ],
+        "from": 0.3412,
+        "speed": 1.397,
+        "to": 0.6971,
+        "up": [
+         -0.185,
+         -0.2523
+        ]
+       }
+      ],
+      "upper": "rightUpperLeg"
+     }
+    ],
+    "length": 0.7,
+    "planted": 1.385,
+    "reach": 1.474
+   },
+   "height": 1.945,
+   "mesh": "/Game/Figures/magpie/magpie/SkeletalMeshes/body.body",
+   "parts": [
+    "/Game/Figures/magpie/magpie/SkeletalMeshes/dolores.dolores",
+    "/Game/Figures/magpie/magpie/SkeletalMeshes/head_a7aa4803309a5ea238dc71e507f5195d.head_a7aa4803309a5ea238dc71e507f5195d"
+   ],
+   "runSpeed": 4.05
+  },
+  "mvp": {
+   "clips": {
+    "attack_melee": {
+     "asset": "/Game/Figures/mvp/mvp/SkeletalMeshes/mvpattack_melee.mvpattack_melee",
+     "fadeIn": 0.05,
+     "loop": false,
+     "markers": {
+      "hit": 0.25
+     }
+    },
+    "attack_melee_2": {
+     "asset": "/Game/Figures/mvp/mvp/SkeletalMeshes/mvpattack_melee_2.mvpattack_melee_2",
+     "fadeIn": 0.05,
+     "loop": false,
+     "markers": {}
+    },
+    "attack_ranged": {
+     "asset": "/Game/Figures/mvp/mvp/SkeletalMeshes/mvpattack_ranged.mvpattack_ranged",
+     "fadeIn": 0.05,
+     "loop": false,
+     "markers": {
+      "fire": 0.2
+     }
+    },
+    "attack_ranged_2": {
+     "asset": "/Game/Figures/mvp/mvp/SkeletalMeshes/mvpattack_ranged_2.mvpattack_ranged_2",
+     "fadeIn": 0.05,
+     "loop": false,
+     "markers": {}
+    },
+    "attack_ranged_3": {
+     "asset": "/Game/Figures/mvp/mvp/SkeletalMeshes/mvpattack_ranged_3.mvpattack_ranged_3",
+     "fadeIn": 0.05,
+     "loop": false,
+     "markers": {}
+    },
+    "cast_cone": {
+     "asset": "/Game/Figures/mvp/mvp/SkeletalMeshes/mvpcast_cone.mvpcast_cone",
+     "fadeIn": 0.05,
+     "loop": false,
+     "markers": {
+      "cast": 0.3
+     }
+    },
+    "cast_line": {
+     "asset": "/Game/Figures/mvp/mvp/SkeletalMeshes/mvpcast_line.mvpcast_line",
+     "fadeIn": 0.05,
+     "loop": false,
+     "markers": {
+      "cast": 0.32
+     }
+    },
+    "cast_point": {
+     "asset": "/Game/Figures/mvp/mvp/SkeletalMeshes/mvpcast_point.mvpcast_point",
+     "fadeIn": 0.05,
+     "loop": false,
+     "markers": {
+      "cast": 0.34
+     }
+    },
+    "cast_self": {
+     "asset": "/Game/Figures/mvp/mvp/SkeletalMeshes/mvpcast_self.mvpcast_self",
+     "fadeIn": 0.06,
+     "loop": false,
+     "markers": {
+      "cast": 0.5
+     }
+    },
+    "cast_target": {
+     "asset": "/Game/Figures/mvp/mvp/SkeletalMeshes/mvpcast_target.mvpcast_target",
+     "fadeIn": 0.05,
+     "loop": false,
+     "markers": {
+      "cast": 0.28
+     }
+    },
+    "channel": {
+     "asset": "/Game/Figures/mvp/mvp/SkeletalMeshes/mvpchannel.mvpchannel",
+     "fadeIn": 0.18,
+     "loop": true,
+     "markers": {}
+    },
+    "dash": {
+     "asset": "/Game/Figures/mvp/mvp/SkeletalMeshes/mvpdash.mvpdash",
+     "fadeIn": 0.04,
+     "loop": false,
+     "markers": {
+      "go": 0.06,
+      "land": 0.3
+     }
+    },
+    "death": {
+     "asset": "/Game/Figures/mvp/mvp/SkeletalMeshes/mvpdeath.mvpdeath",
+     "fadeIn": 0.1,
+     "loop": false,
+     "markers": {
+      "down": 1.2
+     }
+    },
+    "hit": {
+     "asset": "/Game/Figures/mvp/mvp/SkeletalMeshes/mvphit.mvphit",
+     "fadeIn": 0.1,
+     "loop": false,
+     "markers": {
+      "peak": 0.3
+     }
+    },
+    "idle": {
+     "asset": "/Game/Figures/mvp/mvp/SkeletalMeshes/mvpidle.mvpidle",
+     "fadeIn": 0.2,
+     "loop": true,
+     "markers": {}
+    },
+    "respawn": {
+     "asset": "/Game/Figures/mvp/mvp/SkeletalMeshes/mvprespawn.mvprespawn",
+     "fadeIn": 0.0,
+     "loop": false,
+     "markers": {}
+    },
+    "run": {
+     "asset": "/Game/Figures/mvp/mvp/SkeletalMeshes/mvprun.mvprun",
+     "fadeIn": 0.15,
+     "loop": true,
+     "markers": {}
+    },
+    "stun": {
+     "asset": "/Game/Figures/mvp/mvp/SkeletalMeshes/mvpstun.mvpstun",
+     "fadeIn": 0.08,
+     "loop": true,
+     "markers": {}
+    },
+    "uplink": {
+     "asset": "/Game/Figures/mvp/mvp/SkeletalMeshes/mvpuplink.mvpuplink",
+     "fadeIn": 0.16,
+     "loop": true,
+     "markers": {}
+    },
+    "uplink_arrive": {
+     "asset": "/Game/Figures/mvp/mvp/SkeletalMeshes/mvpuplink_arrive.mvpuplink_arrive",
+     "fadeIn": 0.04,
+     "loop": false,
+     "markers": {
+      "land": 0.14
+     }
+    },
+    "uplink_depart": {
+     "asset": "/Game/Figures/mvp/mvp/SkeletalMeshes/mvpuplink_depart.mvpuplink_depart",
+     "fadeIn": 0.08,
+     "loop": false,
+     "markers": {
+      "snap": 0.18
+     }
+    },
+    "victory": {
+     "asset": "/Game/Figures/mvp/mvp/SkeletalMeshes/mvpvictory.mvpvictory",
+     "fadeIn": 0.25,
+     "loop": false,
+     "markers": {}
+    }
+   },
+   "gait": {
+    "clip": "run",
+    "legs": [
+     {
+      "carrier": "hips",
+      "foot": "leftFoot",
+      "length": 0.8211,
+      "lower": "leftLowerLeg",
+      "rest": [
+       0.1136,
+       0.1978,
+       -0.0187
+      ],
+      "stances": [
+       {
+        "covered": 0.4834,
+        "down": [
+         0.0579,
+         0.3103
+        ],
+        "from": 0.2975,
+        "speed": 4.043,
+        "to": 0.4171,
+        "up": [
+         0.1111,
+         -0.1702
+        ]
+       }
+      ],
+      "upper": "leftUpperLeg"
+     },
+     {
+      "carrier": "hips",
+      "foot": "rightFoot",
+      "length": 0.8163,
+      "lower": "rightLowerLeg",
+      "rest": [
+       -0.1257,
+       0.2018,
+       -0.0188
+      ],
+      "stances": [
+       {
+        "covered": 0.4748,
+        "down": [
+         -0.1433,
+         0.2885
+        ],
+        "from": 0.6212,
+        "speed": 3.971,
+        "to": 0.7408,
+        "up": [
+         -0.0243,
+         -0.1712
+        ]
+       }
+      ],
+      "upper": "rightUpperLeg"
+     }
+    ],
+    "length": 0.7,
+    "planted": 4.006,
+    "reach": 1.658
+   },
+   "height": 1.88,
+   "mesh": "/Game/Figures/mvp/mvp/SkeletalMeshes/key.key",
+   "parts": [
+    "/Game/Figures/mvp/mvp/SkeletalMeshes/mvp_figure.mvp_figure"
+   ],
+   "runSpeed": 4.2
+  },
+  "oma": {
+   "clips": {
+    "attack_melee": {
+     "asset": "/Game/Figures/oma/oma/SkeletalMeshes/omaattack_melee.omaattack_melee",
+     "fadeIn": 0.05,
+     "loop": false,
+     "markers": {
+      "hit": 0.25
+     }
+    },
+    "attack_melee_2": {
+     "asset": "/Game/Figures/oma/oma/SkeletalMeshes/omaattack_melee_2.omaattack_melee_2",
+     "fadeIn": 0.05,
+     "loop": false,
+     "markers": {}
+    },
+    "attack_ranged": {
+     "asset": "/Game/Figures/oma/oma/SkeletalMeshes/omaattack_ranged.omaattack_ranged",
+     "fadeIn": 0.05,
+     "loop": false,
+     "markers": {
+      "fire": 0.2
+     }
+    },
+    "attack_ranged_2": {
+     "asset": "/Game/Figures/oma/oma/SkeletalMeshes/omaattack_ranged_2.omaattack_ranged_2",
+     "fadeIn": 0.05,
+     "loop": false,
+     "markers": {}
+    },
+    "attack_ranged_3": {
+     "asset": "/Game/Figures/oma/oma/SkeletalMeshes/omaattack_ranged_3.omaattack_ranged_3",
+     "fadeIn": 0.05,
+     "loop": false,
+     "markers": {}
+    },
+    "cast_cone": {
+     "asset": "/Game/Figures/oma/oma/SkeletalMeshes/omacast_cone.omacast_cone",
+     "fadeIn": 0.05,
+     "loop": false,
+     "markers": {
+      "cast": 0.3
+     }
+    },
+    "cast_line": {
+     "asset": "/Game/Figures/oma/oma/SkeletalMeshes/omacast_line.omacast_line",
+     "fadeIn": 0.05,
+     "loop": false,
+     "markers": {
+      "cast": 0.32
+     }
+    },
+    "cast_point": {
+     "asset": "/Game/Figures/oma/oma/SkeletalMeshes/omacast_point.omacast_point",
+     "fadeIn": 0.05,
+     "loop": false,
+     "markers": {
+      "cast": 0.34
+     }
+    },
+    "cast_self": {
+     "asset": "/Game/Figures/oma/oma/SkeletalMeshes/omacast_self.omacast_self",
+     "fadeIn": 0.06,
+     "loop": false,
+     "markers": {
+      "cast": 0.5
+     }
+    },
+    "cast_target": {
+     "asset": "/Game/Figures/oma/oma/SkeletalMeshes/omacast_target.omacast_target",
+     "fadeIn": 0.05,
+     "loop": false,
+     "markers": {
+      "cast": 0.28
+     }
+    },
+    "channel": {
+     "asset": "/Game/Figures/oma/oma/SkeletalMeshes/omachannel.omachannel",
+     "fadeIn": 0.18,
+     "loop": true,
+     "markers": {}
+    },
+    "dash": {
+     "asset": "/Game/Figures/oma/oma/SkeletalMeshes/omadash.omadash",
+     "fadeIn": 0.04,
+     "loop": false,
+     "markers": {
+      "go": 0.06,
+      "land": 0.3
+     }
+    },
+    "death": {
+     "asset": "/Game/Figures/oma/oma/SkeletalMeshes/omadeath.omadeath",
+     "fadeIn": 0.1,
+     "loop": false,
+     "markers": {
+      "down": 1.2
+     }
+    },
+    "hit": {
+     "asset": "/Game/Figures/oma/oma/SkeletalMeshes/omahit.omahit",
+     "fadeIn": 0.1,
+     "loop": false,
+     "markers": {
+      "peak": 0.3
+     }
+    },
+    "idle": {
+     "asset": "/Game/Figures/oma/oma/SkeletalMeshes/omaidle.omaidle",
+     "fadeIn": 0.2,
+     "loop": true,
+     "markers": {}
+    },
+    "respawn": {
+     "asset": "/Game/Figures/oma/oma/SkeletalMeshes/omarespawn.omarespawn",
+     "fadeIn": 0.0,
+     "loop": false,
+     "markers": {}
+    },
+    "run": {
+     "asset": "/Game/Figures/oma/oma/SkeletalMeshes/omarun.omarun",
+     "fadeIn": 0.15,
+     "loop": true,
+     "markers": {}
+    },
+    "stun": {
+     "asset": "/Game/Figures/oma/oma/SkeletalMeshes/omastun.omastun",
+     "fadeIn": 0.08,
+     "loop": true,
+     "markers": {}
+    },
+    "uplink": {
+     "asset": "/Game/Figures/oma/oma/SkeletalMeshes/omauplink.omauplink",
+     "fadeIn": 0.16,
+     "loop": true,
+     "markers": {}
+    },
+    "uplink_arrive": {
+     "asset": "/Game/Figures/oma/oma/SkeletalMeshes/omauplink_arrive.omauplink_arrive",
+     "fadeIn": 0.04,
+     "loop": false,
+     "markers": {
+      "land": 0.14
+     }
+    },
+    "uplink_depart": {
+     "asset": "/Game/Figures/oma/oma/SkeletalMeshes/omauplink_depart.omauplink_depart",
+     "fadeIn": 0.08,
+     "loop": false,
+     "markers": {
+      "snap": 0.18
+     }
+    },
+    "victory": {
+     "asset": "/Game/Figures/oma/oma/SkeletalMeshes/omavictory.omavictory",
+     "fadeIn": 0.25,
+     "loop": false,
+     "markers": {}
+    }
+   },
+   "gait": {
+    "clip": "run",
+    "legs": [
+     {
+      "carrier": "hips",
+      "foot": "leftFoot",
+      "length": 0.6756,
+      "lower": "leftLowerLeg",
+      "rest": [
+       0.1208,
+       0.1635,
+       0.0217
+      ],
+      "stances": [
+       {
+        "covered": 0.3678,
+        "down": [
+         0.0968,
+         0.2034
+        ],
+        "from": 0.6883,
+        "speed": 1.017,
+        "to": 1.05,
+        "up": [
+         0.0956,
+         -0.1644
+        ]
+       }
+      ],
+      "upper": "leftUpperLeg"
+     },
+     {
+      "carrier": "hips",
+      "foot": "rightFoot",
+      "length": 0.68,
+      "lower": "rightLowerLeg",
+      "rest": [
+       -0.132,
+       0.1568,
+       0.0204
+      ],
+      "stances": [
+       {
+        "covered": 0.3681,
+        "down": [
+         -0.1048,
+         0.2049
+        ],
+        "from": 0.3383,
+        "speed": 1.026,
+        "to": 0.6971,
+        "up": [
+         -0.1034,
+         -0.1633
+        ]
+       }
+      ],
+      "upper": "rightUpperLeg"
+     }
+    ],
+    "length": 0.7,
+    "planted": 1.021,
+    "reach": 1.577
+   },
+   "height": 1.7,
+   "mesh": "/Game/Figures/oma/oma/SkeletalMeshes/body.body",
+   "parts": [
+    "/Game/Figures/oma/oma/SkeletalMeshes/cane_mesh.cane_mesh",
+    "/Game/Figures/oma/oma/SkeletalMeshes/glasses.glasses",
+    "/Game/Figures/oma/oma/SkeletalMeshes/hair.hair",
+    "/Game/Figures/oma/oma/SkeletalMeshes/head_hands.head_hands"
+   ],
+   "runSpeed": 1.66
+  },
+  "opal": {
+   "clips": {
+    "attack_melee": {
+     "asset": "/Game/Figures/opal/opal/SkeletalMeshes/opalattack_melee.opalattack_melee",
+     "fadeIn": 0.05,
+     "loop": false,
+     "markers": {
+      "hit": 0.25
+     }
+    },
+    "attack_melee_2": {
+     "asset": "/Game/Figures/opal/opal/SkeletalMeshes/opalattack_melee_2.opalattack_melee_2",
+     "fadeIn": 0.05,
+     "loop": false,
+     "markers": {}
+    },
+    "attack_ranged": {
+     "asset": "/Game/Figures/opal/opal/SkeletalMeshes/opalattack_ranged.opalattack_ranged",
+     "fadeIn": 0.05,
+     "loop": false,
+     "markers": {
+      "fire": 0.2
+     }
+    },
+    "attack_ranged_2": {
+     "asset": "/Game/Figures/opal/opal/SkeletalMeshes/opalattack_ranged_2.opalattack_ranged_2",
+     "fadeIn": 0.05,
+     "loop": false,
+     "markers": {}
+    },
+    "attack_ranged_3": {
+     "asset": "/Game/Figures/opal/opal/SkeletalMeshes/opalattack_ranged_3.opalattack_ranged_3",
+     "fadeIn": 0.05,
+     "loop": false,
+     "markers": {}
+    },
+    "cast_cone": {
+     "asset": "/Game/Figures/opal/opal/SkeletalMeshes/opalcast_cone.opalcast_cone",
+     "fadeIn": 0.05,
+     "loop": false,
+     "markers": {
+      "cast": 0.3
+     }
+    },
+    "cast_line": {
+     "asset": "/Game/Figures/opal/opal/SkeletalMeshes/opalcast_line.opalcast_line",
+     "fadeIn": 0.05,
+     "loop": false,
+     "markers": {
+      "cast": 0.32
+     }
+    },
+    "cast_point": {
+     "asset": "/Game/Figures/opal/opal/SkeletalMeshes/opalcast_point.opalcast_point",
+     "fadeIn": 0.05,
+     "loop": false,
+     "markers": {
+      "cast": 0.34
+     }
+    },
+    "cast_self": {
+     "asset": "/Game/Figures/opal/opal/SkeletalMeshes/opalcast_self.opalcast_self",
+     "fadeIn": 0.06,
+     "loop": false,
+     "markers": {
+      "cast": 0.5
+     }
+    },
+    "cast_target": {
+     "asset": "/Game/Figures/opal/opal/SkeletalMeshes/opalcast_target.opalcast_target",
+     "fadeIn": 0.05,
+     "loop": false,
+     "markers": {
+      "cast": 0.28
+     }
+    },
+    "channel": {
+     "asset": "/Game/Figures/opal/opal/SkeletalMeshes/opalchannel.opalchannel",
+     "fadeIn": 0.18,
+     "loop": true,
+     "markers": {}
+    },
+    "dash": {
+     "asset": "/Game/Figures/opal/opal/SkeletalMeshes/opaldash.opaldash",
+     "fadeIn": 0.04,
+     "loop": false,
+     "markers": {
+      "go": 0.06,
+      "land": 0.3
+     }
+    },
+    "death": {
+     "asset": "/Game/Figures/opal/opal/SkeletalMeshes/opaldeath.opaldeath",
+     "fadeIn": 0.1,
+     "loop": false,
+     "markers": {
+      "down": 1.2
+     }
+    },
+    "hit": {
+     "asset": "/Game/Figures/opal/opal/SkeletalMeshes/opalhit.opalhit",
+     "fadeIn": 0.1,
+     "loop": false,
+     "markers": {
+      "peak": 0.3
+     }
+    },
+    "idle": {
+     "asset": "/Game/Figures/opal/opal/SkeletalMeshes/opalidle.opalidle",
+     "fadeIn": 0.2,
+     "loop": true,
+     "markers": {}
+    },
+    "respawn": {
+     "asset": "/Game/Figures/opal/opal/SkeletalMeshes/opalrespawn.opalrespawn",
+     "fadeIn": 0.0,
+     "loop": false,
+     "markers": {}
+    },
+    "run": {
+     "asset": "/Game/Figures/opal/opal/SkeletalMeshes/opalrun.opalrun",
+     "fadeIn": 0.15,
+     "loop": true,
+     "markers": {}
+    },
+    "stun": {
+     "asset": "/Game/Figures/opal/opal/SkeletalMeshes/opalstun.opalstun",
+     "fadeIn": 0.08,
+     "loop": true,
+     "markers": {}
+    },
+    "uplink": {
+     "asset": "/Game/Figures/opal/opal/SkeletalMeshes/opaluplink.opaluplink",
+     "fadeIn": 0.16,
+     "loop": true,
+     "markers": {}
+    },
+    "uplink_arrive": {
+     "asset": "/Game/Figures/opal/opal/SkeletalMeshes/opaluplink_arrive.opaluplink_arrive",
+     "fadeIn": 0.04,
+     "loop": false,
+     "markers": {
+      "land": 0.14
+     }
+    },
+    "uplink_depart": {
+     "asset": "/Game/Figures/opal/opal/SkeletalMeshes/opaluplink_depart.opaluplink_depart",
+     "fadeIn": 0.08,
+     "loop": false,
+     "markers": {
+      "snap": 0.18
+     }
+    },
+    "victory": {
+     "asset": "/Game/Figures/opal/opal/SkeletalMeshes/opalvictory.opalvictory",
+     "fadeIn": 0.25,
+     "loop": false,
+     "markers": {}
+    }
+   },
+   "gait": {
+    "clip": "run",
+    "legs": [
+     {
+      "carrier": "hips",
+      "foot": "leftFoot",
+      "length": 0.8874,
+      "lower": "leftLowerLeg",
+      "rest": [
+       0.1038,
+       0.1278,
+       0.0006
+      ],
+      "stances": [
+       {
+        "covered": 0.7866,
+        "down": [
+         0.0883,
+         0.371
+        ],
+        "from": 0.5308,
+        "speed": 3.136,
+        "to": 0.7817,
+        "up": [
+         0.0863,
+         -0.4156
+        ]
+       }
+      ],
+      "upper": "leftUpperLeg"
+     },
+     {
+      "carrier": "hips",
+      "foot": "rightFoot",
+      "length": 0.8869,
+      "lower": "rightLowerLeg",
+      "rest": [
+       -0.1121,
+       0.1319,
+       -0.0023
+      ],
+      "stances": [
+       {
+        "covered": 0.7935,
+        "down": [
+         -0.0884,
+         0.3712
+        ],
+        "from": 0.1808,
+        "speed": 3.127,
+        "to": 0.4346,
+        "up": [
+         -0.0863,
+         -0.4223
+        ]
+       }
+      ],
+      "upper": "rightUpperLeg"
+     }
+    ],
+    "length": 0.7,
+    "planted": 3.131,
+    "reach": 1.269
+   },
+   "height": 1.925,
+   "mesh": "/Game/Figures/opal/opal/SkeletalMeshes/body.body",
+   "parts": [
+    "/Game/Figures/opal/opal/SkeletalMeshes/atomiser_mesh.atomiser_mesh",
+    "/Game/Figures/opal/opal/SkeletalMeshes/crest.crest",
+    "/Game/Figures/opal/opal/SkeletalMeshes/gloves_boots.gloves_boots",
+    "/Game/Figures/opal/opal/SkeletalMeshes/trousers.trousers",
+    "/Game/Figures/opal/opal/SkeletalMeshes/tunic.tunic"
+   ],
+   "runSpeed": 4.36
+  },
+  "sudo": {
+   "clips": {
+    "attack_melee": {
+     "asset": "/Game/Figures/sudo/sudo/SkeletalMeshes/sudoattack_melee.sudoattack_melee",
+     "fadeIn": 0.05,
+     "loop": false,
+     "markers": {
+      "hit": 0.25
+     }
+    },
+    "attack_melee_2": {
+     "asset": "/Game/Figures/sudo/sudo/SkeletalMeshes/sudoattack_melee_2.sudoattack_melee_2",
+     "fadeIn": 0.05,
+     "loop": false,
+     "markers": {}
+    },
+    "attack_ranged": {
+     "asset": "/Game/Figures/sudo/sudo/SkeletalMeshes/sudoattack_ranged.sudoattack_ranged",
+     "fadeIn": 0.05,
+     "loop": false,
+     "markers": {
+      "fire": 0.2
+     }
+    },
+    "attack_ranged_2": {
+     "asset": "/Game/Figures/sudo/sudo/SkeletalMeshes/sudoattack_ranged_2.sudoattack_ranged_2",
+     "fadeIn": 0.05,
+     "loop": false,
+     "markers": {}
+    },
+    "attack_ranged_3": {
+     "asset": "/Game/Figures/sudo/sudo/SkeletalMeshes/sudoattack_ranged_3.sudoattack_ranged_3",
+     "fadeIn": 0.05,
+     "loop": false,
+     "markers": {}
+    },
+    "cast_cone": {
+     "asset": "/Game/Figures/sudo/sudo/SkeletalMeshes/sudocast_cone.sudocast_cone",
+     "fadeIn": 0.05,
+     "loop": false,
+     "markers": {
+      "cast": 0.3
+     }
+    },
+    "cast_line": {
+     "asset": "/Game/Figures/sudo/sudo/SkeletalMeshes/sudocast_line.sudocast_line",
+     "fadeIn": 0.05,
+     "loop": false,
+     "markers": {
+      "cast": 0.32
+     }
+    },
+    "cast_point": {
+     "asset": "/Game/Figures/sudo/sudo/SkeletalMeshes/sudocast_point.sudocast_point",
+     "fadeIn": 0.05,
+     "loop": false,
+     "markers": {
+      "cast": 0.34
+     }
+    },
+    "cast_self": {
+     "asset": "/Game/Figures/sudo/sudo/SkeletalMeshes/sudocast_self.sudocast_self",
+     "fadeIn": 0.06,
+     "loop": false,
+     "markers": {
+      "cast": 0.5
+     }
+    },
+    "cast_target": {
+     "asset": "/Game/Figures/sudo/sudo/SkeletalMeshes/sudocast_target.sudocast_target",
+     "fadeIn": 0.05,
+     "loop": false,
+     "markers": {
+      "cast": 0.28
+     }
+    },
+    "channel": {
+     "asset": "/Game/Figures/sudo/sudo/SkeletalMeshes/sudochannel.sudochannel",
+     "fadeIn": 0.18,
+     "loop": true,
+     "markers": {}
+    },
+    "dash": {
+     "asset": "/Game/Figures/sudo/sudo/SkeletalMeshes/sudodash.sudodash",
+     "fadeIn": 0.04,
+     "loop": false,
+     "markers": {
+      "go": 0.06,
+      "land": 0.3
+     }
+    },
+    "death": {
+     "asset": "/Game/Figures/sudo/sudo/SkeletalMeshes/sudodeath.sudodeath",
+     "fadeIn": 0.1,
+     "loop": false,
+     "markers": {
+      "down": 1.2
+     }
+    },
+    "hit": {
+     "asset": "/Game/Figures/sudo/sudo/SkeletalMeshes/sudohit.sudohit",
+     "fadeIn": 0.1,
+     "loop": false,
+     "markers": {
+      "peak": 0.3
+     }
+    },
+    "idle": {
+     "asset": "/Game/Figures/sudo/sudo/SkeletalMeshes/sudoidle.sudoidle",
+     "fadeIn": 0.2,
+     "loop": true,
+     "markers": {}
+    },
+    "respawn": {
+     "asset": "/Game/Figures/sudo/sudo/SkeletalMeshes/sudorespawn.sudorespawn",
+     "fadeIn": 0.0,
+     "loop": false,
+     "markers": {}
+    },
+    "run": {
+     "asset": "/Game/Figures/sudo/sudo/SkeletalMeshes/sudorun.sudorun",
+     "fadeIn": 0.15,
+     "loop": true,
+     "markers": {}
+    },
+    "stun": {
+     "asset": "/Game/Figures/sudo/sudo/SkeletalMeshes/sudostun.sudostun",
+     "fadeIn": 0.08,
+     "loop": true,
+     "markers": {}
+    },
+    "uplink": {
+     "asset": "/Game/Figures/sudo/sudo/SkeletalMeshes/sudouplink.sudouplink",
+     "fadeIn": 0.16,
+     "loop": true,
+     "markers": {}
+    },
+    "uplink_arrive": {
+     "asset": "/Game/Figures/sudo/sudo/SkeletalMeshes/sudouplink_arrive.sudouplink_arrive",
+     "fadeIn": 0.04,
+     "loop": false,
+     "markers": {
+      "land": 0.14
+     }
+    },
+    "uplink_depart": {
+     "asset": "/Game/Figures/sudo/sudo/SkeletalMeshes/sudouplink_depart.sudouplink_depart",
+     "fadeIn": 0.08,
+     "loop": false,
+     "markers": {
+      "snap": 0.18
+     }
+    },
+    "victory": {
+     "asset": "/Game/Figures/sudo/sudo/SkeletalMeshes/sudovictory.sudovictory",
+     "fadeIn": 0.25,
+     "loop": false,
+     "markers": {}
+    }
+   },
+   "gait": {
+    "clip": "run",
+    "legs": [
+     {
+      "carrier": "hips",
+      "foot": "leftFoot",
+      "length": 0.8383,
+      "lower": "leftLowerLeg",
+      "rest": [
+       0.093,
+       0.098,
+       -0.046
+      ],
+      "stances": [
+       {
+        "covered": 0.8656,
+        "down": [
+         0.075,
+         0.3633
+        ],
+        "from": 0.6183,
+        "speed": 3.191,
+        "to": 0.8896,
+        "up": [
+         0.0748,
+         -0.5024
+        ]
+       }
+      ],
+      "upper": "leftUpperLeg"
+     },
+     {
+      "carrier": "hips",
+      "foot": "rightFoot",
+      "length": 0.8383,
+      "lower": "rightLowerLeg",
+      "rest": [
+       -0.093,
+       0.098,
+       -0.046
+      ],
+      "stances": [
+       {
+        "covered": 0.8656,
+        "down": [
+         -0.075,
+         0.3633
+        ],
+        "from": 0.2683,
+        "speed": 3.191,
+        "to": 0.5396,
+        "up": [
+         -0.0748,
+         -0.5024
+        ]
+       }
+      ],
+      "upper": "rightUpperLeg"
+     }
+    ],
+    "length": 0.7,
+    "planted": 3.191,
+    "reach": 1.268
+   },
+   "height": 1.75,
+   "mesh": "/Game/Figures/sudo/sudo/SkeletalMeshes/body.body",
+   "parts": [
+    "/Game/Figures/sudo/sudo/SkeletalMeshes/croptop.croptop",
+    "/Game/Figures/sudo/sudo/SkeletalMeshes/face.face",
+    "/Game/Figures/sudo/sudo/SkeletalMeshes/hair.hair",
+    "/Game/Figures/sudo/sudo/SkeletalMeshes/hands.hands",
+    "/Game/Figures/sudo/sudo/SkeletalMeshes/head_skin.head_skin",
+    "/Game/Figures/sudo/sudo/SkeletalMeshes/headset.headset",
+    "/Game/Figures/sudo/sudo/SkeletalMeshes/hoodie.hoodie",
+    "/Game/Figures/sudo/sudo/SkeletalMeshes/lanyard_mesh.lanyard_mesh",
+    "/Game/Figures/sudo/sudo/SkeletalMeshes/shorts.shorts",
+    "/Game/Figures/sudo/sudo/SkeletalMeshes/skirt.skirt",
+    "/Game/Figures/sudo/sudo/SkeletalMeshes/sneakers.sneakers",
+    "/Game/Figures/sudo/sudo/SkeletalMeshes/spinner.spinner",
+    "/Game/Figures/sudo/sudo/SkeletalMeshes/stockings.stockings",
+    "/Game/Figures/sudo/sudo/SkeletalMeshes/tablet_mesh.tablet_mesh",
+    "/Game/Figures/sudo/sudo/SkeletalMeshes/tail_mesh.tail_mesh"
+   ],
+   "runSpeed": 4.4
+  },
+  "volty": {
+   "clips": {
+    "attack_melee": {
+     "asset": "/Game/Figures/volty/volty/SkeletalMeshes/voltyattack_melee.voltyattack_melee",
+     "fadeIn": 0.05,
+     "loop": false,
+     "markers": {
+      "hit": 0.25
+     }
+    },
+    "attack_melee_2": {
+     "asset": "/Game/Figures/volty/volty/SkeletalMeshes/voltyattack_melee_2.voltyattack_melee_2",
+     "fadeIn": 0.05,
+     "loop": false,
+     "markers": {}
+    },
+    "attack_ranged": {
+     "asset": "/Game/Figures/volty/volty/SkeletalMeshes/voltyattack_ranged.voltyattack_ranged",
+     "fadeIn": 0.05,
+     "loop": false,
+     "markers": {
+      "fire": 0.2
+     }
+    },
+    "attack_ranged_2": {
+     "asset": "/Game/Figures/volty/volty/SkeletalMeshes/voltyattack_ranged_2.voltyattack_ranged_2",
+     "fadeIn": 0.05,
+     "loop": false,
+     "markers": {}
+    },
+    "attack_ranged_3": {
+     "asset": "/Game/Figures/volty/volty/SkeletalMeshes/voltyattack_ranged_3.voltyattack_ranged_3",
+     "fadeIn": 0.05,
+     "loop": false,
+     "markers": {}
+    },
+    "cast_cone": {
+     "asset": "/Game/Figures/volty/volty/SkeletalMeshes/voltycast_cone.voltycast_cone",
+     "fadeIn": 0.05,
+     "loop": false,
+     "markers": {
+      "cast": 0.3
+     }
+    },
+    "cast_line": {
+     "asset": "/Game/Figures/volty/volty/SkeletalMeshes/voltycast_line.voltycast_line",
+     "fadeIn": 0.05,
+     "loop": false,
+     "markers": {
+      "cast": 0.32
+     }
+    },
+    "cast_point": {
+     "asset": "/Game/Figures/volty/volty/SkeletalMeshes/voltycast_point.voltycast_point",
+     "fadeIn": 0.05,
+     "loop": false,
+     "markers": {
+      "cast": 0.34
+     }
+    },
+    "cast_self": {
+     "asset": "/Game/Figures/volty/volty/SkeletalMeshes/voltycast_self.voltycast_self",
+     "fadeIn": 0.06,
+     "loop": false,
+     "markers": {
+      "cast": 0.5
+     }
+    },
+    "cast_target": {
+     "asset": "/Game/Figures/volty/volty/SkeletalMeshes/voltycast_target.voltycast_target",
+     "fadeIn": 0.05,
+     "loop": false,
+     "markers": {
+      "cast": 0.28
+     }
+    },
+    "channel": {
+     "asset": "/Game/Figures/volty/volty/SkeletalMeshes/voltychannel.voltychannel",
+     "fadeIn": 0.18,
+     "loop": true,
+     "markers": {}
+    },
+    "dash": {
+     "asset": "/Game/Figures/volty/volty/SkeletalMeshes/voltydash.voltydash",
+     "fadeIn": 0.04,
+     "loop": false,
+     "markers": {
+      "go": 0.06,
+      "land": 0.3
+     }
+    },
+    "death": {
+     "asset": "/Game/Figures/volty/volty/SkeletalMeshes/voltydeath.voltydeath",
+     "fadeIn": 0.1,
+     "loop": false,
+     "markers": {
+      "down": 1.2
+     }
+    },
+    "hit": {
+     "asset": "/Game/Figures/volty/volty/SkeletalMeshes/voltyhit.voltyhit",
+     "fadeIn": 0.1,
+     "loop": false,
+     "markers": {
+      "peak": 0.3
+     }
+    },
+    "idle": {
+     "asset": "/Game/Figures/volty/volty/SkeletalMeshes/voltyidle.voltyidle",
+     "fadeIn": 0.2,
+     "loop": true,
+     "markers": {}
+    },
+    "respawn": {
+     "asset": "/Game/Figures/volty/volty/SkeletalMeshes/voltyrespawn.voltyrespawn",
+     "fadeIn": 0.0,
+     "loop": false,
+     "markers": {}
+    },
+    "run": {
+     "asset": "/Game/Figures/volty/volty/SkeletalMeshes/voltyrun.voltyrun",
+     "fadeIn": 0.15,
+     "loop": true,
+     "markers": {}
+    },
+    "stun": {
+     "asset": "/Game/Figures/volty/volty/SkeletalMeshes/voltystun.voltystun",
+     "fadeIn": 0.08,
+     "loop": true,
+     "markers": {}
+    },
+    "uplink": {
+     "asset": "/Game/Figures/volty/volty/SkeletalMeshes/voltyuplink.voltyuplink",
+     "fadeIn": 0.16,
+     "loop": true,
+     "markers": {}
+    },
+    "uplink_arrive": {
+     "asset": "/Game/Figures/volty/volty/SkeletalMeshes/voltyuplink_arrive.voltyuplink_arrive",
+     "fadeIn": 0.04,
+     "loop": false,
+     "markers": {
+      "land": 0.14
+     }
+    },
+    "uplink_depart": {
+     "asset": "/Game/Figures/volty/volty/SkeletalMeshes/voltyuplink_depart.voltyuplink_depart",
+     "fadeIn": 0.08,
+     "loop": false,
+     "markers": {
+      "snap": 0.18
+     }
+    },
+    "victory": {
+     "asset": "/Game/Figures/volty/volty/SkeletalMeshes/voltyvictory.voltyvictory",
+     "fadeIn": 0.25,
+     "loop": false,
+     "markers": {}
+    }
+   },
+   "gait": {
+    "clip": "run",
+    "legs": [
+     {
+      "carrier": "hips",
+      "foot": "leftFoot",
+      "length": 0.4613,
+      "lower": "leftLowerLeg",
+      "rest": [
+       0.1886,
+       0.1466,
+       0.1427
+      ],
+      "stances": [
+       {
+        "covered": 0.5261,
+        "down": [
+         0.1838,
+         0.4008
+        ],
+        "from": 0.0,
+        "speed": 4.51,
+        "to": 0.1167,
+        "up": [
+         0.1841,
+         -0.1254
+        ]
+       }
+      ],
+      "upper": "leftUpperLeg"
+     },
+     {
+      "carrier": "hips",
+      "foot": "rightFoot",
+      "length": 0.4089,
+      "lower": "rightLowerLeg",
+      "rest": [
+       -0.209,
+       0.1425,
+       0.1427
+      ],
+      "stances": [
+       {
+        "covered": 0.5261,
+        "down": [
+         -0.2043,
+         0.4008
+        ],
+        "from": 0.25,
+        "speed": 4.51,
+        "to": 0.3667,
+        "up": [
+         -0.2046,
+         -0.1254
+        ]
+       }
+      ],
+      "upper": "rightUpperLeg"
+     }
+    ],
+    "length": 0.5,
+    "planted": 4.508,
+    "reach": 0.822
+   },
+   "height": 1.9,
+   "mesh": "/Game/Figures/volty/volty/SkeletalMeshes/body.body",
+   "parts": [
+    "/Game/Figures/volty/volty/SkeletalMeshes/can_mesh.can_mesh"
+   ],
+   "runSpeed": 4.79
+  }
+ },
+ "structureModel": {
+  "core": "core",
+  "gate": "gate",
+  "middle": "node",
+  "outer": "node"
+ },
+ "structures": {
+  "core": {
+   "clips": {
+    "attack": {
+     "asset": "/Game/Figures/core/core/SkeletalMeshes/coreattack.coreattack",
+     "fadeIn": 0.05,
+     "loop": false,
+     "markers": {
+      "hit": 0.3
+     }
+    },
+    "close": {
+     "asset": "/Game/Figures/core/core/SkeletalMeshes/coreclose.coreclose",
+     "fadeIn": 0.1,
+     "loop": false,
+     "markers": {}
+    },
+    "damaged": {
+     "asset": "/Game/Figures/core/core/SkeletalMeshes/coredamaged.coredamaged",
+     "fadeIn": 0.1,
+     "loop": false,
+     "markers": {}
+    },
+    "destroyed": {
+     "asset": "/Game/Figures/core/core/SkeletalMeshes/coredestroyed.coredestroyed",
+     "fadeIn": 0.1,
+     "loop": false,
+     "markers": {}
+    },
+    "idle": {
+     "asset": "/Game/Figures/core/core/SkeletalMeshes/coreidle.coreidle",
+     "fadeIn": 0.2,
+     "loop": true,
+     "markers": {}
+    },
+    "open": {
+     "asset": "/Game/Figures/core/core/SkeletalMeshes/coreopen.coreopen",
+     "fadeIn": 0.1,
+     "loop": false,
+     "markers": {}
+    }
+   },
+   "height": 8.385,
+   "mesh": "/Game/Figures/core/core/SkeletalMeshes/core.core",
+   "parts": [],
+   "radius": 4.205
+  },
+  "gate": {
+   "clips": {
+    "attack": {
+     "asset": "/Game/Figures/gate/gate/SkeletalMeshes/gateattack.gateattack",
+     "fadeIn": 0.05,
+     "loop": false,
+     "markers": {
+      "hit": 0.3
+     }
+    },
+    "damaged": {
+     "asset": "/Game/Figures/gate/gate/SkeletalMeshes/gatedamaged.gatedamaged",
+     "fadeIn": 0.1,
+     "loop": false,
+     "markers": {}
+    },
+    "idle": {
+     "asset": "/Game/Figures/gate/gate/SkeletalMeshes/gateidle.gateidle",
+     "fadeIn": 0.2,
+     "loop": true,
+     "markers": {}
+    },
+    "reboot": {
+     "asset": "/Game/Figures/gate/gate/SkeletalMeshes/gatereboot.gatereboot",
+     "fadeIn": 0.1,
+     "loop": false,
+     "markers": {}
+    },
+    "shutdown": {
+     "asset": "/Game/Figures/gate/gate/SkeletalMeshes/gateshutdown.gateshutdown",
+     "fadeIn": 0.1,
+     "loop": false,
+     "markers": {}
+    }
+   },
+   "height": 5.263,
+   "mesh": "/Game/Figures/gate/gate/SkeletalMeshes/gate.gate",
+   "parts": [],
+   "radius": 3.303
+  },
+  "node": {
+   "clips": {
+    "attack": {
+     "asset": "/Game/Figures/node/node/SkeletalMeshes/nodeattack.nodeattack",
+     "fadeIn": 0.05,
+     "loop": false,
+     "markers": {
+      "hit": 0.45
+     }
+    },
+    "damaged": {
+     "asset": "/Game/Figures/node/node/SkeletalMeshes/nodedamaged.nodedamaged",
+     "fadeIn": 0.1,
+     "loop": false,
+     "markers": {}
+    },
+    "destroyed": {
+     "asset": "/Game/Figures/node/node/SkeletalMeshes/nodedestroyed.nodedestroyed",
+     "fadeIn": 0.1,
+     "loop": false,
+     "markers": {}
+    },
+    "idle": {
+     "asset": "/Game/Figures/node/node/SkeletalMeshes/nodeidle.nodeidle",
+     "fadeIn": 0.2,
+     "loop": true,
+     "markers": {}
+    }
+   },
+   "height": 5.712,
+   "mesh": "/Game/Figures/node/node/SkeletalMeshes/node.node",
+   "parts": [],
+   "radius": 1.36
+  }
+ },
+ "unitLift": {
+  "relay": 0.16,
+  "sensor": 0.95
+ },
+ "unitModel": {
+  "discs": "scrub_disc",
+  "hounds": "scrap_hound",
+  "mech": "wrecker_mech",
+  "melee": "drone_melee",
+  "ranged": "drone_ranged",
+  "relay": "relay",
+  "sensor": "scrub_disc",
+  "siege": "drone_siege",
+  "strays": "drone_melee",
+  "vendor": "vending_mimic",
+  "wrecker": "wrecker_mech"
+ },
+ "unitScale": {
+  "discs": 1.28,
+  "hounds": 1.35,
+  "mech": 1.02,
+  "melee": 1.15,
+  "ranged": 1.32,
+  "sensor": 0.85,
+  "siege": 1.0,
+  "strays": 1.18,
+  "vendor": 0.95,
+  "wrecker": 1.3
+ },
+ "units": {
+  "drone_melee": {
+   "clips": {
+    "attack": {
+     "asset": "/Game/Figures/drone_melee/drone_melee/SkeletalMeshes/drone_meleeattack.drone_meleeattack",
+     "fadeIn": 0.05,
+     "loop": true,
+     "markers": {
+      "hit": 0.32
+     }
+    },
+    "death": {
+     "asset": "/Game/Figures/drone_melee/drone_melee/SkeletalMeshes/drone_meleedeath.drone_meleedeath",
+     "fadeIn": 0.1,
+     "loop": false,
+     "markers": {}
+    },
+    "idle": {
+     "asset": "/Game/Figures/drone_melee/drone_melee/SkeletalMeshes/drone_meleeidle.drone_meleeidle",
+     "fadeIn": 0.2,
+     "loop": true,
+     "markers": {}
+    },
+    "move": {
+     "asset": "/Game/Figures/drone_melee/drone_melee/SkeletalMeshes/drone_meleemove.drone_meleemove",
+     "fadeIn": 0.15,
+     "loop": true,
+     "markers": {}
+    }
+   },
+   "gait": {
+    "clip": "move",
+    "legs": [
+     {
+      "carrier": "body",
+      "foot": "fft_L",
+      "length": 0.5185,
+      "lower": "flo_L",
+      "rest": [
+       0.45,
+       0.07,
+       0.32
+      ],
+      "stances": [
+       {
+        "covered": 0.2493,
+        "down": [
+         0.4502,
+         0.4445
+        ],
+        "from": 0.2925,
+        "speed": 1.511,
+        "to": 0.4575,
+        "up": [
+         0.4505,
+         0.1952
+        ]
+       },
+       {
+        "covered": 0.2493,
+        "down": [
+         0.4502,
+         0.4445
+        ],
+        "from": 0.5925,
+        "speed": 1.511,
+        "to": 0.7575,
+        "up": [
+         0.4505,
+         0.1952
+        ]
+       }
+      ],
+      "upper": "fup_L"
+     },
+     {
+      "carrier": "body",
+      "foot": "fft_R",
+      "length": 0.5185,
+      "lower": "flo_R",
+      "rest": [
+       -0.45,
+       0.07,
+       0.32
+      ],
+      "stances": [
+       {
+        "covered": 0.2493,
+        "down": [
+         -0.4502,
+         0.4445
+        ],
+        "from": 0.1425,
+        "speed": 1.511,
+        "to": 0.3075,
+        "up": [
+         -0.4505,
+         0.1952
+        ]
+       },
+       {
+        "covered": 0.2493,
+        "down": [
+         -0.4502,
+         0.4445
+        ],
+        "from": 0.4425,
+        "speed": 1.511,
+        "to": 0.6075,
+        "up": [
+         -0.4505,
+         0.1952
+        ]
+       }
+      ],
+      "upper": "fup_R"
+     },
+     {
+      "carrier": "body",
+      "foot": "bft_L",
+      "length": 0.5185,
+      "lower": "blo_L",
+      "rest": [
+       0.45,
+       0.07,
+       -0.32
+      ],
+      "stances": [
+       {
+        "covered": 0.2491,
+        "down": [
+         0.4504,
+         -0.1954
+        ],
+        "from": 0.1425,
+        "speed": 1.51,
+        "to": 0.3075,
+        "up": [
+         0.4503,
+         -0.4445
+        ]
+       },
+       {
+        "covered": 0.2491,
+        "down": [
+         0.4504,
+         -0.1954
+        ],
+        "from": 0.4425,
+        "speed": 1.51,
+        "to": 0.6075,
+        "up": [
+         0.4503,
+         -0.4445
+        ]
+       }
+      ],
+      "upper": "bup_L"
+     },
+     {
+      "carrier": "body",
+      "foot": "bft_R",
+      "length": 0.5185,
+      "lower": "blo_R",
+      "rest": [
+       -0.45,
+       0.07,
+       -0.32
+      ],
+      "stances": [
+       {
+        "covered": 0.2491,
+        "down": [
+         -0.4504,
+         -0.1954
+        ],
+        "from": 0.2925,
+        "speed": 1.51,
+        "to": 0.4575,
+        "up": [
+         -0.4503,
+         -0.4445
+        ]
+       },
+       {
+        "covered": 0.2491,
+        "down": [
+         -0.4504,
+         -0.1954
+        ],
+        "from": 0.5925,
+        "speed": 1.51,
+        "to": 0.7575,
+        "up": [
+         -0.4503,
+         -0.4445
+        ]
+       }
+      ],
+      "upper": "bup_R"
+     }
+    ],
+    "length": 0.6,
+    "planted": 1.51,
+    "reach": 1.833
+   },
+   "mesh": "/Game/Figures/drone_melee/drone_melee/SkeletalMeshes/drone_melee.drone_melee",
+   "parts": [],
+   "radius": 0.6824,
+   "speed": 1.6
+  },
+  "drone_ranged": {
+   "clips": {
+    "attack": {
+     "asset": "/Game/Figures/drone_ranged/drone_ranged/SkeletalMeshes/drone_rangedattack.drone_rangedattack",
+     "fadeIn": 0.05,
+     "loop": true,
+     "markers": {
+      "hit": 0.2
+     }
+    },
+    "death": {
+     "asset": "/Game/Figures/drone_ranged/drone_ranged/SkeletalMeshes/drone_rangeddeath.drone_rangeddeath",
+     "fadeIn": 0.1,
+     "loop": false,
+     "markers": {}
+    },
+    "idle": {
+     "asset": "/Game/Figures/drone_ranged/drone_ranged/SkeletalMeshes/drone_rangedidle.drone_rangedidle",
+     "fadeIn": 0.2,
+     "loop": true,
+     "markers": {}
+    },
+    "move": {
+     "asset": "/Game/Figures/drone_ranged/drone_ranged/SkeletalMeshes/drone_rangedmove.drone_rangedmove",
+     "fadeIn": 0.15,
+     "loop": true,
+     "markers": {}
+    }
+   },
+   "gait": {
+    "clip": "move",
+    "legs": [
+     {
+      "carrier": "pelvis",
+      "foot": "foot_L",
+      "length": 0.411,
+      "lower": "shin_L",
+      "rest": [
+       0.108,
+       0.09,
+       -0.04
+      ],
+      "stances": [
+       {
+        "covered": 0.4218,
+        "down": [
+         0.1083,
+         0.1716
+        ],
+        "from": 0.4331,
+        "speed": 1.5,
+        "to": 0.7144,
+        "up": [
+         0.1082,
+         -0.2502
+        ]
+       }
+      ],
+      "upper": "thigh_L"
+     },
+     {
+      "carrier": "pelvis",
+      "foot": "foot_R",
+      "length": 0.411,
+      "lower": "shin_R",
+      "rest": [
+       -0.108,
+       0.09,
+       -0.04
+      ],
+      "stances": [
+       {
+        "covered": 0.4177,
+        "down": [
+         -0.1079,
+         0.1689
+        ],
+        "from": 0.21,
+        "speed": 1.485,
+        "to": 0.4912,
+        "up": [
+         -0.1082,
+         -0.2488
+        ]
+       }
+      ],
+      "upper": "thigh_R"
+     }
+    ],
+    "length": 0.45,
+    "planted": 1.492,
+    "reach": 1.278
+   },
+   "mesh": "/Game/Figures/drone_ranged/drone_ranged/SkeletalMeshes/drone_ranged.drone_ranged",
+   "parts": [],
+   "radius": 0.5867,
+   "speed": 1.6
+  },
+  "drone_siege": {
+   "clips": {
+    "attack": {
+     "asset": "/Game/Figures/drone_siege/drone_siege/SkeletalMeshes/drone_siegeattack.drone_siegeattack",
+     "fadeIn": 0.05,
+     "loop": true,
+     "markers": {
+      "hit": 0.3
+     }
+    },
+    "death": {
+     "asset": "/Game/Figures/drone_siege/drone_siege/SkeletalMeshes/drone_siegedeath.drone_siegedeath",
+     "fadeIn": 0.1,
+     "loop": false,
+     "markers": {}
+    },
+    "idle": {
+     "asset": "/Game/Figures/drone_siege/drone_siege/SkeletalMeshes/drone_siegeidle.drone_siegeidle",
+     "fadeIn": 0.2,
+     "loop": true,
+     "markers": {}
+    },
+    "move": {
+     "asset": "/Game/Figures/drone_siege/drone_siege/SkeletalMeshes/drone_siegemove.drone_siegemove",
+     "fadeIn": 0.15,
+     "loop": true,
+     "markers": {}
+    }
+   },
+   "gait": {
+    "clip": "move",
+    "legs": [
+     {
+      "carrier": "body",
+      "foot": "fft_L",
+      "length": 0.4245,
+      "lower": "flo_L",
+      "rest": [
+       0.505,
+       0.085,
+       0.27
+      ],
+      "stances": [
+       {
+        "covered": 0.2329,
+        "down": [
+         0.5048,
+         0.467
+        ],
+        "from": 0.2681,
+        "speed": 1.495,
+        "to": 0.424,
+        "up": [
+         0.5053,
+         0.2341
+        ]
+       },
+       {
+        "covered": 0.2315,
+        "down": [
+         0.505,
+         0.4647
+        ],
+        "from": 0.5408,
+        "speed": 1.485,
+        "to": 0.6967,
+        "up": [
+         0.505,
+         0.2332
+        ]
+       }
+      ],
+      "upper": "fup_L"
+     },
+     {
+      "carrier": "body",
+      "foot": "fft_R",
+      "length": 0.4245,
+      "lower": "flo_R",
+      "rest": [
+       -0.505,
+       0.085,
+       0.27
+      ],
+      "stances": [
+       {
+        "covered": 0.2336,
+        "down": [
+         -0.505,
+         0.4655
+        ],
+        "from": 0.126,
+        "speed": 1.477,
+        "to": 0.2842,
+        "up": [
+         -0.5048,
+         0.2318
+        ]
+       },
+       {
+        "covered": 0.2351,
+        "down": [
+         -0.5051,
+         0.4685
+        ],
+        "from": 0.401,
+        "speed": 1.466,
+        "to": 0.5615,
+        "up": [
+         -0.5049,
+         0.2333
+        ]
+       }
+      ],
+      "upper": "fup_R"
+     },
+     {
+      "carrier": "body",
+      "foot": "bft_L",
+      "length": 0.392,
+      "lower": "blo_L",
+      "rest": [
+       0.28,
+       0.09,
+       -0.27
+      ],
+      "stances": [
+       {
+        "covered": 0.2308,
+        "down": [
+         0.2799,
+         -0.233
+        ],
+        "from": 0.2681,
+        "speed": 1.503,
+        "to": 0.4217,
+        "up": [
+         0.2801,
+         -0.4638
+        ]
+       }
+      ],
+      "upper": "bup_L"
+     },
+     {
+      "carrier": "body",
+      "foot": "bft_R",
+      "length": 0.392,
+      "lower": "blo_R",
+      "rest": [
+       -0.28,
+       0.09,
+       -0.27
+      ],
+      "stances": [
+       {
+        "covered": 0.231,
+        "down": [
+         -0.2802,
+         -0.2346
+        ],
+        "from": 0.126,
+        "speed": 1.461,
+        "to": 0.2842,
+        "up": [
+         -0.2798,
+         -0.4656
+        ]
+       },
+       {
+        "covered": 0.2324,
+        "down": [
+         -0.2799,
+         -0.2313
+        ],
+        "from": 0.401,
+        "speed": 1.47,
+        "to": 0.5592,
+        "up": [
+         -0.2798,
+         -0.4637
+        ]
+       }
+      ],
+      "upper": "bup_R"
+     },
+     {
+      "carrier": "body",
+      "foot": "mft_L",
+      "length": 0.4245,
+      "lower": "mlo_L",
+      "rest": [
+       0.525,
+       0.085,
+       -0.09
+      ],
+      "stances": [
+       {
+        "covered": 0.233,
+        "down": [
+         0.5245,
+         0.0258
+        ],
+        "from": 0.126,
+        "speed": 1.495,
+        "to": 0.2819,
+        "up": [
+         0.525,
+         -0.2072
+        ]
+       },
+       {
+        "covered": 0.2346,
+        "down": [
+         0.525,
+         0.0286
+        ],
+        "from": 0.401,
+        "speed": 1.463,
+        "to": 0.5615,
+        "up": [
+         0.5251,
+         -0.206
+        ]
+       }
+      ],
+      "upper": "mup_L"
+     },
+     {
+      "carrier": "body",
+      "foot": "mft_R",
+      "length": 0.4245,
+      "lower": "mlo_R",
+      "rest": [
+       -0.525,
+       0.085,
+       -0.09
+      ],
+      "stances": [
+       {
+        "covered": 0.2342,
+        "down": [
+         -0.5248,
+         0.0283
+        ],
+        "from": 0.2658,
+        "speed": 1.481,
+        "to": 0.424,
+        "up": [
+         -0.5247,
+         -0.2058
+        ]
+       },
+       {
+        "covered": 0.2349,
+        "down": [
+         -0.5248,
+         0.0261
+        ],
+        "from": 0.5385,
+        "speed": 1.464,
+        "to": 0.699,
+        "up": [
+         -0.5244,
+         -0.2088
+        ]
+       }
+      ],
+      "upper": "mup_R"
+     }
+    ],
+    "length": 0.55,
+    "planted": 1.477,
+    "reach": 1.273
+   },
+   "mesh": "/Game/Figures/drone_siege/drone_siege/SkeletalMeshes/drone_siege.drone_siege",
+   "parts": [],
+   "radius": 0.7086,
+   "speed": 1.6
+  },
+  "relay": {
+   "clips": {
+    "attack": {
+     "asset": "/Game/Figures/relay/relay/SkeletalMeshes/relayattack.relayattack",
+     "fadeIn": 0.05,
+     "loop": true,
+     "markers": {
+      "hit": 0.3
+     }
+    },
+    "destroyed": {
+     "asset": "/Game/Figures/relay/relay/SkeletalMeshes/relaydestroyed.relaydestroyed",
+     "fadeIn": 0.1,
+     "loop": false,
+     "markers": {}
+    },
+    "idle": {
+     "asset": "/Game/Figures/relay/relay/SkeletalMeshes/relayidle.relayidle",
+     "fadeIn": 0.2,
+     "loop": true,
+     "markers": {}
+    }
+   },
+   "mesh": "/Game/Figures/relay/relay/SkeletalMeshes/relay.relay",
+   "parts": [],
+   "radius": 1.5053,
+   "speed": 0.0
+  },
+  "scrap_hound": {
+   "clips": {
+    "attack": {
+     "asset": "/Game/Figures/scrap_hound/scrap_hound/SkeletalMeshes/scrap_houndattack.scrap_houndattack",
+     "fadeIn": 0.05,
+     "loop": true,
+     "markers": {
+      "hit": 0.42
+     }
+    },
+    "death": {
+     "asset": "/Game/Figures/scrap_hound/scrap_hound/SkeletalMeshes/scrap_hounddeath.scrap_hounddeath",
+     "fadeIn": 0.1,
+     "loop": false,
+     "markers": {}
+    },
+    "idle": {
+     "asset": "/Game/Figures/scrap_hound/scrap_hound/SkeletalMeshes/scrap_houndidle.scrap_houndidle",
+     "fadeIn": 0.2,
+     "loop": true,
+     "markers": {}
+    },
+    "move": {
+     "asset": "/Game/Figures/scrap_hound/scrap_hound/SkeletalMeshes/scrap_houndmove.scrap_houndmove",
+     "fadeIn": 0.15,
+     "loop": true,
+     "markers": {}
+    }
+   },
+   "gait": {
+    "clip": "move",
+    "legs": [
+     {
+      "carrier": "body",
+      "foot": "fl_ft_L",
+      "length": 0.5165,
+      "lower": "fl_lo_L",
+      "rest": [
+       0.095,
+       0.11,
+       0.37
+      ],
+      "stances": [
+       {
+        "covered": 0.4227,
+        "down": [
+         0.0949,
+         0.5818
+        ],
+        "from": 0.3686,
+        "speed": 2.264,
+        "to": 0.5553,
+        "up": [
+         0.0947,
+         0.1591
+        ]
+       }
+      ],
+      "upper": "fl_up_L"
+     },
+     {
+      "carrier": "body",
+      "foot": "hl_ft_L",
+      "length": 0.52,
+      "lower": "hl_lo_L",
+      "rest": [
+       0.09,
+       0.11,
+       -0.39
+      ],
+      "stances": [
+       {
+        "covered": 0.4193,
+        "down": [
+         0.0897,
+         -0.0807
+        ],
+        "from": 0.1787,
+        "speed": 2.285,
+        "to": 0.3623,
+        "up": [
+         0.0901,
+         -0.5
+        ]
+       }
+      ],
+      "upper": "hl_up_L"
+     },
+     {
+      "carrier": "body",
+      "foot": "fl_ft_R",
+      "length": 0.5165,
+      "lower": "fl_lo_R",
+      "rest": [
+       -0.095,
+       0.11,
+       0.37
+      ],
+      "stances": [
+       {
+        "covered": 0.417,
+        "down": [
+         -0.0954,
+         0.5785
+        ],
+        "from": 0.1787,
+        "speed": 2.292,
+        "to": 0.3607,
+        "up": [
+         -0.0952,
+         0.1615
+        ]
+       }
+      ],
+      "upper": "fl_up_R"
+     },
+     {
+      "carrier": "body",
+      "foot": "hl_ft_R",
+      "length": 0.52,
+      "lower": "hl_lo_R",
+      "rest": [
+       -0.09,
+       0.11,
+       -0.39
+      ],
+      "stances": [
+       {
+        "covered": 0.4225,
+        "down": [
+         -0.0901,
+         -0.0779
+        ],
+        "from": 0.3686,
+        "speed": 2.263,
+        "to": 0.5553,
+        "up": [
+         -0.0901,
+         -0.5004
+        ]
+       }
+      ],
+      "upper": "hl_up_R"
+     }
+    ],
+    "length": 0.383,
+    "planted": 2.275,
+    "reach": 1.582
+   },
+   "mesh": "/Game/Figures/scrap_hound/scrap_hound/SkeletalMeshes/scrap_hound.scrap_hound",
+   "parts": [],
+   "radius": 0.7556,
+   "speed": 2.4
+  },
+  "scrub_disc": {
+   "clips": {
+    "attack": {
+     "asset": "/Game/Figures/scrub_disc/scrub_disc/SkeletalMeshes/scrub_discattack.scrub_discattack",
+     "fadeIn": 0.05,
+     "loop": true,
+     "markers": {
+      "hit": 0.45
+     }
+    },
+    "death": {
+     "asset": "/Game/Figures/scrub_disc/scrub_disc/SkeletalMeshes/scrub_discdeath.scrub_discdeath",
+     "fadeIn": 0.1,
+     "loop": false,
+     "markers": {}
+    },
+    "idle": {
+     "asset": "/Game/Figures/scrub_disc/scrub_disc/SkeletalMeshes/scrub_discidle.scrub_discidle",
+     "fadeIn": 0.2,
+     "loop": true,
+     "markers": {}
+    },
+    "move": {
+     "asset": "/Game/Figures/scrub_disc/scrub_disc/SkeletalMeshes/scrub_discmove.scrub_discmove",
+     "fadeIn": 0.15,
+     "loop": true,
+     "markers": {}
+    }
+   },
+   "mesh": "/Game/Figures/scrub_disc/scrub_disc/SkeletalMeshes/scrub_disc.scrub_disc",
+   "parts": [],
+   "radius": 0.3512,
+   "speed": 2.2
+  },
+  "vending_mimic": {
+   "clips": {
+    "attack": {
+     "asset": "/Game/Figures/vending_mimic/vending_mimic/SkeletalMeshes/vending_mimicattack.vending_mimicattack",
+     "fadeIn": 0.05,
+     "loop": true,
+     "markers": {
+      "hit": 0.4
+     }
+    },
+    "death": {
+     "asset": "/Game/Figures/vending_mimic/vending_mimic/SkeletalMeshes/vending_mimicdeath.vending_mimicdeath",
+     "fadeIn": 0.1,
+     "loop": false,
+     "markers": {}
+    },
+    "idle": {
+     "asset": "/Game/Figures/vending_mimic/vending_mimic/SkeletalMeshes/vending_mimicidle.vending_mimicidle",
+     "fadeIn": 0.2,
+     "loop": true,
+     "markers": {}
+    },
+    "move": {
+     "asset": "/Game/Figures/vending_mimic/vending_mimic/SkeletalMeshes/vending_mimicmove.vending_mimicmove",
+     "fadeIn": 0.15,
+     "loop": true,
+     "markers": {}
+    }
+   },
+   "mesh": "/Game/Figures/vending_mimic/vending_mimic/SkeletalMeshes/vending_mimic.vending_mimic",
+   "parts": [],
+   "radius": 0.9322,
+   "speed": 1.5
+  },
+  "wrecker_mech": {
+   "clips": {
+    "attack": {
+     "asset": "/Game/Figures/wrecker_mech/wrecker_mech/SkeletalMeshes/wrecker_mechattack.wrecker_mechattack",
+     "fadeIn": 0.05,
+     "loop": true,
+     "markers": {
+      "hit": 0.8
+     }
+    },
+    "death": {
+     "asset": "/Game/Figures/wrecker_mech/wrecker_mech/SkeletalMeshes/wrecker_mechdeath.wrecker_mechdeath",
+     "fadeIn": 0.1,
+     "loop": false,
+     "markers": {}
+    },
+    "idle": {
+     "asset": "/Game/Figures/wrecker_mech/wrecker_mech/SkeletalMeshes/wrecker_mechidle.wrecker_mechidle",
+     "fadeIn": 0.2,
+     "loop": true,
+     "markers": {}
+    },
+    "move": {
+     "asset": "/Game/Figures/wrecker_mech/wrecker_mech/SkeletalMeshes/wrecker_mechmove.wrecker_mechmove",
+     "fadeIn": 0.15,
+     "loop": true,
+     "markers": {}
+    }
+   },
+   "gait": {
+    "clip": "move",
+    "legs": [
+     {
+      "carrier": "pelvis",
+      "foot": "foot_L",
+      "length": 1.0395,
+      "lower": "shin_L",
+      "rest": [
+       0.6,
+       0.38,
+       -0.02
+      ],
+      "stances": [
+       {
+        "covered": 0.5851,
+        "down": [
+         0.5999,
+         0.2725
+        ],
+        "from": 0.6503,
+        "speed": 1.35,
+        "to": 1.0839,
+        "up": [
+         0.5992,
+         -0.3126
+        ]
+       }
+      ],
+      "upper": "thigh_L"
+     },
+     {
+      "carrier": "pelvis",
+      "foot": "foot_R",
+      "length": 1.0395,
+      "lower": "shin_R",
+      "rest": [
+       -0.57,
+       0.38,
+       -0.02
+      ],
+      "stances": [
+       {
+        "covered": 0.5862,
+        "down": [
+         -0.5697,
+         0.2732
+        ],
+        "from": 0.3168,
+        "speed": 1.352,
+        "to": 0.7504,
+        "up": [
+         -0.57,
+         -0.313
+        ]
+       }
+      ],
+      "upper": "thigh_R"
+     }
+    ],
+    "length": 0.667,
+    "planted": 1.351,
+    "reach": 2.221
+   },
+   "mesh": "/Game/Figures/wrecker_mech/wrecker_mech/SkeletalMeshes/wrecker_mech.wrecker_mech",
+   "parts": [],
+   "radius": 1.285,
+   "speed": 1.4
+  }
+ }
+}

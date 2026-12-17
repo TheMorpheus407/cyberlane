@@ -1,0 +1,19 @@
+# A game in the local network, the guest's side on a machine that cannot draw the game (started with -nullrhi; its
+# proof is its log). The same steps as guest.input by intents instead of the pointer: join the host at @ADDRESS@,
+# take seat 1, play, walk once after the host did (to the map point @WALK@), be sent home when the host leaves.
+0.0 wait home
+2.0 lan join @ADDRESS@
+0.0 wait lan joined
+0.0 wait room
+0.3 seat 1
+0.0 wait loading
+0.0 wait match
+0.0 wait clock 4
+0.4 say guest side, both at the start
+0.0 wait clock 9
+0.1 say guest side, after the host walked
+1.0 walk @WALK@
+0.0 wait clock 14
+0.4 say guest side, after the guest walked
+0.0 wait lan notice
+1.0 quit

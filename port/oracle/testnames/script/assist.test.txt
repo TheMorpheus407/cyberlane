@@ -1,0 +1,12 @@
+assist-orbwalk: last hits land, and far more often than by shooting at whatever is low
+assist-orbwalk: denies its own Drones when it is told to, and still takes the last hits
+lasthit library: the forecast on a staged Drone
+orbwalk library: full attack rate while walking between the shots
+orbwalk library: the small functions
+assist-combo: control, then the skillshot into the held target
+assist-combo: follows up on a team mate's stun, and waits when the parts are not ready
+combo library: hold, arrival and the cast for each kind of aim
+assist-shop: buys its build order in the base and decides three steps by price
+assist-shop: outside the base nothing is sent
+shop library: the planner, step by step
+retreat library: towers, the decision to leave, and the Uplink home

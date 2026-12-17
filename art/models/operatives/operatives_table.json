@@ -1,0 +1,1882 @@
+{
+ "_doc": "Runtime table of the Operatives. legScale scales the shared hips translation; runSpeed is the ground speed at which the figure's run clip plants its feet (timeScale = speed / runSpeed). Axes: glTF, metres. The figure GLBs embed the shared clips after the per-figure pass (op_bake_figure.py); runSpeed belongs to those, runSpeedShared to the raw shared clips. label = the handle from the manifest.",
+ "radius": 0.5,
+ "anims": "operatives/animations/operative_anims.glb",
+ "canonical": {
+  "hipsRest": [
+   0.0,
+   1.04213,
+   0.0
+  ],
+  "legLength": 0.80935,
+  "runSpeed": 4.302
+ },
+ "clips": {
+  "idle": {
+   "duration": 1.867,
+   "loop": true,
+   "markers": {},
+   "source": "library",
+   "library": "Idle_02"
+  },
+  "run": {
+   "duration": 0.7,
+   "loop": true,
+   "markers": {
+    "authored_speed_mps": 4.302
+   },
+   "source": "library",
+   "library": "Run_02"
+  },
+  "attack_ranged": {
+   "duration": 0.667,
+   "loop": false,
+   "markers": {
+    "fire": 0.2,
+    "muzzle_canonical": [
+     -0.11,
+     1.477,
+     0.714
+    ]
+   },
+   "source": "scripted",
+   "library": null
+  },
+  "attack_melee": {
+   "duration": 1.0,
+   "loop": false,
+   "markers": {
+    "hit": 0.25
+   },
+   "source": "library",
+   "library": "Right_Hand_Sword_Slash"
+  },
+  "cast_point": {
+   "duration": 0.867,
+   "loop": false,
+   "markers": {
+    "cast": 0.34
+   },
+   "source": "scripted",
+   "library": null
+  },
+  "cast_line": {
+   "duration": 0.867,
+   "loop": false,
+   "markers": {
+    "cast": 0.32
+   },
+   "source": "scripted",
+   "library": null
+  },
+  "cast_cone": {
+   "duration": 0.833,
+   "loop": false,
+   "markers": {
+    "cast": 0.3
+   },
+   "source": "scripted",
+   "library": null
+  },
+  "cast_target": {
+   "duration": 0.8,
+   "loop": false,
+   "markers": {
+    "cast": 0.28
+   },
+   "source": "scripted",
+   "library": null
+  },
+  "cast_self": {
+   "duration": 0.9,
+   "loop": false,
+   "markers": {
+    "cast": 0.5
+   },
+   "source": "scripted",
+   "library": null
+  },
+  "channel": {
+   "duration": 1.6,
+   "loop": true,
+   "markers": {},
+   "source": "scripted",
+   "library": null
+  },
+  "dash": {
+   "duration": 0.467,
+   "loop": false,
+   "markers": {
+    "go": 0.06,
+    "land": 0.3
+   },
+   "source": "scripted",
+   "library": null
+  },
+  "hit": {
+   "duration": 0.6,
+   "loop": false,
+   "markers": {
+    "peak": 0.3
+   },
+   "source": "library",
+   "library": "Hit_Reaction_1"
+  },
+  "stun": {
+   "duration": 1.2,
+   "loop": true,
+   "markers": {},
+   "source": "scripted",
+   "library": null
+  },
+  "death": {
+   "duration": 2.2,
+   "loop": false,
+   "markers": {
+    "down": 1.2
+   },
+   "source": "library",
+   "library": "dying_backwards"
+  },
+  "respawn": {
+   "duration": 1.833,
+   "loop": false,
+   "markers": {},
+   "source": "library",
+   "library": "Arise"
+  },
+  "uplink": {
+   "duration": 1.6,
+   "loop": true,
+   "markers": {},
+   "source": "scripted",
+   "library": null
+  },
+  "victory": {
+   "duration": 2.1,
+   "loop": false,
+   "markers": {},
+   "source": "library",
+   "library": "victory"
+  },
+  "uplink_depart": {
+   "duration": 0.467,
+   "loop": false,
+   "markers": {
+    "snap": 0.18
+   },
+   "source": "scripted",
+   "library": null
+  },
+  "uplink_arrive": {
+   "duration": 0.7,
+   "loop": false,
+   "markers": {
+    "land": 0.14
+   },
+   "source": "scripted",
+   "library": null
+  }
+ },
+ "figures": {
+  "lux": {
+   "label": "LUX",
+   "glb": "operatives/lux/lux.glb",
+   "height": 1.93,
+   "skullTop": 1.87,
+   "legScale": 1.0106,
+   "runSpeed": 4.3,
+   "runSpeedShared": 4.3,
+   "hipsRest": [
+    -0.00833,
+    1.13405,
+    -0.03181
+   ],
+   "head": [
+    -0.01249,
+    1.61285,
+    -0.06779
+   ],
+   "headTop": [
+    0.0,
+    1.87,
+    0.0
+   ],
+   "neck": [
+    -0.01133,
+    1.53285,
+    -0.04691
+   ],
+   "sockets": {
+    "socket_ground": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "socket_head_top": [
+     -0.01249,
+     1.93,
+     -0.06779
+    ],
+    "socket_back": [
+     -0.01041,
+     1.46921,
+     -0.17936
+    ],
+    "socket_tail": [
+     -0.00555,
+     1.30629,
+     -0.15225
+    ],
+    "socket_shoulder_l": [
+     0.135,
+     1.629,
+     -0.012
+    ],
+    "socket_pip_lens": [
+     0.13573,
+     1.6486,
+     0.04673
+    ],
+    "socket_hand_l": [
+     0.3822,
+     0.93476,
+     -0.03682
+    ],
+    "socket_hand_r": [
+     -0.50435,
+     0.68317,
+     0.08421
+    ],
+    "socket_applicator_tip": [
+     -0.50435,
+     0.68317,
+     0.08421
+    ]
+   },
+   "springChains": {},
+   "colliders": [
+    [
+     "head",
+     [
+      0.0,
+      0.1,
+      0.0
+     ],
+     0.125
+    ],
+    [
+     "upperChest",
+     [
+      0.0,
+      -0.02,
+      0.0
+     ],
+     0.14
+    ],
+    [
+     "spine",
+     [
+      0.0,
+      0.0,
+      0.0
+     ],
+     0.125
+    ]
+   ],
+   "width": 0.8025,
+   "depth": 0.4203,
+   "helpers": [],
+   "clipVariants": [
+    "attack_melee",
+    "attack_melee_2",
+    "attack_ranged",
+    "attack_ranged_2",
+    "attack_ranged_3"
+   ],
+   "teamLight": "PIP's ring light, the fibre-optic tips of her ponytail and the Applicator's barrel strip",
+   "clipDurations": {
+    "idle": 6.0
+   }
+  },
+  "hush": {
+   "label": "HUSH",
+   "glb": "operatives/hush/hush.glb",
+   "height": 2.285,
+   "skullTop": 2.285,
+   "legScale": 1.09966,
+   "runSpeed": 5.0,
+   "runSpeedShared": 3.9,
+   "hipsRest": [
+    0.00493,
+    1.27363,
+    0.00971
+   ],
+   "head": [
+    0.0,
+    1.96866,
+    -0.06348
+   ],
+   "headTop": [
+    0.0,
+    2.285,
+    -0.06348
+   ],
+   "neck": [
+    0.00108,
+    1.87726,
+    -0.05386
+   ],
+   "sockets": {
+    "socket_ground": [
+     0.0,
+     0.0,
+     -0.0
+    ],
+    "socket_head_top": [
+     0.0,
+     2.285,
+     -0.06348
+    ],
+    "socket_back": [
+     0.00246,
+     1.66015,
+     -0.30153
+    ],
+    "socket_shoulder_l": [
+     0.33028,
+     1.90799,
+     -0.04755
+    ],
+    "socket_hand_l": [
+     0.58828,
+     0.98538,
+     0.11283
+    ],
+    "socket_hand_r": [
+     -0.59961,
+     0.98593,
+     0.12593
+    ],
+    "socket_emitter": [
+     -0.66989,
+     1.14013,
+     0.06638
+    ]
+   },
+   "springChains": {},
+   "colliders": [],
+   "width": 1.4869,
+   "depth": 0.6904,
+   "helpers": [],
+   "clipVariants": [
+    "attack_melee",
+    "attack_melee_2",
+    "attack_ranged",
+    "attack_ranged_2",
+    "attack_ranged_3"
+   ],
+   "teamLight": "the lens bar over his eyes with five round lights",
+   "barLift": 0.54,
+   "clipDurations": {
+    "idle": 5.6
+   }
+  },
+  "magpie": {
+   "label": "MAGPIE",
+   "glb": "operatives/magpie/magpie.glb",
+   "height": 1.945,
+   "skullTop": 1.805,
+   "legScale": 0.98889,
+   "runSpeed": 4.05,
+   "runSpeedShared": 4.05,
+   "hipsRest": [
+    0.0,
+    1.05474,
+    -0.04392
+   ],
+   "head": [
+    -0.0042,
+    1.57503,
+    -0.08411
+   ],
+   "headTop": [
+    0.0,
+    1.8049999999999997,
+    0.0
+   ],
+   "neck": [
+    -0.00316,
+    1.49546,
+    -0.07798
+   ],
+   "sockets": {
+    "socket_hand_r": [
+     -0.58028,
+     0.60945,
+     0.02812
+    ],
+    "socket_hand_l": [
+     0.60712,
+     0.76449,
+     -0.0021
+    ],
+    "socket_shoulder_l": [
+     0.19302,
+     1.48407,
+     -0.07837
+    ],
+    "socket_head_top": [
+     -0.0042,
+     1.945,
+     -0.08411
+    ],
+    "socket_back": [
+     -0.0021,
+     1.41462,
+     -0.23176
+    ],
+    "socket_tail": [
+     0.0,
+     1.05474,
+     -0.18392
+    ],
+    "socket_ground": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "springChains": {},
+   "colliders": [],
+   "width": 0.98,
+   "depth": 0.4162,
+   "helpers": [],
+   "clipVariants": [
+    "attack_melee",
+    "attack_melee_2",
+    "attack_ranged",
+    "attack_ranged_2",
+    "attack_ranged_3",
+    "cast_cone",
+    "cast_line",
+    "cast_point",
+    "cast_self",
+    "cast_target",
+    "channel",
+    "dash",
+    "hit",
+    "uplink",
+    "uplink_arrive",
+    "uplink_depart"
+   ],
+   "teamLight": "the plate seams of DOLORES, her cybernetic right arm",
+   "barLift": 0.0
+  },
+  "halo": {
+   "label": "HALO",
+   "glb": "operatives/halo/halo.glb",
+   "height": 1.85,
+   "skullTop": 1.85,
+   "legScale": 1.0586,
+   "runSpeed": 4.2,
+   "runSpeedShared": 4.2,
+   "hipsRest": [
+    -0.0,
+    1.09901,
+    -0.02763
+   ],
+   "head": [
+    -0.00399,
+    1.60187,
+    -0.01883
+   ],
+   "headTop": [
+    0.01614,
+    1.83335,
+    0.01548
+   ],
+   "neck": [
+    -0.00301,
+    1.52787,
+    -0.02012
+   ],
+   "sockets": {
+    "socket_hand_r": [
+     -0.38661,
+     1.00147,
+     0.29199
+    ],
+    "socket_hand_l": [
+     0.38874,
+     0.92101,
+     -0.01255
+    ],
+    "socket_shoulder_l": [
+     0.19556,
+     1.51775,
+     -0.04695
+    ],
+    "socket_head_top": [
+     0.01614,
+     1.83335,
+     0.01548
+    ],
+    "socket_back": [
+     -0.002,
+     1.40101,
+     -0.18147
+    ],
+    "socket_tail": [
+     -0.0,
+     1.01901,
+     -0.09763
+    ],
+    "socket_ground": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "springChains": {},
+   "colliders": [],
+   "width": 0.8805,
+   "depth": 0.2988,
+   "helpers": [],
+   "clipVariants": [
+    "attack_melee",
+    "attack_melee_2",
+    "attack_ranged",
+    "attack_ranged_2",
+    "attack_ranged_3",
+    "cast_cone",
+    "cast_line",
+    "cast_point",
+    "cast_self",
+    "cast_target",
+    "dash",
+    "uplink",
+    "uplink_arrive",
+    "uplink_depart"
+   ],
+   "teamLight": "the piping of his huge stand-up collar"
+  },
+  "afk": {
+   "label": "AFK",
+   "glb": "operatives/afk/afk.glb",
+   "height": 1.835,
+   "skullTop": 1.775,
+   "legScale": 0.99319,
+   "runSpeed": 2.92,
+   "runSpeedShared": 4.1,
+   "hipsRest": [
+    0.0,
+    1.07751,
+    0.05123
+   ],
+   "head": [
+    0.02053,
+    1.52924,
+    0.02069
+   ],
+   "headTop": [
+    0.02053,
+    1.835,
+    0.02069
+   ],
+   "neck": [
+    0.01507,
+    1.45226,
+    0.04006
+   ],
+   "sockets": {
+    "socket_hand_r": [
+     -0.55252,
+     1.04043,
+     0.08799
+    ],
+    "socket_hand_l": [
+     0.56895,
+     1.04454,
+     0.12106
+    ],
+    "socket_shoulder_l": [
+     0.20945,
+     1.40359,
+     0.00499
+    ],
+    "socket_head_top": [
+     0.02053,
+     1.835,
+     0.02069
+    ],
+    "socket_back": [
+     0.01027,
+     1.38456,
+     -0.15349
+    ],
+    "socket_tail": [
+     0.0,
+     1.07751,
+     -0.08877
+    ],
+    "socket_ground": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "socket_muzzle": [
+     -0.48798,
+     1.79608,
+     0.36731
+    ],
+    "socket_screen": [
+     0.58393,
+     1.76414,
+     0.3257
+    ]
+   },
+   "springChains": {},
+   "colliders": [],
+   "width": 0.7818,
+   "depth": 0.4019,
+   "helpers": [],
+   "clipVariants": [
+    "attack_melee",
+    "attack_melee_2",
+    "attack_ranged",
+    "attack_ranged_2",
+    "attack_ranged_3",
+    "cast_cone",
+    "cast_line",
+    "cast_point",
+    "cast_self",
+    "cast_target",
+    "channel",
+    "dash",
+    "hit",
+    "uplink",
+    "uplink_arrive",
+    "uplink_depart"
+   ],
+   "teamLight": "the pixel display on the chest of his hoodie",
+   "barLift": 0.3
+  },
+  "oma": {
+   "label": "OMA",
+   "glb": "operatives/oma/oma.glb",
+   "height": 1.7,
+   "skullTop": 1.6404,
+   "legScale": 0.83472,
+   "runSpeed": 1.66,
+   "runSpeedShared": 1.66,
+   "hipsRest": [
+    -0.00367,
+    0.91455,
+    -0.01323
+   ],
+   "head": [
+    -0.00367,
+    1.38396,
+    -0.04423
+   ],
+   "headTop": [
+    0.0,
+    1.6404,
+    0.0
+   ],
+   "neck": [
+    -0.00367,
+    1.3032,
+    -0.0389
+   ],
+   "sockets": {
+    "socket_hand_r": [
+     -0.4131,
+     0.78645,
+     0.0355
+    ],
+    "socket_hand_l": [
+     0.44964,
+     0.79664,
+     0.01451
+    ],
+    "socket_head_top": [
+     -0.00367,
+     1.7,
+     -0.04423
+    ],
+    "socket_ground": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "springChains": {},
+   "colliders": [],
+   "width": 1.0283,
+   "depth": 0.3836,
+   "helpers": [],
+   "clipVariants": [
+    "attack_melee",
+    "attack_melee_2",
+    "attack_ranged",
+    "attack_ranged_2",
+    "attack_ranged_3",
+    "cast_cone",
+    "cast_line",
+    "cast_point",
+    "cast_self",
+    "cast_target",
+    "channel",
+    "dash",
+    "hit",
+    "uplink",
+    "uplink_arrive",
+    "uplink_depart"
+   ],
+   "teamLight": "the two round lenses of her reading glasses"
+  },
+  "opal": {
+   "label": "OPAL",
+   "glb": "operatives/opal/opal.glb",
+   "height": 1.925,
+   "skullTop": 1.7525,
+   "legScale": 1.09616,
+   "runSpeed": 4.36,
+   "runSpeedShared": 4.36,
+   "hipsRest": [
+    -0.00415,
+    1.11865,
+    -0.0135
+   ],
+   "head": [
+    0.0,
+    1.59621,
+    -0.02754
+   ],
+   "headTop": [
+    0.0,
+    1.7525,
+    0.0
+   ],
+   "neck": [
+    -0.00128,
+    1.49864,
+    -0.02467
+   ],
+   "sockets": {
+    "socket_hand_r": [
+     -0.381,
+     0.96022,
+     0.12964
+    ],
+    "socket_hand_l": [
+     0.39768,
+     0.92204,
+     -0.00313
+    ],
+    "socket_shoulder_l": [
+     0.14951,
+     1.4867,
+     -0.01951
+    ],
+    "socket_head_top": [
+     0.0,
+     1.925,
+     -0.02754
+    ],
+    "socket_back": [
+     -0.00208,
+     1.38745,
+     -0.14287
+    ],
+    "socket_tail": [
+     -0.00415,
+     1.07865,
+     -0.1235
+    ],
+    "socket_ground": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "springChains": {},
+   "colliders": [],
+   "width": 0.8797,
+   "depth": 0.3372,
+   "helpers": [],
+   "clipVariants": [
+    "attack_melee",
+    "attack_melee_2",
+    "attack_ranged",
+    "attack_ranged_2",
+    "attack_ranged_3"
+   ],
+   "teamLight": "the large opal set in her collar",
+   "barLift": 0.42,
+   "clipDurations": {
+    "idle": 5.6
+   }
+  },
+  "volty": {
+   "label": "VOLTY",
+   "glb": "operatives/volty/volty.glb",
+   "height": 1.9,
+   "skullTop": 1.7433,
+   "legScale": 0.37216,
+   "runSpeed": 4.79,
+   "runSpeedShared": 4.79,
+   "hipsRest": [
+    -0.0041,
+    0.58355,
+    0.09761
+   ],
+   "head": [
+    0.0041,
+    1.00982,
+    0.04654
+   ],
+   "headTop": [
+    0.0,
+    1.7433,
+    0.04654
+   ],
+   "neck": [
+    0.00166,
+    0.93382,
+    0.05565
+   ],
+   "sockets": {
+    "socket_ground": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "socket_tail": [
+     0.0,
+     0.58355,
+     -0.12239
+    ],
+    "socket_back": [
+     0.0,
+     0.88194,
+     -0.17814
+    ],
+    "socket_head_top": [
+     0.0,
+     1.9,
+     0.0
+    ],
+    "socket_shoulder_l": [
+     0.22135,
+     0.96491,
+     0.07485
+    ],
+    "socket_hand_l": [
+     0.5226,
+     0.58834,
+     0.10943
+    ],
+    "socket_hand_r": [
+     -0.52395,
+     0.57622,
+     0.31159
+    ]
+   },
+   "springChains": {},
+   "colliders": [],
+   "width": 1.054,
+   "depth": 0.6223,
+   "helpers": [],
+   "clipVariants": [
+    "attack_melee",
+    "attack_melee_2",
+    "attack_ranged",
+    "attack_ranged_2",
+    "attack_ranged_3",
+    "cast_cone",
+    "cast_line",
+    "cast_point",
+    "cast_self",
+    "cast_target",
+    "dash",
+    "uplink",
+    "uplink_arrive",
+    "uplink_depart"
+   ],
+   "teamLight": "the two big round eyes of the mascot head",
+   "barLift": 0.46,
+   "clipDurations": {
+    "idle": 4.0,
+    "run": 0.5,
+    "attack_ranged": 0.7,
+    "attack_melee": 0.8
+   }
+  },
+  "mvp": {
+   "label": "MVP",
+   "glb": "operatives/mvp/mvp.glb",
+   "height": 1.88,
+   "skullTop": 1.88,
+   "legScale": 1.0,
+   "runSpeed": 4.2,
+   "runSpeedShared": 4.2,
+   "hipsRest": [
+    -0.01217,
+    1.10467,
+    0.06367
+   ],
+   "head": [
+    -0.00406,
+    1.59945,
+    0.07563
+   ],
+   "headTop": [
+    -0.00406,
+    1.88,
+    0.07563
+   ],
+   "neck": [
+    -0.00636,
+    1.515,
+    0.08137
+   ],
+   "sockets": {
+    "socket_ground": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "socket_head_top": [
+     -0.00406,
+     1.88,
+     0.07563
+    ],
+    "socket_back": [
+     0.0,
+     1.43102,
+     -0.03641
+    ],
+    "socket_tail": [
+     -0.01217,
+     1.10467,
+     0.00367
+    ],
+    "socket_shoulder_l": [
+     0.15818,
+     1.50537,
+     0.01613
+    ],
+    "socket_hand_r": [
+     -0.49031,
+     1.01112,
+     0.09966
+    ],
+    "socket_hand_l": [
+     0.49588,
+     1.00913,
+     0.1017
+    ]
+   },
+   "springChains": {},
+   "colliders": [],
+   "width": 0.9978,
+   "depth": 0.5572,
+   "helpers": [],
+   "clipVariants": [
+    "attack_melee",
+    "attack_melee_2",
+    "attack_ranged",
+    "attack_ranged_2",
+    "attack_ranged_3",
+    "cast_cone",
+    "cast_line",
+    "cast_point",
+    "cast_self",
+    "cast_target",
+    "dash",
+    "uplink",
+    "uplink_arrive",
+    "uplink_depart"
+   ],
+   "teamLight": "the round window in her chest with the mainspring"
+  },
+  "sudo": {
+   "barLift": 1.24,
+   "label": "SUDO",
+   "glb": "operatives/sudo/sudo.glb",
+   "height": 1.75,
+   "skullTop": 1.747,
+   "legScale": 0.87855,
+   "runSpeed": 4.4,
+   "runSpeedShared": 4.4,
+   "hipsRest": [
+    0.0,
+    0.965,
+    -0.012
+   ],
+   "head": [
+    0.0,
+    1.468,
+    -0.014
+   ],
+   "headTop": [
+    0.0,
+    1.747,
+    0.0
+   ],
+   "neck": [
+    0.0,
+    1.398,
+    -0.026
+   ],
+   "sockets": {
+    "socket_ground": [
+     0.0,
+     0.0,
+     -0.0
+    ],
+    "socket_head_top": [
+     0.0,
+     1.75,
+     -0.03
+    ],
+    "socket_back": [
+     0.0,
+     1.28,
+     -0.11
+    ],
+    "socket_tail": [
+     0.0,
+     1.085,
+     -0.088
+    ],
+    "socket_shoulder_l": [
+     0.15,
+     1.4,
+     -0.03
+    ],
+    "socket_hand_l": [
+     0.366,
+     0.885,
+     0.026
+    ],
+    "socket_hand_r": [
+     -0.366,
+     0.885,
+     0.026
+    ]
+   },
+   "springChains": {
+    "tail": {
+     "parent": "socket_tail",
+     "bones": [
+      "spring_tail_1",
+      "spring_tail_2",
+      "spring_tail_3",
+      "spring_tail_4",
+      "spring_tail_5",
+      "spring_tail_6",
+      "spring_tail_7",
+      "spring_tail_8",
+      "spring_tail_9",
+      "spring_tail_10",
+      "spring_tail_11",
+      "spring_tail_12",
+      "spring_tail_13",
+      "spring_tail_14",
+      "spring_tail_15",
+      "spring_tail_16",
+      "spring_tail_end"
+     ],
+     "joints": [
+      [
+       0.0,
+       1.085,
+       -0.088
+      ],
+      [
+       0.0,
+       1.10951,
+       -0.21057
+      ],
+      [
+       0.0,
+       1.13402,
+       -0.33315
+      ],
+      [
+       0.0,
+       1.15854,
+       -0.45572
+      ],
+      [
+       0.0,
+       1.18305,
+       -0.57829
+      ],
+      [
+       0.0,
+       1.20756,
+       -0.70087
+      ],
+      [
+       0.0,
+       1.23207,
+       -0.82344
+      ],
+      [
+       0.0,
+       1.25658,
+       -0.94601
+      ],
+      [
+       0.0,
+       1.2811,
+       -1.06858
+      ],
+      [
+       0.0,
+       1.30561,
+       -1.19116
+      ],
+      [
+       0.0,
+       1.33012,
+       -1.31373
+      ],
+      [
+       0.0,
+       1.35463,
+       -1.4363
+      ],
+      [
+       0.0,
+       1.37915,
+       -1.55888
+      ],
+      [
+       0.0,
+       1.40366,
+       -1.68145
+      ],
+      [
+       0.0,
+       1.42817,
+       -1.80402
+      ],
+      [
+       0.0,
+       1.45268,
+       -1.9266
+      ],
+      [
+       0.0,
+       1.47719,
+       -2.04917
+      ]
+     ],
+     "length_m": 2.0,
+     "stiffness": 0.36,
+     "drag": 0.36,
+     "gravity": 0.1,
+     "radius": 0.03,
+     "maxAngle": 0.72,
+     "maxJointBend": 1.15,
+     "keyedStiffness": 5.4,
+     "followAnimatedPath": true
+    },
+    "hair_l": {
+     "parent": "head",
+     "bones": [
+      "spring_hair_l_1",
+      "spring_hair_l_2",
+      "spring_hair_l_3",
+      "spring_hair_l_end"
+     ],
+     "joints": [
+      [
+       0.112,
+       1.497,
+       -0.068
+      ],
+      [
+       0.134,
+       1.462,
+       -0.066
+      ],
+      [
+       0.134,
+       1.428,
+       -0.065
+      ],
+      [
+       0.115,
+       1.395,
+       -0.06
+      ]
+     ],
+     "length_m": 0.1138,
+     "stiffness": 0.2,
+     "drag": 0.3,
+     "gravity": 0.3,
+     "radius": 0.03,
+     "maxAngle": 0.55,
+     "keyedStiffness": 1.2
+    },
+    "hair_bang_l": {
+     "parent": "head",
+     "bones": [
+      "spring_bang_l_1",
+      "spring_bang_l_end"
+     ],
+     "joints": [
+      [
+       0.055,
+       1.67,
+       0.092
+      ],
+      [
+       0.058,
+       1.612,
+       0.1
+      ]
+     ],
+     "length_m": 0.0586,
+     "stiffness": 0.55,
+     "drag": 0.45,
+     "gravity": 0.06,
+     "radius": 0.02,
+     "maxAngle": 0.16
+    },
+    "hair_lock_l": {
+     "parent": "head",
+     "bones": [
+      "spring_lock_l_1",
+      "spring_lock_l_end"
+     ],
+     "joints": [
+      [
+       0.073,
+       1.585,
+       0.066
+      ],
+      [
+       0.068,
+       1.46,
+       0.04
+      ]
+     ],
+     "length_m": 0.1278,
+     "stiffness": 0.42,
+     "drag": 0.4,
+     "gravity": 0.12,
+     "radius": 0.02,
+     "maxAngle": 0.24
+    },
+    "hair_ear_l": {
+     "parent": "head",
+     "bones": [
+      "spring_ear_l_1",
+      "spring_ear_l_end"
+     ],
+     "joints": [
+      [
+       0.125,
+       1.718,
+       -0.052
+      ],
+      [
+       0.17,
+       1.775,
+       -0.054
+      ]
+     ],
+     "length_m": 0.0726,
+     "stiffness": 0.7,
+     "drag": 0.5,
+     "gravity": 0.0,
+     "radius": 0.02,
+     "maxAngle": 0.1
+    },
+    "hair_r": {
+     "parent": "head",
+     "bones": [
+      "spring_hair_r_1",
+      "spring_hair_r_2",
+      "spring_hair_r_3",
+      "spring_hair_r_end"
+     ],
+     "joints": [
+      [
+       -0.112,
+       1.497,
+       -0.068
+      ],
+      [
+       -0.134,
+       1.462,
+       -0.066
+      ],
+      [
+       -0.134,
+       1.428,
+       -0.065
+      ],
+      [
+       -0.115,
+       1.395,
+       -0.06
+      ]
+     ],
+     "length_m": 0.1138,
+     "stiffness": 0.2,
+     "drag": 0.3,
+     "gravity": 0.3,
+     "radius": 0.03,
+     "maxAngle": 0.55,
+     "keyedStiffness": 1.2
+    },
+    "hair_bang_r": {
+     "parent": "head",
+     "bones": [
+      "spring_bang_r_1",
+      "spring_bang_r_end"
+     ],
+     "joints": [
+      [
+       -0.055,
+       1.67,
+       0.092
+      ],
+      [
+       -0.058,
+       1.612,
+       0.1
+      ]
+     ],
+     "length_m": 0.0586,
+     "stiffness": 0.55,
+     "drag": 0.45,
+     "gravity": 0.06,
+     "radius": 0.02,
+     "maxAngle": 0.16
+    },
+    "hair_lock_r": {
+     "parent": "head",
+     "bones": [
+      "spring_lock_r_1",
+      "spring_lock_r_end"
+     ],
+     "joints": [
+      [
+       -0.073,
+       1.585,
+       0.066
+      ],
+      [
+       -0.068,
+       1.46,
+       0.04
+      ]
+     ],
+     "length_m": 0.1278,
+     "stiffness": 0.42,
+     "drag": 0.4,
+     "gravity": 0.12,
+     "radius": 0.02,
+     "maxAngle": 0.24
+    },
+    "hair_ear_r": {
+     "parent": "head",
+     "bones": [
+      "spring_ear_r_1",
+      "spring_ear_r_end"
+     ],
+     "joints": [
+      [
+       -0.125,
+       1.718,
+       -0.052
+      ],
+      [
+       -0.17,
+       1.775,
+       -0.054
+      ]
+     ],
+     "length_m": 0.0726,
+     "stiffness": 0.7,
+     "drag": 0.5,
+     "gravity": 0.0,
+     "radius": 0.02,
+     "maxAngle": 0.1
+    },
+    "hair_bang_c": {
+     "parent": "head",
+     "bones": [
+      "spring_bang_c_1",
+      "spring_bang_c_end"
+     ],
+     "joints": [
+      [
+       0.0,
+       1.672,
+       0.098
+      ],
+      [
+       0.0,
+       1.612,
+       0.106
+      ]
+     ],
+     "length_m": 0.0605,
+     "stiffness": 0.55,
+     "drag": 0.45,
+     "gravity": 0.06,
+     "radius": 0.02,
+     "maxAngle": 0.16
+    },
+    "hair_hood": {
+     "parent": "upperChest",
+     "bones": [
+      "spring_hood_1",
+      "spring_hood_end"
+     ],
+     "joints": [
+      [
+       0.0,
+       1.405,
+       -0.105
+      ],
+      [
+       0.0,
+       1.3,
+       -0.15
+      ]
+     ],
+     "length_m": 0.1142,
+     "stiffness": 0.35,
+     "drag": 0.4,
+     "gravity": 0.15,
+     "radius": 0.04,
+     "maxAngle": 0.25
+    },
+    "lanyard": {
+     "parent": "upperChest",
+     "bones": [
+      "lanyard",
+      "lanyard_end"
+     ],
+     "joints": [
+      [
+       0.0,
+       1.2,
+       0.132
+      ],
+      [
+       0.0,
+       1.08,
+       0.13
+      ]
+     ],
+     "length_m": 0.12,
+     "stiffness": 0.2,
+     "drag": 0.25,
+     "gravity": 0.45,
+     "radius": 0.02,
+     "maxAngle": 0.7,
+     "colliderBones": [
+      "chest"
+     ]
+    },
+    "skirt_f": {
+     "parent": "hips",
+     "bones": [
+      "skirt_f",
+      "skirt_f_end"
+     ],
+     "joints": [
+      [
+       0.0,
+       0.995,
+       0.105
+      ],
+      [
+       0.0,
+       0.85,
+       0.13
+      ]
+     ],
+     "length_m": 0.1471,
+     "stiffness": 0.4,
+     "drag": 0.45,
+     "gravity": 0.12,
+     "radius": 0.035,
+     "maxAngle": 1.3,
+     "keyedStiffness": 0.5,
+     "colliderBones": [
+      "leftUpperLeg",
+      "rightUpperLeg"
+     ]
+    },
+    "skirt_fl": {
+     "parent": "hips",
+     "bones": [
+      "skirt_fl",
+      "skirt_fl_end"
+     ],
+     "joints": [
+      [
+       0.095,
+       0.995,
+       0.082
+      ],
+      [
+       0.135,
+       0.85,
+       0.11
+      ]
+     ],
+     "length_m": 0.153,
+     "stiffness": 0.4,
+     "drag": 0.45,
+     "gravity": 0.12,
+     "radius": 0.035,
+     "maxAngle": 1.3,
+     "keyedStiffness": 0.5,
+     "colliderBones": [
+      "leftUpperLeg",
+      "rightUpperLeg"
+     ]
+    },
+    "skirt_l": {
+     "parent": "hips",
+     "bones": [
+      "skirt_l",
+      "skirt_l_end"
+     ],
+     "joints": [
+      [
+       0.15,
+       0.995,
+       -0.008
+      ],
+      [
+       0.215,
+       0.85,
+       -0.012
+      ]
+     ],
+     "length_m": 0.159,
+     "stiffness": 0.4,
+     "drag": 0.45,
+     "gravity": 0.12,
+     "radius": 0.035,
+     "maxAngle": 1.3,
+     "keyedStiffness": 0.5,
+     "colliderBones": [
+      "leftUpperLeg",
+      "rightUpperLeg"
+     ]
+    },
+    "skirt_bl": {
+     "parent": "hips",
+     "bones": [
+      "skirt_bl",
+      "skirt_bl_end"
+     ],
+     "joints": [
+      [
+       0.1,
+       0.995,
+       -0.09
+      ],
+      [
+       0.145,
+       0.85,
+       -0.135
+      ]
+     ],
+     "length_m": 0.1584,
+     "stiffness": 0.4,
+     "drag": 0.45,
+     "gravity": 0.12,
+     "radius": 0.035,
+     "maxAngle": 1.3,
+     "keyedStiffness": 0.5,
+     "colliderBones": [
+      "leftUpperLeg",
+      "rightUpperLeg"
+     ]
+    },
+    "skirt_b": {
+     "parent": "hips",
+     "bones": [
+      "skirt_b",
+      "skirt_b_end"
+     ],
+     "joints": [
+      [
+       0.0,
+       0.995,
+       -0.11
+      ],
+      [
+       0.0,
+       0.85,
+       -0.165
+      ]
+     ],
+     "length_m": 0.1551,
+     "stiffness": 0.4,
+     "drag": 0.45,
+     "gravity": 0.12,
+     "radius": 0.035,
+     "maxAngle": 1.3,
+     "keyedStiffness": 0.5,
+     "colliderBones": [
+      "leftUpperLeg",
+      "rightUpperLeg"
+     ]
+    },
+    "skirt_br": {
+     "parent": "hips",
+     "bones": [
+      "skirt_br",
+      "skirt_br_end"
+     ],
+     "joints": [
+      [
+       -0.1,
+       0.995,
+       -0.09
+      ],
+      [
+       -0.145,
+       0.85,
+       -0.135
+      ]
+     ],
+     "length_m": 0.1584,
+     "stiffness": 0.4,
+     "drag": 0.45,
+     "gravity": 0.12,
+     "radius": 0.035,
+     "maxAngle": 1.3,
+     "keyedStiffness": 0.5,
+     "colliderBones": [
+      "leftUpperLeg",
+      "rightUpperLeg"
+     ]
+    },
+    "skirt_r": {
+     "parent": "hips",
+     "bones": [
+      "skirt_r",
+      "skirt_r_end"
+     ],
+     "joints": [
+      [
+       -0.15,
+       0.995,
+       -0.008
+      ],
+      [
+       -0.215,
+       0.85,
+       -0.012
+      ]
+     ],
+     "length_m": 0.159,
+     "stiffness": 0.4,
+     "drag": 0.45,
+     "gravity": 0.12,
+     "radius": 0.035,
+     "maxAngle": 1.3,
+     "keyedStiffness": 0.5,
+     "colliderBones": [
+      "leftUpperLeg",
+      "rightUpperLeg"
+     ]
+    },
+    "skirt_fr": {
+     "parent": "hips",
+     "bones": [
+      "skirt_fr",
+      "skirt_fr_end"
+     ],
+     "joints": [
+      [
+       -0.095,
+       0.995,
+       0.082
+      ],
+      [
+       -0.135,
+       0.85,
+       0.11
+      ]
+     ],
+     "length_m": 0.153,
+     "stiffness": 0.4,
+     "drag": 0.45,
+     "gravity": 0.12,
+     "radius": 0.035,
+     "maxAngle": 1.3,
+     "keyedStiffness": 0.5,
+     "colliderBones": [
+      "leftUpperLeg",
+      "rightUpperLeg"
+     ]
+    }
+   },
+   "colliders": [
+    [
+     "hips",
+     [
+      0.0,
+      -0.02,
+      0.0
+     ],
+     0.13
+    ],
+    [
+     "spine",
+     [
+      0.0,
+      0.0,
+      0.0
+     ],
+     0.11
+    ],
+    [
+     "chest",
+     [
+      0.0,
+      0.02,
+      0.02
+     ],
+     0.125
+    ],
+    [
+     "upperChest",
+     [
+      0.0,
+      0.02,
+      0.03
+     ],
+     0.135
+    ],
+    [
+     "head",
+     [
+      0.0,
+      0.135,
+      -0.026
+     ],
+     0.195
+    ],
+    [
+     "leftUpperLeg",
+     [
+      0.0,
+      -0.14,
+      0.0
+     ],
+     0.086
+    ],
+    [
+     "leftUpperLeg",
+     [
+      0.0,
+      -0.3,
+      0.0
+     ],
+     0.072
+    ],
+    [
+     "rightUpperLeg",
+     [
+      0.0,
+      -0.14,
+      0.0
+     ],
+     0.086
+    ],
+    [
+     "rightUpperLeg",
+     [
+      0.0,
+      -0.3,
+      0.0
+     ],
+     0.072
+    ],
+    [
+     "leftUpperArm",
+     [
+      0.04,
+      -0.1,
+      0.0
+     ],
+     0.06
+    ],
+    [
+     "leftLowerArm",
+     [
+      0.04,
+      -0.09,
+      0.0
+     ],
+     0.05
+    ],
+    [
+     "rightUpperArm",
+     [
+      -0.04,
+      -0.1,
+      0.0
+     ],
+     0.06
+    ],
+    [
+     "rightLowerArm",
+     [
+      -0.04,
+      -0.09,
+      0.0
+     ],
+     0.05
+    ]
+   ],
+   "width": 0.8608,
+   "depth": 0.4026,
+   "helpers": [
+    "leftUpperArmHalf",
+    "leftLowerArmHalf",
+    "leftHandHalf",
+    "leftUpperLegHalf",
+    "leftLowerLegHalf",
+    "rightUpperArmHalf",
+    "rightLowerArmHalf",
+    "rightHandHalf",
+    "rightUpperLegHalf",
+    "rightLowerLegHalf"
+   ],
+   "clipVariants": [
+    "attack_melee",
+    "attack_melee_2",
+    "attack_ranged",
+    "attack_ranged_2",
+    "attack_ranged_3"
+   ],
+   "teamLight": "the joints and the tip of her tail and the inner faces of the headset's cat ears",
+   "clipDurations": {
+    "idle": 5.6
+   }
+  }
+ }
+}

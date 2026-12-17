@@ -1,0 +1,5 @@
+// Hush stone chips use the shared slab shader (hush.md, “Slab shader” and “HushChips”).
+// HushPools supplies the centred upright quad, count and draw order.
+// Browser references in hushFx: pools.ts, shaderCommon.ts, slabShader.ts and palette.ts.
+#include "Slabs.ush"
+float4 FxHushChips(FCyberlaneFxPixel P) { return FxHushSlabs(P); }

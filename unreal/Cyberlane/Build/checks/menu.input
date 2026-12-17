@@ -1,0 +1,40 @@
+# The menu itself: the hub, every entry's panel opened in the drawer at the right and closed again, the Local network
+# drawer, then a quick match from the Quick match card. The page under the drawer never moves: each panel's still
+# shows the hub dimmed but in place, and home-after (every panel opened and closed) matches home. Against the C++
+# match server (the stand-in client offers no quick match), at 3840 x 2560 and interface scale 2 (all.sh runs it so):
+#   remote.sh server start <port>
+#   RESX=3840 RESY=2560 remote.sh play <scene> none <out dir> Build/checks/menu.input -- -CyberlaneServer=ws://127.0.0.1:<port>/ws -CyberlaneUiScale=2
+#   remote.sh server stop
+0.0 wait home
+3.0 shot home
+3.5 press Account
+5.0 shot panel-account
+5.5 press Close
+6.5 press Scripts
+8.0 shot panel-scripts
+8.5 press Close
+9.5 press Build orders
+11.0 shot panel-orders
+11.5 press Close
+12.5 press Sound
+14.0 shot panel-sound
+14.5 press Close
+15.5 press Graphics
+17.0 shot panel-graphics
+17.5 press Close
+18.5 press Settings
+20.0 shot panel-settings
+20.5 press Close
+21.5 press Keys
+23.0 shot panel-keys
+23.5 press Close
+24.5 press Find games
+26.0 shot panel-lan
+26.5 press Close
+27.5 shot home-after
+28.0 press Play
+0.0 wait loading
+0.5 shot loading
+0.0 wait match
+2.0 shot match
+2.5 quit

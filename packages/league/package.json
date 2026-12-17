@@ -1,0 +1,15 @@
+{
+  "name": "@cyberlane/league",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Headless match runner, command log, replay and seed batches.",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "dependencies": {
+    "@cyberlane/sim": "*",
+    "@cyberlane/botclient": "*",
+    "@cyberlane/script-host": "*"
+  }
+}

@@ -1,0 +1,10 @@
+pricing: basic attacks are priced by what they land on: Operatives, and the siege value on Drones and structures
+pricing: an on-hit Daemon never drops below its effect floor and adds wave and siege terms for extra classes
+pricing: what a Program does to structures adds a siege term on top and never discounts base effect cost
+pricing: control is priced as what it enables: it costs more on a build that deals more damage
+pricing: chains of control cost more than their sum, and a longer stun more than in proportion
+pricing: splitting is never cheaper for the new terms
+pricing: a rebuild of equal value costs nothing with the new terms in the build
+pricing: recharge by hits counts basic attacks for the measured share and Program hits on top
+pricing: in a mode with teams, control also counts what the allies land on a held target
+pricing: heals and shields are worth more on an armoured build, and a heal counts out of fights too

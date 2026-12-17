@@ -1,0 +1,19 @@
+{
+  "name": "bot-lockdown",
+  "version": "1.0.0",
+  "description": "Targeted burst: a stun on a unit and a heavy cast on a unit, one after the other.",
+  "api": 1,
+  "automation": "full",
+  "main": "main.lua",
+  "modules": [
+    "kit.lua",
+    "common/pilot.lua",
+    "common/lane.lua",
+    "common/jungle.lua",
+    "common/objectives.lua",
+    "common/home.lua",
+    "common/tactics.lua",
+    "common/orders.lua",
+    "common/uplink.lua"
+  ]
+}

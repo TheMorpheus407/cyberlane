@@ -1,0 +1,85 @@
+// VOLTY's lines: lightning, jets of fizz and the lock line (docs/unreal/modules/fx/volty.md, "Pools", `volty:bolts`).
+// Browser reference: voltyFx/shaders.ts:259-318. The sticker look is Sheets.ush's (namespace VoltySticker).
+// The unit shape is Runtime/Shapes.h's Strip(1, 1): U runs along the line, V across it.
+#include "Sheets.ush"
+
+namespace VoltyBolts
+{
+// x across and z along, in metres; v = z / length; ends fades both tips.
+
+// A jagged white core in a team-coloured edge, drawn anew 22 times a second, with forks that leave it and die.
+// travels: the head runs to the end in the first third of the life and the tail lets go from the start.
+FVoltyMasks Lightning(float x, float z, float v, float ends, float width, float age, float time, bool travels)
+{
+    FVoltyMasks m = (FVoltyMasks)0;
+    float seed = floor(time * 22.0);
+    float segment = z * 2.4;
+    float k = floor(segment);
+    float a = (VoltySticker::Hash(k + seed * 1.7) - 0.5) * 2.0;
+    float b = (VoltySticker::Hash(k + 1.0 + seed * 1.7) - 0.5) * 2.0;
+    float path = lerp(a, b, frac(segment)) * width * 0.30 * ends;
+    float d = x - path;
+    float core = width * 0.085 * (1.0 - 0.6 * age);
+    float seen = travels ? step(v, VoltySticker::EaseOut(age * 3.0)) * smoothstep(age * 1.3 - 0.5, age * 1.3, v) : 1.0;
+    m.White = VoltySticker::Line(d, core) * seen;
+    m.Team = VoltySticker::Line(d, core * 2.6) * seen;
+    m.Ink = VoltySticker::Line(d, core * 4.2) * seen * (1.0 - age);
+    float forks = step(0.6, VoltySticker::Hash(k + seed));
+    float fork = d - frac(segment) * width * 0.34 * forks * sign(a);
+    m.Accent = VoltySticker::Line(fork, core * 0.7) * forks * seen * (1.0 - age);
+    m.Wash = exp(-abs(d) / (width * 0.35)) * 0.35 * seen * (1.0 - age);
+    return m;
+}
+// Three thin wavy jets that spread from the start, the middle one white, with bubbles carried along at 3 m/s.
+FVoltyMasks Fizz(float x, float z, float v, float width, float age, float time)
+{
+    FVoltyMasks m = (FVoltyMasks)0;
+    for (int i = 0; i < 3; i++)
+    {
+        float fi = float(i);
+        float wobble = sin(z * (5.0 + fi * 1.7) - time * (16.0 + fi * 3.0) + fi * 2.1) * width * 0.16 * v;
+        float d = x - (fi - 1.0) * width * 0.22 * v - wobble;
+        if (i == 1) m.White = VoltySticker::Line(d, width * 0.03);
+        else m.Accent = max(m.Accent, VoltySticker::Line(d, width * 0.035));
+    }
+    float2 grid = float2(x / width * 5.0, z * 3.0 - time * 9.0);
+    m.Team = VoltySticker::Line(length(frac(grid) - 0.5) - 0.2, 0.09) * step(0.62, VoltySticker::Hash2(floor(grid))) * v;
+    float shown = step(v, VoltySticker::EaseOut(age * 2.4)) * (1.0 - age);
+    m.White *= shown;
+    m.Accent *= shown;
+    m.Team *= shown;
+    m.Wash = exp(-abs(x) / (width * 0.4)) * 0.16 * shown;
+    return m;
+}
+// A zigzag marching at 1.5 m/s: team-coloured on 65 % of each half metre, a wider pale-lime dash on the rest.
+FVoltyMasks Lock(float x, float z, float ends, float width, float time)
+{
+    FVoltyMasks m = (FVoltyMasks)0;
+    float d = x - width * 0.22 * VoltySticker::Zig(z * 2.0 - time * 3.0);
+    float dash = step(0.35, frac(z * 2.0 - time * 3.0));
+    m.Team = VoltySticker::Line(d, width * 0.06) * dash * ends;
+    m.Accent = VoltySticker::Line(d, width * 0.14) * (1.0 - dash) * ends * 0.5;
+    return m;
+}
+} // namespace VoltyBolts
+
+// Mode: 0 lightning (P1 1: it travels), 1 fizz, 2 lock. Extra = (width, length) in metres.
+float4 FxVoltyBolts(FCyberlaneFxPixel P)
+{
+    float age = saturate(P.T);
+    int mode = int(P.Mode + 0.5);
+    float width = max(P.Extra.x, 0.05);
+    float len = max(P.Extra.y, 0.1);
+    float v = P.UV.x;
+    float x = (P.UV.y - 0.5) * width;
+    float z = v * len;
+    float ends = smoothstep(0.0, 0.12, v) * (1.0 - smoothstep(0.9, 1.0, v));
+
+    FVoltyMasks m;
+    if (mode == 0) m = VoltyBolts::Lightning(x, z, v, ends, width, age, P.Time, P.P1 > 0.5);
+    else if (mode == 1) m = VoltyBolts::Fizz(x, z, v, width, age, P.Time);
+    else m = VoltyBolts::Lock(x, z, ends, width, P.Time);
+
+    // Fx.md 9: over a body a bolt keeps 58 % (0.24 + 0.76 x 0.45).
+    return VoltySticker::Compose(P, m, 1.0 - 0.55 * P.OverBody);
+}

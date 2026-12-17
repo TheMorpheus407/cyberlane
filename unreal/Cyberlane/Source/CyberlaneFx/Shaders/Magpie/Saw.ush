@@ -1,0 +1,69 @@
+// Shared scrap paint for Magpie's saw, gear, jaw and shard, from magpie.md, Pools / Scrap shader.
+// Browser sources: magpieKit.ts, geometries.ts, scrapShader.ts and palette.ts. Ground uses groundShader.ts.
+// MagpiePools supplies the tapered arc, tooth geometry, instance count and draw order.
+#pragma once
+
+float4 FxMagpieSaw(FCyberlaneFxPixel P)
+{
+    const float u = P.UV.x;
+    const float v = P.UV.y;
+    const float seed = P.Mode;
+    const bool swing = P.P1 == 0;
+    const bool plate = P.P1 == 2;
+    const float2 grid = plate ? float2(9, 5) : float2(46, 6);
+    const float2 cell = floor(P.UV * grid) + seed;
+
+    // Hash the chip and its offset neighbour for independent breakup and paint bands.
+    const float2 hashWeights = float2(127.1, 311.7);
+    const float2 chip = frac(sin(float2(dot(cell, hashWeights),
+                                        dot(cell + 7, hashWeights))) * 43758.5453);
+    const float sweep = 3.6 * P.T;
+    const float leave = smoothstep(0.42, 1.0, P.T);
+    if ((swing && u > sweep + 0.04) ||
+        leave * (1.25 - (swing ? 0.35 * u : 0.0)) > chip.x + 0.02)
+    {
+        // Nothing here (premultiplied zero). No discard: the material is also compiled as a ray tracing hit shader,
+        // where a discard does not translate, and the package then drew the default material (as in
+        // Sudo/Seals.ush, the same here).
+        return 0;
+    }
+
+    const float3 ink = float3(0.012, 0.010, 0.016);
+    const float3 verdigris = float3(0.070, 0.470, 0.290);
+    const float3 hotEdge = float3(1.0, 0.90, 0.72);
+    // Scrap shader, Body: tile the flow texture and shift each patch by the instance seed.
+    const float patina = P.Noise(P.UV * float2(1.7, 0.8) + seed * float2(0.37, 0.11)).r;
+    float3 colour = patina >= 0.60 ? verdigris : P.Accent;
+    colour *= 0.86 + 0.28 * step(0.5, chip.y);
+
+    float light;
+    if (plate)
+    {
+        const bool tip = u >= 0.74;
+        if (tip)
+            colour = u >= 0.92 ? hotEdge * 1.6 : P.Team * 1.5;
+        else if (v <= 0.10 || v >= 0.90 || u <= 0.06)
+            colour = ink;
+        light = tip ? 1.0 : 0.0;
+    }
+    else
+    {
+        // Scrap shader, Swing and ring: the ink seam sits below the teeth. The wipe front
+        // takes the brighter of the two prescribed hot paints while it passes a tooth.
+        const bool tooth = v >= 0.72;
+        const bool inkBand = v <= 0.14 || (v >= 0.62 && !tooth);
+        const bool front = swing && u >= sweep - 0.05 && P.T <= 0.3;
+        if (inkBand)
+            colour = ink;
+        else if (front)
+            colour = hotEdge * 1.8;
+        else if (tooth)
+            colour = v >= 0.9 ? hotEdge * 1.7 : P.Team * 1.45;
+        light = (tooth || front) ? 1.0 : 0.0;
+    }
+
+    // Scrap shader, Alpha: over the open road both paint and teeth use the full plate opacity.
+    const float openFigure = 1.0 - max(P.OverBody, P.OverRing);
+    const float alpha = lerp(lerp(0.08, 0.3, light), 0.96, openFigure);
+    return float4(colour * lerp(1.0, P.Intensity, light) * alpha, alpha);
+}

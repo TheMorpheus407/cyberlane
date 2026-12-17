@@ -1,0 +1,26 @@
+// Opal's prism spear material, from fx/opal.md, Pools / OpalSpear (Fx.md 5.3).
+// Browser references: opalFx/pools.ts, geometries.ts and shaders.ts.
+// OpalPools supplies the flat triangles, axial UV.x and per-facet UV.y.
+float4 FxOpalSpear(FCyberlaneFxPixel P)
+{
+    // World-position gradients span the rasterized face, including its instance scale.
+    const float3 Face = cross(ddx(P.World), ddy(P.World));
+    const float FaceLength = length(Face);
+    const float3 Normal = FaceLength > 0.0 ? Face / FaceLength : float3(0.0, 0.0, 0.0);
+    const float3 LightDirection = normalize(float3(0.35, 0.25, 0.9)); // ground x, ground y, up
+    const float Lit = 0.55 + 0.45 * abs(dot(Normal, LightDirection));
+
+    const float TwoPi = 6.283185307179586;
+    const float Phase = 0.9 * P.UV.y + 0.25 * P.UV.x + 0.1 * P.Time;
+    const float3 Sheen = float3(0.84, 0.82, 0.95)
+        + 0.13 * cos(TwoPi * (Phase + float3(0.0, 0.36, 0.64)));
+    float3 Colour = lerp(Sheen * Lit, P.Team, 0.55 * P.Extra.x);
+    const float Tip = smoothstep(0.55, 1.0, P.UV.x);
+    Colour = lerp(Colour, 1.0, 0.6 * Tip + 0.35 * step(0.92, Lit));
+
+    const float FadeIn = smoothstep(0.0, 0.08, P.T + P.Mode);
+    const float FadeOut = 1.0 - smoothstep(0.6, 1.0, P.T);
+    const float Alpha = (0.5 + 0.4 * Lit) * FadeIn * FadeOut * lerp(1.0, 0.3, P.OverBody);
+    clip(Alpha - 0.01);
+    return float4(Colour * P.Intensity * Alpha, Alpha);
+}

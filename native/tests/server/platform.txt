@@ -1,0 +1,3 @@
+# The host's own test programs.
+tests/server/milestone.test.cpp
+tests/server/accountsClient.test.cpp

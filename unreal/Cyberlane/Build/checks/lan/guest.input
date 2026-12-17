@@ -1,0 +1,36 @@
+# A game in the local network, the guest's side (run.sh fills in @ADDRESS@, the host's address with its port, and
+# @FIELD@, the pixel of the address field in the Local network drawer). The guest opens the drawer ("Find games"),
+# types the host's address, presses "Connect", moves to the host's team, plays, walks once after the host did, and
+# is sent home when the host leaves.
+0.0 wait home
+2.0 shot guest-home
+2.2 press Find games
+3.0 click @FIELD@
+3.3 type @ADDRESS@
+3.8 shot guest-typed
+0.0 wait connected
+1.0 press Connect
+0.0 wait lan joined
+0.0 wait room
+0.3 seat 1
+2.0 shot guest-room
+0.0 wait loading
+1.0 shot guest-loading
+0.0 wait match
+0.0 wait clock 4
+0.1 key SpaceBar down
+0.4 say guest side, both at the start
+0.6 shot guest-match-start
+0.9 key SpaceBar up
+0.0 wait clock 9
+0.1 say guest side, after the host walked
+1.0 beside -5 4
+1.2 key RightMouseButton tap
+0.0 wait clock 14
+0.1 key SpaceBar down
+0.4 say guest side, after the guest walked
+0.6 shot guest-match-moved
+0.9 key SpaceBar up
+0.0 wait lan notice
+1.0 shot guest-host-ended
+2.0 quit

@@ -1,0 +1,9 @@
+drones: a wave per lane and team every 30 s, the first after firstWaveSeconds (30 s)
+drones: starting values of the three types
+drones: a siege Drone every third wave, more while the enemy Gate is down
+drones: the third wave really contains the siege Drone
+drones: the team that is created first alternates from wave to wave
+drones: an unopposed Drone walks its lane and attacks the first vulnerable structure
+drones: target order is Drones, then structures, then Operatives; siege Drones take structures first
+drones: they do not attack what their team cannot see
+drones: optional growth scales Integrity and damage of new Drones with match time

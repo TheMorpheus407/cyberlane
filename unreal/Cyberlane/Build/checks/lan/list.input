@@ -1,0 +1,16 @@
+# A game in the local network, a guest that joins from the list (run.sh fills in @GAME@, the label of the game as
+# the list words it). It waits until the host's game is heard in the network, opens the Local network drawer
+# ("Find games"), presses the game there, sits in the host's room and is sent home when the host ends the game from
+# the room.
+0.0 wait home
+0.0 wait games 1
+1.0 press Find games
+1.5 shot list-home
+0.0 wait connected
+1.0 press @GAME@
+0.0 wait lan joined
+0.0 wait room
+2.0 shot list-room
+0.0 wait lan notice
+1.0 shot list-host-ended
+2.0 quit

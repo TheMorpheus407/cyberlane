@@ -1,0 +1,750 @@
+{
+ "base_shop_bay": {
+  "ultra": {
+   "bytes": 28786808,
+   "triangles": 281822,
+   "basePixels": 2048
+  },
+  "high": {
+   "bytes": 13236588,
+   "triangles": 70408,
+   "basePixels": 2048
+  },
+  "medium": {
+   "bytes": 3065412,
+   "triangles": 22489,
+   "basePixels": 1024
+  },
+  "low": {
+   "bytes": 1590052,
+   "triangles": 14030,
+   "basePixels": 512
+  }
+ },
+ "camp_scrap_heap": {
+  "ultra": {
+   "bytes": 32834136,
+   "triangles": 304837,
+   "basePixels": 2048
+  },
+  "high": {
+   "bytes": 18093532,
+   "triangles": 152384,
+   "basePixels": 2048
+  },
+  "medium": {
+   "bytes": 7774872,
+   "triangles": 97511,
+   "basePixels": 1024
+  },
+  "low": {
+   "bytes": 5031156,
+   "triangles": 60923,
+   "basePixels": 512
+  }
+ },
+ "curb_2m": {
+  "ultra": {
+   "bytes": 24049556,
+   "triangles": 298065,
+   "basePixels": 2048
+  },
+  "high": {
+   "bytes": 6480824,
+   "triangles": 4656,
+   "basePixels": 2048
+  },
+  "medium": {
+   "bytes": 861524,
+   "triangles": 1629,
+   "basePixels": 1024
+  },
+  "low": {
+   "bytes": 274380,
+   "triangles": 1141,
+   "basePixels": 512
+  }
+ },
+ "frontage_rail_4m": {
+  "ultra": {
+   "bytes": 23192408,
+   "triangles": 295399,
+   "basePixels": 2048
+  },
+  "high": {
+   "bytes": 6577068,
+   "triangles": 4614,
+   "basePixels": 2048
+  },
+  "medium": {
+   "bytes": 783488,
+   "triangles": 1615,
+   "basePixels": 1024
+  },
+  "low": {
+   "bytes": 263480,
+   "triangles": 1130,
+   "basePixels": 512
+  }
+ },
+ "neon_signboard": {
+  "ultra": {
+   "bytes": 23605016,
+   "triangles": 298416,
+   "basePixels": 2048
+  },
+  "high": {
+   "bytes": 10205816,
+   "triangles": 74599,
+   "basePixels": 2048
+  },
+  "medium": {
+   "bytes": 2251516,
+   "triangles": 23868,
+   "basePixels": 1024
+  },
+  "low": {
+   "bytes": 865640,
+   "triangles": 7456,
+   "basePixels": 512
+  }
+ },
+ "respawn_cradle": {
+  "ultra": {
+   "bytes": 25398108,
+   "triangles": 293590,
+   "basePixels": 2048
+  },
+  "high": {
+   "bytes": 11501996,
+   "triangles": 73385,
+   "basePixels": 2048
+  },
+  "medium": {
+   "bytes": 2441120,
+   "triangles": 23475,
+   "basePixels": 1024
+  },
+  "low": {
+   "bytes": 890048,
+   "triangles": 7328,
+   "basePixels": 512
+  }
+ },
+ "roof_ac": {
+  "ultra": {
+   "bytes": 23785244,
+   "triangles": 288614,
+   "basePixels": 2048
+  },
+  "high": {
+   "bytes": 8187988,
+   "triangles": 18012,
+   "basePixels": 2048
+  },
+  "medium": {
+   "bytes": 1848040,
+   "triangles": 12600,
+   "basePixels": 1024
+  },
+  "low": {
+   "bytes": 891604,
+   "triangles": 7189,
+   "basePixels": 512
+  }
+ },
+ "roof_tank": {
+  "ultra": {
+   "bytes": 24768408,
+   "triangles": 303485,
+   "basePixels": 2048
+  },
+  "high": {
+   "bytes": 8298900,
+   "triangles": 18956,
+   "basePixels": 2048
+  },
+  "medium": {
+   "bytes": 1758548,
+   "triangles": 13266,
+   "basePixels": 1024
+  },
+  "low": {
+   "bytes": 813556,
+   "triangles": 7576,
+   "basePixels": 512
+  }
+ },
+ "roof_vent": {
+  "ultra": {
+   "bytes": 28027364,
+   "triangles": 297366,
+   "basePixels": 2048
+  },
+  "high": {
+   "bytes": 10626316,
+   "triangles": 37157,
+   "basePixels": 2048
+  },
+  "medium": {
+   "bytes": 2717728,
+   "triangles": 23777,
+   "basePixels": 1024
+  },
+  "low": {
+   "bytes": 1434824,
+   "triangles": 14855,
+   "basePixels": 512
+  }
+ },
+ "service_fence_2m": {
+  "ultra": {
+   "bytes": 23643724,
+   "triangles": 297133,
+   "basePixels": 2048
+  },
+  "high": {
+   "bytes": 6464272,
+   "triangles": 9285,
+   "basePixels": 2048
+  },
+  "medium": {
+   "bytes": 1111484,
+   "triangles": 6498,
+   "basePixels": 1024
+  },
+  "low": {
+   "bytes": 519588,
+   "triangles": 4548,
+   "basePixels": 512
+  }
+ },
+ "shop_terminal": {
+  "ultra": {
+   "bytes": 22274564,
+   "triangles": 306855,
+   "basePixels": 2048
+  },
+  "high": {
+   "bytes": 9154624,
+   "triangles": 76711,
+   "basePixels": 2048
+  },
+  "medium": {
+   "bytes": 2021876,
+   "triangles": 24545,
+   "basePixels": 1024
+  },
+  "low": {
+   "bytes": 789336,
+   "triangles": 7668,
+   "basePixels": 512
+  }
+ },
+ "sign_bao": {
+  "ultra": {
+   "bytes": 22285928,
+   "triangles": 307247,
+   "basePixels": 2048
+  },
+  "high": {
+   "bytes": 9226848,
+   "triangles": 76804,
+   "basePixels": 2048
+  },
+  "medium": {
+   "bytes": 1933860,
+   "triangles": 24572,
+   "basePixels": 1024
+  },
+  "low": {
+   "bytes": 741352,
+   "triangles": 7674,
+   "basePixels": 512
+  }
+ },
+ "sign_blade_bao": {
+  "ultra": {
+   "bytes": 21224604,
+   "triangles": 293572,
+   "basePixels": 2048
+  },
+  "high": {
+   "bytes": 8007172,
+   "triangles": 73393,
+   "basePixels": 2048
+  },
+  "medium": {
+   "bytes": 1586128,
+   "triangles": 23484,
+   "basePixels": 1024
+  },
+  "low": {
+   "bytes": 627752,
+   "triangles": 7339,
+   "basePixels": 512
+  }
+ },
+ "sign_blade_opaline": {
+  "ultra": {
+   "bytes": 20676968,
+   "triangles": 295118,
+   "basePixels": 2048
+  },
+  "high": {
+   "bytes": 6906600,
+   "triangles": 73778,
+   "basePixels": 2048
+  },
+  "medium": {
+   "bytes": 1422436,
+   "triangles": 23609,
+   "basePixels": 1024
+  },
+  "low": {
+   "bytes": 546280,
+   "triangles": 7377,
+   "basePixels": 512
+  }
+ },
+ "sign_blade_sirene": {
+  "ultra": {
+   "bytes": 22243804,
+   "triangles": 294976,
+   "basePixels": 2048
+  },
+  "high": {
+   "bytes": 7717508,
+   "triangles": 73744,
+   "basePixels": 2048
+  },
+  "medium": {
+   "bytes": 1520784,
+   "triangles": 23598,
+   "basePixels": 1024
+  },
+  "low": {
+   "bytes": 575860,
+   "triangles": 7373,
+   "basePixels": 512
+  }
+ },
+ "sign_credence": {
+  "ultra": {
+   "bytes": 23079688,
+   "triangles": 304328,
+   "basePixels": 2048
+  },
+  "high": {
+   "bytes": 10175396,
+   "triangles": 76075,
+   "basePixels": 2048
+  },
+  "medium": {
+   "bytes": 2138364,
+   "triangles": 24339,
+   "basePixels": 1024
+  },
+  "low": {
+   "bytes": 814112,
+   "triangles": 7601,
+   "basePixels": 512
+  }
+ },
+ "sign_everrest": {
+  "ultra": {
+   "bytes": 23254748,
+   "triangles": 297107,
+   "basePixels": 2048
+  },
+  "high": {
+   "bytes": 7766544,
+   "triangles": 74275,
+   "basePixels": 2048
+  },
+  "medium": {
+   "bytes": 1496020,
+   "triangles": 23767,
+   "basePixels": 1024
+  },
+  "low": {
+   "bytes": 541320,
+   "triangles": 7427,
+   "basePixels": 512
+  }
+ },
+ "sign_gloss": {
+  "ultra": {
+   "bytes": 22341664,
+   "triangles": 309099,
+   "basePixels": 2048
+  },
+  "high": {
+   "bytes": 9219360,
+   "triangles": 77272,
+   "basePixels": 2048
+  },
+  "medium": {
+   "bytes": 2035508,
+   "triangles": 24724,
+   "basePixels": 1024
+  },
+  "low": {
+   "bytes": 792548,
+   "triangles": 7725,
+   "basePixels": 512
+  }
+ },
+ "sign_kestrel": {
+  "ultra": {
+   "bytes": 22692916,
+   "triangles": 302914,
+   "basePixels": 2048
+  },
+  "high": {
+   "bytes": 9819816,
+   "triangles": 75724,
+   "basePixels": 2048
+  },
+  "medium": {
+   "bytes": 2087548,
+   "triangles": 24228,
+   "basePixels": 1024
+  },
+  "low": {
+   "bytes": 805584,
+   "triangles": 7567,
+   "basePixels": 512
+  }
+ },
+ "sign_meridian": {
+  "ultra": {
+   "bytes": 23806952,
+   "triangles": 295673,
+   "basePixels": 2048
+  },
+  "high": {
+   "bytes": 8516468,
+   "triangles": 73917,
+   "basePixels": 2048
+  },
+  "medium": {
+   "bytes": 1537596,
+   "triangles": 23650,
+   "basePixels": 1024
+  },
+  "low": {
+   "bytes": 544256,
+   "triangles": 7388,
+   "basePixels": 512
+  }
+ },
+ "sign_opaline": {
+  "ultra": {
+   "bytes": 21321676,
+   "triangles": 295312,
+   "basePixels": 2048
+  },
+  "high": {
+   "bytes": 6756880,
+   "triangles": 73828,
+   "basePixels": 2048
+  },
+  "medium": {
+   "bytes": 1330040,
+   "triangles": 23623,
+   "basePixels": 1024
+  },
+  "low": {
+   "bytes": 492232,
+   "triangles": 7381,
+   "basePixels": 512
+  }
+ },
+ "sign_overvolt": {
+  "ultra": {
+   "bytes": 23315248,
+   "triangles": 303571,
+   "basePixels": 2048
+  },
+  "high": {
+   "bytes": 9955188,
+   "triangles": 75881,
+   "basePixels": 2048
+  },
+  "medium": {
+   "bytes": 2168048,
+   "triangles": 24272,
+   "basePixels": 1024
+  },
+  "low": {
+   "bytes": 836220,
+   "triangles": 7576,
+   "basePixels": 512
+  }
+ },
+ "sign_shop": {
+  "ultra": {
+   "bytes": 23276440,
+   "triangles": 311917,
+   "basePixels": 2048
+  },
+  "high": {
+   "bytes": 9450548,
+   "triangles": 77979,
+   "basePixels": 2048
+  },
+  "medium": {
+   "bytes": 1972908,
+   "triangles": 24953,
+   "basePixels": 1024
+  },
+  "low": {
+   "bytes": 757328,
+   "triangles": 7796,
+   "basePixels": 512
+  }
+ },
+ "sign_sirene": {
+  "ultra": {
+   "bytes": 22168608,
+   "triangles": 296714,
+   "basePixels": 2048
+  },
+  "high": {
+   "bytes": 7480332,
+   "triangles": 74178,
+   "basePixels": 2048
+  },
+  "medium": {
+   "bytes": 1506036,
+   "triangles": 23736,
+   "basePixels": 1024
+  },
+  "low": {
+   "bytes": 557072,
+   "triangles": 7417,
+   "basePixels": 512
+  }
+ },
+ "street_bike": {
+  "ultra": {
+   "bytes": 26472832,
+   "triangles": 305508,
+   "basePixels": 2048
+  },
+  "high": {
+   "bytes": 11537584,
+   "triangles": 76360,
+   "basePixels": 2048
+  },
+  "medium": {
+   "bytes": 2568880,
+   "triangles": 24422,
+   "basePixels": 1024
+  },
+  "low": {
+   "bytes": 1417784,
+   "triangles": 15257,
+   "basePixels": 512
+  }
+ },
+ "street_bollard_lamp": {
+  "ultra": {
+   "bytes": 22546408,
+   "triangles": 313476,
+   "basePixels": 2048
+  },
+  "high": {
+   "bytes": 7408076,
+   "triangles": 9793,
+   "basePixels": 2048
+  },
+  "medium": {
+   "bytes": 1220288,
+   "triangles": 3425,
+   "basePixels": 1024
+  },
+  "low": {
+   "bytes": 507924,
+   "triangles": 2397,
+   "basePixels": 512
+  }
+ },
+ "street_lamp_neon": {
+  "ultra": {
+   "bytes": 21985720,
+   "triangles": 304531,
+   "basePixels": 2048
+  },
+  "high": {
+   "bytes": 9169668,
+   "triangles": 76130,
+   "basePixels": 2048
+  },
+  "medium": {
+   "bytes": 1966120,
+   "triangles": 24360,
+   "basePixels": 1024
+  },
+  "low": {
+   "bytes": 758288,
+   "triangles": 7611,
+   "basePixels": 512
+  }
+ },
+ "trench_edge_2m": {
+  "ultra": {
+   "bytes": 20396944,
+   "triangles": 298386,
+   "basePixels": 2048
+  },
+  "high": {
+   "bytes": 4302120,
+   "triangles": 4662,
+   "basePixels": 2048
+  },
+  "medium": {
+   "bytes": 540436,
+   "triangles": 1630,
+   "basePixels": 1024
+  },
+  "low": {
+   "bytes": 204896,
+   "triangles": 1142,
+   "basePixels": 512
+  }
+ },
+ "vending_glow": {
+  "ultra": {
+   "bytes": 25773020,
+   "triangles": 294735,
+   "basePixels": 2048
+  },
+  "high": {
+   "bytes": 11587612,
+   "triangles": 73666,
+   "basePixels": 2048
+  },
+  "medium": {
+   "bytes": 2618272,
+   "triangles": 23561,
+   "basePixels": 1024
+  },
+  "low": {
+   "bytes": 956764,
+   "triangles": 7350,
+   "basePixels": 512
+  }
+ },
+ "wall_2m": {
+  "ultra": {
+   "bytes": 25284948,
+   "triangles": 296257,
+   "basePixels": 2048
+  },
+  "high": {
+   "bytes": 6893976,
+   "triangles": 4629,
+   "basePixels": 2048
+  },
+  "medium": {
+   "bytes": 803484,
+   "triangles": 1619,
+   "basePixels": 1024
+  },
+  "low": {
+   "bytes": 256456,
+   "triangles": 1133,
+   "basePixels": 512
+  }
+ },
+ "wall_4m": {
+  "ultra": {
+   "bytes": 23145692,
+   "triangles": 295186,
+   "basePixels": 2048
+  },
+  "high": {
+   "bytes": 5995672,
+   "triangles": 4612,
+   "basePixels": 2048
+  },
+  "medium": {
+   "bytes": 696696,
+   "triangles": 1614,
+   "basePixels": 1024
+  },
+  "low": {
+   "bytes": 241200,
+   "triangles": 1130,
+   "basePixels": 512
+  }
+ },
+ "wall_corner_in": {
+  "ultra": {
+   "bytes": 21962836,
+   "triangles": 298789,
+   "basePixels": 2048
+  },
+  "high": {
+   "bytes": 6940676,
+   "triangles": 9322,
+   "basePixels": 2048
+  },
+  "medium": {
+   "bytes": 1244388,
+   "triangles": 6519,
+   "basePixels": 1024
+  },
+  "low": {
+   "bytes": 592516,
+   "triangles": 4560,
+   "basePixels": 512
+  }
+ },
+ "wall_corner_out": {
+  "ultra": {
+   "bytes": 21148348,
+   "triangles": 295545,
+   "basePixels": 2048
+  },
+  "high": {
+   "bytes": 4095024,
+   "triangles": 4617,
+   "basePixels": 2048
+  },
+  "medium": {
+   "bytes": 559876,
+   "triangles": 3231,
+   "basePixels": 1024
+  },
+  "low": {
+   "bytes": 198580,
+   "triangles": 1131,
+   "basePixels": 512
+  }
+ },
+ "wall_end": {
+  "ultra": {
+   "bytes": 20155344,
+   "triangles": 296755,
+   "basePixels": 2048
+  },
+  "high": {
+   "bytes": 3588100,
+   "triangles": 4635,
+   "basePixels": 2048
+  },
+  "medium": {
+   "bytes": 535472,
+   "triangles": 1621,
+   "basePixels": 1024
+  },
+  "low": {
+   "bytes": 222412,
+   "triangles": 1135,
+   "basePixels": 512
+  }
+ }
+}

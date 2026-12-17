@@ -1,0 +1,7 @@
+heal source and critical metadata follow the source's visibility at the event tick
+body stat lifesteal: heals 100% basic attacks, 50% Programs/Daemons, 33% DoTs, halved vs Drones, 0 vs structures, cut by heal_reduction
+body stat critChance: deterministic 1.75x cadence on Operatives/Drones, never crits structures, hashed in hashWorld
+body stats kineticPen and techPen: ignore target Plating/Firewall selectively and synergise with damage
+body stat healPower: amplifies outgoing def.heal and def.shield, cut by heal_reduction, ignores natural regen
+body stat rechargeHaste: accelerates Program recharge sources and synergises with charged Programs
+protocol v6 SelfView exposes all 6 new body stats accurately

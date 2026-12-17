@@ -1,0 +1,9 @@
+{
+  // Uses real Node APIs (node:sqlite, node:crypto), so it is checked with @types/node as its own project, like the server.
+  "extends": "../../tsconfig.json",
+  "compilerOptions": {
+    "types": ["node"]
+  },
+  "include": ["src/**/*.ts", "test/**/*.ts"],
+  "exclude": []
+}

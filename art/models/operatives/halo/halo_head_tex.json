@@ -1,0 +1,16 @@
+{
+ "triangles_head_neck": 4662,
+ "triangles_region": 1291,
+ "redraw": {
+  "scale": 1.0926,
+  "shift_px": [
+   -43.3,
+   2.4
+  ],
+  "silhouette_iou": 0.8017,
+  "interior_share": 0.802
+ },
+ "palette_k": 18,
+ "led_mode": "none",
+ "texels_per_metre": 2466
+}

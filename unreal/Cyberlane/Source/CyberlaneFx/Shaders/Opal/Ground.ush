@@ -1,0 +1,56 @@
+// Opal's ground disc material, from the OpalGround pool in docs/unreal/modules/fx/opal.md.
+// Browser references: opalFx/pools.ts, geometries.ts and shaders.ts.
+// OpalPools supplies the disc fan, its UVs, the pool capacity and the draw order.
+namespace Ground
+{
+    static const float FullTurn = 6.28318530718;
+}
+
+float4 FxOpalGround(FCyberlaneFxPixel P)
+{
+    // The ground shader uses uParam.y (P1) for the look. MeshPools writes
+    // the age envelope times budget to uParam.w (Mode) for ground-fade pools.
+    const float GroundLook = P.P1;
+    const float GroundFade = P.Mode;
+    const float2 Disc = 2.0 * P.UV - 1.0;
+    const float Radius = length(Disc);
+    const float Width = max(1.5 * fwidth(Radius), 0.006);
+    clip(1.0 - Radius);
+
+    float Rim = 1.0 - smoothstep(0.0, 2.0 * Width, abs(Radius - 0.965));
+    float Hairline = 1.0 - smoothstep(0.0, Width, abs(Radius - 0.885));
+    const float Angle = Radius > 0.0 ? frac(atan2(Disc.x, -Disc.y) / Ground::FullTurn + 0.5) : 0.5;
+    if (GroundLook == 2.0)
+    {
+        Rim *= 0.25 + 0.75 * step(Angle, P.Extra.x);
+    }
+
+    const float Flow = P.Noise(Disc * 0.32 + float2(0.02, -0.013) * P.Time).r;
+    const float Detail = P.Noise(Disc * 0.71 - float2(0.016 * P.Time, 0.3)).g;
+    const float Mist = P.Extra.y * (1.0 - smoothstep(0.45, 1.0, Radius))
+        * (0.10 + 0.68 * Flow * Detail) * smoothstep(0.0, 0.25, P.T);
+
+    float Emblem = 0.0;
+    float Shine = 0.0;
+    if (GroundLook == 1.0)
+    {
+        const float2 Oval = Disc / float2(0.34, 0.52);
+        const float OvalRadius = length(Oval);
+        Emblem = 1.0 - smoothstep(0.0, 0.05, abs(OvalRadius - 1.0));
+        const float2 Highlight = (Oval - float2(-0.3, 0.42)) * float2(1.0, 2.2);
+        Shine = (1.0 - smoothstep(0.0, 0.5, length(Highlight))) * step(OvalRadius, 1.0);
+        Hairline = max(Hairline, 1.0 - smoothstep(0.0, Width, abs(Radius - 0.78)));
+    }
+
+    const float Phase = Angle + 0.4 * Radius + 0.03 * P.Time;
+    const float3 Sheen = float3(0.84, 0.82, 0.95)
+        + 0.13 * cos(Ground::FullTurn * (Phase + float3(0.0, 0.36, 0.64)));
+    float3 Colour = lerp(Sheen, P.Team, 0.85 * Rim);
+    Colour = lerp(Colour, float3(1.0, 1.0, 1.0), 0.7 * Shine);
+
+    const float OpenFigure = 1.0 - max(P.OverBody, P.OverRing);
+    const float Alpha = (0.9 * Rim + 0.5 * Hairline + Mist + 0.75 * Emblem + 0.5 * Shine)
+        * GroundFade * lerp(0.08, 1.0, OpenFigure);
+    clip(Alpha - 0.008);
+    return float4(Colour * P.Intensity * Alpha, Alpha);
+}

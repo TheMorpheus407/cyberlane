@@ -1,0 +1,18 @@
+name: public-check
+# Nothing of the private workshop enters this repository (tools/public-check/README.md). The general rules only:
+# the maintainers' private list is applied by their hooks before a push.
+on:
+  push:
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python3 tools/public-check/check.py --no-local-warning
+      - run: python3 tools/legacy-check/check.py

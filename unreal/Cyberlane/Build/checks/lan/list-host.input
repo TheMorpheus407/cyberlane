@@ -1,0 +1,12 @@
+# The host of list.input: hosts, waits for the guest that joins from the list, and ends the game from the room.
+0.0 wait home
+2.0 press Host a game
+0.0 wait lan hosting
+0.0 wait room
+0.0 wait humans 2
+3.0 shot list-host-room
+0.0 wait connected
+1.5 press End game
+0.0 wait home
+1.5 shot list-host-home-after
+2.5 quit

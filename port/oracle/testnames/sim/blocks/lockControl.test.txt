@@ -1,0 +1,10 @@
+cc.blind resolver: causes target's basic attacks to miss while its Programs still land
+cc.blind price: grows with duration
+cc.disarm resolver: stops target from firing basic attacks while allowing Programs
+cc.disarm price: grows with duration
+cc.ground resolver: blocks blinks and dashes while permitting non-mobility casts
+cc.ground price: grows with duration
+cc.tether resolver: triggers onHold if target stays in range, snaps harmlessly if target escapes
+cc.tether price: wider breakRange and shorter fuse cost more
+cc.break resolver: suspends target's passive standing bonuses and on-hit Daemons for duration
+cc.break price: grows with duration

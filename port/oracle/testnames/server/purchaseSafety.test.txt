@@ -1,0 +1,4 @@
+server purchase safety: live WS refuses un-toggled negative-stat maxed build at tick 0
+server purchase safety: live WS delayed-shield buy -> cast -> sell -> rebuy -> sell mints zero Credits
+server purchase safety: live WS bound commit rejects omitted quote.refund when refund is nonzero
+server purchase safety (invariant f): server & shared validators agree on malformed and deep ASTs

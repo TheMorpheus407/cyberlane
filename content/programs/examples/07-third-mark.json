@@ -1,0 +1,27 @@
+{
+  "recipe": 7,
+  "class": "Daemon: every basic attack marks its target; the third mark is consumed for Override damage as a share of maximum Integrity",
+  "fidelity": "approximate",
+  "missing": ["a minimum for percentage damage (the damage has a cap against non-Operatives, but no floor)"],
+  "programs": [
+    {
+      "id": "thirdmark",
+      "name": "Third Mark",
+      "root": {
+        "block": "act.passive",
+        "trigger": {
+          "block": "trg.on_attack_hit",
+          "effects": [
+            {
+              "block": "stk.stack",
+              "key": "mark",
+              "seconds": 3.5,
+              "threshold": 3,
+              "onThreshold": [{ "block": "dmg.direct", "type": "override", "pctOf": "max", "pct": 0.07, "pctCap": 120 }]
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

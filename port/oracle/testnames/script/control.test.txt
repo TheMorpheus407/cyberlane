@@ -1,0 +1,16 @@
+levels: domains of commands and what each level permits
+levels: a full script may send everything
+levels: a no-movement script cannot move, and is told so
+levels: a base script can only shop
+levels: the host decides, not the script's own check
+levels: without movement, an attack is passed on only if the target is in range
+mode: a package that asks for more than the mode permits is refused
+switches: a domain that is switched off is dropped, the others go on
+pause: a paused script is not run and sends nothing; it goes on after the pause
+hand: a manual command has priority in its domain for one second
+hand: active manual channel blocks script move, attack, and cancel for its full duration
+hand & noMovement: mobility Programs are blocked during manual movement and under noMovement tier
+hand: the script can read its control state and manual movement blocks out-of-range chase attacks
+limits: at most one ping and one message per second, and no more than sixteen commands a window
+team channel: pings and messages reach a team mate's script as events
+commands of a script are checked by the rules core like a hand's

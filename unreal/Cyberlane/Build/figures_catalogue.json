@@ -1,0 +1,3195 @@
+{
+ "afk": {
+  "clips": {
+   "attack_melee": "/Game/Figures/afk/afk/SkeletalMeshes/afkattack_melee.afkattack_melee",
+   "attack_melee_2": "/Game/Figures/afk/afk/SkeletalMeshes/afkattack_melee_2.afkattack_melee_2",
+   "attack_ranged": "/Game/Figures/afk/afk/SkeletalMeshes/afkattack_ranged.afkattack_ranged",
+   "attack_ranged_2": "/Game/Figures/afk/afk/SkeletalMeshes/afkattack_ranged_2.afkattack_ranged_2",
+   "attack_ranged_3": "/Game/Figures/afk/afk/SkeletalMeshes/afkattack_ranged_3.afkattack_ranged_3",
+   "cast_cone": "/Game/Figures/afk/afk/SkeletalMeshes/afkcast_cone.afkcast_cone",
+   "cast_line": "/Game/Figures/afk/afk/SkeletalMeshes/afkcast_line.afkcast_line",
+   "cast_point": "/Game/Figures/afk/afk/SkeletalMeshes/afkcast_point.afkcast_point",
+   "cast_self": "/Game/Figures/afk/afk/SkeletalMeshes/afkcast_self.afkcast_self",
+   "cast_target": "/Game/Figures/afk/afk/SkeletalMeshes/afkcast_target.afkcast_target",
+   "channel": "/Game/Figures/afk/afk/SkeletalMeshes/afkchannel.afkchannel",
+   "dash": "/Game/Figures/afk/afk/SkeletalMeshes/afkdash.afkdash",
+   "death": "/Game/Figures/afk/afk/SkeletalMeshes/afkdeath.afkdeath",
+   "hit": "/Game/Figures/afk/afk/SkeletalMeshes/afkhit.afkhit",
+   "idle": "/Game/Figures/afk/afk/SkeletalMeshes/afkidle.afkidle",
+   "respawn": "/Game/Figures/afk/afk/SkeletalMeshes/afkrespawn.afkrespawn",
+   "run": "/Game/Figures/afk/afk/SkeletalMeshes/afkrun.afkrun",
+   "stun": "/Game/Figures/afk/afk/SkeletalMeshes/afkstun.afkstun",
+   "uplink": "/Game/Figures/afk/afk/SkeletalMeshes/afkuplink.afkuplink",
+   "uplink_arrive": "/Game/Figures/afk/afk/SkeletalMeshes/afkuplink_arrive.afkuplink_arrive",
+   "uplink_depart": "/Game/Figures/afk/afk/SkeletalMeshes/afkuplink_depart.afkuplink_depart",
+   "victory": "/Game/Figures/afk/afk/SkeletalMeshes/afkvictory.afkvictory"
+  },
+  "mesh": "/Game/Figures/afk/afk/SkeletalMeshes/body.body",
+  "parts": [
+   "/Game/Figures/afk/afk/SkeletalMeshes/noodles.noodles",
+   "/Game/Figures/afk/afk/SkeletalMeshes/phone.phone"
+  ],
+  "proof": {
+   "attack_melee": {
+    "cm": 0.0,
+    "deg": 0.0001,
+    "imported_seconds": 1.0,
+    "ok": true,
+    "raw_cm": 0.0,
+    "raw_deg": 0.0001,
+    "scale": 0.0,
+    "seconds": 1.0
+   },
+   "attack_melee_2": {
+    "cm": 0.0,
+    "deg": 0.0001,
+    "imported_seconds": 1.0,
+    "ok": true,
+    "raw_cm": 0.0,
+    "raw_deg": 0.0001,
+    "scale": 0.0,
+    "seconds": 1.0
+   },
+   "attack_ranged": {
+    "cm": 0.0,
+    "deg": 0.0001,
+    "imported_seconds": 0.667,
+    "ok": true,
+    "raw_cm": 0.0,
+    "raw_deg": 0.0001,
+    "scale": 0.0,
+    "seconds": 0.667
+   },
+   "attack_ranged_2": {
+    "cm": 0.0,
+    "deg": 0.0001,
+    "imported_seconds": 0.667,
+    "ok": true,
+    "raw_cm": 0.0,
+    "raw_deg": 0.0001,
+    "scale": 0.0,
+    "seconds": 0.667
+   },
+   "attack_ranged_3": {
+    "cm": 0.0,
+    "deg": 0.0001,
+    "imported_seconds": 0.667,
+    "ok": true,
+    "raw_cm": 0.0,
+    "raw_deg": 0.0001,
+    "scale": 0.0,
+    "seconds": 0.667
+   },
+   "cast_cone": {
+    "cm": 0.0,
+    "deg": 0.0001,
+    "imported_seconds": 0.833,
+    "ok": true,
+    "raw_cm": 0.0,
+    "raw_deg": 0.0001,
+    "scale": 0.0,
+    "seconds": 0.833
+   },
+   "cast_line": {
+    "cm": 0.0,
+    "deg": 0.0001,
+    "imported_seconds": 0.867,
+    "ok": true,
+    "raw_cm": 0.0,
+    "raw_deg": 0.0001,
+    "scale": 0.0,
+    "seconds": 0.867
+   },
+   "cast_point": {
+    "cm": 0.0001,
+    "deg": 0.0001,
+    "imported_seconds": 0.867,
+    "ok": true,
+    "raw_cm": 0.0001,
+    "raw_deg": 0.0001,
+    "scale": 0.0,
+    "seconds": 0.867
+   },
+   "cast_self": {
+    "cm": 0.0,
+    "deg": 0.0001,
+    "imported_seconds": 0.9,
+    "ok": true,
+    "raw_cm": 0.0,
+    "raw_deg": 0.0001,
+    "scale": 0.0,
+    "seconds": 0.9
+   },
+   "cast_target": {
+    "cm": 0.0,
+    "deg": 0.0001,
+    "imported_seconds": 0.8,
+    "ok": true,
+    "raw_cm": 0.0,
+    "raw_deg": 0.0001,
+    "scale": 0.0,
+    "seconds": 0.8
+   },
+   "channel": {
+    "cm": 0.0,
+    "deg": 0.0001,
+    "imported_seconds": 1.6,
+    "ok": true,
+    "raw_cm": 0.0,
+    "raw_deg": 0.0001,
+    "scale": 0.0,
+    "seconds": 1.6
+   },
+   "dash": {
+    "cm": 0.0001,
+    "deg": 0.0001,
+    "imported_seconds": 0.467,
+    "ok": true,
+    "raw_cm": 0.0001,
+    "raw_deg": 0.0001,
+    "scale": 0.0,
+    "seconds": 0.467
+   },
+   "death": {
+    "cm": 0.0,
+    "deg": 0.0001,
+    "imported_seconds": 2.2,
+    "ok": true,
+    "raw_cm": 0.0,
+    "raw_deg": 0.0001,
+    "scale": 0.0,
+    "seconds": 2.2
+   },
+   "hit": {
+    "cm": 0.0,
+    "deg": 0.0001,
+    "imported_seconds": 0.6,
+    "ok": true,
+    "raw_cm": 0.0,
+    "raw_deg": 0.0001,
+    "scale": 0.0,
+    "seconds": 0.6
+   },
+   "idle": {
+    "cm": 0.0,
+    "deg": 0.0001,
+    "imported_seconds": 1.867,
+    "ok": true,
+    "raw_cm": 0.0,
+    "raw_deg": 0.0001,
+    "scale": 0.0,
+    "seconds": 1.867
+   },
+   "respawn": {
+    "cm": 0.0,
+    "deg": 0.0001,
+    "imported_seconds": 1.833,
+    "ok": true,
+    "raw_cm": 0.0,
+    "raw_deg": 0.0001,
+    "scale": 0.0,
+    "seconds": 1.833
+   },
+   "run": {
+    "cm": 0.0001,
+    "deg": 0.0001,
+    "imported_seconds": 0.7,
+    "ok": true,
+    "raw_cm": 0.0001,
+    "raw_deg": 0.0001,
+    "scale": 0.0,
+    "seconds": 0.7
+   },
+   "stun": {
+    "cm": 0.0,
+    "deg": 0.0001,
+    "imported_seconds": 1.2,
+    "ok": true,
+    "raw_cm": 0.0,
+    "raw_deg": 0.0001,
+    "scale": 0.0,
+    "seconds": 1.2
+   },
+   "uplink": {
+    "cm": 0.0,
+    "deg": 0.0001,
+    "imported_seconds": 1.6,
+    "ok": true,
+    "raw_cm": 0.0,
+    "raw_deg": 0.0001,
+    "scale": 0.0,
+    "seconds": 1.6
+   },
+   "uplink_arrive": {
+    "cm": 0.0,
+    "deg": 0.0001,
+    "imported_seconds": 0.7,
+    "ok": true,
+    "raw_cm": 0.0,
+    "raw_deg": 0.0001,
+    "scale": 0.0,
+    "seconds": 0.7
+   },
+   "uplink_depart": {
+    "cm": 0.0,
+    "deg": 0.0001,
+    "imported_seconds": 0.467,
+    "ok": true,
+    "raw_cm": 0.0,
+    "raw_deg": 0.0001,
+    "scale": 0.0,
+    "seconds": 0.467
+   },
+   "victory": {
+    "cm": 0.0,
+    "deg": 0.0001,
+    "imported_seconds": 2.1,
+    "ok": true,
+    "raw_cm": 0.0,
+    "raw_deg": 0.0001,
+    "scale": 0.0,
+    "seconds": 2.1
+   }
+  },
+  "sha256": "2de7d7d5257a2800dcc15373e8ad50419e9f819b2089e050ea604e7d8cc667d9",
+  "skeleton": "/Game/Figures/afk/afk/SkeletalMeshes/body_Skeleton.body_Skeleton"
+ },
+ "core": {
+  "clips": {
+   "attack": "/Game/Figures/core/core/SkeletalMeshes/coreattack.coreattack",
+   "close": "/Game/Figures/core/core/SkeletalMeshes/coreclose.coreclose",
+   "damaged": "/Game/Figures/core/core/SkeletalMeshes/coredamaged.coredamaged",
+   "destroyed": "/Game/Figures/core/core/SkeletalMeshes/coredestroyed.coredestroyed",
+   "idle": "/Game/Figures/core/core/SkeletalMeshes/coreidle.coreidle",
+   "open": "/Game/Figures/core/core/SkeletalMeshes/coreopen.coreopen"
+  },
+  "mesh": "/Game/Figures/core/core/SkeletalMeshes/core.core",
+  "parts": [],
+  "proof": {
+   "attack": {
+    "cm": 0.0,
+    "deg": 0.0,
+    "imported_seconds": 1.2,
+    "ok": true,
+    "raw_cm": 0.0,
+    "raw_deg": 0.0,
+    "scale": 0.0,
+    "seconds": 1.2
+   },
+   "close": {
+    "cm": 0.0002,
+    "deg": 0.0,
+    "imported_seconds": 1.4,
+    "ok": true,
+    "raw_cm": 0.0002,
+    "raw_deg": 0.0,
+    "scale": 0.0,
+    "seconds": 1.4
+   },
+   "damaged": {
+    "cm": 0.0,
+    "deg": 0.0001,
+    "imported_seconds": 1.4,
+    "ok": true,
+    "raw_cm": 0.0,
+    "raw_deg": 0.0001,
+    "scale": 0.0,
+    "seconds": 1.4
+   },
+   "destroyed": {
+    "cm": 0.0002,
+    "deg": 0.0001,
+    "imported_seconds": 3.2,
+    "ok": true,
+    "raw_cm": 0.0002,
+    "raw_deg": 0.0001,
+    "scale": 0.0,
+    "seconds": 3.2
+   },
+   "idle": {
+    "cm": 0.0,
+    "deg": 0.0,
+    "imported_seconds": 6.0,
+    "ok": true,
+    "raw_cm": 0.0,
+    "raw_deg": 0.0,
+    "scale": 0.0,
+    "seconds": 6.0
+   },
+   "open": {
+    "cm": 0.0002,
+    "deg": 0.0,
+    "imported_seconds": 1.7,
+    "ok": true,
+    "raw_cm": 0.0002,
+    "raw_deg": 0.0,
+    "scale": 0.0,
+    "seconds": 1.7
+   }
+  },
+  "sha256": "b956cc1068ec15a7e3048705ccf7e8810ed60917f57743137e406a5e964ea9a1",
+  "skeleton": "/Game/Figures/core/core/SkeletalMeshes/core_Skeleton.core_Skeleton"
+ },
+ "drone_melee": {
+  "clips": {
+   "attack": "/Game/Figures/drone_melee/drone_melee/SkeletalMeshes/drone_meleeattack.drone_meleeattack",
+   "death": "/Game/Figures/drone_melee/drone_melee/SkeletalMeshes/drone_meleedeath.drone_meleedeath",
+   "idle": "/Game/Figures/drone_melee/drone_melee/SkeletalMeshes/drone_meleeidle.drone_meleeidle",
+   "move": "/Game/Figures/drone_melee/drone_melee/SkeletalMeshes/drone_meleemove.drone_meleemove"
+  },
+  "mesh": "/Game/Figures/drone_melee/drone_melee/SkeletalMeshes/drone_melee.drone_melee",
+  "parts": [],
+  "proof": {
+   "attack": {
+    "cm": 0.0,
+    "deg": 0.0001,
+    "imported_seconds": 0.9,
+    "ok": true,
+    "raw_cm": 0.0,
+    "raw_deg": 0.0001,
+    "scale": 0.0,
+    "seconds": 0.9
+   },
+   "death": {
+    "cm": 0.0,
+    "deg": 0.0001,
+    "imported_seconds": 1.3,
+    "ok": true,
+    "raw_cm": 0.0,
+    "raw_deg": 0.0001,
+    "scale": 0.0,
+    "seconds": 1.3
+   },
+   "idle": {
+    "cm": 0.0001,
+    "deg": 0.0001,
+    "imported_seconds": 2.0,
+    "ok": true,
+    "raw_cm": 0.0001,
+    "raw_deg": 0.0001,
+    "scale": 0.0,
+    "seconds": 2.0
+   },
+   "move": {
+    "cm": 0.0,
+    "deg": 0.0001,
+    "imported_seconds": 0.6,
+    "ok": true,
+    "raw_cm": 0.0,
+    "raw_deg": 0.0001,
+    "scale": 0.0,
+    "seconds": 0.6
+   }
+  },
+  "sha256": "80949fb0f2a554a2fa3dc47f5c28ebc3363b22345a9f2bde967e36edeb9a8feb",
+  "skeleton": "/Game/Figures/drone_melee/drone_melee/SkeletalMeshes/drone_melee_Skeleton.drone_melee_Skeleton"
+ },
+ "drone_ranged": {
+  "clips": {
+   "attack": "/Game/Figures/drone_ranged/drone_ranged/SkeletalMeshes/drone_rangedattack.drone_rangedattack",
+   "death": "/Game/Figures/drone_ranged/drone_ranged/SkeletalMeshes/drone_rangeddeath.drone_rangeddeath",
+   "idle": "/Game/Figures/drone_ranged/drone_ranged/SkeletalMeshes/drone_rangedidle.drone_rangedidle",
+   "move": "/Game/Figures/drone_ranged/drone_ranged/SkeletalMeshes/drone_rangedmove.drone_rangedmove"
+  },
+  "mesh": "/Game/Figures/drone_ranged/drone_ranged/SkeletalMeshes/drone_ranged.drone_ranged",
+  "parts": [],
+  "proof": {
+   "attack": {
+    "cm": 0.0,
+    "deg": 0.0,
+    "imported_seconds": 1.0,
+    "ok": true,
+    "raw_cm": 0.0,
+    "raw_deg": 0.0,
+    "scale": 0.0,
+    "seconds": 1.0
+   },
+   "death": {
+    "cm": 0.004,
+    "deg": 0.0111,
+    "imported_seconds": 1.5,
+    "ok": true,
+    "raw_cm": 0.004,
+    "raw_deg": 0.0111,
+    "scale": 0.0,
+    "seconds": 1.5
+   },
+   "idle": {
+    "cm": 0.0,
+    "deg": 0.0,
+    "imported_seconds": 3.0,
+    "ok": true,
+    "raw_cm": 0.0,
+    "raw_deg": 0.0,
+    "scale": 0.0,
+    "seconds": 3.0
+   },
+   "move": {
+    "cm": 0.0,
+    "deg": 0.0001,
+    "imported_seconds": 0.45,
+    "ok": true,
+    "raw_cm": 0.0,
+    "raw_deg": 0.0001,
+    "scale": 0.0,
+    "seconds": 0.45
+   }
+  },
+  "sha256": "467cb5d2c68dda82395e5ac0cd48ad81e8ed9c0ed8e2528ece41a4a9c28033c3",
+  "skeleton": "/Game/Figures/drone_ranged/drone_ranged/SkeletalMeshes/drone_ranged_Skeleton.drone_ranged_Skeleton"
+ },
+ "drone_siege": {
+  "clips": {
+   "attack": "/Game/Figures/drone_siege/drone_siege/SkeletalMeshes/drone_siegeattack.drone_siegeattack",
+   "death": "/Game/Figures/drone_siege/drone_siege/SkeletalMeshes/drone_siegedeath.drone_siegedeath",
+   "idle": "/Game/Figures/drone_siege/drone_siege/SkeletalMeshes/drone_siegeidle.drone_siegeidle",
+   "move": "/Game/Figures/drone_siege/drone_siege/SkeletalMeshes/drone_siegemove.drone_siegemove"
+  },
+  "mesh": "/Game/Figures/drone_siege/drone_siege/SkeletalMeshes/drone_siege.drone_siege",
+  "parts": [],
+  "proof": {
+   "attack": {
+    "cm": 0.0,
+    "deg": 0.0002,
+    "imported_seconds": 1.6,
+    "ok": true,
+    "raw_cm": 0.0,
+    "raw_deg": 0.0002,
+    "scale": 0.0,
+    "seconds": 1.6
+   },
+   "death": {
+    "cm": 0.0,
+    "deg": 0.0,
+    "imported_seconds": 1.5,
+    "ok": true,
+    "raw_cm": 0.0,
+    "raw_deg": 0.0,
+    "scale": 0.0,
+    "seconds": 1.5
+   },
+   "idle": {
+    "cm": 0.0002,
+    "deg": 0.0006,
+    "imported_seconds": 3.0,
+    "ok": true,
+    "raw_cm": 0.0002,
+    "raw_deg": 0.0006,
+    "scale": 0.0,
+    "seconds": 3.0
+   },
+   "move": {
+    "cm": 0.0,
+    "deg": 0.0001,
+    "imported_seconds": 0.55,
+    "ok": true,
+    "raw_cm": 0.0,
+    "raw_deg": 0.0001,
+    "scale": 0.0,
+    "seconds": 0.55
+   }
+  },
+  "sha256": "b605e19f11f93d000885f29fa7a8cb68cd825fc56ce16df4334cdb2fbb071873",
+  "skeleton": "/Game/Figures/drone_siege/drone_siege/SkeletalMeshes/drone_siege_Skeleton.drone_siege_Skeleton"
+ },
+ "gate": {
+  "clips": {
+   "attack": "/Game/Figures/gate/gate/SkeletalMeshes/gateattack.gateattack",
+   "damaged": "/Game/Figures/gate/gate/SkeletalMeshes/gatedamaged.gatedamaged",
+   "idle": "/Game/Figures/gate/gate/SkeletalMeshes/gateidle.gateidle",
+   "reboot": "/Game/Figures/gate/gate/SkeletalMeshes/gatereboot.gatereboot",
+   "shutdown": "/Game/Figures/gate/gate/SkeletalMeshes/gateshutdown.gateshutdown"
+  },
+  "mesh": "/Game/Figures/gate/gate/SkeletalMeshes/gate.gate",
+  "parts": [],
+  "proof": {
+   "attack": {
+    "cm": 0.0,
+    "deg": 0.0,
+    "imported_seconds": 1.4,
+    "ok": true,
+    "raw_cm": 0.0,
+    "raw_deg": 0.0,
+    "scale": 0.0,
+    "seconds": 1.4
+   },
+   "damaged": {
+    "cm": 0.0,
+    "deg": 0.0001,
+    "imported_seconds": 1.4,
+    "ok": true,
+    "raw_cm": 0.0,
+    "raw_deg": 0.0001,
+    "scale": 0.0,
+    "seconds": 1.4
+   },
+   "idle": {
+    "cm": 0.0,
+    "deg": 0.0,
+    "imported_seconds": 5.0,
+    "ok": true,
+    "raw_cm": 0.0,
+    "raw_deg": 0.0,
+    "scale": 0.0,
+    "seconds": 5.0
+   },
+   "reboot": {
+    "cm": 0.0,
+    "deg": 0.0,
+    "imported_seconds": 1.7,
+    "ok": true,
+    "raw_cm": 0.0,
+    "raw_deg": 0.0,
+    "scale": 0.0,
+    "seconds": 1.7
+   },
+   "shutdown": {
+    "cm": 0.0,
+    "deg": 0.0,
+    "imported_seconds": 1.8,
+    "ok": true,
+    "raw_cm": 0.0,
+    "raw_deg": 0.0,
+    "scale": 0.0,
+    "seconds": 1.8
+   }
+  },
+  "sha256": "14479069fa0c1528d28962c36cf4fdceabea43e5f101fc45a079d8f1e9a532d3",
+  "skeleton": "/Game/Figures/gate/gate/SkeletalMeshes/gate_Skeleton.gate_Skeleton"
+ },
+ "halo": {
+  "clips": {
+   "attack_melee": "/Game/Figures/halo/halo/SkeletalMeshes/haloattack_melee.haloattack_melee",
+   "attack_melee_2": "/Game/Figures/halo/halo/SkeletalMeshes/haloattack_melee_2.haloattack_melee_2",
+   "attack_ranged": "/Game/Figures/halo/halo/SkeletalMeshes/haloattack_ranged.haloattack_ranged",
+   "attack_ranged_2": "/Game/Figures/halo/halo/SkeletalMeshes/haloattack_ranged_2.haloattack_ranged_2",
+   "attack_ranged_3": "/Game/Figures/halo/halo/SkeletalMeshes/haloattack_ranged_3.haloattack_ranged_3",
+   "cast_cone": "/Game/Figures/halo/halo/SkeletalMeshes/halocast_cone.halocast_cone",
+   "cast_line": "/Game/Figures/halo/halo/SkeletalMeshes/halocast_line.halocast_line",
+   "cast_point": "/Game/Figures/halo/halo/SkeletalMeshes/halocast_point.halocast_point",
+   "cast_self": "/Game/Figures/halo/halo/SkeletalMeshes/halocast_self.halocast_self",
+   "cast_target": "/Game/Figures/halo/halo/SkeletalMeshes/halocast_target.halocast_target",
+   "channel": "/Game/Figures/halo/halo/SkeletalMeshes/halochannel.halochannel",
+   "dash": "/Game/Figures/halo/halo/SkeletalMeshes/halodash.halodash",
+   "death": "/Game/Figures/halo/halo/SkeletalMeshes/halodeath.halodeath",
+   "hit": "/Game/Figures/halo/halo/SkeletalMeshes/halohit.halohit",
+   "idle": "/Game/Figures/halo/halo/SkeletalMeshes/haloidle.haloidle",
+   "respawn": "/Game/Figures/halo/halo/SkeletalMeshes/halorespawn.halorespawn",
+   "run": "/Game/Figures/halo/halo/SkeletalMeshes/halorun.halorun",
+   "stun": "/Game/Figures/halo/halo/SkeletalMeshes/halostun.halostun",
+   "uplink": "/Game/Figures/halo/halo/SkeletalMeshes/halouplink.halouplink",
+   "uplink_arrive": "/Game/Figures/halo/halo/SkeletalMeshes/halouplink_arrive.halouplink_arrive",
+   "uplink_depart": "/Game/Figures/halo/halo/SkeletalMeshes/halouplink_depart.halouplink_depart",
+   "victory": "/Game/Figures/halo/halo/SkeletalMeshes/halovictory.halovictory"
+  },
+  "mesh": "/Game/Figures/halo/halo/SkeletalMeshes/body.body",
+  "parts": [
+   "/Game/Figures/halo/halo/SkeletalMeshes/mic_pistol.mic_pistol"
+  ],
+  "proof": {
+   "attack_melee": {
+    "cm": 0.0001,
+    "deg": 0.0001,
+    "imported_seconds": 1.0,
+    "ok": true,
+    "raw_cm": 0.0001,
+    "raw_deg": 0.0001,
+    "scale": 0.0,
+    "seconds": 1.0
+   },
+   "attack_melee_2": {
+    "cm": 0.0001,
+    "deg": 0.0001,
+    "imported_seconds": 1.0,
+    "ok": true,
+    "raw_cm": 0.0001,
+    "raw_deg": 0.0001,
+    "scale": 0.0,
+    "seconds": 1.0
+   },
+   "attack_ranged": {
+    "cm": 0.0,
+    "deg": 0.0001,
+    "imported_seconds": 0.667,
+    "ok": true,
+    "raw_cm": 0.0,
+    "raw_deg": 0.0001,
+    "scale": 0.0,
+    "seconds": 0.667
+   },
+   "attack_ranged_2": {
+    "cm": 0.0001,
+    "deg": 0.0001,
+    "imported_seconds": 0.667,
+    "ok": true,
+    "raw_cm": 0.0001,
+    "raw_deg": 0.0001,
+    "scale": 0.0,
+    "seconds": 0.667
+   },
+   "attack_ranged_3": {
+    "cm": 0.0001,
+    "deg": 0.0001,
+    "imported_seconds": 0.667,
+    "ok": true,
+    "raw_cm": 0.0001,
+    "raw_deg": 0.0001,
+    "scale": 0.0,
+    "seconds": 0.667
+   },
+   "cast_cone": {
+    "cm": 0.0001,
+    "deg": 0.0001,
+    "imported_seconds": 0.833,
+    "ok": true,
+    "raw_cm": 0.0001,
+    "raw_deg": 0.0001,
+    "scale": 0.0,
+    "seconds": 0.833
+   },
+   "cast_line": {
+    "cm": 0.0001,
+    "deg": 0.0001,
+    "imported_seconds": 0.867,
+    "ok": true,
+    "raw_cm": 0.0001,
+    "raw_deg": 0.0001,
+    "scale": 0.0,
+    "seconds": 0.867
+   },
+   "cast_point": {
+    "cm": 0.0001,
+    "deg": 0.0001,
+    "imported_seconds": 0.867,
+    "ok": true,
+    "raw_cm": 0.0001,
+    "raw_deg": 0.0001,
+    "scale": 0.0,
+    "seconds": 0.867
+   },
+   "cast_self": {
+    "cm": 0.0001,
+    "deg": 0.0,
+    "imported_seconds": 0.9,
+    "ok": true,
+    "raw_cm": 0.0001,
+    "raw_deg": 0.0,
+    "scale": 0.0,
+    "seconds": 0.9
+   },
+   "cast_target": {
+    "cm": 0.0001,
+    "deg": 0.0001,
+    "imported_seconds": 0.8,
+    "ok": true,
+    "raw_cm": 0.0001,
+    "raw_deg": 0.0001,
+    "scale": 0.0,
+    "seconds": 0.8
+   },
+   "channel": {
+    "cm": 0.0,
+    "deg": 0.0001,
+    "imported_seconds": 1.6,
+    "ok": true,
+    "raw_cm": 0.0,
+    "raw_deg": 0.0001,
+    "scale": 0.0,
+    "seconds": 1.6
+   },
+   "dash": {
+    "cm": 0.0001,
+    "deg": 0.0001,
+    "imported_seconds": 0.467,
+    "ok": true,
+    "raw_cm": 0.0001,
+    "raw_deg": 0.0001,
+    "scale": 0.0,
+    "seconds": 0.467
+   },
+   "death": {
+    "cm": 0.0001,
+    "deg": 0.0001,
+    "imported_seconds": 2.2,
+    "ok": true,
+    "raw_cm": 0.0001,
+    "raw_deg": 0.0001,
+    "scale": 0.0,
+    "seconds": 2.2
+   },
+   "hit": {
+    "cm": 0.0,
+    "deg": 0.0001,
+    "imported_seconds": 0.6,
+    "ok": true,
+    "raw_cm": 0.0,
+    "raw_deg": 0.0001,
+    "scale": 0.0,
+    "seconds": 0.6
+   },
+   "idle": {
+    "cm": 0.0,
+    "deg": 0.0,
+    "imported_seconds": 1.867,
+    "ok": true,
+    "raw_cm": 0.0,
+    "raw_deg": 0.0,
+    "scale": 0.0,
+    "seconds": 1.867
+   },
+   "respawn": {
+    "cm": 0.0083,
+    "deg": 0.0128,
+    "imported_seconds": 1.833,
+    "ok": true,
+    "raw_cm": 0.0083,
+    "raw_deg": 0.0128,
+    "scale": 0.0,
+    "seconds": 1.833
+   },
+   "run": {
+    "cm": 0.0001,
+    "deg": 0.0001,
+    "imported_seconds": 0.7,
+    "ok": true,
+    "raw_cm": 0.0001,
+    "raw_deg": 0.0001,
+    "scale": 0.0,
+    "seconds": 0.7
+   },
+   "stun": {
+    "cm": 0.0001,
+    "deg": 0.0001,
+    "imported_seconds": 1.2,
+    "ok": true,
+    "raw_cm": 0.0001,
+    "raw_deg": 0.0001,
+    "scale": 0.0,
+    "seconds": 1.2
+   },
+   "uplink": {
+    "cm": 0.0,
+    "deg": 0.0001,
+    "imported_seconds": 1.6,
+    "ok": true,
+    "raw_cm": 0.0,
+    "raw_deg": 0.0001,
+    "scale": 0.0,
+    "seconds": 1.6
+   },
+   "uplink_arrive": {
+    "cm": 0.0001,
+    "deg": 0.0001,
+    "imported_seconds": 0.7,
+    "ok": true,
+    "raw_cm": 0.0001,
+    "raw_deg": 0.0001,
+    "scale": 0.0,
+    "seconds": 0.7
+   },
+   "uplink_depart": {
+    "cm": 0.0,
+    "deg": 0.0001,
+    "imported_seconds": 0.467,
+    "ok": true,
+    "raw_cm": 0.0,
+    "raw_deg": 0.0001,
+    "scale": 0.0,
+    "seconds": 0.467
+   },
+   "victory": {
+    "cm": 0.0001,
+    "deg": 0.0001,
+    "imported_seconds": 2.1,
+    "ok": true,
+    "raw_cm": 0.0001,
+    "raw_deg": 0.0001,
+    "scale": 0.0,
+    "seconds": 2.1
+   }
+  },
+  "sha256": "04462b6580cf89f5c7a7d97b72c30916fa23424d4b2d5a398fbba80eb3518488",
+  "skeleton": "/Game/Figures/halo/halo/SkeletalMeshes/body_Skeleton.body_Skeleton"
+ },
+ "hush": {
+  "clips": {
+   "attack_melee": "/Game/Figures/hush/hush/SkeletalMeshes/hushattack_melee.hushattack_melee",
+   "attack_melee_2": "/Game/Figures/hush/hush/SkeletalMeshes/hushattack_melee_2.hushattack_melee_2",
+   "attack_ranged": "/Game/Figures/hush/hush/SkeletalMeshes/hushattack_ranged.hushattack_ranged",
+   "attack_ranged_2": "/Game/Figures/hush/hush/SkeletalMeshes/hushattack_ranged_2.hushattack_ranged_2",
+   "attack_ranged_3": "/Game/Figures/hush/hush/SkeletalMeshes/hushattack_ranged_3.hushattack_ranged_3",
+   "cast_cone": "/Game/Figures/hush/hush/SkeletalMeshes/hushcast_cone.hushcast_cone",
+   "cast_line": "/Game/Figures/hush/hush/SkeletalMeshes/hushcast_line.hushcast_line",
+   "cast_point": "/Game/Figures/hush/hush/SkeletalMeshes/hushcast_point.hushcast_point",
+   "cast_self": "/Game/Figures/hush/hush/SkeletalMeshes/hushcast_self.hushcast_self",
+   "cast_target": "/Game/Figures/hush/hush/SkeletalMeshes/hushcast_target.hushcast_target",
+   "channel": "/Game/Figures/hush/hush/SkeletalMeshes/hushchannel.hushchannel",
+   "dash": "/Game/Figures/hush/hush/SkeletalMeshes/hushdash.hushdash",
+   "death": "/Game/Figures/hush/hush/SkeletalMeshes/hushdeath.hushdeath",
+   "hit": "/Game/Figures/hush/hush/SkeletalMeshes/hushhit.hushhit",
+   "idle": "/Game/Figures/hush/hush/SkeletalMeshes/hushidle.hushidle",
+   "respawn": "/Game/Figures/hush/hush/SkeletalMeshes/hushrespawn.hushrespawn",
+   "run": "/Game/Figures/hush/hush/SkeletalMeshes/hushrun.hushrun",
+   "stun": "/Game/Figures/hush/hush/SkeletalMeshes/hushstun.hushstun",
+   "uplink": "/Game/Figures/hush/hush/SkeletalMeshes/hushuplink.hushuplink",
+   "uplink_arrive": "/Game/Figures/hush/hush/SkeletalMeshes/hushuplink_arrive.hushuplink_arrive",
+   "uplink_depart": "/Game/Figures/hush/hush/SkeletalMeshes/hushuplink_depart.hushuplink_depart",
+   "victory": "/Game/Figures/hush/hush/SkeletalMeshes/hushvictory.hushvictory"
+  },
+  "mesh": "/Game/Figures/hush/hush/SkeletalMeshes/boots.boots",
+  "parts": [
+   "/Game/Figures/hush/hush/SkeletalMeshes/coat.coat",
+   "/Game/Figures/hush/hush/SkeletalMeshes/cranes.cranes",
+   "/Game/Figures/hush/hush/SkeletalMeshes/forearms.forearms",
+   "/Game/Figures/hush/hush/SkeletalMeshes/head_skin.head_skin",
+   "/Game/Figures/hush/hush/SkeletalMeshes/plates.plates",
+   "/Game/Figures/hush/hush/SkeletalMeshes/respirator.respirator",
+   "/Game/Figures/hush/hush/SkeletalMeshes/stole.stole",
+   "/Game/Figures/hush/hush/SkeletalMeshes/trousers.trousers"
+  ],
+  "proof": {
+   "attack_melee": {
+    "cm": 0.0001,
+    "deg": 0.0001,
+    "imported_seconds": 0.85,
+    "ok": true,
+    "raw_cm": 0.0001,
+    "raw_deg": 0.0001,
+    "scale": 0.0,
+    "seconds": 0.85
+   },
+   "attack_melee_2": {
+    "cm": 0.0001,
+    "deg": 0.0001,
+    "imported_seconds": 0.9,
+    "ok": true,
+    "raw_cm": 0.0001,
+    "raw_deg": 0.0001,
+    "scale": 0.0,
+    "seconds": 0.9
+   },
+   "attack_ranged": {
+    "cm": 0.0001,
+    "deg": 0.0001,
+    "imported_seconds": 0.667,
+    "ok": true,
+    "raw_cm": 0.0001,
+    "raw_deg": 0.0001,
+    "scale": 0.0,
+    "seconds": 0.667
+   },
+   "attack_ranged_2": {
+    "cm": 0.0001,
+    "deg": 0.0001,
+    "imported_seconds": 0.667,
+    "ok": true,
+    "raw_cm": 0.0001,
+    "raw_deg": 0.0001,
+    "scale": 0.0,
+    "seconds": 0.667
+   },
+   "attack_ranged_3": {
+    "cm": 0.0001,
+    "deg": 0.0001,
+    "imported_seconds": 0.75,
+    "ok": true,
+    "raw_cm": 0.0001,
+    "raw_deg": 0.0001,
+    "scale": 0.0,
+    "seconds": 0.75
+   },
+   "cast_cone": {
+    "cm": 0.0,
+    "deg": 0.0001,
+    "imported_seconds": 0.833,
+    "ok": true,
+    "raw_cm": 0.0,
+    "raw_deg": 0.0001,
+    "scale": 0.0,
+    "seconds": 0.833
+   },
+   "cast_line": {
+    "cm": 0.0001,
+    "deg": 0.0001,
+    "imported_seconds": 0.867,
+    "ok": true,
+    "raw_cm": 0.0001,
+    "raw_deg": 0.0001,
+    "scale": 0.0,
+    "seconds": 0.867
+   },
+   "cast_point": {
+    "cm": 0.0001,
+    "deg": 0.0001,
+    "imported_seconds": 0.867,
+    "ok": true,
+    "raw_cm": 0.0001,
+    "raw_deg": 0.0001,
+    "scale": 0.0,
+    "seconds": 0.867
+   },
+   "cast_self": {
+    "cm": 0.0,
+    "deg": 0.0001,
+    "imported_seconds": 0.9,
+    "ok": true,
+    "raw_cm": 0.0,
+    "raw_deg": 0.0001,
+    "scale": 0.0,
+    "seconds": 0.9
+   },
+   "cast_target": {
+    "cm": 0.0001,
+    "deg": 0.0001,
+    "imported_seconds": 0.8,
+    "ok": true,
+    "raw_cm": 0.0001,
+    "raw_deg": 0.0001,
+    "scale": 0.0,
+    "seconds": 0.8
+   },
+   "channel": {
+    "cm": 0.0001,
+    "deg": 0.0001,
+    "imported_seconds": 1.6,
+    "ok": true,
+    "raw_cm": 0.0001,
+    "raw_deg": 0.0001,
+    "scale": 0.0,
+    "seconds": 1.6
+   },
+   "dash": {
+    "cm": 0.0001,
+    "deg": 0.0001,
+    "imported_seconds": 0.467,
+    "ok": true,
+    "raw_cm": 0.0001,
+    "raw_deg": 0.0001,
+    "scale": 0.0,
+    "seconds": 0.467
+   },
+   "death": {
+    "cm": 0.0001,
+    "deg": 0.0001,
+    "imported_seconds": 2.2,
+    "ok": true,
+    "raw_cm": 0.0001,
+    "raw_deg": 0.0001,
+    "scale": 0.0,
+    "seconds": 2.2
+   },
+   "hit": {
+    "cm": 0.0001,
+    "deg": 0.0001,
+    "imported_seconds": 0.6,
+    "ok": true,
+    "raw_cm": 0.0001,
+    "raw_deg": 0.0001,
+    "scale": 0.0,
+    "seconds": 0.6
+   },
+   "idle": {
+    "cm": 0.0001,
+    "deg": 0.0001,
+    "imported_seconds": 5.6,
+    "ok": true,
+    "raw_cm": 0.0001,
+    "raw_deg": 0.0001,
+    "scale": 0.0,
+    "seconds": 5.6
+   },
+   "respawn": {
+    "cm": 0.0001,
+    "deg": 0.0001,
+    "imported_seconds": 1.833,
+    "ok": true,
+    "raw_cm": 0.0001,
+    "raw_deg": 0.0001,
+    "scale": 0.0,
+    "seconds": 1.833
+   },
+   "run": {
+    "cm": 0.0001,
+    "deg": 0.0001,
+    "imported_seconds": 0.75,
+    "ok": true,
+    "raw_cm": 0.0001,
+    "raw_deg": 0.0001,
+    "scale": 0.0,
+    "seconds": 0.75
+   },
+   "stun": {
+    "cm": 0.0,
+    "deg": 0.0001,
+    "imported_seconds": 1.2,
+    "ok": true,
+    "raw_cm": 0.0,
+    "raw_deg": 0.0001,
+    "scale": 0.0,
+    "seconds": 1.2
+   },
+   "uplink": {
+    "cm": 0.0001,
+    "deg": 0.0001,
+    "imported_seconds": 1.6,
+    "ok": true,
+    "raw_cm": 0.0001,
+    "raw_deg": 0.0001,
+    "scale": 0.0,
+    "seconds": 1.6
+   },
+   "uplink_arrive": {
+    "cm": 0.0001,
+    "deg": 0.0001,
+    "imported_seconds": 0.7,
+    "ok": true,
+    "raw_cm": 0.0001,
+    "raw_deg": 0.0001,
+    "scale": 0.0,
+    "seconds": 0.7
+   },
+   "uplink_depart": {
+    "cm": 0.0001,
+    "deg": 0.0001,
+    "imported_seconds": 0.467,
+    "ok": true,
+    "raw_cm": 0.0001,
+    "raw_deg": 0.0001,
+    "scale": 0.0,
+    "seconds": 0.467
+   },
+   "victory": {
+    "cm": 0.0001,
+    "deg": 0.0001,
+    "imported_seconds": 2.1,
+    "ok": true,
+    "raw_cm": 0.0001,
+    "raw_deg": 0.0001,
+    "scale": 0.0,
+    "seconds": 2.1
+   }
+  },
+  "sha256": "95c169615954f04a851639727f038f061d625360711ad594812397268fa8a60e",
+  "skeleton": "/Game/Figures/hush/hush/SkeletalMeshes/coat_Skeleton.coat_Skeleton"
+ },
+ "lux": {
+  "clips": {
+   "attack_melee": "/Game/Figures/lux/lux/SkeletalMeshes/luxattack_melee.luxattack_melee",
+   "attack_melee_2": "/Game/Figures/lux/lux/SkeletalMeshes/luxattack_melee_2.luxattack_melee_2",
+   "attack_ranged": "/Game/Figures/lux/lux/SkeletalMeshes/luxattack_ranged.luxattack_ranged",
+   "attack_ranged_2": "/Game/Figures/lux/lux/SkeletalMeshes/luxattack_ranged_2.luxattack_ranged_2",
+   "attack_ranged_3": "/Game/Figures/lux/lux/SkeletalMeshes/luxattack_ranged_3.luxattack_ranged_3",
+   "cast_cone": "/Game/Figures/lux/lux/SkeletalMeshes/luxcast_cone.luxcast_cone",
+   "cast_line": "/Game/Figures/lux/lux/SkeletalMeshes/luxcast_line.luxcast_line",
+   "cast_point": "/Game/Figures/lux/lux/SkeletalMeshes/luxcast_point.luxcast_point",
+   "cast_self": "/Game/Figures/lux/lux/SkeletalMeshes/luxcast_self.luxcast_self",
+   "cast_target": "/Game/Figures/lux/lux/SkeletalMeshes/luxcast_target.luxcast_target",
+   "channel": "/Game/Figures/lux/lux/SkeletalMeshes/luxchannel.luxchannel",
+   "dash": "/Game/Figures/lux/lux/SkeletalMeshes/luxdash.luxdash",
+   "death": "/Game/Figures/lux/lux/SkeletalMeshes/luxdeath.luxdeath",
+   "hit": "/Game/Figures/lux/lux/SkeletalMeshes/luxhit.luxhit",
+   "idle": "/Game/Figures/lux/lux/SkeletalMeshes/luxidle.luxidle",
+   "respawn": "/Game/Figures/lux/lux/SkeletalMeshes/luxrespawn.luxrespawn",
+   "run": "/Game/Figures/lux/lux/SkeletalMeshes/luxrun.luxrun",
+   "stun": "/Game/Figures/lux/lux/SkeletalMeshes/luxstun.luxstun",
+   "uplink": "/Game/Figures/lux/lux/SkeletalMeshes/luxuplink.luxuplink",
+   "uplink_arrive": "/Game/Figures/lux/lux/SkeletalMeshes/luxuplink_arrive.luxuplink_arrive",
+   "uplink_depart": "/Game/Figures/lux/lux/SkeletalMeshes/luxuplink_depart.luxuplink_depart",
+   "victory": "/Game/Figures/lux/lux/SkeletalMeshes/luxvictory.luxvictory"
+  },
+  "mesh": "/Game/Figures/lux/lux/SkeletalMeshes/applicator.applicator",
+  "parts": [
+   "/Game/Figures/lux/lux/SkeletalMeshes/body_skin.body_skin",
+   "/Game/Figures/lux/lux/SkeletalMeshes/bolero.bolero",
+   "/Game/Figures/lux/lux/SkeletalMeshes/boots.boots",
+   "/Game/Figures/lux/lux/SkeletalMeshes/cloth_dark.cloth_dark",
+   "/Game/Figures/lux/lux/SkeletalMeshes/gold.gold",
+   "/Game/Figures/lux/lux/SkeletalMeshes/hair.hair",
+   "/Game/Figures/lux/lux/SkeletalMeshes/head_skin.head_skin",
+   "/Game/Figures/lux/lux/SkeletalMeshes/pip.pip"
+  ],
+  "proof": {
+   "attack_melee": {
+    "cm": 0.0001,
+    "deg": 0.0,
+    "imported_seconds": 0.9,
+    "ok": true,
+    "raw_cm": 0.0001,
+    "raw_deg": 0.0,
+    "scale": 0.0,
+    "seconds": 0.9
+   },
+   "attack_melee_2": {
+    "cm": 0.0001,
+    "deg": 0.0001,
+    "imported_seconds": 0.9,
+    "ok": true,
+    "raw_cm": 0.0001,
+    "raw_deg": 0.0001,
+    "scale": 0.0,
+    "seconds": 0.9
+   },
+   "attack_ranged": {
+    "cm": 0.0001,
+    "deg": 0.0001,
+    "imported_seconds": 0.667,
+    "ok": true,
+    "raw_cm": 0.0001,
+    "raw_deg": 0.0001,
+    "scale": 0.0,
+    "seconds": 0.667
+   },
+   "attack_ranged_2": {
+    "cm": 0.0001,
+    "deg": 0.0001,
+    "imported_seconds": 0.667,
+    "ok": true,
+    "raw_cm": 0.0001,
+    "raw_deg": 0.0001,
+    "scale": 0.0,
+    "seconds": 0.667
+   },
+   "attack_ranged_3": {
+    "cm": 0.0001,
+    "deg": 0.0001,
+    "imported_seconds": 0.667,
+    "ok": true,
+    "raw_cm": 0.0001,
+    "raw_deg": 0.0001,
+    "scale": 0.0,
+    "seconds": 0.667
+   },
+   "cast_cone": {
+    "cm": 0.0001,
+    "deg": 0.0001,
+    "imported_seconds": 0.833,
+    "ok": true,
+    "raw_cm": 0.0001,
+    "raw_deg": 0.0001,
+    "scale": 0.0,
+    "seconds": 0.833
+   },
+   "cast_line": {
+    "cm": 0.0001,
+    "deg": 0.0001,
+    "imported_seconds": 0.867,
+    "ok": true,
+    "raw_cm": 0.0001,
+    "raw_deg": 0.0001,
+    "scale": 0.0,
+    "seconds": 0.867
+   },
+   "cast_point": {
+    "cm": 0.0001,
+    "deg": 0.0001,
+    "imported_seconds": 0.867,
+    "ok": true,
+    "raw_cm": 0.0001,
+    "raw_deg": 0.0001,
+    "scale": 0.0,
+    "seconds": 0.867
+   },
+   "cast_self": {
+    "cm": 0.0001,
+    "deg": 0.0001,
+    "imported_seconds": 0.9,
+    "ok": true,
+    "raw_cm": 0.0001,
+    "raw_deg": 0.0001,
+    "scale": 0.0,
+    "seconds": 0.9
+   },
+   "cast_target": {
+    "cm": 0.0001,
+    "deg": 0.0001,
+    "imported_seconds": 0.8,
+    "ok": true,
+    "raw_cm": 0.0001,
+    "raw_deg": 0.0001,
+    "scale": 0.0,
+    "seconds": 0.8
+   },
+   "channel": {
+    "cm": 0.0001,
+    "deg": 0.0001,
+    "imported_seconds": 1.6,
+    "ok": true,
+    "raw_cm": 0.0001,
+    "raw_deg": 0.0001,
+    "scale": 0.0,
+    "seconds": 1.6
+   },
+   "dash": {
+    "cm": 0.0001,
+    "deg": 0.0002,
+    "imported_seconds": 0.467,
+    "ok": true,
+    "raw_cm": 0.0001,
+    "raw_deg": 0.0002,
+    "scale": 0.0,
+    "seconds": 0.467
+   },
+   "death": {
+    "cm": 0.0001,
+    "deg": 0.0001,
+    "imported_seconds": 2.2,
+    "ok": true,
+    "raw_cm": 0.0001,
+    "raw_deg": 0.0001,
+    "scale": 0.0,
+    "seconds": 2.2
+   },
+   "hit": {
+    "cm": 0.0001,
+    "deg": 0.0001,
+    "imported_seconds": 0.6,
+    "ok": true,
+    "raw_cm": 0.0001,
+    "raw_deg": 0.0001,
+    "scale": 0.0,
+    "seconds": 0.6
+   },
+   "idle": {
+    "cm": 0.0,
+    "deg": 0.0001,
+    "imported_seconds": 6.0,
+    "ok": true,
+    "raw_cm": 0.0,
+    "raw_deg": 0.0001,
+    "scale": 0.0,
+    "seconds": 6.0
+   },
+   "respawn": {
+    "cm": 0.0001,
+    "deg": 0.0001,
+    "imported_seconds": 1.833,
+    "ok": true,
+    "raw_cm": 0.0001,
+    "raw_deg": 0.0001,
+    "scale": 0.0,
+    "seconds": 1.833
+   },
+   "run": {
+    "cm": 0.0001,
+    "deg": 0.0001,
+    "imported_seconds": 0.7,
+    "ok": true,
+    "raw_cm": 0.0001,
+    "raw_deg": 0.0001,
+    "scale": 0.0,
+    "seconds": 0.7
+   },
+   "stun": {
+    "cm": 0.0001,
+    "deg": 0.0001,
+    "imported_seconds": 1.2,
+    "ok": true,
+    "raw_cm": 0.0001,
+    "raw_deg": 0.0001,
+    "scale": 0.0,
+    "seconds": 1.2
+   },
+   "uplink": {
+    "cm": 0.0,
+    "deg": 0.0001,
+    "imported_seconds": 1.6,
+    "ok": true,
+    "raw_cm": 0.0,
+    "raw_deg": 0.0001,
+    "scale": 0.0,
+    "seconds": 1.6
+   },
+   "uplink_arrive": {
+    "cm": 0.0001,
+    "deg": 0.0001,
+    "imported_seconds": 0.7,
+    "ok": true,
+    "raw_cm": 0.0001,
+    "raw_deg": 0.0001,
+    "scale": 0.0,
+    "seconds": 0.7
+   },
+   "uplink_depart": {
+    "cm": 0.0001,
+    "deg": 0.0001,
+    "imported_seconds": 0.467,
+    "ok": true,
+    "raw_cm": 0.0001,
+    "raw_deg": 0.0001,
+    "scale": 0.0,
+    "seconds": 0.467
+   },
+   "victory": {
+    "cm": 0.0001,
+    "deg": 0.0001,
+    "imported_seconds": 2.1,
+    "ok": true,
+    "raw_cm": 0.0001,
+    "raw_deg": 0.0001,
+    "scale": 0.0,
+    "seconds": 2.1
+   }
+  },
+  "sha256": "1fff936ab9b15ef25ce9ea16c981d2cd55f7b63e871b221dac0a9ddfd4afe516",
+  "skeleton": "/Game/Figures/lux/lux/SkeletalMeshes/head_skin_Skeleton.head_skin_Skeleton"
+ },
+ "magpie": {
+  "clips": {
+   "attack_melee": "/Game/Figures/magpie/magpie/SkeletalMeshes/magpieattack_melee.magpieattack_melee",
+   "attack_melee_2": "/Game/Figures/magpie/magpie/SkeletalMeshes/magpieattack_melee_2.magpieattack_melee_2",
+   "attack_ranged": "/Game/Figures/magpie/magpie/SkeletalMeshes/magpieattack_ranged.magpieattack_ranged",
+   "attack_ranged_2": "/Game/Figures/magpie/magpie/SkeletalMeshes/magpieattack_ranged_2.magpieattack_ranged_2",
+   "attack_ranged_3": "/Game/Figures/magpie/magpie/SkeletalMeshes/magpieattack_ranged_3.magpieattack_ranged_3",
+   "cast_cone": "/Game/Figures/magpie/magpie/SkeletalMeshes/magpiecast_cone.magpiecast_cone",
+   "cast_line": "/Game/Figures/magpie/magpie/SkeletalMeshes/magpiecast_line.magpiecast_line",
+   "cast_point": "/Game/Figures/magpie/magpie/SkeletalMeshes/magpiecast_point.magpiecast_point",
+   "cast_self": "/Game/Figures/magpie/magpie/SkeletalMeshes/magpiecast_self.magpiecast_self",
+   "cast_target": "/Game/Figures/magpie/magpie/SkeletalMeshes/magpiecast_target.magpiecast_target",
+   "channel": "/Game/Figures/magpie/magpie/SkeletalMeshes/magpiechannel.magpiechannel",
+   "dash": "/Game/Figures/magpie/magpie/SkeletalMeshes/magpiedash.magpiedash",
+   "death": "/Game/Figures/magpie/magpie/SkeletalMeshes/magpiedeath.magpiedeath",
+   "hit": "/Game/Figures/magpie/magpie/SkeletalMeshes/magpiehit.magpiehit",
+   "idle": "/Game/Figures/magpie/magpie/SkeletalMeshes/magpieidle.magpieidle",
+   "respawn": "/Game/Figures/magpie/magpie/SkeletalMeshes/magpierespawn.magpierespawn",
+   "run": "/Game/Figures/magpie/magpie/SkeletalMeshes/magpierun.magpierun",
+   "stun": "/Game/Figures/magpie/magpie/SkeletalMeshes/magpiestun.magpiestun",
+   "uplink": "/Game/Figures/magpie/magpie/SkeletalMeshes/magpieuplink.magpieuplink",
+   "uplink_arrive": "/Game/Figures/magpie/magpie/SkeletalMeshes/magpieuplink_arrive.magpieuplink_arrive",
+   "uplink_depart": "/Game/Figures/magpie/magpie/SkeletalMeshes/magpieuplink_depart.magpieuplink_depart",
+   "victory": "/Game/Figures/magpie/magpie/SkeletalMeshes/magpievictory.magpievictory"
+  },
+  "mesh": "/Game/Figures/magpie/magpie/SkeletalMeshes/body.body",
+  "parts": [
+   "/Game/Figures/magpie/magpie/SkeletalMeshes/dolores.dolores",
+   "/Game/Figures/magpie/magpie/SkeletalMeshes/head_a7aa4803309a5ea238dc71e507f5195d.head_a7aa4803309a5ea238dc71e507f5195d"
+  ],
+  "proof": {
+   "attack_melee": {
+    "cm": 0.0001,
+    "deg": 0.0001,
+    "imported_seconds": 1.0,
+    "ok": true,
+    "raw_cm": 0.0001,
+    "raw_deg": 0.0001,
+    "scale": 0.0,
+    "seconds": 1.0
+   },
+   "attack_melee_2": {
+    "cm": 0.0001,
+    "deg": 0.0001,
+    "imported_seconds": 1.0,
+    "ok": true,
+    "raw_cm": 0.0001,
+    "raw_deg": 0.0001,
+    "scale": 0.0,
+    "seconds": 1.0
+   },
+   "attack_ranged": {
+    "cm": 0.0001,
+    "deg": 0.0001,
+    "imported_seconds": 0.667,
+    "ok": true,
+    "raw_cm": 0.0001,
+    "raw_deg": 0.0001,
+    "scale": 0.0,
+    "seconds": 0.667
+   },
+   "attack_ranged_2": {
+    "cm": 0.0001,
+    "deg": 0.0001,
+    "imported_seconds": 0.667,
+    "ok": true,
+    "raw_cm": 0.0001,
+    "raw_deg": 0.0001,
+    "scale": 0.0,
+    "seconds": 0.667
+   },
+   "attack_ranged_3": {
+    "cm": 0.0001,
+    "deg": 0.0001,
+    "imported_seconds": 0.667,
+    "ok": true,
+    "raw_cm": 0.0001,
+    "raw_deg": 0.0001,
+    "scale": 0.0,
+    "seconds": 0.667
+   },
+   "cast_cone": {
+    "cm": 0.0001,
+    "deg": 0.0001,
+    "imported_seconds": 0.833,
+    "ok": true,
+    "raw_cm": 0.0001,
+    "raw_deg": 0.0001,
+    "scale": 0.0,
+    "seconds": 0.833
+   },
+   "cast_line": {
+    "cm": 0.0001,
+    "deg": 0.0001,
+    "imported_seconds": 0.867,
+    "ok": true,
+    "raw_cm": 0.0001,
+    "raw_deg": 0.0001,
+    "scale": 0.0,
+    "seconds": 0.867
+   },
+   "cast_point": {
+    "cm": 0.0001,
+    "deg": 0.0001,
+    "imported_seconds": 0.867,
+    "ok": true,
+    "raw_cm": 0.0001,
+    "raw_deg": 0.0001,
+    "scale": 0.0,
+    "seconds": 0.867
+   },
+   "cast_self": {
+    "cm": 0.0,
+    "deg": 0.0001,
+    "imported_seconds": 0.9,
+    "ok": true,
+    "raw_cm": 0.0,
+    "raw_deg": 0.0001,
+    "scale": 0.0,
+    "seconds": 0.9
+   },
+   "cast_target": {
+    "cm": 0.0001,
+    "deg": 0.0001,
+    "imported_seconds": 0.8,
+    "ok": true,
+    "raw_cm": 0.0001,
+    "raw_deg": 0.0001,
+    "scale": 0.0,
+    "seconds": 0.8
+   },
+   "channel": {
+    "cm": 0.0,
+    "deg": 0.0001,
+    "imported_seconds": 1.6,
+    "ok": true,
+    "raw_cm": 0.0,
+    "raw_deg": 0.0001,
+    "scale": 0.0,
+    "seconds": 1.6
+   },
+   "dash": {
+    "cm": 0.0001,
+    "deg": 0.0001,
+    "imported_seconds": 0.467,
+    "ok": true,
+    "raw_cm": 0.0001,
+    "raw_deg": 0.0001,
+    "scale": 0.0,
+    "seconds": 0.467
+   },
+   "death": {
+    "cm": 0.0001,
+    "deg": 0.0001,
+    "imported_seconds": 2.2,
+    "ok": true,
+    "raw_cm": 0.0001,
+    "raw_deg": 0.0001,
+    "scale": 0.0,
+    "seconds": 2.2
+   },
+   "hit": {
+    "cm": 0.0,
+    "deg": 0.0,
+    "imported_seconds": 0.6,
+    "ok": true,
+    "raw_cm": 0.0,
+    "raw_deg": 0.0,
+    "scale": 0.0,
+    "seconds": 0.6
+   },
+   "idle": {
+    "cm": 0.0001,
+    "deg": 0.0001,
+    "imported_seconds": 1.867,
+    "ok": true,
+    "raw_cm": 0.0001,
+    "raw_deg": 0.0001,
+    "scale": 0.0,
+    "seconds": 1.867
+   },
+   "respawn": {
+    "cm": 0.0001,
+    "deg": 0.0001,
+    "imported_seconds": 1.833,
+    "ok": true,
+    "raw_cm": 0.0001,
+    "raw_deg": 0.0001,
+    "scale": 0.0,
+    "seconds": 1.833
+   },
+   "run": {
+    "cm": 0.0001,
+    "deg": 0.0,
+    "imported_seconds": 0.7,
+    "ok": true,
+    "raw_cm": 0.0001,
+    "raw_deg": 0.0,
+    "scale": 0.0,
+    "seconds": 0.7
+   },
+   "stun": {
+    "cm": 0.0001,
+    "deg": 0.0001,
+    "imported_seconds": 1.2,
+    "ok": true,
+    "raw_cm": 0.0001,
+    "raw_deg": 0.0001,
+    "scale": 0.0,
+    "seconds": 1.2
+   },
+   "uplink": {
+    "cm": 0.0001,
+    "deg": 0.0001,
+    "imported_seconds": 1.6,
+    "ok": true,
+    "raw_cm": 0.0001,
+    "raw_deg": 0.0001,
+    "scale": 0.0,
+    "seconds": 1.6
+   },
+   "uplink_arrive": {
+    "cm": 0.0001,
+    "deg": 0.0001,
+    "imported_seconds": 0.7,
+    "ok": true,
+    "raw_cm": 0.0001,
+    "raw_deg": 0.0001,
+    "scale": 0.0,
+    "seconds": 0.7
+   },
+   "uplink_depart": {
+    "cm": 0.0001,
+    "deg": 0.0001,
+    "imported_seconds": 0.467,
+    "ok": true,
+    "raw_cm": 0.0001,
+    "raw_deg": 0.0001,
+    "scale": 0.0,
+    "seconds": 0.467
+   },
+   "victory": {
+    "cm": 0.0001,
+    "deg": 0.0001,
+    "imported_seconds": 2.1,
+    "ok": true,
+    "raw_cm": 0.0001,
+    "raw_deg": 0.0001,
+    "scale": 0.0,
+    "seconds": 2.1
+   }
+  },
+  "sha256": "333cb8cc2a93db657b1f431ebff5d18f896e8e138f100406bad50795d84cd5dd",
+  "skeleton": "/Game/Figures/magpie/magpie/SkeletalMeshes/body_Skeleton.body_Skeleton"
+ },
+ "mvp": {
+  "clips": {
+   "attack_melee": "/Game/Figures/mvp/mvp/SkeletalMeshes/mvpattack_melee.mvpattack_melee",
+   "attack_melee_2": "/Game/Figures/mvp/mvp/SkeletalMeshes/mvpattack_melee_2.mvpattack_melee_2",
+   "attack_ranged": "/Game/Figures/mvp/mvp/SkeletalMeshes/mvpattack_ranged.mvpattack_ranged",
+   "attack_ranged_2": "/Game/Figures/mvp/mvp/SkeletalMeshes/mvpattack_ranged_2.mvpattack_ranged_2",
+   "attack_ranged_3": "/Game/Figures/mvp/mvp/SkeletalMeshes/mvpattack_ranged_3.mvpattack_ranged_3",
+   "cast_cone": "/Game/Figures/mvp/mvp/SkeletalMeshes/mvpcast_cone.mvpcast_cone",
+   "cast_line": "/Game/Figures/mvp/mvp/SkeletalMeshes/mvpcast_line.mvpcast_line",
+   "cast_point": "/Game/Figures/mvp/mvp/SkeletalMeshes/mvpcast_point.mvpcast_point",
+   "cast_self": "/Game/Figures/mvp/mvp/SkeletalMeshes/mvpcast_self.mvpcast_self",
+   "cast_target": "/Game/Figures/mvp/mvp/SkeletalMeshes/mvpcast_target.mvpcast_target",
+   "channel": "/Game/Figures/mvp/mvp/SkeletalMeshes/mvpchannel.mvpchannel",
+   "dash": "/Game/Figures/mvp/mvp/SkeletalMeshes/mvpdash.mvpdash",
+   "death": "/Game/Figures/mvp/mvp/SkeletalMeshes/mvpdeath.mvpdeath",
+   "hit": "/Game/Figures/mvp/mvp/SkeletalMeshes/mvphit.mvphit",
+   "idle": "/Game/Figures/mvp/mvp/SkeletalMeshes/mvpidle.mvpidle",
+   "respawn": "/Game/Figures/mvp/mvp/SkeletalMeshes/mvprespawn.mvprespawn",
+   "run": "/Game/Figures/mvp/mvp/SkeletalMeshes/mvprun.mvprun",
+   "stun": "/Game/Figures/mvp/mvp/SkeletalMeshes/mvpstun.mvpstun",
+   "uplink": "/Game/Figures/mvp/mvp/SkeletalMeshes/mvpuplink.mvpuplink",
+   "uplink_arrive": "/Game/Figures/mvp/mvp/SkeletalMeshes/mvpuplink_arrive.mvpuplink_arrive",
+   "uplink_depart": "/Game/Figures/mvp/mvp/SkeletalMeshes/mvpuplink_depart.mvpuplink_depart",
+   "victory": "/Game/Figures/mvp/mvp/SkeletalMeshes/mvpvictory.mvpvictory"
+  },
+  "mesh": "/Game/Figures/mvp/mvp/SkeletalMeshes/key.key",
+  "parts": [
+   "/Game/Figures/mvp/mvp/SkeletalMeshes/mvp_figure.mvp_figure"
+  ],
+  "proof": {
+   "attack_melee": {
+    "cm": 0.0,
+    "deg": 0.0001,
+    "imported_seconds": 1.0,
+    "ok": true,
+    "raw_cm": 0.0,
+    "raw_deg": 0.0001,
+    "scale": 0.0,
+    "seconds": 1.0
+   },
+   "attack_melee_2": {
+    "cm": 0.0001,
+    "deg": 0.0001,
+    "imported_seconds": 1.0,
+    "ok": true,
+    "raw_cm": 0.0001,
+    "raw_deg": 0.0001,
+    "scale": 0.0,
+    "seconds": 1.0
+   },
+   "attack_ranged": {
+    "cm": 0.0001,
+    "deg": 0.0001,
+    "imported_seconds": 0.667,
+    "ok": true,
+    "raw_cm": 0.0001,
+    "raw_deg": 0.0001,
+    "scale": 0.0,
+    "seconds": 0.667
+   },
+   "attack_ranged_2": {
+    "cm": 0.0001,
+    "deg": 0.0,
+    "imported_seconds": 0.667,
+    "ok": true,
+    "raw_cm": 0.0001,
+    "raw_deg": 0.0,
+    "scale": 0.0,
+    "seconds": 0.667
+   },
+   "attack_ranged_3": {
+    "cm": 0.0001,
+    "deg": 0.0001,
+    "imported_seconds": 0.667,
+    "ok": true,
+    "raw_cm": 0.0001,
+    "raw_deg": 0.0001,
+    "scale": 0.0,
+    "seconds": 0.667
+   },
+   "cast_cone": {
+    "cm": 0.0001,
+    "deg": 0.0001,
+    "imported_seconds": 0.833,
+    "ok": true,
+    "raw_cm": 0.0001,
+    "raw_deg": 0.0001,
+    "scale": 0.0,
+    "seconds": 0.833
+   },
+   "cast_line": {
+    "cm": 0.0001,
+    "deg": 0.0001,
+    "imported_seconds": 0.867,
+    "ok": true,
+    "raw_cm": 0.0001,
+    "raw_deg": 0.0001,
+    "scale": 0.0,
+    "seconds": 0.867
+   },
+   "cast_point": {
+    "cm": 0.0003,
+    "deg": 0.0004,
+    "imported_seconds": 0.867,
+    "ok": true,
+    "raw_cm": 0.0003,
+    "raw_deg": 0.0004,
+    "scale": 0.0,
+    "seconds": 0.867
+   },
+   "cast_self": {
+    "cm": 0.0001,
+    "deg": 0.0001,
+    "imported_seconds": 0.9,
+    "ok": true,
+    "raw_cm": 0.0001,
+    "raw_deg": 0.0001,
+    "scale": 0.0,
+    "seconds": 0.9
+   },
+   "cast_target": {
+    "cm": 0.0,
+    "deg": 0.0001,
+    "imported_seconds": 0.8,
+    "ok": true,
+    "raw_cm": 0.0,
+    "raw_deg": 0.0001,
+    "scale": 0.0,
+    "seconds": 0.8
+   },
+   "channel": {
+    "cm": 0.0001,
+    "deg": 0.0001,
+    "imported_seconds": 1.6,
+    "ok": true,
+    "raw_cm": 0.0001,
+    "raw_deg": 0.0001,
+    "scale": 0.0,
+    "seconds": 1.6
+   },
+   "dash": {
+    "cm": 0.0001,
+    "deg": 0.0002,
+    "imported_seconds": 0.467,
+    "ok": true,
+    "raw_cm": 0.0001,
+    "raw_deg": 0.0002,
+    "scale": 0.0,
+    "seconds": 0.467
+   },
+   "death": {
+    "cm": 0.0001,
+    "deg": 0.0003,
+    "imported_seconds": 2.2,
+    "ok": true,
+    "raw_cm": 0.0001,
+    "raw_deg": 0.0003,
+    "scale": 0.0,
+    "seconds": 2.2
+   },
+   "hit": {
+    "cm": 0.0001,
+    "deg": 0.0001,
+    "imported_seconds": 0.6,
+    "ok": true,
+    "raw_cm": 0.0001,
+    "raw_deg": 0.0001,
+    "scale": 0.0,
+    "seconds": 0.6
+   },
+   "idle": {
+    "cm": 0.0,
+    "deg": 0.0001,
+    "imported_seconds": 1.867,
+    "ok": true,
+    "raw_cm": 0.0,
+    "raw_deg": 0.0001,
+    "scale": 0.0,
+    "seconds": 1.867
+   },
+   "respawn": {
+    "cm": 0.0002,
+    "deg": 0.0002,
+    "imported_seconds": 1.833,
+    "ok": true,
+    "raw_cm": 0.0002,
+    "raw_deg": 0.0002,
+    "scale": 0.0,
+    "seconds": 1.833
+   },
+   "run": {
+    "cm": 0.0001,
+    "deg": 0.0001,
+    "imported_seconds": 0.7,
+    "ok": true,
+    "raw_cm": 0.0001,
+    "raw_deg": 0.0001,
+    "scale": 0.0,
+    "seconds": 0.7
+   },
+   "stun": {
+    "cm": 0.0,
+    "deg": 0.0001,
+    "imported_seconds": 1.2,
+    "ok": true,
+    "raw_cm": 0.0,
+    "raw_deg": 0.0001,
+    "scale": 0.0,
+    "seconds": 1.2
+   },
+   "uplink": {
+    "cm": 0.0002,
+    "deg": 0.0002,
+    "imported_seconds": 1.6,
+    "ok": true,
+    "raw_cm": 0.0002,
+    "raw_deg": 0.0002,
+    "scale": 0.0,
+    "seconds": 1.6
+   },
+   "uplink_arrive": {
+    "cm": 0.0001,
+    "deg": 0.0001,
+    "imported_seconds": 0.7,
+    "ok": true,
+    "raw_cm": 0.0001,
+    "raw_deg": 0.0001,
+    "scale": 0.0,
+    "seconds": 0.7
+   },
+   "uplink_depart": {
+    "cm": 0.0002,
+    "deg": 0.0003,
+    "imported_seconds": 0.467,
+    "ok": true,
+    "raw_cm": 0.0002,
+    "raw_deg": 0.0003,
+    "scale": 0.0,
+    "seconds": 0.467
+   },
+   "victory": {
+    "cm": 0.0001,
+    "deg": 0.0001,
+    "imported_seconds": 2.1,
+    "ok": true,
+    "raw_cm": 0.0001,
+    "raw_deg": 0.0001,
+    "scale": 0.0,
+    "seconds": 2.1
+   }
+  },
+  "sha256": "a13ab4b78c7967d232d8840be70a7890399d49e14c57e0c85c6d64fdf0c3645c",
+  "skeleton": "/Game/Figures/mvp/mvp/SkeletalMeshes/key_Skeleton.key_Skeleton"
+ },
+ "node": {
+  "clips": {
+   "attack": "/Game/Figures/node/node/SkeletalMeshes/nodeattack.nodeattack",
+   "damaged": "/Game/Figures/node/node/SkeletalMeshes/nodedamaged.nodedamaged",
+   "destroyed": "/Game/Figures/node/node/SkeletalMeshes/nodedestroyed.nodedestroyed",
+   "idle": "/Game/Figures/node/node/SkeletalMeshes/nodeidle.nodeidle"
+  },
+  "mesh": "/Game/Figures/node/node/SkeletalMeshes/node.node",
+  "parts": [],
+  "proof": {
+   "attack": {
+    "cm": 0.0001,
+    "deg": 0.0,
+    "imported_seconds": 1.2,
+    "ok": true,
+    "raw_cm": 0.0001,
+    "raw_deg": 0.0,
+    "scale": 0.0,
+    "seconds": 1.2
+   },
+   "damaged": {
+    "cm": 0.0,
+    "deg": 0.0,
+    "imported_seconds": 1.4,
+    "ok": true,
+    "raw_cm": 0.0,
+    "raw_deg": 0.0,
+    "scale": 0.0,
+    "seconds": 1.4
+   },
+   "destroyed": {
+    "cm": 0.0004,
+    "deg": 0.0001,
+    "imported_seconds": 2.6,
+    "ok": true,
+    "raw_cm": 0.0004,
+    "raw_deg": 0.0001,
+    "scale": 0.0,
+    "seconds": 2.6
+   },
+   "idle": {
+    "cm": 0.0001,
+    "deg": 0.0,
+    "imported_seconds": 4.0,
+    "ok": true,
+    "raw_cm": 0.0001,
+    "raw_deg": 0.0,
+    "scale": 0.0,
+    "seconds": 4.0
+   }
+  },
+  "sha256": "953b0b4c17795cc526b24f2ed3af3b2280eb6e4d18f77dc21ac41f794a937f9f",
+  "skeleton": "/Game/Figures/node/node/SkeletalMeshes/node_Skeleton.node_Skeleton"
+ },
+ "oma": {
+  "clips": {
+   "attack_melee": "/Game/Figures/oma/oma/SkeletalMeshes/omaattack_melee.omaattack_melee",
+   "attack_melee_2": "/Game/Figures/oma/oma/SkeletalMeshes/omaattack_melee_2.omaattack_melee_2",
+   "attack_ranged": "/Game/Figures/oma/oma/SkeletalMeshes/omaattack_ranged.omaattack_ranged",
+   "attack_ranged_2": "/Game/Figures/oma/oma/SkeletalMeshes/omaattack_ranged_2.omaattack_ranged_2",
+   "attack_ranged_3": "/Game/Figures/oma/oma/SkeletalMeshes/omaattack_ranged_3.omaattack_ranged_3",
+   "cast_cone": "/Game/Figures/oma/oma/SkeletalMeshes/omacast_cone.omacast_cone",
+   "cast_line": "/Game/Figures/oma/oma/SkeletalMeshes/omacast_line.omacast_line",
+   "cast_point": "/Game/Figures/oma/oma/SkeletalMeshes/omacast_point.omacast_point",
+   "cast_self": "/Game/Figures/oma/oma/SkeletalMeshes/omacast_self.omacast_self",
+   "cast_target": "/Game/Figures/oma/oma/SkeletalMeshes/omacast_target.omacast_target",
+   "channel": "/Game/Figures/oma/oma/SkeletalMeshes/omachannel.omachannel",
+   "dash": "/Game/Figures/oma/oma/SkeletalMeshes/omadash.omadash",
+   "death": "/Game/Figures/oma/oma/SkeletalMeshes/omadeath.omadeath",
+   "hit": "/Game/Figures/oma/oma/SkeletalMeshes/omahit.omahit",
+   "idle": "/Game/Figures/oma/oma/SkeletalMeshes/omaidle.omaidle",
+   "respawn": "/Game/Figures/oma/oma/SkeletalMeshes/omarespawn.omarespawn",
+   "run": "/Game/Figures/oma/oma/SkeletalMeshes/omarun.omarun",
+   "stun": "/Game/Figures/oma/oma/SkeletalMeshes/omastun.omastun",
+   "uplink": "/Game/Figures/oma/oma/SkeletalMeshes/omauplink.omauplink",
+   "uplink_arrive": "/Game/Figures/oma/oma/SkeletalMeshes/omauplink_arrive.omauplink_arrive",
+   "uplink_depart": "/Game/Figures/oma/oma/SkeletalMeshes/omauplink_depart.omauplink_depart",
+   "victory": "/Game/Figures/oma/oma/SkeletalMeshes/omavictory.omavictory"
+  },
+  "mesh": "/Game/Figures/oma/oma/SkeletalMeshes/body.body",
+  "parts": [
+   "/Game/Figures/oma/oma/SkeletalMeshes/cane_mesh.cane_mesh",
+   "/Game/Figures/oma/oma/SkeletalMeshes/glasses.glasses",
+   "/Game/Figures/oma/oma/SkeletalMeshes/hair.hair",
+   "/Game/Figures/oma/oma/SkeletalMeshes/head_hands.head_hands"
+  ],
+  "proof": {
+   "attack_melee": {
+    "cm": 0.0001,
+    "deg": 0.0001,
+    "imported_seconds": 0.85,
+    "ok": true,
+    "raw_cm": 0.0001,
+    "raw_deg": 0.0001,
+    "scale": 0.0,
+    "seconds": 0.85
+   },
+   "attack_melee_2": {
+    "cm": 0.0001,
+    "deg": 0.0001,
+    "imported_seconds": 0.85,
+    "ok": true,
+    "raw_cm": 0.0001,
+    "raw_deg": 0.0001,
+    "scale": 0.0,
+    "seconds": 0.85
+   },
+   "attack_ranged": {
+    "cm": 0.0001,
+    "deg": 0.0001,
+    "imported_seconds": 0.667,
+    "ok": true,
+    "raw_cm": 0.0001,
+    "raw_deg": 0.0001,
+    "scale": 0.0,
+    "seconds": 0.667
+   },
+   "attack_ranged_2": {
+    "cm": 0.0001,
+    "deg": 0.0001,
+    "imported_seconds": 0.667,
+    "ok": true,
+    "raw_cm": 0.0001,
+    "raw_deg": 0.0001,
+    "scale": 0.0,
+    "seconds": 0.667
+   },
+   "attack_ranged_3": {
+    "cm": 0.0002,
+    "deg": 0.0001,
+    "imported_seconds": 0.667,
+    "ok": true,
+    "raw_cm": 0.0002,
+    "raw_deg": 0.0001,
+    "scale": 0.0,
+    "seconds": 0.667
+   },
+   "cast_cone": {
+    "cm": 0.0001,
+    "deg": 0.0001,
+    "imported_seconds": 0.833,
+    "ok": true,
+    "raw_cm": 0.0001,
+    "raw_deg": 0.0001,
+    "scale": 0.0,
+    "seconds": 0.833
+   },
+   "cast_line": {
+    "cm": 0.0001,
+    "deg": 0.0001,
+    "imported_seconds": 0.867,
+    "ok": true,
+    "raw_cm": 0.0001,
+    "raw_deg": 0.0001,
+    "scale": 0.0,
+    "seconds": 0.867
+   },
+   "cast_point": {
+    "cm": 0.0005,
+    "deg": 0.0003,
+    "imported_seconds": 0.867,
+    "ok": true,
+    "raw_cm": 0.0005,
+    "raw_deg": 0.0003,
+    "scale": 0.0,
+    "seconds": 0.867
+   },
+   "cast_self": {
+    "cm": 0.0212,
+    "deg": 0.0156,
+    "imported_seconds": 0.9,
+    "ok": true,
+    "raw_cm": 0.0212,
+    "raw_deg": 0.0156,
+    "scale": 0.0,
+    "seconds": 0.9
+   },
+   "cast_target": {
+    "cm": 0.0001,
+    "deg": 0.0001,
+    "imported_seconds": 0.8,
+    "ok": true,
+    "raw_cm": 0.0001,
+    "raw_deg": 0.0001,
+    "scale": 0.0,
+    "seconds": 0.8
+   },
+   "channel": {
+    "cm": 0.0001,
+    "deg": 0.0001,
+    "imported_seconds": 1.6,
+    "ok": true,
+    "raw_cm": 0.0001,
+    "raw_deg": 0.0001,
+    "scale": 0.0,
+    "seconds": 1.6
+   },
+   "dash": {
+    "cm": 0.0001,
+    "deg": 0.0001,
+    "imported_seconds": 0.467,
+    "ok": true,
+    "raw_cm": 0.0001,
+    "raw_deg": 0.0001,
+    "scale": 0.0,
+    "seconds": 0.467
+   },
+   "death": {
+    "cm": 0.0001,
+    "deg": 0.0001,
+    "imported_seconds": 2.2,
+    "ok": true,
+    "raw_cm": 0.0001,
+    "raw_deg": 0.0001,
+    "scale": 0.0,
+    "seconds": 2.2
+   },
+   "hit": {
+    "cm": 0.0001,
+    "deg": 0.0,
+    "imported_seconds": 0.6,
+    "ok": true,
+    "raw_cm": 0.0001,
+    "raw_deg": 0.0,
+    "scale": 0.0,
+    "seconds": 0.6
+   },
+   "idle": {
+    "cm": 0.0001,
+    "deg": 0.0,
+    "imported_seconds": 1.867,
+    "ok": true,
+    "raw_cm": 0.0001,
+    "raw_deg": 0.0,
+    "scale": 0.0,
+    "seconds": 1.867
+   },
+   "respawn": {
+    "cm": 0.0001,
+    "deg": 0.0001,
+    "imported_seconds": 1.833,
+    "ok": true,
+    "raw_cm": 0.0001,
+    "raw_deg": 0.0001,
+    "scale": 0.0,
+    "seconds": 1.833
+   },
+   "run": {
+    "cm": 0.0001,
+    "deg": 0.0,
+    "imported_seconds": 0.7,
+    "ok": true,
+    "raw_cm": 0.0001,
+    "raw_deg": 0.0,
+    "scale": 0.0,
+    "seconds": 0.7
+   },
+   "stun": {
+    "cm": 0.0001,
+    "deg": 0.0001,
+    "imported_seconds": 1.2,
+    "ok": true,
+    "raw_cm": 0.0001,
+    "raw_deg": 0.0001,
+    "scale": 0.0,
+    "seconds": 1.2
+   },
+   "uplink": {
+    "cm": 0.0001,
+    "deg": 0.0001,
+    "imported_seconds": 1.6,
+    "ok": true,
+    "raw_cm": 0.0001,
+    "raw_deg": 0.0001,
+    "scale": 0.0,
+    "seconds": 1.6
+   },
+   "uplink_arrive": {
+    "cm": 0.0001,
+    "deg": 0.0001,
+    "imported_seconds": 0.7,
+    "ok": true,
+    "raw_cm": 0.0001,
+    "raw_deg": 0.0001,
+    "scale": 0.0,
+    "seconds": 0.7
+   },
+   "uplink_depart": {
+    "cm": 0.0004,
+    "deg": 0.0003,
+    "imported_seconds": 0.467,
+    "ok": true,
+    "raw_cm": 0.0004,
+    "raw_deg": 0.0003,
+    "scale": 0.0,
+    "seconds": 0.467
+   },
+   "victory": {
+    "cm": 0.0001,
+    "deg": 0.0001,
+    "imported_seconds": 2.1,
+    "ok": true,
+    "raw_cm": 0.0001,
+    "raw_deg": 0.0001,
+    "scale": 0.0,
+    "seconds": 2.1
+   }
+  },
+  "sha256": "b4d8d00349652c4e1ab70cc5653b88ee9fdb7cb9d17e96d7064f0b0bc0c957fe",
+  "skeleton": "/Game/Figures/oma/oma/SkeletalMeshes/body_Skeleton.body_Skeleton"
+ },
+ "opal": {
+  "clips": {
+   "attack_melee": "/Game/Figures/opal/opal/SkeletalMeshes/opalattack_melee.opalattack_melee",
+   "attack_melee_2": "/Game/Figures/opal/opal/SkeletalMeshes/opalattack_melee_2.opalattack_melee_2",
+   "attack_ranged": "/Game/Figures/opal/opal/SkeletalMeshes/opalattack_ranged.opalattack_ranged",
+   "attack_ranged_2": "/Game/Figures/opal/opal/SkeletalMeshes/opalattack_ranged_2.opalattack_ranged_2",
+   "attack_ranged_3": "/Game/Figures/opal/opal/SkeletalMeshes/opalattack_ranged_3.opalattack_ranged_3",
+   "cast_cone": "/Game/Figures/opal/opal/SkeletalMeshes/opalcast_cone.opalcast_cone",
+   "cast_line": "/Game/Figures/opal/opal/SkeletalMeshes/opalcast_line.opalcast_line",
+   "cast_point": "/Game/Figures/opal/opal/SkeletalMeshes/opalcast_point.opalcast_point",
+   "cast_self": "/Game/Figures/opal/opal/SkeletalMeshes/opalcast_self.opalcast_self",
+   "cast_target": "/Game/Figures/opal/opal/SkeletalMeshes/opalcast_target.opalcast_target",
+   "channel": "/Game/Figures/opal/opal/SkeletalMeshes/opalchannel.opalchannel",
+   "dash": "/Game/Figures/opal/opal/SkeletalMeshes/opaldash.opaldash",
+   "death": "/Game/Figures/opal/opal/SkeletalMeshes/opaldeath.opaldeath",
+   "hit": "/Game/Figures/opal/opal/SkeletalMeshes/opalhit.opalhit",
+   "idle": "/Game/Figures/opal/opal/SkeletalMeshes/opalidle.opalidle",
+   "respawn": "/Game/Figures/opal/opal/SkeletalMeshes/opalrespawn.opalrespawn",
+   "run": "/Game/Figures/opal/opal/SkeletalMeshes/opalrun.opalrun",
+   "stun": "/Game/Figures/opal/opal/SkeletalMeshes/opalstun.opalstun",
+   "uplink": "/Game/Figures/opal/opal/SkeletalMeshes/opaluplink.opaluplink",
+   "uplink_arrive": "/Game/Figures/opal/opal/SkeletalMeshes/opaluplink_arrive.opaluplink_arrive",
+   "uplink_depart": "/Game/Figures/opal/opal/SkeletalMeshes/opaluplink_depart.opaluplink_depart",
+   "victory": "/Game/Figures/opal/opal/SkeletalMeshes/opalvictory.opalvictory"
+  },
+  "mesh": "/Game/Figures/opal/opal/SkeletalMeshes/body.body",
+  "parts": [
+   "/Game/Figures/opal/opal/SkeletalMeshes/atomiser_mesh.atomiser_mesh",
+   "/Game/Figures/opal/opal/SkeletalMeshes/crest.crest",
+   "/Game/Figures/opal/opal/SkeletalMeshes/gloves_boots.gloves_boots",
+   "/Game/Figures/opal/opal/SkeletalMeshes/trousers.trousers",
+   "/Game/Figures/opal/opal/SkeletalMeshes/tunic.tunic"
+  ],
+  "proof": {
+   "attack_melee": {
+    "cm": 0.0,
+    "deg": 0.0001,
+    "imported_seconds": 1.0,
+    "ok": true,
+    "raw_cm": 0.0,
+    "raw_deg": 0.0001,
+    "scale": 0.0,
+    "seconds": 1.0
+   },
+   "attack_melee_2": {
+    "cm": 0.0,
+    "deg": 0.0001,
+    "imported_seconds": 1.0,
+    "ok": true,
+    "raw_cm": 0.0,
+    "raw_deg": 0.0001,
+    "scale": 0.0,
+    "seconds": 1.0
+   },
+   "attack_ranged": {
+    "cm": 0.0001,
+    "deg": 0.0001,
+    "imported_seconds": 0.667,
+    "ok": true,
+    "raw_cm": 0.0001,
+    "raw_deg": 0.0001,
+    "scale": 0.0,
+    "seconds": 0.667
+   },
+   "attack_ranged_2": {
+    "cm": 0.0,
+    "deg": 0.0,
+    "imported_seconds": 0.667,
+    "ok": true,
+    "raw_cm": 0.0,
+    "raw_deg": 0.0,
+    "scale": 0.0,
+    "seconds": 0.667
+   },
+   "attack_ranged_3": {
+    "cm": 0.0,
+    "deg": 0.0001,
+    "imported_seconds": 0.667,
+    "ok": true,
+    "raw_cm": 0.0,
+    "raw_deg": 0.0001,
+    "scale": 0.0,
+    "seconds": 0.667
+   },
+   "cast_cone": {
+    "cm": 0.0,
+    "deg": 0.0001,
+    "imported_seconds": 0.833,
+    "ok": true,
+    "raw_cm": 0.0,
+    "raw_deg": 0.0001,
+    "scale": 0.0,
+    "seconds": 0.833
+   },
+   "cast_line": {
+    "cm": 0.0001,
+    "deg": 0.0001,
+    "imported_seconds": 0.867,
+    "ok": true,
+    "raw_cm": 0.0001,
+    "raw_deg": 0.0001,
+    "scale": 0.0,
+    "seconds": 0.867
+   },
+   "cast_point": {
+    "cm": 0.0,
+    "deg": 0.0001,
+    "imported_seconds": 0.867,
+    "ok": true,
+    "raw_cm": 0.0,
+    "raw_deg": 0.0001,
+    "scale": 0.0,
+    "seconds": 0.867
+   },
+   "cast_self": {
+    "cm": 0.0001,
+    "deg": 0.0001,
+    "imported_seconds": 0.9,
+    "ok": true,
+    "raw_cm": 0.0001,
+    "raw_deg": 0.0001,
+    "scale": 0.0,
+    "seconds": 0.9
+   },
+   "cast_target": {
+    "cm": 0.0001,
+    "deg": 0.0001,
+    "imported_seconds": 0.8,
+    "ok": true,
+    "raw_cm": 0.0001,
+    "raw_deg": 0.0001,
+    "scale": 0.0,
+    "seconds": 0.8
+   },
+   "channel": {
+    "cm": 0.0,
+    "deg": 0.0001,
+    "imported_seconds": 1.6,
+    "ok": true,
+    "raw_cm": 0.0,
+    "raw_deg": 0.0001,
+    "scale": 0.0,
+    "seconds": 1.6
+   },
+   "dash": {
+    "cm": 0.0,
+    "deg": 0.0001,
+    "imported_seconds": 0.467,
+    "ok": true,
+    "raw_cm": 0.0,
+    "raw_deg": 0.0001,
+    "scale": 0.0,
+    "seconds": 0.467
+   },
+   "death": {
+    "cm": 0.0001,
+    "deg": 0.0001,
+    "imported_seconds": 2.2,
+    "ok": true,
+    "raw_cm": 0.0001,
+    "raw_deg": 0.0001,
+    "scale": 0.0,
+    "seconds": 2.2
+   },
+   "hit": {
+    "cm": 0.0,
+    "deg": 0.0001,
+    "imported_seconds": 0.6,
+    "ok": true,
+    "raw_cm": 0.0,
+    "raw_deg": 0.0001,
+    "scale": 0.0,
+    "seconds": 0.6
+   },
+   "idle": {
+    "cm": 0.0002,
+    "deg": 0.0002,
+    "imported_seconds": 5.6,
+    "ok": true,
+    "raw_cm": 0.0002,
+    "raw_deg": 0.0002,
+    "scale": 0.0,
+    "seconds": 5.6
+   },
+   "respawn": {
+    "cm": 0.0,
+    "deg": 0.0001,
+    "imported_seconds": 1.833,
+    "ok": true,
+    "raw_cm": 0.0,
+    "raw_deg": 0.0001,
+    "scale": 0.0,
+    "seconds": 1.833
+   },
+   "run": {
+    "cm": 0.0001,
+    "deg": 0.0001,
+    "imported_seconds": 0.7,
+    "ok": true,
+    "raw_cm": 0.0001,
+    "raw_deg": 0.0001,
+    "scale": 0.0,
+    "seconds": 0.7
+   },
+   "stun": {
+    "cm": 0.0001,
+    "deg": 0.0001,
+    "imported_seconds": 1.2,
+    "ok": true,
+    "raw_cm": 0.0001,
+    "raw_deg": 0.0001,
+    "scale": 0.0,
+    "seconds": 1.2
+   },
+   "uplink": {
+    "cm": 0.0,
+    "deg": 0.0001,
+    "imported_seconds": 1.6,
+    "ok": true,
+    "raw_cm": 0.0,
+    "raw_deg": 0.0001,
+    "scale": 0.0,
+    "seconds": 1.6
+   },
+   "uplink_arrive": {
+    "cm": 0.0,
+    "deg": 0.0001,
+    "imported_seconds": 0.7,
+    "ok": true,
+    "raw_cm": 0.0,
+    "raw_deg": 0.0001,
+    "scale": 0.0,
+    "seconds": 0.7
+   },
+   "uplink_depart": {
+    "cm": 0.0001,
+    "deg": 0.0002,
+    "imported_seconds": 0.467,
+    "ok": true,
+    "raw_cm": 0.0001,
+    "raw_deg": 0.0002,
+    "scale": 0.0,
+    "seconds": 0.467
+   },
+   "victory": {
+    "cm": 0.0,
+    "deg": 0.0001,
+    "imported_seconds": 2.1,
+    "ok": true,
+    "raw_cm": 0.0,
+    "raw_deg": 0.0001,
+    "scale": 0.0,
+    "seconds": 2.1
+   }
+  },
+  "sha256": "40aafed2b98bffac5f21c68ae566756921a374047d22f2eaed513894ad0c6e55",
+  "skeleton": "/Game/Figures/opal/opal/SkeletalMeshes/body_Skeleton.body_Skeleton"
+ },
+ "relay": {
+  "clips": {
+   "attack": "/Game/Figures/relay/relay/SkeletalMeshes/relayattack.relayattack",
+   "destroyed": "/Game/Figures/relay/relay/SkeletalMeshes/relaydestroyed.relaydestroyed",
+   "idle": "/Game/Figures/relay/relay/SkeletalMeshes/relayidle.relayidle"
+  },
+  "mesh": "/Game/Figures/relay/relay/SkeletalMeshes/relay.relay",
+  "parts": [],
+  "proof": {
+   "attack": {
+    "cm": 0.0,
+    "deg": 0.0,
+    "imported_seconds": 1.0,
+    "ok": true,
+    "raw_cm": 0.0,
+    "raw_deg": 0.0,
+    "scale": 0.0,
+    "seconds": 1.0
+   },
+   "destroyed": {
+    "cm": 0.0005,
+    "deg": 0.0001,
+    "imported_seconds": 2.4,
+    "ok": true,
+    "raw_cm": 0.0005,
+    "raw_deg": 0.0001,
+    "scale": 0.0,
+    "seconds": 2.4
+   },
+   "idle": {
+    "cm": 0.0,
+    "deg": 0.0,
+    "imported_seconds": 4.0,
+    "ok": true,
+    "raw_cm": 0.0,
+    "raw_deg": 0.0,
+    "scale": 0.0,
+    "seconds": 4.0
+   }
+  },
+  "sha256": "38b8df2c02e566b7700aadf0e217406817063e88a85db097d2a008a73328a0ad",
+  "skeleton": "/Game/Figures/relay/relay/SkeletalMeshes/relay_Skeleton.relay_Skeleton"
+ },
+ "scrap_hound": {
+  "clips": {
+   "attack": "/Game/Figures/scrap_hound/scrap_hound/SkeletalMeshes/scrap_houndattack.scrap_houndattack",
+   "death": "/Game/Figures/scrap_hound/scrap_hound/SkeletalMeshes/scrap_hounddeath.scrap_hounddeath",
+   "idle": "/Game/Figures/scrap_hound/scrap_hound/SkeletalMeshes/scrap_houndidle.scrap_houndidle",
+   "move": "/Game/Figures/scrap_hound/scrap_hound/SkeletalMeshes/scrap_houndmove.scrap_houndmove"
+  },
+  "mesh": "/Game/Figures/scrap_hound/scrap_hound/SkeletalMeshes/scrap_hound.scrap_hound",
+  "parts": [],
+  "proof": {
+   "attack": {
+    "cm": 0.0,
+    "deg": 0.0,
+    "imported_seconds": 1.0,
+    "ok": true,
+    "raw_cm": 0.0,
+    "raw_deg": 0.0,
+    "scale": 0.0,
+    "seconds": 1.0
+   },
+   "death": {
+    "cm": 0.0,
+    "deg": 0.0001,
+    "imported_seconds": 1.5,
+    "ok": true,
+    "raw_cm": 0.0,
+    "raw_deg": 0.0001,
+    "scale": 0.0,
+    "seconds": 1.5
+   },
+   "idle": {
+    "cm": 0.0,
+    "deg": 0.0001,
+    "imported_seconds": 3.0,
+    "ok": true,
+    "raw_cm": 0.0,
+    "raw_deg": 0.0001,
+    "scale": 0.0,
+    "seconds": 3.0
+   },
+   "move": {
+    "cm": 0.055,
+    "deg": 0.2509,
+    "imported_seconds": 0.383,
+    "ok": true,
+    "raw_cm": 0.055,
+    "raw_deg": 0.2509,
+    "scale": 0.0,
+    "seconds": 0.383
+   }
+  },
+  "sha256": "930d52a11bba0819603c8e783aa0529edb00d3d252451c14ebfcf9dd77d8b452",
+  "skeleton": "/Game/Figures/scrap_hound/scrap_hound/SkeletalMeshes/scrap_hound_Skeleton.scrap_hound_Skeleton"
+ },
+ "scrub_disc": {
+  "clips": {
+   "attack": "/Game/Figures/scrub_disc/scrub_disc/SkeletalMeshes/scrub_discattack.scrub_discattack",
+   "death": "/Game/Figures/scrub_disc/scrub_disc/SkeletalMeshes/scrub_discdeath.scrub_discdeath",
+   "idle": "/Game/Figures/scrub_disc/scrub_disc/SkeletalMeshes/scrub_discidle.scrub_discidle",
+   "move": "/Game/Figures/scrub_disc/scrub_disc/SkeletalMeshes/scrub_discmove.scrub_discmove"
+  },
+  "mesh": "/Game/Figures/scrub_disc/scrub_disc/SkeletalMeshes/scrub_disc.scrub_disc",
+  "parts": [],
+  "proof": {
+   "attack": {
+    "cm": 0.0,
+    "deg": 0.0,
+    "imported_seconds": 0.9,
+    "ok": true,
+    "raw_cm": 0.0,
+    "raw_deg": 0.0,
+    "scale": 0.0,
+    "seconds": 0.9
+   },
+   "death": {
+    "cm": 0.0,
+    "deg": 0.0,
+    "imported_seconds": 1.4,
+    "ok": true,
+    "raw_cm": 0.0,
+    "raw_deg": 0.0,
+    "scale": 0.0,
+    "seconds": 1.4
+   },
+   "idle": {
+    "cm": 0.0,
+    "deg": 0.0,
+    "imported_seconds": 2.0,
+    "ok": true,
+    "raw_cm": 0.0,
+    "raw_deg": 0.0,
+    "scale": 0.0,
+    "seconds": 2.0
+   },
+   "move": {
+    "cm": 0.0,
+    "deg": 0.0,
+    "imported_seconds": 1.0,
+    "ok": true,
+    "raw_cm": 0.0,
+    "raw_deg": 0.0,
+    "scale": 0.0,
+    "seconds": 1.0
+   }
+  },
+  "sha256": "adcbee2dc308163ded38d383f4b41de585b67a904276b377f30de3f350e74166",
+  "skeleton": "/Game/Figures/scrub_disc/scrub_disc/SkeletalMeshes/scrub_disc_Skeleton.scrub_disc_Skeleton"
+ },
+ "sudo": {
+  "clips": {
+   "attack_melee": "/Game/Figures/sudo/sudo/SkeletalMeshes/sudoattack_melee.sudoattack_melee",
+   "attack_melee_2": "/Game/Figures/sudo/sudo/SkeletalMeshes/sudoattack_melee_2.sudoattack_melee_2",
+   "attack_ranged": "/Game/Figures/sudo/sudo/SkeletalMeshes/sudoattack_ranged.sudoattack_ranged",
+   "attack_ranged_2": "/Game/Figures/sudo/sudo/SkeletalMeshes/sudoattack_ranged_2.sudoattack_ranged_2",
+   "attack_ranged_3": "/Game/Figures/sudo/sudo/SkeletalMeshes/sudoattack_ranged_3.sudoattack_ranged_3",
+   "cast_cone": "/Game/Figures/sudo/sudo/SkeletalMeshes/sudocast_cone.sudocast_cone",
+   "cast_line": "/Game/Figures/sudo/sudo/SkeletalMeshes/sudocast_line.sudocast_line",
+   "cast_point": "/Game/Figures/sudo/sudo/SkeletalMeshes/sudocast_point.sudocast_point",
+   "cast_self": "/Game/Figures/sudo/sudo/SkeletalMeshes/sudocast_self.sudocast_self",
+   "cast_target": "/Game/Figures/sudo/sudo/SkeletalMeshes/sudocast_target.sudocast_target",
+   "channel": "/Game/Figures/sudo/sudo/SkeletalMeshes/sudochannel.sudochannel",
+   "dash": "/Game/Figures/sudo/sudo/SkeletalMeshes/sudodash.sudodash",
+   "death": "/Game/Figures/sudo/sudo/SkeletalMeshes/sudodeath.sudodeath",
+   "hit": "/Game/Figures/sudo/sudo/SkeletalMeshes/sudohit.sudohit",
+   "idle": "/Game/Figures/sudo/sudo/SkeletalMeshes/sudoidle.sudoidle",
+   "respawn": "/Game/Figures/sudo/sudo/SkeletalMeshes/sudorespawn.sudorespawn",
+   "run": "/Game/Figures/sudo/sudo/SkeletalMeshes/sudorun.sudorun",
+   "stun": "/Game/Figures/sudo/sudo/SkeletalMeshes/sudostun.sudostun",
+   "uplink": "/Game/Figures/sudo/sudo/SkeletalMeshes/sudouplink.sudouplink",
+   "uplink_arrive": "/Game/Figures/sudo/sudo/SkeletalMeshes/sudouplink_arrive.sudouplink_arrive",
+   "uplink_depart": "/Game/Figures/sudo/sudo/SkeletalMeshes/sudouplink_depart.sudouplink_depart",
+   "victory": "/Game/Figures/sudo/sudo/SkeletalMeshes/sudovictory.sudovictory"
+  },
+  "mesh": "/Game/Figures/sudo/sudo/SkeletalMeshes/body.body",
+  "parts": [
+   "/Game/Figures/sudo/sudo/SkeletalMeshes/croptop.croptop",
+   "/Game/Figures/sudo/sudo/SkeletalMeshes/face.face",
+   "/Game/Figures/sudo/sudo/SkeletalMeshes/hair.hair",
+   "/Game/Figures/sudo/sudo/SkeletalMeshes/hands.hands",
+   "/Game/Figures/sudo/sudo/SkeletalMeshes/head_skin.head_skin",
+   "/Game/Figures/sudo/sudo/SkeletalMeshes/headset.headset",
+   "/Game/Figures/sudo/sudo/SkeletalMeshes/hoodie.hoodie",
+   "/Game/Figures/sudo/sudo/SkeletalMeshes/lanyard_mesh.lanyard_mesh",
+   "/Game/Figures/sudo/sudo/SkeletalMeshes/shorts.shorts",
+   "/Game/Figures/sudo/sudo/SkeletalMeshes/skirt.skirt",
+   "/Game/Figures/sudo/sudo/SkeletalMeshes/sneakers.sneakers",
+   "/Game/Figures/sudo/sudo/SkeletalMeshes/spinner.spinner",
+   "/Game/Figures/sudo/sudo/SkeletalMeshes/stockings.stockings",
+   "/Game/Figures/sudo/sudo/SkeletalMeshes/tablet_mesh.tablet_mesh",
+   "/Game/Figures/sudo/sudo/SkeletalMeshes/tail_mesh.tail_mesh"
+  ],
+  "proof": {
+   "attack_melee": {
+    "cm": 0.0056,
+    "deg": 0.0085,
+    "imported_seconds": 0.7,
+    "ok": true,
+    "raw_cm": 0.0056,
+    "raw_deg": 0.0085,
+    "scale": 0.0,
+    "seconds": 0.7
+   },
+   "attack_melee_2": {
+    "cm": 0.0004,
+    "deg": 0.0002,
+    "imported_seconds": 0.7,
+    "ok": true,
+    "raw_cm": 0.0004,
+    "raw_deg": 0.0002,
+    "scale": 0.0,
+    "seconds": 0.7
+   },
+   "attack_ranged": {
+    "cm": 0.0003,
+    "deg": 0.0002,
+    "imported_seconds": 0.633,
+    "ok": true,
+    "raw_cm": 0.0003,
+    "raw_deg": 0.0002,
+    "scale": 0.0,
+    "seconds": 0.633
+   },
+   "attack_ranged_2": {
+    "cm": 0.0004,
+    "deg": 0.0002,
+    "imported_seconds": 0.633,
+    "ok": true,
+    "raw_cm": 0.0004,
+    "raw_deg": 0.0002,
+    "scale": 0.0,
+    "seconds": 0.633
+   },
+   "attack_ranged_3": {
+    "cm": 0.0003,
+    "deg": 0.0002,
+    "imported_seconds": 0.7,
+    "ok": true,
+    "raw_cm": 0.0003,
+    "raw_deg": 0.0002,
+    "scale": 0.0,
+    "seconds": 0.7
+   },
+   "cast_cone": {
+    "cm": 0.0008,
+    "deg": 0.0031,
+    "imported_seconds": 0.833,
+    "ok": true,
+    "raw_cm": 0.0008,
+    "raw_deg": 0.0031,
+    "scale": 0.0,
+    "seconds": 0.833
+   },
+   "cast_line": {
+    "cm": 0.0002,
+    "deg": 0.0002,
+    "imported_seconds": 0.867,
+    "ok": true,
+    "raw_cm": 0.0002,
+    "raw_deg": 0.0002,
+    "scale": 0.0,
+    "seconds": 0.867
+   },
+   "cast_point": {
+    "cm": 0.0003,
+    "deg": 0.0002,
+    "imported_seconds": 0.867,
+    "ok": true,
+    "raw_cm": 0.0003,
+    "raw_deg": 0.0002,
+    "scale": 0.0,
+    "seconds": 0.867
+   },
+   "cast_self": {
+    "cm": 0.0055,
+    "deg": 0.0154,
+    "imported_seconds": 0.9,
+    "ok": true,
+    "raw_cm": 0.0055,
+    "raw_deg": 0.0154,
+    "scale": 0.0,
+    "seconds": 0.9
+   },
+   "cast_target": {
+    "cm": 0.0002,
+    "deg": 0.0001,
+    "imported_seconds": 0.8,
+    "ok": true,
+    "raw_cm": 0.0002,
+    "raw_deg": 0.0001,
+    "scale": 0.0,
+    "seconds": 0.8
+   },
+   "channel": {
+    "cm": 0.0002,
+    "deg": 0.0001,
+    "imported_seconds": 1.6,
+    "ok": true,
+    "raw_cm": 0.0002,
+    "raw_deg": 0.0001,
+    "scale": 0.0,
+    "seconds": 1.6
+   },
+   "dash": {
+    "cm": 0.0003,
+    "deg": 0.0002,
+    "imported_seconds": 0.467,
+    "ok": true,
+    "raw_cm": 0.0003,
+    "raw_deg": 0.0002,
+    "scale": 0.0,
+    "seconds": 0.467
+   },
+   "death": {
+    "cm": 0.0052,
+    "deg": 0.0124,
+    "imported_seconds": 2.2,
+    "ok": true,
+    "raw_cm": 0.0052,
+    "raw_deg": 0.0124,
+    "scale": 0.0,
+    "seconds": 2.2
+   },
+   "hit": {
+    "cm": 0.0028,
+    "deg": 0.0127,
+    "imported_seconds": 0.6,
+    "ok": true,
+    "raw_cm": 0.0028,
+    "raw_deg": 0.0127,
+    "scale": 0.0,
+    "seconds": 0.6
+   },
+   "idle": {
+    "cm": 0.0002,
+    "deg": 0.0001,
+    "imported_seconds": 5.6,
+    "ok": true,
+    "raw_cm": 0.0002,
+    "raw_deg": 0.0001,
+    "scale": 0.0,
+    "seconds": 5.6
+   },
+   "respawn": {
+    "cm": 0.0049,
+    "deg": 0.0112,
+    "imported_seconds": 1.833,
+    "ok": true,
+    "raw_cm": 0.0049,
+    "raw_deg": 0.0112,
+    "scale": 0.0,
+    "seconds": 1.833
+   },
+   "run": {
+    "cm": 0.0091,
+    "deg": 0.014,
+    "imported_seconds": 0.7,
+    "ok": true,
+    "raw_cm": 0.0091,
+    "raw_deg": 0.014,
+    "scale": 0.0,
+    "seconds": 0.7
+   },
+   "stun": {
+    "cm": 0.0002,
+    "deg": 0.0001,
+    "imported_seconds": 1.2,
+    "ok": true,
+    "raw_cm": 0.0002,
+    "raw_deg": 0.0001,
+    "scale": 0.0,
+    "seconds": 1.2
+   },
+   "uplink": {
+    "cm": 0.0157,
+    "deg": 0.0087,
+    "imported_seconds": 1.6,
+    "ok": true,
+    "raw_cm": 0.0157,
+    "raw_deg": 0.0087,
+    "scale": 0.0,
+    "seconds": 1.6
+   },
+   "uplink_arrive": {
+    "cm": 0.0006,
+    "deg": 0.0027,
+    "imported_seconds": 0.7,
+    "ok": true,
+    "raw_cm": 0.0006,
+    "raw_deg": 0.0027,
+    "scale": 0.0,
+    "seconds": 0.7
+   },
+   "uplink_depart": {
+    "cm": 0.0019,
+    "deg": 0.0088,
+    "imported_seconds": 0.467,
+    "ok": true,
+    "raw_cm": 0.0019,
+    "raw_deg": 0.0088,
+    "scale": 0.0,
+    "seconds": 0.467
+   },
+   "victory": {
+    "cm": 0.0025,
+    "deg": 0.0119,
+    "imported_seconds": 2.1,
+    "ok": true,
+    "raw_cm": 0.0025,
+    "raw_deg": 0.0119,
+    "scale": 0.0,
+    "seconds": 2.1
+   }
+  },
+  "sha256": "71d117104272066ab8f1bc5abda000cb6db82c7648571fd640280e9b8708de10",
+  "skeleton": "/Game/Figures/sudo/sudo/SkeletalMeshes/body_Skeleton.body_Skeleton"
+ },
+ "vending_mimic": {
+  "clips": {
+   "attack": "/Game/Figures/vending_mimic/vending_mimic/SkeletalMeshes/vending_mimicattack.vending_mimicattack",
+   "death": "/Game/Figures/vending_mimic/vending_mimic/SkeletalMeshes/vending_mimicdeath.vending_mimicdeath",
+   "idle": "/Game/Figures/vending_mimic/vending_mimic/SkeletalMeshes/vending_mimicidle.vending_mimicidle",
+   "move": "/Game/Figures/vending_mimic/vending_mimic/SkeletalMeshes/vending_mimicmove.vending_mimicmove"
+  },
+  "mesh": "/Game/Figures/vending_mimic/vending_mimic/SkeletalMeshes/vending_mimic.vending_mimic",
+  "parts": [],
+  "proof": {
+   "attack": {
+    "cm": 0.0,
+    "deg": 0.0,
+    "imported_seconds": 0.933,
+    "ok": true,
+    "raw_cm": 0.0,
+    "raw_deg": 0.0,
+    "scale": 0.0,
+    "seconds": 0.933
+   },
+   "death": {
+    "cm": 0.0,
+    "deg": 0.0,
+    "imported_seconds": 1.3,
+    "ok": true,
+    "raw_cm": 0.0,
+    "raw_deg": 0.0,
+    "scale": 0.0,
+    "seconds": 1.3
+   },
+   "idle": {
+    "cm": 0.0,
+    "deg": 0.0,
+    "imported_seconds": 2.2,
+    "ok": true,
+    "raw_cm": 0.0,
+    "raw_deg": 0.0,
+    "scale": 0.0,
+    "seconds": 2.2
+   },
+   "move": {
+    "cm": 0.0,
+    "deg": 0.0,
+    "imported_seconds": 0.733,
+    "ok": true,
+    "raw_cm": 0.0,
+    "raw_deg": 0.0,
+    "scale": 0.0,
+    "seconds": 0.733
+   }
+  },
+  "sha256": "d9503266607635ff7e687d4612e054e4383ce25a353f1b2f59864521bce67dfa",
+  "skeleton": "/Game/Figures/vending_mimic/vending_mimic/SkeletalMeshes/vending_mimic_Skeleton.vending_mimic_Skeleton"
+ },
+ "volty": {
+  "clips": {
+   "attack_melee": "/Game/Figures/volty/volty/SkeletalMeshes/voltyattack_melee.voltyattack_melee",
+   "attack_melee_2": "/Game/Figures/volty/volty/SkeletalMeshes/voltyattack_melee_2.voltyattack_melee_2",
+   "attack_ranged": "/Game/Figures/volty/volty/SkeletalMeshes/voltyattack_ranged.voltyattack_ranged",
+   "attack_ranged_2": "/Game/Figures/volty/volty/SkeletalMeshes/voltyattack_ranged_2.voltyattack_ranged_2",
+   "attack_ranged_3": "/Game/Figures/volty/volty/SkeletalMeshes/voltyattack_ranged_3.voltyattack_ranged_3",
+   "cast_cone": "/Game/Figures/volty/volty/SkeletalMeshes/voltycast_cone.voltycast_cone",
+   "cast_line": "/Game/Figures/volty/volty/SkeletalMeshes/voltycast_line.voltycast_line",
+   "cast_point": "/Game/Figures/volty/volty/SkeletalMeshes/voltycast_point.voltycast_point",
+   "cast_self": "/Game/Figures/volty/volty/SkeletalMeshes/voltycast_self.voltycast_self",
+   "cast_target": "/Game/Figures/volty/volty/SkeletalMeshes/voltycast_target.voltycast_target",
+   "channel": "/Game/Figures/volty/volty/SkeletalMeshes/voltychannel.voltychannel",
+   "dash": "/Game/Figures/volty/volty/SkeletalMeshes/voltydash.voltydash",
+   "death": "/Game/Figures/volty/volty/SkeletalMeshes/voltydeath.voltydeath",
+   "hit": "/Game/Figures/volty/volty/SkeletalMeshes/voltyhit.voltyhit",
+   "idle": "/Game/Figures/volty/volty/SkeletalMeshes/voltyidle.voltyidle",
+   "respawn": "/Game/Figures/volty/volty/SkeletalMeshes/voltyrespawn.voltyrespawn",
+   "run": "/Game/Figures/volty/volty/SkeletalMeshes/voltyrun.voltyrun",
+   "stun": "/Game/Figures/volty/volty/SkeletalMeshes/voltystun.voltystun",
+   "uplink": "/Game/Figures/volty/volty/SkeletalMeshes/voltyuplink.voltyuplink",
+   "uplink_arrive": "/Game/Figures/volty/volty/SkeletalMeshes/voltyuplink_arrive.voltyuplink_arrive",
+   "uplink_depart": "/Game/Figures/volty/volty/SkeletalMeshes/voltyuplink_depart.voltyuplink_depart",
+   "victory": "/Game/Figures/volty/volty/SkeletalMeshes/voltyvictory.voltyvictory"
+  },
+  "mesh": "/Game/Figures/volty/volty/SkeletalMeshes/body.body",
+  "parts": [
+   "/Game/Figures/volty/volty/SkeletalMeshes/can_mesh.can_mesh"
+  ],
+  "proof": {
+   "attack_melee": {
+    "cm": 0.0001,
+    "deg": 0.0001,
+    "imported_seconds": 0.8,
+    "ok": true,
+    "raw_cm": 0.0001,
+    "raw_deg": 0.0001,
+    "scale": 0.0,
+    "seconds": 0.8
+   },
+   "attack_melee_2": {
+    "cm": 0.0001,
+    "deg": 0.0001,
+    "imported_seconds": 0.8,
+    "ok": true,
+    "raw_cm": 0.0001,
+    "raw_deg": 0.0001,
+    "scale": 0.0,
+    "seconds": 0.8
+   },
+   "attack_ranged": {
+    "cm": 0.0,
+    "deg": 0.0001,
+    "imported_seconds": 0.7,
+    "ok": true,
+    "raw_cm": 0.0,
+    "raw_deg": 0.0001,
+    "scale": 0.0,
+    "seconds": 0.7
+   },
+   "attack_ranged_2": {
+    "cm": 0.0,
+    "deg": 0.0001,
+    "imported_seconds": 0.7,
+    "ok": true,
+    "raw_cm": 0.0,
+    "raw_deg": 0.0001,
+    "scale": 0.0,
+    "seconds": 0.7
+   },
+   "attack_ranged_3": {
+    "cm": 0.0001,
+    "deg": 0.0001,
+    "imported_seconds": 0.783,
+    "ok": true,
+    "raw_cm": 0.0001,
+    "raw_deg": 0.0001,
+    "scale": 0.0,
+    "seconds": 0.783
+   },
+   "cast_cone": {
+    "cm": 0.0001,
+    "deg": 0.0001,
+    "imported_seconds": 0.833,
+    "ok": true,
+    "raw_cm": 0.0001,
+    "raw_deg": 0.0001,
+    "scale": 0.0,
+    "seconds": 0.833
+   },
+   "cast_line": {
+    "cm": 0.0001,
+    "deg": 0.0001,
+    "imported_seconds": 0.867,
+    "ok": true,
+    "raw_cm": 0.0001,
+    "raw_deg": 0.0001,
+    "scale": 0.0,
+    "seconds": 0.867
+   },
+   "cast_point": {
+    "cm": 0.0001,
+    "deg": 0.0001,
+    "imported_seconds": 0.867,
+    "ok": true,
+    "raw_cm": 0.0001,
+    "raw_deg": 0.0001,
+    "scale": 0.0,
+    "seconds": 0.867
+   },
+   "cast_self": {
+    "cm": 0.0,
+    "deg": 0.0001,
+    "imported_seconds": 0.9,
+    "ok": true,
+    "raw_cm": 0.0,
+    "raw_deg": 0.0001,
+    "scale": 0.0,
+    "seconds": 0.9
+   },
+   "cast_target": {
+    "cm": 0.0,
+    "deg": 0.0001,
+    "imported_seconds": 0.8,
+    "ok": true,
+    "raw_cm": 0.0,
+    "raw_deg": 0.0001,
+    "scale": 0.0,
+    "seconds": 0.8
+   },
+   "channel": {
+    "cm": 0.0001,
+    "deg": 0.0001,
+    "imported_seconds": 1.6,
+    "ok": true,
+    "raw_cm": 0.0001,
+    "raw_deg": 0.0001,
+    "scale": 0.0,
+    "seconds": 1.6
+   },
+   "dash": {
+    "cm": 0.0001,
+    "deg": 0.0001,
+    "imported_seconds": 0.467,
+    "ok": true,
+    "raw_cm": 0.0001,
+    "raw_deg": 0.0001,
+    "scale": 0.0,
+    "seconds": 0.467
+   },
+   "death": {
+    "cm": 0.0001,
+    "deg": 0.0001,
+    "imported_seconds": 2.2,
+    "ok": true,
+    "raw_cm": 0.0001,
+    "raw_deg": 0.0001,
+    "scale": 0.0,
+    "seconds": 2.2
+   },
+   "hit": {
+    "cm": 0.0001,
+    "deg": 0.0001,
+    "imported_seconds": 0.6,
+    "ok": true,
+    "raw_cm": 0.0001,
+    "raw_deg": 0.0001,
+    "scale": 0.0,
+    "seconds": 0.6
+   },
+   "idle": {
+    "cm": 0.0001,
+    "deg": 0.0001,
+    "imported_seconds": 4.0,
+    "ok": true,
+    "raw_cm": 0.0001,
+    "raw_deg": 0.0001,
+    "scale": 0.0,
+    "seconds": 4.0
+   },
+   "respawn": {
+    "cm": 0.002,
+    "deg": 0.003,
+    "imported_seconds": 1.833,
+    "ok": true,
+    "raw_cm": 0.002,
+    "raw_deg": 0.003,
+    "scale": 0.0,
+    "seconds": 1.833
+   },
+   "run": {
+    "cm": 0.0001,
+    "deg": 0.0001,
+    "imported_seconds": 0.5,
+    "ok": true,
+    "raw_cm": 0.0001,
+    "raw_deg": 0.0001,
+    "scale": 0.0,
+    "seconds": 0.5
+   },
+   "stun": {
+    "cm": 0.0,
+    "deg": 0.0001,
+    "imported_seconds": 1.2,
+    "ok": true,
+    "raw_cm": 0.0,
+    "raw_deg": 0.0001,
+    "scale": 0.0,
+    "seconds": 1.2
+   },
+   "uplink": {
+    "cm": 0.0,
+    "deg": 0.0001,
+    "imported_seconds": 1.6,
+    "ok": true,
+    "raw_cm": 0.0,
+    "raw_deg": 0.0001,
+    "scale": 0.0,
+    "seconds": 1.6
+   },
+   "uplink_arrive": {
+    "cm": 0.0,
+    "deg": 0.0001,
+    "imported_seconds": 0.7,
+    "ok": true,
+    "raw_cm": 0.0,
+    "raw_deg": 0.0001,
+    "scale": 0.0,
+    "seconds": 0.7
+   },
+   "uplink_depart": {
+    "cm": 0.0001,
+    "deg": 0.0,
+    "imported_seconds": 0.467,
+    "ok": true,
+    "raw_cm": 0.0001,
+    "raw_deg": 0.0,
+    "scale": 0.0,
+    "seconds": 0.467
+   },
+   "victory": {
+    "cm": 0.0,
+    "deg": 0.0001,
+    "imported_seconds": 2.1,
+    "ok": true,
+    "raw_cm": 0.0,
+    "raw_deg": 0.0001,
+    "scale": 0.0,
+    "seconds": 2.1
+   }
+  },
+  "sha256": "3434816861655d8af0a3cbdac6b2e43f030da7b6c98f11ea4cf5d0e878da66bd",
+  "skeleton": "/Game/Figures/volty/volty/SkeletalMeshes/body_Skeleton.body_Skeleton"
+ },
+ "wrecker_mech": {
+  "clips": {
+   "attack": "/Game/Figures/wrecker_mech/wrecker_mech/SkeletalMeshes/wrecker_mechattack.wrecker_mechattack",
+   "death": "/Game/Figures/wrecker_mech/wrecker_mech/SkeletalMeshes/wrecker_mechdeath.wrecker_mechdeath",
+   "idle": "/Game/Figures/wrecker_mech/wrecker_mech/SkeletalMeshes/wrecker_mechidle.wrecker_mechidle",
+   "move": "/Game/Figures/wrecker_mech/wrecker_mech/SkeletalMeshes/wrecker_mechmove.wrecker_mechmove"
+  },
+  "mesh": "/Game/Figures/wrecker_mech/wrecker_mech/SkeletalMeshes/wrecker_mech.wrecker_mech",
+  "parts": [],
+  "proof": {
+   "attack": {
+    "cm": 0.0002,
+    "deg": 0.0001,
+    "imported_seconds": 1.8,
+    "ok": true,
+    "raw_cm": 0.0002,
+    "raw_deg": 0.0001,
+    "scale": 0.0,
+    "seconds": 1.8
+   },
+   "death": {
+    "cm": 0.0206,
+    "deg": 0.0139,
+    "imported_seconds": 2.0,
+    "ok": true,
+    "raw_cm": 0.0206,
+    "raw_deg": 0.0139,
+    "scale": 0.0,
+    "seconds": 2.0
+   },
+   "idle": {
+    "cm": 0.0001,
+    "deg": 0.0001,
+    "imported_seconds": 4.0,
+    "ok": true,
+    "raw_cm": 0.0001,
+    "raw_deg": 0.0001,
+    "scale": 0.0,
+    "seconds": 4.0
+   },
+   "move": {
+    "cm": 0.0911,
+    "deg": 0.0677,
+    "imported_seconds": 0.667,
+    "ok": true,
+    "raw_cm": 0.0911,
+    "raw_deg": 0.0677,
+    "scale": 0.0,
+    "seconds": 0.667
+   }
+  },
+  "sha256": "71b8e3745a6b0f259035e784c6a71222e491028d2a3234d0b3db305de31dfdca",
+  "skeleton": "/Game/Figures/wrecker_mech/wrecker_mech/SkeletalMeshes/wrecker_mech_Skeleton.wrecker_mech_Skeleton"
+ }
+}

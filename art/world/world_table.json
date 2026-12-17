@@ -1,0 +1,2069 @@
+{
+  "_doc": "World kit. GLBs: glTF axes (+Y up, +Z forward), metres, origin on the ground (see snap). dims = width, height, length (x, y, z). Delivered materials are recorded on each part. Street castings carry baked colour, roughness/metal and tangent normals. Emissive masks use scenery colours. outline = draw the ink hull; smooth = Taubin iterations for toon normals (absent = use the exported flat normals). Paths are relative to art/.",
+  "ground_lane_4m": {
+    "glb": "world/kit/ground_lane_4m.glb",
+    "label": "Lane floor 4 m",
+    "group": "ground",
+    "purpose": "floor of a lane; tiles on a 4 m grid, any yaw of 90 degrees",
+    "dims": [
+      4.0,
+      0.004,
+      4.0
+    ],
+    "bbox_min": [
+      -2.0,
+      0.0,
+      -2.0
+    ],
+    "bbox_max": [
+      2.0,
+      0.004,
+      2.0
+    ],
+    "tris": 18,
+    "verts": 36,
+    "bytes": 2984,
+    "texture": "kit palette 64x64",
+    "snap": "4 m grid, origin tile centre",
+    "play": "walkable",
+    "glow": false,
+    "outline": false,
+    "scenery": false,
+    "source": "procedural, colours from kit_palette.png"
+  },
+  "ground_alley_4m": {
+    "glb": "world/kit/ground_alley_4m.glb",
+    "label": "Alley floor 4 m",
+    "group": "ground",
+    "purpose": "floor of alleys, links and camp pockets; paving courses run along x",
+    "dims": [
+      4.0,
+      0.004,
+      4.0
+    ],
+    "bbox_min": [
+      -2.0,
+      0.0,
+      -2.0
+    ],
+    "bbox_max": [
+      2.0,
+      0.004,
+      2.0
+    ],
+    "tris": 14,
+    "verts": 28,
+    "bytes": 2704,
+    "texture": "kit palette 64x64",
+    "snap": "4 m grid, origin tile centre",
+    "play": "walkable",
+    "glow": false,
+    "outline": false,
+    "scenery": false,
+    "source": "procedural, colours from kit_palette.png"
+  },
+  "ground_trench_4m": {
+    "glb": "world/kit/ground_trench_4m.glb",
+    "label": "Trench floor 4 m",
+    "group": "ground",
+    "purpose": "floor of the trench; drain channel and rails run along z",
+    "dims": [
+      4.0,
+      0.004,
+      4.0
+    ],
+    "bbox_min": [
+      -2.0,
+      0.0,
+      -2.0
+    ],
+    "bbox_max": [
+      2.0,
+      0.004,
+      2.0
+    ],
+    "tris": 24,
+    "verts": 48,
+    "bytes": 3412,
+    "texture": "kit palette 64x64",
+    "snap": "4 m grid, origin tile centre",
+    "play": "walkable",
+    "glow": false,
+    "outline": false,
+    "scenery": false,
+    "source": "procedural, colours from kit_palette.png"
+  },
+  "ground_base_4m": {
+    "glb": "world/kit/ground_base_4m.glb",
+    "label": "Base plaza floor 4 m",
+    "group": "ground",
+    "purpose": "floor of the base plaza",
+    "dims": [
+      4.0,
+      0.004,
+      4.0
+    ],
+    "bbox_min": [
+      -2.0,
+      0.0,
+      -2.0
+    ],
+    "bbox_max": [
+      2.0,
+      0.004,
+      2.0
+    ],
+    "tris": 10,
+    "verts": 20,
+    "bytes": 2424,
+    "texture": "kit palette 64x64",
+    "snap": "4 m grid, origin tile centre",
+    "play": "walkable",
+    "glow": false,
+    "outline": false,
+    "scenery": false,
+    "source": "procedural, colours from kit_palette.png"
+  },
+  "curb_2m": {
+    "glb": "world/gen/streetkit/curb_2m.glb",
+    "label": "Lane curb 2 m",
+    "group": "ground",
+    "purpose": "low edge strip that marks where the lane ends",
+    "dims": [
+      2.0,
+      0.12,
+      0.3
+    ],
+    "bbox_min": [
+      -1.0,
+      0.0,
+      -0.15
+    ],
+    "bbox_max": [
+      1.0,
+      0.12,
+      0.15
+    ],
+    "tris": 198,
+    "verts": 261,
+    "bytes": 115400,
+    "texture": "UV-baked base colour, ORM and tangent normals; embedded WebP",
+    "snap": "2 m steps along x, origin strip centre",
+    "play": "walkable (12 cm, no collision)",
+    "glow": false,
+    "outline": false,
+    "scenery": false,
+    "source": "Higgsfield Tripo H3.1 1a209026-ffb2-4f6c-bb64-e3c8cfd709d1"
+  },
+  "trench_edge_2m": {
+    "glb": "world/gen/streetkit/trench_edge_2m.glb",
+    "label": "Trench edge 2 m",
+    "group": "ground",
+    "purpose": "flat step with unlit warning blocks along both sides of the trench",
+    "dims": [
+      2.0,
+      0.15,
+      0.5
+    ],
+    "bbox_min": [
+      -1.0,
+      0.0,
+      -0.25
+    ],
+    "bbox_max": [
+      1.0,
+      0.15,
+      0.25
+    ],
+    "tris": 379,
+    "verts": 673,
+    "bytes": 133424,
+    "texture": "UV-baked base colour, ORM and tangent normals; embedded WebP",
+    "snap": "2 m steps along x, origin strip centre",
+    "play": "walkable (15 cm, no collision)",
+    "glow": false,
+    "outline": false,
+    "scenery": false,
+    "source": "Higgsfield Tripo H3.1 d127c2e8-aaa3-46b8-a965-781744b0c11f"
+  },
+  "base_ring_30deg": {
+    "glb": "world/kit/base_ring_30deg.glb",
+    "label": "Base plaza ring, 30 degree arc",
+    "group": "base",
+    "purpose": "floor marking around the Core plaza; twelve copies turned by 30 degrees close the ring (radius 8 m)",
+    "dims": [
+      1.137,
+      0.0,
+      4.271
+    ],
+    "bbox_min": [
+      7.113,
+      0.006,
+      -2.135
+    ],
+    "bbox_max": [
+      8.25,
+      0.006,
+      2.135
+    ],
+    "tris": 30,
+    "verts": 60,
+    "bytes": 3900,
+    "texture": "kit palette 64x64",
+    "snap": "origin = plaza centre, the arc lies around +x",
+    "play": "walkable",
+    "glow": false,
+    "outline": false,
+    "scenery": false,
+    "source": "procedural, colours from kit_palette.png"
+  },
+  "wall_2m": {
+    "glb": "world/gen/streetkit/wall_2m.glb",
+    "label": "Block edge 2 m",
+    "group": "wall",
+    "purpose": "edge of a low building block (1.0 m with parapet): front towards the walkable side",
+    "dims": [
+      2.0,
+      1.0,
+      0.65
+    ],
+    "bbox_min": [
+      -1.0,
+      0.0,
+      -0.6
+    ],
+    "bbox_max": [
+      1.0,
+      1.0,
+      0.05
+    ],
+    "tris": 620,
+    "verts": 601,
+    "bytes": 109492,
+    "texture": "UV-baked base colour, ORM and tangent normals; embedded WebP",
+    "snap": "2 m steps, origin = middle of the front edge on the ground, block lies at -z, depth 0.6 m",
+    "play": "blocks movement",
+    "glow": false,
+    "outline": false,
+    "scenery": false,
+    "source": "Higgsfield Tripo H3.1 51a082bb-4910-4af9-81b9-5673ec52c4fb"
+  },
+  "wall_4m": {
+    "glb": "world/gen/streetkit/wall_4m.glb",
+    "label": "Block edge 4 m",
+    "group": "wall",
+    "purpose": "as wall_2m, for long straight runs",
+    "dims": [
+      4.0,
+      1.0,
+      0.65
+    ],
+    "bbox_min": [
+      -2.0,
+      0.0,
+      -0.6
+    ],
+    "bbox_max": [
+      2.0,
+      1.0,
+      0.05
+    ],
+    "tris": 900,
+    "verts": 1268,
+    "bytes": 188512,
+    "texture": "UV-baked base colour, ORM and tangent normals; embedded WebP",
+    "snap": "4 m steps, origin as wall_2m",
+    "play": "blocks movement",
+    "glow": false,
+    "outline": false,
+    "scenery": false,
+    "source": "Higgsfield Tripo H3.1 de1d3e18-dbe5-488d-85cf-92919e569f69"
+  },
+  "wall_corner_out": {
+    "glb": "world/gen/streetkit/wall_corner_out.glb",
+    "label": "Block corner, convex",
+    "group": "wall",
+    "purpose": "post where two block edges meet at a corner that points into the walkable area",
+    "dims": [
+      0.67,
+      1.05,
+      0.67
+    ],
+    "bbox_min": [
+      -0.6,
+      0.0,
+      -0.6
+    ],
+    "bbox_max": [
+      0.07,
+      1.05,
+      0.07
+    ],
+    "tris": 760,
+    "verts": 394,
+    "bytes": 155444,
+    "texture": "UV-baked base colour, ORM and tangent normals; embedded WebP",
+    "snap": "origin = the block's corner, block lies at -x and -z",
+    "play": "blocks movement",
+    "glow": false,
+    "outline": false,
+    "scenery": false,
+    "source": "Higgsfield Tripo H3.1 9bae7d95-c89e-4f27-a529-d7f0d54fd428"
+  },
+  "wall_corner_in": {
+    "glb": "world/gen/streetkit/wall_corner_in.glb",
+    "label": "Block corner, concave",
+    "group": "wall",
+    "purpose": "cap that closes the parapet where two block edges meet in an inner corner",
+    "dims": [
+      0.65,
+      0.15,
+      0.65
+    ],
+    "bbox_min": [
+      -0.6,
+      0.85,
+      -0.6
+    ],
+    "bbox_max": [
+      0.05,
+      1.0,
+      0.05
+    ],
+    "tris": 409,
+    "verts": 856,
+    "bytes": 105992,
+    "texture": "UV-baked base colour, ORM and tangent normals; embedded WebP",
+    "snap": "origin = the corner, walkable quadrant at +x and +z",
+    "play": "blocks movement",
+    "glow": false,
+    "outline": false,
+    "scenery": false,
+    "source": "Higgsfield Tripo H3.1 4afc2f5d-9d92-4c4d-8a03-86e97da14c1e"
+  },
+  "wall_end": {
+    "glb": "world/gen/streetkit/wall_end.glb",
+    "label": "Block edge end",
+    "group": "wall",
+    "purpose": "closes a free-standing run of block edges",
+    "dims": [
+      0.2,
+      1.05,
+      0.67
+    ],
+    "bbox_min": [
+      0.0,
+      0.0,
+      -0.6
+    ],
+    "bbox_max": [
+      0.2,
+      1.05,
+      0.07
+    ],
+    "tris": 319,
+    "verts": 432,
+    "bytes": 94264,
+    "texture": "UV-baked base colour, ORM and tangent normals; embedded WebP",
+    "snap": "origin = end of the strip on its front line, strip lies at -x",
+    "play": "blocks movement",
+    "glow": false,
+    "outline": false,
+    "scenery": false,
+    "source": "Higgsfield Tripo H3.1 638533af-344a-4da2-ac96-edcb8a3fcb9f"
+  },
+  "roof_4m": {
+    "glb": "world/kit/roof_4m.glb",
+    "label": "Block roof 4 m",
+    "group": "wall",
+    "purpose": "top of a building block; place at y = 0.895 (just under the edge strips' roof band)",
+    "dims": [
+      4.0,
+      0.003,
+      4.0
+    ],
+    "bbox_min": [
+      -2.0,
+      0.0,
+      -2.0
+    ],
+    "bbox_max": [
+      2.0,
+      0.003,
+      2.0
+    ],
+    "tris": 6,
+    "verts": 12,
+    "bytes": 2128,
+    "texture": "kit palette 64x64",
+    "snap": "4 m grid, origin tile centre",
+    "play": "not walkable",
+    "glow": false,
+    "outline": false,
+    "scenery": false,
+    "source": "procedural, colours from kit_palette.png"
+  },
+  "roof_ac": {
+    "glb": "world/gen/streetkit/roof_ac.glb",
+    "label": "Roof prop: air conditioner",
+    "group": "roof",
+    "purpose": "quiet roof clutter on blocks, unlit; place at y = 0.9",
+    "dims": [
+      1.0,
+      0.622,
+      0.562
+    ],
+    "bbox_min": [
+      -0.5,
+      0,
+      -0.2809999883174896
+    ],
+    "bbox_max": [
+      0.5,
+      0.621999979019165,
+      0.2809999883174896
+    ],
+    "tris": 1769,
+    "verts": 3496,
+    "bytes": 191004,
+    "texture": "Native UV atlas with baked occlusion",
+    "snap": "free, at least 1 m from a block edge",
+    "play": "scenery",
+    "glow": false,
+    "outline": false,
+    "scenery": true,
+    "source": "Higgsfield Tripo H3.1 573ba538-caa0-4959-b420-bf472b051921"
+  },
+  "roof_tank": {
+    "glb": "world/gen/streetkit/roof_tank.glb",
+    "label": "Roof prop: water tank",
+    "group": "roof",
+    "purpose": "quiet roof clutter on blocks, unlit; place at y = 0.9",
+    "dims": [
+      1.0,
+      1,
+      1.0
+    ],
+    "bbox_min": [
+      -0.4999999701976776,
+      0,
+      -0.5
+    ],
+    "bbox_max": [
+      0.4999999701976776,
+      1,
+      0.5
+    ],
+    "tris": 1249,
+    "verts": 1862,
+    "bytes": 146264,
+    "texture": "Native UV atlas with baked occlusion",
+    "snap": "free, at least 1 m from a block edge",
+    "play": "scenery",
+    "glow": false,
+    "outline": false,
+    "scenery": true,
+    "source": "Higgsfield Tripo H3.1 107c7188-a734-420c-b41e-532e9c28bbc5"
+  },
+  "roof_vent": {
+    "glb": "world/gen/streetkit/roof_vent.glb",
+    "label": "Roof prop: vent with pipe",
+    "group": "roof",
+    "purpose": "quiet roof clutter on blocks, unlit; place at y = 0.9",
+    "dims": [
+      1.86,
+      0.62,
+      0.56
+    ],
+    "bbox_min": [
+      -0.9300000071525574,
+      0,
+      -0.2800000011920929
+    ],
+    "bbox_max": [
+      0.9300000071525574,
+      0.6200000047683716,
+      0.2800000011920929
+    ],
+    "tris": 420,
+    "verts": 635,
+    "bytes": 66192,
+    "texture": "Native UV atlas with baked occlusion",
+    "snap": "free, at least 1 m from a block edge",
+    "play": "scenery",
+    "glow": false,
+    "outline": false,
+    "scenery": true,
+    "source": "Higgsfield Tripo H3.1 060a2f38-72fe-4579-bcc5-d0bdb3af66ee"
+  },
+  "cover_frame_1m": {
+    "glb": "world/kit/cover_frame_1m.glb",
+    "label": "Cover rim 1 m",
+    "group": "cover",
+    "purpose": "low planter rim around a hiding place",
+    "dims": [
+      1.0,
+      0.22,
+      0.15
+    ],
+    "bbox_min": [
+      -0.5,
+      0.0,
+      -0.075
+    ],
+    "bbox_max": [
+      0.5,
+      0.22,
+      0.075
+    ],
+    "tris": 6,
+    "verts": 12,
+    "bytes": 2180,
+    "texture": "kit palette 64x64",
+    "snap": "1 m steps along the rectangle's edge",
+    "play": "walkable (22 cm, no collision)",
+    "glow": false,
+    "outline": true,
+    "scenery": false,
+    "source": "procedural, colours from kit_palette.png"
+  },
+  "cover_corner": {
+    "glb": "world/kit/cover_corner.glb",
+    "label": "Cover corner post",
+    "group": "cover",
+    "purpose": "corner of a hiding place",
+    "dims": [
+      0.18,
+      0.28,
+      0.18
+    ],
+    "bbox_min": [
+      -0.09,
+      0.0,
+      -0.09
+    ],
+    "bbox_max": [
+      0.09,
+      0.28,
+      0.09
+    ],
+    "tris": 10,
+    "verts": 20,
+    "bytes": 2488,
+    "texture": "kit palette 64x64",
+    "snap": "on the rectangle's corners",
+    "play": "walkable",
+    "glow": false,
+    "outline": true,
+    "scenery": false,
+    "source": "procedural, colours from kit_palette.png"
+  },
+  "cover_grass_1m": {
+    "glb": "world/kit/cover_grass_1m.glb",
+    "label": "Cover grass 1 m",
+    "group": "cover",
+    "purpose": "tall grass of a hiding place, one copy per square metre, turned in steps of 90 degrees",
+    "dims": [
+      1.125,
+      0.913,
+      1.007
+    ],
+    "bbox_min": [
+      -0.526,
+      0.01,
+      -0.507
+    ],
+    "bbox_max": [
+      0.598,
+      0.923,
+      0.5
+    ],
+    "tris": 102,
+    "verts": 204,
+    "bytes": 8944,
+    "texture": "kit palette 64x64",
+    "snap": "1 m grid, origin cell centre",
+    "play": "cover (hides, does not block)",
+    "glow": false,
+    "outline": false,
+    "scenery": false,
+    "source": "procedural, colours from kit_palette.png"
+  },
+  "camp_pad": {
+    "glb": "world/kit/camp_pad.glb",
+    "label": "Camp pad",
+    "group": "camp",
+    "purpose": "neutral floor disc of a jungle camp (radius 3 m), unlit paint ring",
+    "dims": [
+      6.0,
+      0.004,
+      6.0
+    ],
+    "bbox_min": [
+      -3.0,
+      0.006,
+      -3.0
+    ],
+    "bbox_max": [
+      3.0,
+      0.01,
+      3.0
+    ],
+    "tris": 264,
+    "verts": 568,
+    "bytes": 21508,
+    "texture": "kit palette 64x64",
+    "snap": "origin = camp centre",
+    "play": "walkable",
+    "glow": false,
+    "outline": false,
+    "scenery": false,
+    "source": "procedural, colours from kit_palette.png"
+  },
+  "camp_dock": {
+    "glb": "world/kit/camp_dock.glb",
+    "label": "Camp tell: stray dock",
+    "group": "camp",
+    "purpose": "abandoned charging dock, marks the Strays camp",
+    "dims": [
+      2.385,
+      0.981,
+      0.938
+    ],
+    "bbox_min": [
+      -1.2,
+      -0.004,
+      -0.466
+    ],
+    "bbox_max": [
+      1.184,
+      0.977,
+      0.472
+    ],
+    "tris": 2500,
+    "verts": 2727,
+    "bytes": 173324,
+    "texture": "512x512 flat colour",
+    "snap": "at the rim of the pad, away from the camera side",
+    "play": "blocks movement",
+    "glow": false,
+    "outline": true,
+    "scenery": false,
+    "source": "generated: gpt_image_2_5 concept -> tripo_h3_1_image_to_3d -> kit_prop.py",
+    "smooth": 2
+  },
+  "camp_disc_rack": {
+    "glb": "world/kit/camp_disc_rack.glb",
+    "label": "Camp tell: disc rack",
+    "group": "camp",
+    "purpose": "storage rack of the window cleaners, marks the disc swarm camp",
+    "dims": [
+      1.666,
+      1.606,
+      0.926
+    ],
+    "bbox_min": [
+      -0.832,
+      -0.007,
+      -0.461
+    ],
+    "bbox_max": [
+      0.834,
+      1.599,
+      0.465
+    ],
+    "tris": 2500,
+    "verts": 2938,
+    "bytes": 184440,
+    "texture": "512x512 flat colour",
+    "snap": "at the rim of the pad",
+    "play": "blocks movement",
+    "glow": false,
+    "outline": true,
+    "scenery": false,
+    "source": "generated: gpt_image_2_5 concept -> tripo_h3_1_image_to_3d -> kit_prop.py",
+    "smooth": 2
+  },
+  "camp_scrap_heap": {
+    "glb": "world/kit/camp_scrap_heap.glb",
+    "label": "Camp tell: scrap heap",
+    "group": "camp",
+    "purpose": "scrap nest, marks the scrap hound camp",
+    "dims": [
+      2.562,
+      0.991,
+      2.587
+    ],
+    "bbox_min": [
+      -1.274,
+      0.0,
+      -1.287
+    ],
+    "bbox_max": [
+      1.288,
+      0.991,
+      1.3
+    ],
+    "tris": 2500,
+    "verts": 2535,
+    "bytes": 155584,
+    "texture": "512x512 flat colour",
+    "snap": "at the rim of the pad",
+    "play": "blocks movement",
+    "glow": false,
+    "outline": true,
+    "scenery": false,
+    "source": "generated: gpt_image_2_5 concept -> tripo_h3_1_image_to_3d -> kit_prop.py",
+    "smooth": 2
+  },
+  "camp_vendor_niche": {
+    "glb": "world/kit/camp_vendor_niche.glb",
+    "label": "Camp tell: vendor bay",
+    "group": "camp",
+    "purpose": "empty vending bay, marks the feral vendor camp",
+    "dims": [
+      2.279,
+      1.912,
+      1.451
+    ],
+    "bbox_min": [
+      -1.147,
+      -0.011,
+      -0.726
+    ],
+    "bbox_max": [
+      1.132,
+      1.902,
+      0.725
+    ],
+    "tris": 1999,
+    "verts": 2413,
+    "bytes": 152584,
+    "texture": "512x512 flat colour",
+    "snap": "at the rim of the pad, open side towards the pad",
+    "play": "blocks movement",
+    "glow": false,
+    "outline": true,
+    "scenery": false,
+    "source": "generated: gpt_image_2_5 concept -> tripo_h3_1_image_to_3d -> kit_prop.py",
+    "smooth": 2
+  },
+  "relay_plinth": {
+    "glb": "world/kit/relay_plinth.glb",
+    "label": "Relay plinth",
+    "group": "camp",
+    "purpose": "platform under the Relay mast in the trench (octagon, 5.2 m)",
+    "dims": [
+      5.2,
+      0.66,
+      5.2
+    ],
+    "bbox_min": [
+      -2.6,
+      0.0,
+      -2.6
+    ],
+    "bbox_max": [
+      2.6,
+      0.66,
+      2.6
+    ],
+    "tris": 170,
+    "verts": 356,
+    "bytes": 14212,
+    "texture": "kit palette 64x64",
+    "snap": "origin = Relay position",
+    "play": "walkable rim, mast blocks",
+    "glow": false,
+    "outline": true,
+    "scenery": false,
+    "source": "procedural, colours from kit_palette.png"
+  },
+  "wrecker_barrier_2m": {
+    "glb": "world/kit/wrecker_barrier_2m.glb",
+    "label": "Wrecker site barrier 2 m",
+    "group": "camp",
+    "purpose": "construction barrier around the Wrecker's pit",
+    "dims": [
+      2.0,
+      1.0,
+      0.5
+    ],
+    "bbox_min": [
+      -1.0,
+      0.0,
+      -0.25
+    ],
+    "bbox_max": [
+      1.0,
+      1.0,
+      0.25
+    ],
+    "tris": 80,
+    "verts": 160,
+    "bytes": 7328,
+    "texture": "kit palette 64x64",
+    "snap": "free, on a circle of about 4 m",
+    "play": "blocks movement",
+    "glow": false,
+    "outline": true,
+    "scenery": false,
+    "source": "procedural, colours from kit_palette.png"
+  },
+  "wrecker_rubble_arc": {
+    "glb": "world/kit/wrecker_rubble_arc.glb",
+    "label": "Wrecker site rubble, 60 degree arc",
+    "group": "camp",
+    "purpose": "rubble ring around the Wrecker's pit; six copies turned by 60 degrees close it (radius 3.6 m)",
+    "dims": [
+      4.103,
+      0.584,
+      1.613
+    ],
+    "bbox_min": [
+      -2.099,
+      -0.111,
+      2.625
+    ],
+    "bbox_max": [
+      2.004,
+      0.473,
+      4.238
+    ],
+    "tris": 120,
+    "verts": 240,
+    "bytes": 10224,
+    "texture": "kit palette 64x64",
+    "snap": "origin = pit centre, the arc lies around +z",
+    "play": "blocks movement",
+    "glow": false,
+    "outline": true,
+    "scenery": false,
+    "source": "procedural, colours from kit_palette.png"
+  },
+  "shop_mark": {
+    "glb": "world/kit/shop_mark.glb",
+    "label": "Shop floor mark",
+    "group": "base",
+    "purpose": "3 m square with the coin mark: where the shop opens",
+    "dims": [
+      3.0,
+      0.002,
+      3.0
+    ],
+    "bbox_min": [
+      -1.5,
+      0.008,
+      -1.5
+    ],
+    "bbox_max": [
+      1.5,
+      0.01,
+      1.5
+    ],
+    "tris": 106,
+    "verts": 244,
+    "bytes": 10196,
+    "texture": "kit palette 64x64",
+    "snap": "origin = centre of the shop area",
+    "play": "walkable",
+    "glow": false,
+    "outline": false,
+    "scenery": false,
+    "source": "procedural, colours from kit_palette.png"
+  },
+  "shop_terminal": {
+    "glb": "world/gen/streetkit/shop_terminal.glb",
+    "label": "Shop terminal",
+    "group": "base",
+    "purpose": "bank terminal at the back of the shop area",
+    "dims": [
+      1.27,
+      2.2,
+      0.85
+    ],
+    "bbox_min": [
+      -0.6349999904632568,
+      0,
+      -0.42500001192092896
+    ],
+    "bbox_max": [
+      0.6349999904632568,
+      2.200000047683716,
+      0.42500001192092896
+    ],
+    "tris": 2800,
+    "verts": 3786,
+    "bytes": 418080,
+    "texture": "Native UV atlas with baked occlusion",
+    "snap": "behind the floor mark, front towards the plaza",
+    "play": "blocks movement",
+    "glow": false,
+    "outline": false,
+    "scenery": false,
+    "source": "Higgsfield Tripo H3.1 9d74e3f3-af0c-4c61-b421-b7eceed859f3",
+    "smooth": 2
+  },
+  "respawn_cradle": {
+    "glb": "world/gen/streetkit/respawn_cradle.glb",
+    "label": "Re-entry cradle",
+    "group": "base",
+    "purpose": "pad and frame where an Operative returns to the map",
+    "dims": [
+      2.586,
+      2.597,
+      2.284
+    ],
+    "bbox_min": [
+      -1.2929999828338623,
+      0,
+      -1.1419999599456787
+    ],
+    "bbox_max": [
+      1.2929999828338623,
+      2.5970001220703125,
+      1.1419999599456787
+    ],
+    "tris": 1898,
+    "verts": 2741,
+    "bytes": 305088,
+    "texture": "Native UV atlas with baked occlusion",
+    "snap": "origin = spawn point (pad centre), open side towards the plaza",
+    "play": "walkable pad, frame blocks",
+    "glow": false,
+    "outline": false,
+    "scenery": false,
+    "source": "Higgsfield Tripo H3.1 0071f863-27d2-4020-ba52-fda91421588d",
+    "smooth": 2
+  },
+  "pickup_escort": {
+    "glb": "world/kit/pickup_escort.glb",
+    "label": "Pickup: ESCORT",
+    "group": "pickup",
+    "purpose": "buff token dropped by the disc swarm: two discs",
+    "dims": [
+      1.2,
+      0.694,
+      1.2
+    ],
+    "bbox_min": [
+      -0.6,
+      0.012,
+      -0.6
+    ],
+    "bbox_max": [
+      0.6,
+      0.706,
+      0.6
+    ],
+    "tris": 1618,
+    "verts": 1700,
+    "bytes": 88632,
+    "texture": "256x256 flat colour + LED mask; ring: kit palette",
+    "snap": "origin = pickup position on the ground",
+    "play": "pickup",
+    "glow": true,
+    "outline": true,
+    "scenery": false,
+    "source": "generated: gpt_image_2_5 concept -> tripo_h3_1_image_to_3d -> kit_prop.py",
+    "smooth": 2,
+    "clips": {
+      "idle": {
+        "duration": 4.0,
+        "loop": true
+      }
+    },
+    "hover": 0.55
+  },
+  "pickup_bite": {
+    "glb": "world/kit/pickup_bite.glb",
+    "label": "Pickup: BITE",
+    "group": "pickup",
+    "purpose": "buff token dropped by the scrap hounds: a jaw",
+    "dims": [
+      1.2,
+      0.731,
+      1.2
+    ],
+    "bbox_min": [
+      -0.6,
+      0.012,
+      -0.6
+    ],
+    "bbox_max": [
+      0.6,
+      0.743,
+      0.6
+    ],
+    "tris": 1619,
+    "verts": 1888,
+    "bytes": 94228,
+    "texture": "256x256 flat colour + LED mask; ring: kit palette",
+    "snap": "origin = pickup position on the ground",
+    "play": "pickup",
+    "glow": true,
+    "outline": true,
+    "scenery": false,
+    "source": "generated: gpt_image_2_5 concept -> tripo_h3_1_image_to_3d -> kit_prop.py",
+    "smooth": 2,
+    "clips": {
+      "idle": {
+        "duration": 4.0,
+        "loop": true
+      }
+    },
+    "hover": 0.5
+  },
+  "pickup_overclock": {
+    "glb": "world/kit/pickup_overclock.glb",
+    "label": "Pickup: OVERCLOCK",
+    "group": "pickup",
+    "purpose": "buff token dropped by the feral vendor: a drink can",
+    "dims": [
+      1.2,
+      1.191,
+      1.2
+    ],
+    "bbox_min": [
+      -0.6,
+      0.012,
+      -0.6
+    ],
+    "bbox_max": [
+      0.6,
+      1.203,
+      0.6
+    ],
+    "tris": 1319,
+    "verts": 1598,
+    "bytes": 87856,
+    "texture": "256x256 flat colour + LED mask; ring: kit palette",
+    "snap": "origin = pickup position on the ground",
+    "play": "pickup",
+    "glow": true,
+    "outline": true,
+    "scenery": false,
+    "source": "generated: gpt_image_2_5 concept -> tripo_h3_1_image_to_3d -> kit_prop.py",
+    "smooth": 2,
+    "clips": {
+      "idle": {
+        "duration": 4.0,
+        "loop": true
+      }
+    },
+    "hover": 0.45
+  },
+  "facade_a": {
+    "glb": "world/kit/facade_a.glb",
+    "label": "Facade A (4 x 7 m)",
+    "group": "scenery",
+    "purpose": "rim scenery, unlit; only beyond the playable area, never on its camera side",
+    "dims": [
+      4.1,
+      7.0,
+      1.1
+    ],
+    "bbox_min": [
+      -2.05,
+      0.0,
+      -0.55
+    ],
+    "bbox_max": [
+      2.05,
+      7.0,
+      0.55
+    ],
+    "tris": 40,
+    "verts": 80,
+    "bytes": 4560,
+    "texture": "kit palette 64x64",
+    "snap": "4 m steps, origin footprint centre, front at +z",
+    "play": "scenery",
+    "glow": false,
+    "outline": true,
+    "scenery": true,
+    "source": "procedural, colours from kit_palette.png"
+  },
+  "facade_b": {
+    "glb": "world/kit/facade_b.glb",
+    "label": "Facade B (4 x 10 m)",
+    "group": "scenery",
+    "purpose": "rim scenery, unlit; only beyond the playable area, never on its camera side",
+    "dims": [
+      4.1,
+      10.0,
+      1.17
+    ],
+    "bbox_min": [
+      -2.05,
+      0.0,
+      -0.55
+    ],
+    "bbox_max": [
+      2.05,
+      10.0,
+      0.62
+    ],
+    "tris": 78,
+    "verts": 156,
+    "bytes": 7228,
+    "texture": "kit palette 64x64",
+    "snap": "4 m steps, origin footprint centre, front at +z",
+    "play": "scenery",
+    "glow": false,
+    "outline": true,
+    "scenery": true,
+    "source": "procedural, colours from kit_palette.png"
+  },
+  "facade_c": {
+    "glb": "world/kit/facade_c.glb",
+    "label": "Facade C, shopfront (8 x 5 m)",
+    "group": "scenery",
+    "purpose": "rim scenery, unlit; only beyond the playable area, never on its camera side",
+    "dims": [
+      8.1,
+      5.0,
+      2.15
+    ],
+    "bbox_min": [
+      -4.05,
+      0.0,
+      -0.65
+    ],
+    "bbox_max": [
+      4.05,
+      5.0,
+      1.5
+    ],
+    "tris": 34,
+    "verts": 68,
+    "bytes": 4128,
+    "texture": "kit palette 64x64",
+    "snap": "8 m steps, origin footprint centre, front at +z",
+    "play": "scenery",
+    "glow": false,
+    "outline": true,
+    "scenery": true,
+    "source": "procedural, colours from kit_palette.png"
+  },
+  "sign_bao": {
+    "glb": "world/gen/streetkit/sign_bao.glb",
+    "label": "Sign: UNCLE BAO'S NOODLES",
+    "group": "scenery",
+    "purpose": "billboard of an invented brand (docs/world/brands.md), unlit, muted; on a block roof with at least 2 m of roof behind it, or on a facade",
+    "dims": [
+      2.5,
+      1.55,
+      0.144
+    ],
+    "bbox_min": [
+      -1.25,
+      0,
+      -0.07200000435113907
+    ],
+    "bbox_max": [
+      1.25,
+      1.5499999523162842,
+      0.07200000435113907
+    ],
+    "tris": 848,
+    "verts": 1055,
+    "bytes": 213656,
+    "texture": "Native UV atlas with baked occlusion",
+    "snap": "free, origin footprint centre, face at +z",
+    "play": "scenery",
+    "glow": false,
+    "outline": false,
+    "scenery": true,
+    "source": "Higgsfield Tripo H3.1 3fd6eaf1-31db-4585-9991-35817a9cc9ad"
+  },
+  "sign_everrest": {
+    "glb": "world/gen/streetkit/sign_everrest.glb",
+    "label": "Sign: EVERREST Mutual",
+    "group": "scenery",
+    "purpose": "billboard of an invented brand (docs/world/brands.md), unlit, muted; on a block roof with at least 2 m of roof behind it, or on a facade",
+    "dims": [
+      2.5,
+      1.55,
+      0.144
+    ],
+    "bbox_min": [
+      -1.2499998807907104,
+      0,
+      -0.07199999690055847
+    ],
+    "bbox_max": [
+      1.2499998807907104,
+      1.5500000715255737,
+      0.07199999690055847
+    ],
+    "tris": 850,
+    "verts": 951,
+    "bytes": 209324,
+    "texture": "Native UV atlas with baked occlusion",
+    "snap": "free, origin footprint centre, face at +z",
+    "play": "scenery",
+    "glow": false,
+    "outline": false,
+    "scenery": true,
+    "source": "Higgsfield Tripo H3.1 0a829ac1-247c-4230-ab58-6ceedb347b63"
+  },
+  "sign_meridian": {
+    "glb": "world/gen/streetkit/sign_meridian.glb",
+    "label": "Sign: MERIDIAN",
+    "group": "scenery",
+    "purpose": "billboard of an invented brand (docs/world/brands.md), unlit, muted; on a block roof with at least 2 m of roof behind it, or on a facade",
+    "dims": [
+      2.5,
+      1.55,
+      0.144
+    ],
+    "bbox_min": [
+      -1.25,
+      0,
+      -0.07200000435113907
+    ],
+    "bbox_max": [
+      1.25,
+      1.5500000715255737,
+      0.07200000435113907
+    ],
+    "tris": 849,
+    "verts": 1100,
+    "bytes": 220004,
+    "texture": "Native UV atlas with baked occlusion",
+    "snap": "free, origin footprint centre, face at +z",
+    "play": "scenery",
+    "glow": false,
+    "outline": false,
+    "scenery": true,
+    "source": "Higgsfield Tripo H3.1 a151d664-e896-49ea-9f8f-7c9d537a755c"
+  },
+  "sign_gloss": {
+    "glb": "world/gen/streetkit/sign_gloss.glb",
+    "label": "Sign: GLOSS",
+    "group": "scenery",
+    "purpose": "billboard of an invented brand (docs/world/brands.md), unlit, muted; on a block roof with at least 2 m of roof behind it, or on a facade",
+    "dims": [
+      2.5,
+      1.55,
+      0.144
+    ],
+    "bbox_min": [
+      -1.25,
+      0,
+      -0.07199999690055847
+    ],
+    "bbox_max": [
+      1.25,
+      1.5499998331069946,
+      0.07199999690055847
+    ],
+    "tris": 849,
+    "verts": 1170,
+    "bytes": 245396,
+    "texture": "Native UV atlas with baked occlusion",
+    "snap": "free, origin footprint centre, face at +z",
+    "play": "scenery",
+    "glow": false,
+    "outline": false,
+    "scenery": true,
+    "source": "Higgsfield Tripo H3.1 2585cb50-32e7-4a18-87e8-64a2ae805afb"
+  },
+  "sign_sirene": {
+    "glb": "world/gen/streetkit/sign_sirene.glb",
+    "label": "Sign: SIRENE Records",
+    "group": "scenery",
+    "purpose": "billboard of an invented brand (docs/world/brands.md), unlit, muted; on a block roof with at least 2 m of roof behind it, or on a facade",
+    "dims": [
+      2.5,
+      1.55,
+      0.144
+    ],
+    "bbox_min": [
+      -1.2500001192092896,
+      0,
+      -0.07200000435113907
+    ],
+    "bbox_max": [
+      1.2500001192092896,
+      1.5500000715255737,
+      0.07200000435113907
+    ],
+    "tris": 849,
+    "verts": 1080,
+    "bytes": 227416,
+    "texture": "Native UV atlas with baked occlusion",
+    "snap": "free, origin footprint centre, face at +z",
+    "play": "scenery",
+    "glow": false,
+    "outline": false,
+    "scenery": true,
+    "source": "Higgsfield Tripo H3.1 31f6d0b1-7d7b-467b-8fe3-e28eb47899f1"
+  },
+  "sign_opaline": {
+    "glb": "world/gen/streetkit/sign_opaline.glb",
+    "label": "Sign: OPALINE",
+    "group": "scenery",
+    "purpose": "legible glowing lavender-magenta neon fascia sign reading OPALINE with pearl emblem (replaces clipped OPALIN asset)",
+    "dims": [
+      2.5,
+      1.35,
+      0.16
+    ],
+    "bbox_min": [
+      -1.25,
+      0.0,
+      -0.08
+    ],
+    "bbox_max": [
+      1.25,
+      1.35,
+      0.08
+    ],
+    "tris": 1000,
+    "verts": 1000,
+    "bytes": 83448,
+    "texture": "WebP base colour with baked recess occlusion and 512px refinished OPALINE neon lettering",
+    "snap": "free, origin footprint centre, face at +z",
+    "play": "scenery",
+    "outline": false,
+    "scale_from": "surveyed streetkit v2 envelope"
+  },
+  "frontage_rail_4m": {
+    "glb": "world/gen/streetkit/frontage_rail_4m.glb",
+    "label": "Merchant gallery rail 4 m",
+    "group": "wall",
+    "purpose": "bronze open rails on gallery and plaza banks",
+    "dims": [
+      4.0,
+      1.0,
+      0.65
+    ],
+    "bbox_min": [
+      -2.0,
+      0.0,
+      -0.6
+    ],
+    "bbox_max": [
+      2.0,
+      1.0,
+      0.05
+    ],
+    "tris": 1099,
+    "verts": 1616,
+    "bytes": 258276,
+    "texture": "UV-baked base colour, ORM and tangent normals; embedded WebP",
+    "snap": "4 m steps, origin as wall_2m",
+    "play": "blocks movement",
+    "glow": false,
+    "outline": false,
+    "scenery": false,
+    "source": "Higgsfield Tripo H3.1 bd94e2fd-9241-4031-9caa-38b00ee2014d"
+  },
+  "service_fence_2m": {
+    "glb": "world/gen/streetkit/service_fence_2m.glb",
+    "label": "Service screen 2 m",
+    "group": "wall",
+    "purpose": "punched service-yard screen on short near-straight banks",
+    "dims": [
+      2.0,
+      1.0,
+      0.65
+    ],
+    "bbox_min": [
+      -1.0,
+      0.0,
+      -0.6
+    ],
+    "bbox_max": [
+      1.0,
+      1.0,
+      0.05
+    ],
+    "tris": 1204,
+    "verts": 2774,
+    "bytes": 228656,
+    "texture": "UV-baked base colour, ORM and tangent normals; embedded WebP",
+    "snap": "2 m steps, origin = middle of the front edge on the ground, block lies at -z, depth 0.6 m",
+    "play": "blocks movement",
+    "glow": false,
+    "outline": false,
+    "scenery": false,
+    "source": "Higgsfield Tripo H3.1 2a98668f-29ba-42ba-acef-bccad3cf858f"
+  },
+  "sign_overvolt": {
+    "glb": "world/gen/streetkit/sign_overvolt.glb",
+    "label": "Sign: OVERVOLT",
+    "group": "scenery",
+    "purpose": "glowing electric-cyan neon fascia sign for OVERVOLT (docs/world/brands.md), mounted on north lane shopfronts and depots",
+    "dims": [
+      2.6,
+      1.35,
+      0.16
+    ],
+    "bbox_min": [
+      -1.2999999523162842,
+      0,
+      -0.07999999821186066
+    ],
+    "bbox_max": [
+      1.2999999523162842,
+      1.350000023841858,
+      0.07999999821186066
+    ],
+    "tris": 719,
+    "verts": 961,
+    "bytes": 112352,
+    "texture": "Native UV atlas with baked occlusion and crisp front signage",
+    "snap": "free, origin footprint centre, face at +z",
+    "play": "scenery",
+    "outline": false,
+    "scale_from": "surveyed street neon sign envelope"
+  },
+  "sign_kestrel": {
+    "glb": "world/gen/streetkit/sign_kestrel.glb",
+    "label": "Sign: KESTREL",
+    "group": "scenery",
+    "purpose": "glowing electric-cobalt neon fascia sign for KESTREL (docs/world/brands.md), mounted on north lane shopfronts",
+    "dims": [
+      2.6,
+      1.35,
+      0.16
+    ],
+    "bbox_min": [
+      -1.3000000715255737,
+      0,
+      -0.08000000566244125
+    ],
+    "bbox_max": [
+      1.3000000715255737,
+      1.3500001430511475,
+      0.08000000566244125
+    ],
+    "tris": 719,
+    "verts": 905,
+    "bytes": 102372,
+    "texture": "Native UV atlas with baked occlusion and crisp front signage",
+    "snap": "free, origin footprint centre, face at +z",
+    "play": "scenery",
+    "outline": false,
+    "scale_from": "surveyed street neon sign envelope"
+  },
+  "sign_shop": {
+    "glb": "world/gen/streetkit/sign_shop.glb",
+    "label": "Sign: CREDENCE SHOP",
+    "group": "scenery",
+    "purpose": "glowing warm golden-amber neon SHOP / CREDENCE storefront sign for starting bases (matching target_base.jpg)",
+    "dims": [
+      2.5,
+      1.3,
+      0.16
+    ],
+    "bbox_min": [
+      -1.25,
+      0,
+      -0.07999999821186066
+    ],
+    "bbox_max": [
+      1.25,
+      1.3000000715255737,
+      0.07999999821186066
+    ],
+    "tris": 720,
+    "verts": 958,
+    "bytes": 104444,
+    "texture": "Native UV atlas with baked occlusion and crisp front signage",
+    "snap": "free, origin footprint centre, face at +z",
+    "play": "scenery",
+    "outline": false,
+    "scale_from": "surveyed street neon sign envelope"
+  },
+  "sign_blade_opaline": {
+    "glb": "world/gen/streetkit/sign_blade_opaline.glb",
+    "label": "Blade Sign: OPALINE",
+    "group": "scenery",
+    "purpose": "tall vertical glowing violet-magenta neon projecting blade sign for OPALINE, mounted on lane corners and base skyline towers",
+    "dims": [
+      0.86,
+      2.4,
+      0.18
+    ],
+    "bbox_min": [
+      -0.4300000071525574,
+      0,
+      -0.08999999612569809
+    ],
+    "bbox_max": [
+      0.4300000071525574,
+      2.3999998569488525,
+      0.08999999612569809
+    ],
+    "tris": 719,
+    "verts": 890,
+    "bytes": 100876,
+    "texture": "Native UV atlas with baked occlusion and crisp front signage",
+    "snap": "free, origin footprint centre, face at +z",
+    "play": "scenery",
+    "outline": false,
+    "scale_from": "surveyed street neon sign envelope"
+  },
+  "sign_blade_bao": {
+    "glb": "world/gen/streetkit/sign_blade_bao.glb",
+    "label": "Blade Sign: BAO",
+    "group": "scenery",
+    "purpose": "tall vertical glowing crimson-orange neon projecting blade sign for UNCLE BAO'S NOODLES, mounted beside noodle shops and camp entries",
+    "dims": [
+      0.86,
+      2.4,
+      0.18
+    ],
+    "bbox_min": [
+      -0.4300000071525574,
+      0,
+      -0.08999999612569809
+    ],
+    "bbox_max": [
+      0.4300000071525574,
+      2.4000000953674316,
+      0.08999999612569809
+    ],
+    "tris": 720,
+    "verts": 880,
+    "bytes": 102924,
+    "texture": "Native UV atlas with baked occlusion and crisp front signage",
+    "snap": "free, origin footprint centre, face at +z",
+    "play": "scenery",
+    "outline": false,
+    "scale_from": "surveyed street neon sign envelope"
+  },
+  "base_shop_bay": {
+    "glb": "world/gen/streetkit/base_shop_bay.glb",
+    "label": "Base Storefront: SHOP",
+    "group": "scenery",
+    "purpose": "illuminated multi-bay golden display storefront with SHOP neon fascia on each starting base rim",
+    "dims": [
+      6.2,
+      2.85,
+      2.35
+    ],
+    "bbox_min": [
+      -3.1,
+      0.0,
+      -1.175
+    ],
+    "bbox_max": [
+      3.1,
+      2.85,
+      1.175
+    ],
+    "tris": 3200,
+    "verts": 3200,
+    "bytes": 351052,
+    "texture": "WebP base colour and full-RGB self-lit emissive map for golden display windows and SHOP sign",
+    "snap": "free, origin footprint centre, storefront faces +z",
+    "play": "scenery",
+    "outline": false,
+    "scale_from": "surveyed streetkit v2 envelope"
+  },
+  "skyline_tower_a": {
+    "glb": "world/gen/streetkit/skyline_tower_a.glb",
+    "label": "Skyline Tower A (Cyan/Amber)",
+    "group": "scenery",
+    "purpose": "tall stepped cyberpunk skyscraper with warm amber/cyan windows and cyan neon corner strip outside base overlooks",
+    "dims": [
+      5.2,
+      14.5,
+      5.2
+    ],
+    "bbox_min": [
+      -2.6,
+      0.0,
+      -2.6
+    ],
+    "bbox_max": [
+      2.6,
+      14.5,
+      2.6
+    ],
+    "tris": 2128,
+    "verts": 2128,
+    "bytes": 215956,
+    "texture": "WebP base colour and full-RGB self-lit emissive map for illuminated window grid and cyan strip",
+    "snap": "free, origin footprint centre, front faces +z",
+    "play": "scenery",
+    "outline": false,
+    "scale_from": "surveyed streetkit v2 envelope"
+  },
+  "skyline_tower_b": {
+    "glb": "world/gen/streetkit/skyline_tower_b.glb",
+    "label": "Skyline Tower B (Magenta/Amber)",
+    "group": "scenery",
+    "purpose": "tall cantilevered cyberpunk skyscraper with warm amber windows, cyan penthouse, and vertical magenta neon fin outside base overlooks",
+    "dims": [
+      5.4,
+      15.0,
+      5.2
+    ],
+    "bbox_min": [
+      -2.7,
+      0.0,
+      -2.6
+    ],
+    "bbox_max": [
+      2.7,
+      14.999999,
+      2.6
+    ],
+    "tris": 2021,
+    "verts": 2021,
+    "bytes": 217832,
+    "texture": "WebP base colour and full-RGB self-lit emissive map for amber windows, cyan skylight, and magenta vertical fin",
+    "snap": "free, origin footprint centre, front faces +z",
+    "play": "scenery",
+    "outline": false,
+    "scale_from": "surveyed streetkit v2 envelope"
+  },
+  "street_bollard_lamp": {
+    "glb": "world/gen/streetkit/street_bollard_lamp.glb",
+    "label": "Street Bollard Lantern",
+    "group": "scenery",
+    "purpose": "bolted blue-steel urban street bollard with warm golden-amber lantern core along Backstreet and District curbs",
+    "dims": [
+      0.44,
+      1.48,
+      0.44
+    ],
+    "bbox_min": [
+      -0.22,
+      0.0,
+      -0.22
+    ],
+    "bbox_max": [
+      0.22,
+      1.48,
+      0.22
+    ],
+    "tris": 998,
+    "verts": 998,
+    "bytes": 130284,
+    "texture": "WebP base colour and full-RGB self-lit emissive map for warm amber lantern glass",
+    "snap": "free, origin footprint centre, upright",
+    "play": "scenery",
+    "outline": false,
+    "scale_from": "surveyed streetkit v2 envelope"
+  },
+  "sign_blade_sirene": {
+    "glb": "world/gen/streetkit/sign_blade_sirene.glb",
+    "label": "Blade Sign: SIRENE",
+    "group": "scenery",
+    "purpose": "tall vertical glowing electric-cyan neon projecting blade sign reading SIRENE with wave emblem",
+    "dims": [
+      0.86,
+      2.4,
+      0.18
+    ],
+    "bbox_min": [
+      -0.43,
+      0.0,
+      -0.09
+    ],
+    "bbox_max": [
+      0.43,
+      2.4,
+      0.09
+    ],
+    "tris": 898,
+    "verts": 898,
+    "bytes": 102860,
+    "texture": "WebP base colour with baked recess occlusion and 512px refinished SIRENE neon lettering",
+    "snap": "free, origin footprint centre, face at +z",
+    "play": "scenery",
+    "outline": false,
+    "scale_from": "surveyed streetkit v2 envelope"
+  },
+  "sign_credence": {
+    "glb": "world/gen/streetkit/sign_credence.glb",
+    "label": "Sign: CREDENCE",
+    "group": "scenery",
+    "purpose": "glowing warm gold neon fascia sign reading CREDENCE with coin emblem for starting bases and exchange fronts",
+    "dims": [
+      2.5,
+      1.3,
+      0.16
+    ],
+    "bbox_min": [
+      -1.25,
+      0.0,
+      -0.08
+    ],
+    "bbox_max": [
+      1.25,
+      1.3,
+      0.08
+    ],
+    "tris": 999,
+    "verts": 999,
+    "bytes": 92428,
+    "texture": "WebP base colour with baked recess occlusion and 512px refinished CREDENCE neon lettering",
+    "snap": "free, origin footprint centre, face at +z",
+    "play": "scenery",
+    "outline": false,
+    "scale_from": "surveyed streetkit v2 envelope"
+  },
+  "vending_glow": {
+    "glb": "world/gen/streetkit/vending_glow.glb",
+    "label": "Illuminated OVERVOLT Vending Machine",
+    "group": "scenery",
+    "purpose": "chunky weathered cyberpunk street vending machine with glowing cyan OVERVOLT marquee, illuminated cyan/magenta/amber drink display, and warm keypad for lanes and base sidewalks",
+    "dims": [
+      1.18,
+      2.08,
+      0.86
+    ],
+    "bbox_min": [
+      -0.59,
+      0.0,
+      -0.43
+    ],
+    "bbox_max": [
+      0.59,
+      2.08,
+      0.43
+    ],
+    "tris": 1899,
+    "verts": 722,
+    "bytes": 193868,
+    "texture": "512px WebP base colour and 256px WebP RGB self-lit emissive map for illuminated marquee, drink window, and keypad",
+    "snap": "free, origin footprint centre, upright, face at +z",
+    "play": "scenery",
+    "outline": false,
+    "scale_from": "surveyed streetkit v3 envelope"
+  },
+  "street_holdfast_booth": {
+    "glb": "world/gen/streetkit/street_holdfast_booth.glb",
+    "label": "HOLDFAST Municipal Service Booth",
+    "group": "scenery",
+    "purpose": "weathered gunmetal municipal equipment booth with safety-orange hazard stripes, white HOLDFAST name plate and a lit amber status strip for the south balustrade of District's bottom lane",
+    "dims": [
+      1.5,
+      2.0,
+      1.1
+    ],
+    "bbox_min": [
+      -0.75,
+      0.0,
+      -0.55
+    ],
+    "bbox_max": [
+      0.75,
+      2.0,
+      0.55
+    ],
+    "tris": 2502,
+    "verts": 1253,
+    "bytes": 179724,
+    "texture": "1024px WebP base colour and 512px WebP RGB self-lit emissive map for the amber status strip and the white lettering",
+    "snap": "free, origin footprint centre, upright, face at +z",
+    "play": "scenery",
+    "outline": false,
+    "scale_from": "key art keyart_a_amber_cobalt, Meshy 7 Ultra master fitted to 1.5 x 2.0 x 1.1 m"
+  },
+  "street_bike": {
+    "glb": "world/gen/streetkit/street_bike.glb",
+    "label": "Parked Cyberpunk Street Motorcycle",
+    "group": "scenery",
+    "purpose": "sleek parked urban motorcycle on kickstand with glowing hot-magenta taillight, electric-cyan dash, and warm amber headlights for base and roadside dressing",
+    "dims": [
+      0.92,
+      1.08,
+      2.12
+    ],
+    "bbox_min": [
+      -0.46,
+      0.0,
+      -1.06
+    ],
+    "bbox_max": [
+      0.46,
+      1.08,
+      1.06
+    ],
+    "tris": 2481,
+    "verts": 1221,
+    "bytes": 169516,
+    "texture": "384px WebP base colour and 192px WebP RGB self-lit emissive map for headlights, dash cluster, and tail light bar",
+    "snap": "free, origin footprint centre, upright, headlights at +z",
+    "play": "scenery",
+    "outline": false,
+    "scale_from": "surveyed streetkit v3 envelope"
+  },
+  "neon_signboard": {
+    "glb": "world/gen/streetkit/neon_signboard.glb",
+    "label": "Curbside Neon Signboard Kiosk",
+    "group": "scenery",
+    "purpose": "freestanding low sidewalk neon signboard pedestal with vivid hot-magenta and electric-cyan graphic panel and warm amber side strips for lane curbs and base perimeters",
+    "dims": [
+      1.16,
+      1.56,
+      0.58
+    ],
+    "bbox_min": [
+      -0.58,
+      0.0,
+      -0.29
+    ],
+    "bbox_max": [
+      0.58,
+      1.56,
+      0.29
+    ],
+    "tris": 1049,
+    "verts": 525,
+    "bytes": 113692,
+    "texture": "512px WebP base colour and 256px WebP RGB self-lit emissive map for neon graphic panel and side strips",
+    "snap": "free, origin footprint centre, upright, display at +z",
+    "play": "scenery",
+    "outline": false,
+    "scale_from": "surveyed streetkit v3 envelope"
+  },
+  "street_lamp_neon": {
+    "glb": "world/gen/streetkit/street_lamp_neon.glb",
+    "label": "Cantilevered Neon Streetlamp Post",
+    "group": "scenery",
+    "purpose": "chunky 2.3 m industrial curbside streetlamp post with warm golden-amber hooded lantern, magenta collar, and cyan/amber vertical shaft strips for lane curbs and base rims",
+    "dims": [
+      0.62,
+      2.3,
+      0.92
+    ],
+    "bbox_min": [
+      -0.31,
+      0.0,
+      -0.46
+    ],
+    "bbox_max": [
+      0.31,
+      2.3,
+      0.46
+    ],
+    "tris": 1150,
+    "verts": 579,
+    "bytes": 108276,
+    "texture": "384px WebP base colour and 192px WebP RGB self-lit emissive map for amber lantern hood, magenta collar, and shaft strips",
+    "snap": "free, origin footprint centre, upright, lantern arm at +z",
+    "play": "scenery",
+    "outline": false,
+    "scale_from": "surveyed streetkit v3 envelope"
+  },
+  "hero_bao_front": {
+    "glb": "world/gen/streetkit/hero_bao_front.glb",
+    "group": "scenery",
+    "dims": [
+      6.0,
+      4.55,
+      2.2
+    ],
+    "bbox_min": [
+      -3.0,
+      0.0,
+      -1.1
+    ],
+    "bbox_max": [
+      3.0,
+      4.55,
+      1.1
+    ],
+    "outline": false
+  },
+  "hero_sirene_front": {
+    "glb": "world/gen/streetkit/hero_sirene_front.glb",
+    "group": "scenery",
+    "dims": [
+      5.8,
+      4.55,
+      2.2
+    ],
+    "bbox_min": [
+      -2.9,
+      0.0,
+      -1.1
+    ],
+    "bbox_max": [
+      2.9,
+      4.55,
+      1.1
+    ],
+    "outline": false
+  },
+  "hero_overvolt_kiosk": {
+    "glb": "world/gen/streetkit/hero_overvolt_kiosk.glb",
+    "label": "Hero Kiosk: OVERVOLT Chilled Beverage Bar",
+    "group": "scenery",
+    "purpose": "compact OVERVOLT chilled energy-drink street kiosk with blazing electric-cyan marquee, glowing chilled display cans, and warm backlit counter strip",
+    "dims": [
+      2.6,
+      2.15,
+      1.65
+    ],
+    "bbox_min": [
+      -1.3,
+      0.0,
+      -0.825
+    ],
+    "bbox_max": [
+      1.3,
+      2.15,
+      0.825
+    ],
+    "tris": 2199,
+    "verts": 998,
+    "bytes": 271516,
+    "texture": "1024px WebP base colour and 512px WebP full-RGB self-lit emissive map",
+    "snap": "free, origin footprint centre, storefront faces +z",
+    "play": "scenery",
+    "outline": false,
+    "scale_from": "surveyed District hero storefront envelope",
+    "source": "Higgsfield Tripo H3.1 839d2540-492d-4833-8d21-e6150cefd03a"
+  },
+  "hero_kestrel_holo": {
+    "glb": "world/gen/streetkit/hero_kestrel_holo.glb",
+    "group": "scenery",
+    "dims": [
+      3.1,
+      4.75,
+      2.05
+    ],
+    "bbox_min": [
+      -1.55,
+      0.0,
+      -1.025
+    ],
+    "bbox_max": [
+      1.55,
+      4.75,
+      1.025
+    ],
+    "outline": false
+  },
+  "hero_bao_annex": {
+    "glb": "world/gen/streetkit/hero_bao_annex.glb",
+    "group": "scenery",
+    "dims": [
+      3.1,
+      4.55,
+      2.05
+    ],
+    "bbox_min": [
+      -1.55,
+      0.0,
+      -1.025
+    ],
+    "bbox_max": [
+      1.55,
+      4.55,
+      1.025
+    ],
+    "outline": false
+  },
+  "hero_everrest_front": {
+    "glb": "world/gen/streetkit/hero_everrest_front.glb",
+    "group": "scenery",
+    "dims": [
+      6.0,
+      4.55,
+      2.2
+    ],
+    "bbox_min": [
+      -3.0,
+      0.0,
+      -1.1
+    ],
+    "bbox_max": [
+      3.0,
+      4.55,
+      1.1
+    ],
+    "outline": false
+  },
+  "hero_opaline_front": {
+    "glb": "world/gen/streetkit/hero_opaline_front.glb",
+    "group": "scenery",
+    "dims": [
+      6.0,
+      4.55,
+      2.2
+    ],
+    "bbox_min": [
+      -3.0,
+      0.0,
+      -1.1
+    ],
+    "bbox_max": [
+      3.0,
+      4.55,
+      1.1
+    ],
+    "outline": false
+  },
+  "hero_gloss_front": {
+    "glb": "world/gen/streetkit/hero_gloss_front.glb",
+    "group": "scenery",
+    "dims": [
+      5.6,
+      4.55,
+      2.2
+    ],
+    "bbox_min": [
+      -2.8,
+      0.0,
+      -1.1
+    ],
+    "bbox_max": [
+      2.8,
+      4.55,
+      1.1
+    ],
+    "outline": false
+  },
+  "hero_longwave_front": {
+    "glb": "world/gen/streetkit/hero_longwave_front.glb",
+    "group": "scenery",
+    "dims": [
+      6.0,
+      4.55,
+      2.2
+    ],
+    "bbox_min": [
+      -3.0,
+      0.0,
+      -1.1
+    ],
+    "bbox_max": [
+      3.0,
+      4.55,
+      1.1
+    ],
+    "outline": false
+  },
+  "hero_higgsfield_front": {
+    "glb": "world/gen/streetkit/hero_higgsfield_front.glb",
+    "group": "scenery",
+    "dims": [
+      4.0,
+      5.18,
+      6.178
+    ],
+    "bbox_min": [
+      -2.0,
+      0.0,
+      -3.089
+    ],
+    "bbox_max": [
+      2.0,
+      5.18,
+      3.089
+    ],
+    "outline": false
+  }
+}

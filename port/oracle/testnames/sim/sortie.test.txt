@@ -1,0 +1,2 @@
+sortie: leaving the base at twice the speed for eight seconds, then at the normal speed
+sortie: damage ends it, the base arms it again, and a world without the rule is the world from before

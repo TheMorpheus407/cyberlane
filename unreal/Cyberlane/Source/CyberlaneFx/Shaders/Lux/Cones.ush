@@ -1,0 +1,30 @@
+// Lux cone and blade haze, from the "Light look" section of docs/unreal/modules/fx/lux.md.
+// Browser counterparts: luxFxManager.ts binds lightShader.ts to the meshes in geometries.ts.
+float4 FxLuxCones(FCyberlaneFxPixel P)
+{
+    const float h = P.UV.y; // Height along the shaft, from road to lamp.
+    const float dust = P.Noise(float2(P.UV.x * 5.0 + 0.3, h * 0.6 - P.Time * 0.12)).r;
+    const float level = P.P1 > 0.5 ? P.Extra.x
+        : smoothstep(0.0, 0.07, P.T) * (1.0 - smoothstep(0.5, 1.0, P.T));
+
+    float shaft;
+    if (P.Mode == 0.0)
+    {
+        shaft = pow(P.Facing, 0.8) * (0.7 + 0.5 * dust);
+    }
+    else
+    {
+        const float across = P.UV.x * 2.0 - 1.0;
+        shaft = exp(-across * across * 5.0) * (0.9 + 0.5 * dust) * 1.5;
+    }
+
+    shaft *= lerp(0.42, 1.0, h) * smoothstep(0.0, 0.05, h) * (1.0 - smoothstep(0.86, 1.0, h))
+        * level * lerp(0.3, 1.0, 1.0 - P.OverBody);
+    clip(shaft - 0.006);
+
+    const float3 white = float3(1.0, 0.97, 0.93);
+    const float3 gold = P.Accent * float3(1.0, 0.86, 0.62);
+    const float3 colour = lerp(white, gold, 0.06 + 0.16 * (1.0 - h));
+    // The haze scatters light while leaving the scene behind it almost fully visible.
+    return float4(colour * shaft * P.Intensity * 0.26, shaft * 0.012);
+}

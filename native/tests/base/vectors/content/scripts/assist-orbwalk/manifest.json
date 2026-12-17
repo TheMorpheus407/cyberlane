@@ -1,0 +1,8 @@
+{
+  "name": "assist-orbwalk",
+  "version": "1.0.0",
+  "description": "Last hits, denies and attack timing without touching your movement: you walk, it shoots.",
+  "api": 1,
+  "automation": "noMovement",
+  "main": "main.lua"
+}

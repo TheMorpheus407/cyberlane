@@ -1,0 +1,83 @@
+.hud-header {
+  position: absolute;
+  inset: var(--hud-edge) 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.transient-stack {
+  display: flex;
+  flex-direction: column;
+  gap: var(--transient-gap);
+  min-width: 0;
+}
+
+.transient-row[hidden], :is(.transient-stack, .transient-band):not(:has(.transient-row:not([hidden]))) {
+  display: none;
+}
+
+.transient-band[data-slot="feedback"] {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: var(--transient-gap);
+}
+
+.transient-row {
+  display: flex;
+  justify-content: center;
+  min-width: 0;
+}
+
+.transient-row > * {
+  max-width: 100%;
+}
+
+.transient-upper {
+  z-index: 1;
+  margin-top: var(--transient-gap);
+  max-width: calc(100% - 2 * (var(--hud-edge) + var(--transient-feed-width) + var(--transient-gap)));
+}
+
+.transient-lower {
+  position: absolute;
+  z-index: 2;
+  inset: auto 0 calc(100% + var(--transient-gap));
+  flex-direction: column-reverse;
+}
+
+.transient-lower .audio-subtitles {
+  flex: none;
+  max-width: min(100%, calc(100vw - 2 * (var(--hud-edge) + var(--hud-operative-units) * var(--hud-unit) + var(--transient-gap))));
+}
+
+.transient-result .audio-sub {
+  flex-direction: column;
+  gap: var(--s-1);
+}
+
+.transient-feed {
+  position: absolute;
+  top: calc(var(--hud-edge) + 45 * var(--hud-unit));
+  right: var(--hud-edge);
+  max-width: var(--transient-feed-width);
+}
+
+.transient-left, .transient-right {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  max-width: min(24vw, 16rem);
+}
+
+.transient-left { left: var(--s-4); }
+.transient-right { right: var(--s-4); }
+
+.transient-result {
+  position: absolute;
+  z-index: 21;
+  inset: auto auto var(--hud-edge) var(--hud-edge);
+  width: calc(30vw - 2 * var(--hud-edge));
+}

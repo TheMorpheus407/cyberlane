@@ -1,0 +1,28 @@
+{
+  "recipe": 16,
+  "class": "Targeted kick: a long knockback with damage, on a long recharge",
+  "fidelity": "approximate",
+  "missing": ["cc.throw with trg.displaced_collision: the kicked unit does not knock up and damage the units it flies into"],
+  "programs": [
+    {
+      "id": "sendoff",
+      "name": "Send-Off",
+      "root": {
+        "block": "act.active",
+        "charges": { "block": "act.charges", "max": 1, "sources": [{ "block": "rch.time", "seconds": 85 }] },
+        "cost": { "block": "res.cost", "energy": 60 },
+        "do": [
+          {
+            "block": "del.target_enemy",
+            "range": 3,
+            "affects": ["operative"],
+            "effects": [
+              { "block": "cc.knockback", "distance": 10, "speed": 30 },
+              { "block": "dmg.direct", "type": "kinetic", "amount": { "flat": 175, "weaponPower": 2 } }
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

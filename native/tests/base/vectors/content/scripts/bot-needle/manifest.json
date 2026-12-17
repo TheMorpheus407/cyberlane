@@ -1,0 +1,19 @@
+{
+  "name": "bot-needle",
+  "version": "1.0.0",
+  "description": "Skillshot poke: two line shots from range, the fast one only from where its target can no longer step out.",
+  "api": 1,
+  "automation": "full",
+  "main": "main.lua",
+  "modules": [
+    "kit.lua",
+    "common/pilot.lua",
+    "common/lane.lua",
+    "common/jungle.lua",
+    "common/objectives.lua",
+    "common/home.lua",
+    "common/tactics.lua",
+    "common/orders.lua",
+    "common/uplink.lua"
+  ]
+}

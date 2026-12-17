@@ -1,0 +1,26 @@
+// SUDO's impact star: thin spikes that snap out over the first 16 % of their life, then let go of the centre from
+// 22 % and fly outward.
+// docs/unreal/modules/fx/sudo.md, "Star look". Browser reference: sudoFx/shaders.ts:114-144.
+// No parameters. Fixed: reach and release over the life, the blade's width, 20 % over a body.
+float4 FxSudoStarbursts(FCyberlaneFxPixel P)
+{
+    const float along = P.UV.x;                     // the centre 0, a spike's tip 1
+    const float across = abs(P.UV.y * 2.0 - 1.0);
+
+    const float reach = lerp(0.30, 1.0, smoothstep(0.0, 0.16, P.T));
+    const float release = smoothstep(0.22, 1.0, P.T) * 1.05 - 0.04;
+    const float span = (1.0 - smoothstep(reach - 0.10, reach, along)) * smoothstep(release, release + 0.08, along);
+    const float blade = (1.0 - smoothstep(0.3, 0.62, across)) * span;
+    clip(blade - 0.02);
+
+    const float3 team = CyberlaneElectricTeam(P.Team);
+    float3 colour = lerp(CyberlaneFieryAccent(P.Accent) * 1.5, team * 1.15, smoothstep(0.22, 0.42, along));
+    colour = lerp(colour, team * float3(0.5, 0.32, 0.66), smoothstep(0.72, 1.0, along));
+    // The hot core at the centre and a hot line along each spike's first part. The sum may pass 1 as in the
+    // browser: the core then burns past the hot colour.
+    const float hot = (1.0 - smoothstep(0.03, 0.10, along)) + (1.0 - smoothstep(0.0, 0.16, across)) * (1.0 - smoothstep(0.15, 0.4, along)) * 0.6;
+    colour = lerp(colour, float3(1.0, 0.95, 0.88) * 2.2, hot);
+
+    const float alpha = blade * 0.95 * lerp(0.2, 1.0, 1.0 - P.OverBody);
+    return float4(colour * P.Intensity * alpha, alpha);
+}

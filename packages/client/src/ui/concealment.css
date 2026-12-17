@@ -1,0 +1,12 @@
+/* Concealment (spec v3 section 7): the own Operative's status line while no enemy sees it, and the "hidden" mark
+   over the health bars of hidden allies and of the own figure. */
+.hud-operative-status.is-concealed {
+  color: var(--c-conceal);
+  border-color: var(--c-conceal-line);
+  border-style: dashed;
+}
+.sm-g.sm-k-hidden {
+  color: var(--c-conceal);
+  border-color: var(--c-conceal-line);
+  border-style: dashed;
+}

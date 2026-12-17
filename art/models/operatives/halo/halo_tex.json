@@ -1,0 +1,71 @@
+{
+ "source_size": [
+  2048,
+  2048
+ ],
+ "size": 1024,
+ "k": 16,
+ "led_share_full": 0.008423805236816406,
+ "led_share_small": 0.010634422302246094,
+ "highlight_texels_reassigned": 143091,
+ "palette_hex": [
+  "#f2f2f1",
+  "#2f3787",
+  "#e8ddce",
+  "#d7d8d8",
+  "#efcdb3",
+  "#353e87",
+  "#242d7f",
+  "#bebab3",
+  "#a4a09c",
+  "#aaadb9",
+  "#7c83a6",
+  "#7e7975",
+  "#242b65",
+  "#495391",
+  "#454e69",
+  "#1d1f34"
+ ],
+ "palette_share": [
+  0.2523,
+  0.191,
+  0.1127,
+  0.1013,
+  0.059,
+  0.0545,
+  0.0534,
+  0.0493,
+  0.0431,
+  0.0163,
+  0.0145,
+  0.0145,
+  0.0134,
+  0.0127,
+  0.0064,
+  0.0058
+ ],
+ "params": {
+  "name": "halo_body",
+  "size": 1024,
+  "k": 16,
+  "hue": [
+   285,
+   345
+  ],
+  "sat": 0.45,
+  "val": 0.45,
+  "island": 3,
+  "led_grow": 2,
+  "majority": 5,
+  "seed": 7,
+  "taint_hue": [
+   280,
+   345
+  ],
+  "palette": null,
+  "keep_colour": false,
+  "led_groups": null,
+  "max_src": 2048,
+  "led_off": false
+ }
+}

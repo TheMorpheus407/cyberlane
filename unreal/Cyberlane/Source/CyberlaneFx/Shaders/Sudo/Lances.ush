@@ -1,0 +1,35 @@
+// SUDO's beam: a hot line in a hard-edged team sheath with broken warm strands. The one text of lances and corner
+// brackets (CornerBrackets.ush includes this file).
+// docs/unreal/modules/fx/sudo.md, "Beam look". Browser reference: sudoFx/shaders.ts:226-261.
+// Mode: 0 held, 1 snap (collapses onto its line from 25 % of its life).
+// Fixed: the sheath's and the line's widths, the collapse, the factors over a body (sheath 15 %, line 50 %).
+#ifndef CYBERLANE_FX_SUDO_LANCES_USH
+#define CYBERLANE_FX_SUDO_LANCES_USH
+
+float4 FxSudoLances(FCyberlaneFxPixel P)
+{
+    const float along = P.UV.x;
+    const float across = abs(P.UV.y * 2.0 - 1.0);
+    const float flow = P.Noise(float2(along * 1.8 - P.Time * 3.1, P.UV.y * 0.9)).r;
+    const float collapse = P.Mode < 0.5 ? 1.0 : 1.0 - smoothstep(0.25, 1.0, P.T);
+    const float ends = smoothstep(0.0, 0.03, along) * (1.0 - smoothstep(0.97, 1.0, along));
+    const float width = lerp(0.45, 1.0, along) * collapse * (0.86 + 0.28 * flow);
+    // A snap that has collapsed has no band left, not even on its centre line.
+    if (width <= 0.0)
+        return 0.0;
+
+    const float sheath = (1.0 - smoothstep(width * 0.86, width, across)) * ends;
+    const float core = (1.0 - smoothstep(width * 0.16, width * 0.30, across)) * ends;
+    clip(sheath - 0.02);
+
+    const float3 team = CyberlaneElectricTeam(P.Team);
+    float3 colour = lerp(team * float3(0.5, 0.32, 0.66), team * 1.15, 1.0 - smoothstep(width * 0.70, width * 0.95, across));
+    const float strand = (1.0 - smoothstep(width * 0.42, width * 0.55, across)) * step(0.35, flow);
+    colour = lerp(colour, CyberlaneFieryAccent(P.Accent) * 1.35, strand);
+    colour = lerp(colour, float3(1.0, 0.94, 0.88) * 2.4, core);
+
+    const float alpha = sheath * 0.92 * lerp(lerp(0.15, 0.5, core), 1.0, 1.0 - P.OverBody);
+    return float4(colour * P.Intensity * alpha, alpha);
+}
+
+#endif

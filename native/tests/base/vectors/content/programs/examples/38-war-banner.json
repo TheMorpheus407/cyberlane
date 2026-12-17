@@ -1,0 +1,28 @@
+{
+  "recipe": 38,
+  "class": "Toggled aura that raises the Weapon Power of the allies around its owner; only one aura of the group at a time",
+  "fidelity": "approximate",
+  "missing": ["the radius grows with a skill level in the original; here it is a parameter the player sets"],
+  "programs": [
+    {
+      "id": "warbanner",
+      "name": "War Banner",
+      "root": {
+        "block": "act.toggle",
+        "group": "aura",
+        "charges": { "block": "act.charges", "max": 1, "sources": [{ "block": "rch.time", "seconds": 1 }] },
+        "while": [
+          {
+            "block": "wld.zone",
+            "radius": 10,
+            "interval": 1,
+            "follow": true,
+            "side": "ally",
+            "affects": ["operative", "drone"],
+            "effects": [{ "block": "st.buff", "stat": "weaponPower", "amount": 20, "seconds": 1.5 }]
+          }
+        ]
+      }
+    }
+  ]
+}

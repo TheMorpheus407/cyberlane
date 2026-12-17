@@ -1,0 +1,283 @@
+@import "./shop-controls.css";
+@import "./shop-drawers.css";
+@import "./shop-scaling.css";
+
+/* Floating character-sheet window over the running match; HUD edges stay visible around it. */
+.shop {
+  position: absolute; inset: 0; z-index: 10; color: var(--c-ink);
+  background: var(--shop-backdrop);
+  pointer-events: auto; font: var(--t-body)/1.3 var(--font);
+}
+.shop.hidden, .shop [hidden] { display: none; }
+.shop h1, .shop h2, .shop h3, .shop p { margin: 0; }
+.shop button { font-family: inherit; text-transform: none; letter-spacing: normal; }
+.shop button:focus-visible, .shop input:focus-visible, .shop [data-row-key]:focus-visible {
+  outline: 2px solid var(--c-accent); outline-offset: -2px;
+}
+
+/* Full-viewport centering container (preserves fullscreen layout checks while .shop-window stays windowed). */
+.character-panel {
+  width: 100%; height: 100%;
+  display: grid; place-items: center;
+  padding: clamp(46px, 7.2vh, 84px) clamp(56px, 6.4vw, 132px);
+}
+/* Outer shell draws the razor-sharp 2px luminous cyan chamfered frame across all 8 edges. */
+.shop-window-shell {
+  width: min(100%, 1590px);
+  height: min(100%, 908px);
+  min-width: 0; min-height: 0; max-height: 100%;
+  padding: 2px;
+  clip-path: var(--shell-shape);
+  background: var(--shop-frame-grad);
+  filter: var(--shop-win-shadow);
+}
+.shop-window {
+  position: relative; width: 100%; height: 100%; overflow: hidden;
+  display: grid;
+  grid-template-columns: clamp(232px, 23.6%, 358px) minmax(0, 1fr);
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  column-gap: clamp(9px, 0.9vw, 15px);
+  row-gap: clamp(4px, 0.5vh, 7px);
+  padding: clamp(9px, 1vh, 15px) clamp(12px, 1.15vw, 19px) clamp(7px, 0.8vh, 12px);
+  background: var(--shop-win-bg);
+  clip-path: var(--shell-shape);
+  box-shadow: inset 0 0 0 1px rgba(96, 214, 250, 0.34), inset 0 0 36px rgba(52, 186, 240, 0.16);
+}
+.shop-window.editing { grid-template-columns: minmax(0, 1fr); }
+
+/* Top utility bar spans above the Body/Programs columns (full width in Advanced Editor). */
+.shop-bar {
+  grid-column: 2; grid-row: 1;
+  display: flex; align-items: center; gap: var(--s-2);
+  min-height: clamp(24px, 2.6vh, 30px);
+}
+.shop-window.editing .shop-bar { grid-column: 1 / -1; }
+.shop-bar-search { flex: 1; max-width: 320px; min-width: 150px; }
+.shop-search-wrap { position: relative; display: flex; align-items: center; }
+.shop-search {
+  width: 100%; min-height: clamp(22px, 2.5vh, 28px); padding: 0 26px 0 9px;
+  background: var(--shop-inset); border: 1px solid var(--shop-line); border-radius: 3px;
+  color: var(--c-ink); font-size: clamp(11px, 0.74vw, 13px);
+}
+.shop-search::-webkit-search-cancel-button { -webkit-appearance: none; appearance: none; }
+.shop-search:focus { border-color: var(--terminal-blue); box-shadow: 0 0 0 1px rgba(115, 218, 241, 0.35); }
+.shop-search-clear {
+  position: absolute; right: 4px; min-height: 20px; width: 20px; padding: 0;
+  border: 0; background: transparent; color: var(--c-ink-2); font-size: 14px;
+}
+.shop-search-clear:hover:not(:disabled) { background: transparent; color: var(--c-ink); }
+.shop-access {
+  margin-left: auto; display: inline-flex; align-items: center; gap: 6px;
+  font-size: clamp(10px, 0.72vw, 12px); font-weight: 700; letter-spacing: 0.08em;
+  text-transform: uppercase; color: var(--c-accent); white-space: nowrap;
+}
+.shop-access::before {
+  content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--c-ok);
+  box-shadow: 0 0 6px var(--c-ok);
+}
+.shop-access.locked { color: var(--c-warn); }
+.shop-access.locked::before { background: var(--c-warn); box-shadow: 0 0 6px var(--c-warn); }
+.shop .editor-link {
+  min-height: clamp(24px, 1.9vw, 30px); padding: 0 10px;
+  background: var(--shop-inset); border: 1px solid var(--shop-line); border-radius: 3px;
+  color: var(--c-ink-2); font-size: clamp(11px, 0.74vw, 12px); font-weight: 650;
+}
+.shop .editor-link:hover:not(:disabled) { border-color: var(--terminal-blue); color: var(--c-ink); background: var(--hud-raised); }
+.shop .shop-close {
+  width: clamp(26px, 2vw, 32px); min-height: clamp(26px, 2vw, 32px); padding: 0;
+  border: 1px solid var(--shop-rim); border-radius: 3px;
+  color: var(--c-accent); background: var(--terminal-cell); box-shadow: var(--terminal-edge);
+  font-size: clamp(16px, 1.25vw, 21px); line-height: 1;
+}
+.shop .shop-close:hover:not(:disabled) { border-color: var(--terminal-blue); color: var(--c-ink); }
+
+/* Right workspace 2-column sheet: Body | Programs + Passives. */
+.sheet-grid {
+  position: relative;
+  grid-column: 2; grid-row: 2; min-height: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1.12fr) minmax(0, 0.96fr);
+  gap: clamp(8px, 0.85vw, 14px);
+}
+
+/* Left Operative stage card spans the full height of the floating window. */
+.sheet-hero {
+  grid-column: 1; grid-row: 1 / -1;
+  position: relative; overflow: hidden; min-height: 0;
+  display: flex; flex-direction: column; justify-content: space-between;
+  border: 1px solid var(--shop-rim-hi); border-radius: 4px;
+  background: linear-gradient(180deg, #163b7a 0%, #1c4c92 16%, #071426 100%);
+  box-shadow: inset 0 0 0 1px rgba(124, 224, 255, 0.24), 0 0 14px rgba(56, 188, 244, 0.14);
+}
+.character-stage {
+  position: absolute; left: 0; right: 0; top: 5.5%; bottom: 0; z-index: 0;
+  -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 10%);
+  mask-image: linear-gradient(180deg, transparent 0%, #000 10%);
+}
+.stage-scene {
+  position: absolute; inset: 0; width: 100%; height: 100%;
+  object-fit: cover; object-position: 15.8% 36%;
+  transform-origin: 50% 18%;
+  transition: transform 220ms var(--ease);
+}
+.character-stage[data-chassis="1"] .stage-scene { transform: scale(1.015); }
+.character-stage[data-chassis="2"] .stage-scene { transform: scale(1.03); }
+.character-stage[data-chassis="3"] .stage-scene { transform: scale(1.045); }
+.character-stage[data-chassis="4"] .stage-scene { transform: scale(1.06); }
+.character-stage[data-chassis="5"] .stage-scene { transform: scale(1.075); }
+.character-stage[data-chassis="6"] .stage-scene { transform: scale(1.09); }
+.character-stage[data-chassis="7"] .stage-scene { transform: scale(1.105); }
+.character-stage[data-chassis="8"] .stage-scene { transform: scale(1.12); }
+.character-stage[data-chassis="9"] .stage-scene { transform: scale(1.135); }
+.character-stage[data-chassis="10"] .stage-scene { transform: scale(1.15); }
+.character-stage[data-chassis="11"] .stage-scene { transform: scale(1.165); }
+.character-stage[data-chassis="12"] .stage-scene { transform: scale(1.18); }
+.character-stage[data-chassis="13"] .stage-scene { transform: scale(1.195); }
+.character-stage[data-chassis="14"] .stage-scene { transform: scale(1.21); }
+.character-stage[data-chassis="15"] .stage-scene { transform: scale(1.225); }
+.stage-fallback { width: 100%; height: 100%; object-fit: cover; object-position: top center; }
+.sheet-hero::before {
+  content: ""; position: absolute; inset: 0 0 auto; height: 16%; z-index: 1; pointer-events: none;
+  background: linear-gradient(180deg, rgba(13, 38, 82, 0.55), transparent);
+}
+.sheet-hero::after {
+  content: ""; position: absolute; inset: auto 0 0; height: 20%; z-index: 1; pointer-events: none;
+  background: linear-gradient(0deg, rgba(4, 12, 24, 0.9), rgba(5, 13, 25, 0.32) 60%, transparent);
+}
+.hero-caption {
+  position: relative; z-index: 2; padding: clamp(7px, 0.85vh, 13px) clamp(11px, 1vw, 18px) 0;
+  pointer-events: none; text-shadow: 0 2px 14px rgba(2, 6, 14, 0.94);
+}
+.small-label {
+  display: block; font-weight: 750; font-size: clamp(9.5px, 0.72vw, 13px);
+  color: var(--c-accent); letter-spacing: 0.24em; text-transform: uppercase;
+}
+.hero-caption h1 {
+  font: 900 clamp(36px, 3.4vw, 62px)/0.94 var(--menu-display);
+  letter-spacing: -0.04em; text-transform: uppercase; color: var(--c-ink);
+}
+.hero-bottom {
+  position: relative; z-index: 2;
+  display: flex; flex-direction: column; gap: 5px;
+  margin: clamp(7px, 0.8vh, 12px);
+}
+.chassis-badge {
+  align-self: flex-start; padding: 2px 8px; border-radius: 3px;
+  background: rgba(6, 20, 38, 0.9); border: 1px solid var(--shop-rim);
+  color: var(--c-accent); font-size: clamp(10px, 0.72vw, 11.5px); font-weight: 750;
+  letter-spacing: 0.04em; box-shadow: 0 2px 10px rgba(0, 0, 0, 0.55);
+}
+.sheet-credits {
+  position: relative;
+  display: flex; align-items: center; gap: clamp(6px, 0.6vw, 10px);
+  padding: clamp(6px, 0.7vh, 10px) clamp(10px, 0.9vw, 15px);
+  background: rgba(6, 18, 33, 0.92);
+  border: 1px solid var(--shop-rim-hi); border-radius: 4px;
+  box-shadow: inset 0 1px 0 rgba(148, 191, 211, 0.34), 0 4px 16px rgba(0, 0, 0, 0.56);
+  transition: border-color 180ms var(--ease), box-shadow 180ms var(--ease);
+}
+.sheet-credits.pulse-buy { border-color: var(--c-gold); box-shadow: 0 0 14px rgba(255, 211, 77, 0.45); }
+.sheet-credits.pulse-sell { border-color: var(--c-ok); box-shadow: 0 0 14px rgba(123, 224, 162, 0.45); }
+.sheet-credits-label {
+  color: var(--c-ink-2); font-size: clamp(12px, 0.88vw, 15px); font-weight: 600;
+}
+.sheet-credits-num {
+  margin-left: auto; color: var(--c-gold);
+  font-size: clamp(20px, 1.75vw, 30px); font-weight: 800; line-height: 1;
+}
+.sheet-credits-delta {
+  position: absolute; right: 12px; bottom: calc(100% + 5px);
+  padding: 2px 7px; border-radius: 3px; font-size: 11px; font-weight: 800;
+  opacity: 0; transform: translateY(4px); pointer-events: none;
+  transition: opacity 200ms var(--ease), transform 200ms var(--ease);
+}
+.sheet-credits-delta.show { opacity: 1; transform: translateY(0); }
+.sheet-credits-delta.buy { background: rgba(42, 34, 14, 0.94); border: 1px solid var(--c-gold); color: var(--c-gold); }
+.sheet-credits-delta.sell { background: rgba(12, 38, 28, 0.94); border: 1px solid var(--c-ok); color: var(--c-ok); }
+
+/* Right columns & shared sheet panels */
+.sheet-right { display: flex; flex-direction: column; gap: clamp(8px, 0.8vw, 12px); min-height: 0; }
+.sheet-panel {
+  display: flex; flex-direction: column; min-height: 0;
+  border: 1px solid var(--shop-panel-rim); border-radius: 5px;
+  background: var(--shop-panel-bg);
+  box-shadow: inset 0 1px 0 rgba(132, 212, 246, 0.28), inset 0 0 24px rgba(5, 16, 32, 0.65), 0 0 12px rgba(42, 168, 224, 0.1);
+}
+.sheet-programs { flex: 1.48 1 0; }
+.sheet-passives { flex: 0.76 1 0; }
+.sheet-panel-head {
+  flex: none; display: flex; align-items: center; gap: clamp(7px, 0.6vw, 10px);
+  padding: clamp(4px, 0.55vh, 8px) clamp(9px, 0.85vw, 14px);
+  border-bottom: 1px solid var(--shop-rim);
+  background: linear-gradient(180deg, rgba(24, 62, 96, 0.55), rgba(10, 29, 49, 0.38));
+}
+.sheet-panel-head h2 {
+  font-size: clamp(14px, 1.15vw, 20px); font-weight: 750; letter-spacing: -0.02em; color: var(--c-ink);
+}
+.sheet-scroll {
+  flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain;
+  padding: clamp(3px, 0.35vh, 6px) clamp(6px, 0.6vw, 10px);
+  scrollbar-width: thin;
+  scrollbar-color: var(--shop-rim) rgba(4, 14, 28, 0.55);
+}
+
+/* Footer status strip sits below the right columns (full width in Advanced Editor). */
+.shop-foot {
+  grid-column: 2; grid-row: 3;
+  display: flex; align-items: center; justify-content: space-between; gap: var(--s-3);
+  min-height: 15px; padding: 1px 2px 0;
+}
+.shop-window.editing .shop-foot { grid-column: 1 / -1; }
+.shop-status { color: var(--c-accent); font-size: clamp(10.5px, 0.7vw, 12px); font-weight: 600; min-height: 14px; }
+.shop-status.bad { color: var(--c-bad); }
+.shop-hints { color: var(--c-ink-3); font-size: clamp(9.5px, 0.64vw, 11px); white-space: nowrap; }
+
+/* Advanced editor inside the same floating window */
+.advanced-editor {
+  grid-column: 1 / -1; grid-row: 2;
+  min-height: 0; overflow: auto;
+  display: flex; flex-direction: column;
+  padding: var(--s-2) var(--s-3);
+  background: var(--shop-panel-bg); border: 1px solid var(--shop-line); border-radius: 4px;
+}
+.editor-toolbar { display: flex; align-items: center; justify-content: space-between; gap: var(--s-3); padding-bottom: var(--s-3); }
+.editor-program { display: flex; gap: var(--s-2); align-items: center; padding: var(--s-2); border-top: 1px solid var(--c-line); }
+.editor-program strong { margin-right: auto; }
+.editor-program img { width: 32px; height: 32px; }
+.shop-editor { flex: 1; min-height: 0; }
+.shop .shop-buy:enabled { color: var(--c-gold); background: var(--terminal-gold-well); border-color: var(--c-gold); }
+
+@media (max-width: 1080px) {
+  .character-panel { padding: 36px 24px; }
+  .shop-window { grid-template-columns: 204px minmax(0, 1fr); }
+}
+
+/* ---- shop sheet tokens ---- */
+:root {
+  --shop-backdrop: radial-gradient(ellipse at center, rgba(4, 12, 24, 0.36), rgba(2, 7, 15, 0.68));
+  --shop-frame-grad: linear-gradient(148deg, #7be3ff, #2c7ba8 38%, #1d577c 62%, #68d6f7);
+  --shop-win-bg: linear-gradient(168deg, rgba(13, 37, 64, 0.96), rgba(7, 21, 39, 0.97) 52%, rgba(8, 25, 46, 0.97));
+  --shop-win-shadow: drop-shadow(0 0 20px rgba(72, 206, 255, 0.28)) drop-shadow(0 22px 54px rgba(0, 0, 0, 0.8));
+  --shop-panel-bg: linear-gradient(180deg, rgba(10, 31, 54, 0.86), rgba(6, 19, 36, 0.92));
+  --shop-panel-rim: #317da8;
+  --shop-inset: rgba(5, 15, 28, 0.9);
+  --shop-rim: #4eb8df;
+  --shop-rim-hi: #70daf9;
+  --shop-rim-soft: rgba(102, 216, 252, 0.32);
+  --shop-line: #265c84;
+  --shop-line-soft: rgba(48, 108, 150, 0.42);
+  --shop-row-hover: rgba(52, 124, 174, 0.22);
+  --shop-drawer-bg: rgba(4, 14, 28, 0.74);
+  --shop-gold-edge: #ffd55a;
+  --shop-gold-fill: linear-gradient(165deg, #5d4c1f, #2c2a1f 58%, #473916);
+  --shop-minus-fill: linear-gradient(165deg, #153452, #0b1f35);
+  --shop-stats-base: url("../../../../art/ui/gen/stats.webp");
+  --shop-stats-extra: url("../../../../art/ui/gen/stats-extra.webp");
+}
+
+/* Give the expanded Program room to show its effects while the Daemons are folded. */
+.sheet-right:has(.programs-list .expanded) .sheet-passives:not(:has(.expanded, .passive-drawer)) {
+  flex: 0 1 auto;
+  max-height: 34%;
+}
+.sheet-passives:not(:has(.expanded, .passive-drawer)) .sheet-scroll { flex: 0 1 auto; }

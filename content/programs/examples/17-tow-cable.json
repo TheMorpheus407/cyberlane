@@ -1,0 +1,30 @@
+{
+  "recipe": 17,
+  "class": "Narrow, slow hook: the first unit hit is dragged all the way to the owner and takes Override damage",
+  "fidelity": "approximate",
+  "missing": ["a delivery side that hooks allies as well as enemies with different effects for each", "the execute on small units and the recharge discount for hooking an ally"],
+  "programs": [
+    {
+      "id": "towcable",
+      "name": "Tow Cable",
+      "root": {
+        "block": "act.active",
+        "castTime": 0.3,
+        "charges": { "block": "act.charges", "max": 1, "sources": [{ "block": "rch.time", "seconds": 15 }] },
+        "cost": { "block": "res.cost", "bandwidth": 70 },
+        "do": [
+          {
+            "block": "del.line",
+            "range": 13,
+            "width": 1,
+            "speed": 16,
+            "onHit": [
+              { "block": "dmg.direct", "type": "override", "amount": 150 },
+              { "block": "cc.pull", "to": "caster", "distance": 13, "gap": 1.2, "speed": 16 }
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

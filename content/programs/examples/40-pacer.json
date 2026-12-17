@@ -1,0 +1,17 @@
+{
+  "recipe": 40,
+  "class": "A blink that recharges only by distance walked",
+  "fidelity": "approximate",
+  "missing": ["res.meter: surplus beyond the cost does not strengthen the effect", "frm.empower: in the original the walking upgrades another ability instead of charging its own"],
+  "programs": [
+    {
+      "id": "pacer",
+      "name": "Pacer",
+      "root": {
+        "block": "act.active",
+        "charges": { "block": "act.charges", "max": 1, "sources": [{ "block": "rch.distance", "metres": 120 }] },
+        "do": [{ "block": "mob.blink", "distance": 8 }]
+      }
+    }
+  ]
+}

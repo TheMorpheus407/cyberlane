@@ -1,0 +1,30 @@
+// A flat mark on the road in one colour: the click markers' ring and dot, the hover ring, a range circle.
+// docs/unreal/modules/fx/shared.md, "AimIndicator.cpp" ("Click markers", "Hover ring", "Range circles"); Fx.md 5.3.
+// Browser reference: effects.ts:52-85, 121-140, 212-228, game.ts:715-726.
+// Also the text of Shaders/Shared/HoverRing.ush and RangeCircle.ush (three pools, three draw orders, one shader).
+// Reads: UV (the square from -1 to 1 whose scale is the mark's radius), Team (the colour), Extra.z (the opacity),
+// Mode: 0 a band from Extra.x to the rim that is opaque until t = 0.375 and then fades (a click marker; Extra.x
+// below 0 is a disc), 1 the same band at the opacity given, 2 a circle line one pixel wide.
+float4 FxSharedClickMarker(FCyberlaneFxPixel P)
+{
+    const float2 p = P.UV * 2.0 - 1.0;
+    const float r = length(p);
+    // One pixel measured in r; the floor keeps the divisions below defined.
+    const float pixel = max(fwidth(r), 1e-5);
+    // The rim lies one pixel inside the square, so that its soft edge is not cut.
+    const float rim = 1.0 - pixel;
+
+    float cover;
+    if (P.Mode > 1.5)
+    {
+        cover = saturate(1.0 - abs(r - rim) / pixel);
+    }
+    else
+    {
+        cover = saturate((rim - r) / pixel + 0.5) * saturate((r - P.Extra.x) / pixel + 0.5);
+    }
+    const float fade = P.Mode < 0.5 ? min(1.0, 1.6 * (1.0 - P.T)) : 1.0;
+    const float alpha = cover * fade * saturate(P.Extra.z);
+    clip(alpha - 0.004);
+    return float4(P.Team * alpha, alpha);
+}

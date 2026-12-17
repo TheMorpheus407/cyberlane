@@ -1,0 +1,234 @@
+{
+ "_doc": "District, the whole map for a match that plays: the match camera's look; figures and structures come from the frame.",
+ "include": "lane-look.json",
+ "camera": {
+  "focusX": 120,
+  "focusY": 75,
+  "distance": 24,
+  "aspect": 2.3889
+ },
+ "radius": 400,
+ "rigged": false,
+ "dress": {
+  "reach": 400
+ },
+ "props": [
+  {
+   "asset": "fixtures_inset_beacon",
+   "x": 107.0,
+   "y": 119.15,
+   "facing": 0,
+   "onRoad": true
+  },
+  {
+   "asset": "fixtures_inset_beacon",
+   "x": 111.0,
+   "y": 119.15,
+   "facing": 0,
+   "onRoad": true
+  },
+  {
+   "asset": "fixtures_inset_beacon",
+   "x": 127.0,
+   "y": 119.15,
+   "facing": 0,
+   "onRoad": true
+  },
+  {
+   "asset": "fixtures_inset_beacon",
+   "x": 131.0,
+   "y": 119.15,
+   "facing": 0,
+   "onRoad": true
+  },
+  {
+   "asset": "fixtures_inset_beacon",
+   "x": 135.0,
+   "y": 118.65,
+   "facing": 0,
+   "onRoad": true
+  },
+  {
+   "asset": "fixtures_inset_beacon",
+   "x": 105.0,
+   "y": 129.75,
+   "facing": 0,
+   "onRoad": true
+  },
+  {
+   "asset": "fixtures_inset_beacon",
+   "x": 109.0,
+   "y": 130.25,
+   "facing": 0,
+   "onRoad": true
+  },
+  {
+   "asset": "fixtures_inset_beacon",
+   "x": 113.0,
+   "y": 130.25,
+   "facing": 0,
+   "onRoad": true
+  },
+  {
+   "asset": "fixtures_inset_beacon",
+   "x": 117.0,
+   "y": 130.25,
+   "facing": 0,
+   "onRoad": true
+  },
+  {
+   "asset": "fixtures_inset_beacon",
+   "x": 121.0,
+   "y": 130.25,
+   "facing": 0,
+   "onRoad": true
+  },
+  {
+   "asset": "fixtures_inset_beacon",
+   "x": 125.0,
+   "y": 130.25,
+   "facing": 0,
+   "onRoad": true
+  },
+  {
+   "asset": "fixtures_inset_beacon",
+   "x": 129.0,
+   "y": 130.25,
+   "facing": 0,
+   "onRoad": true
+  },
+  {
+   "asset": "fixtures_inset_beacon",
+   "x": 133.0,
+   "y": 129.75,
+   "facing": 0,
+   "onRoad": true
+  },
+  {
+   "asset": "fixtures_inset_beacon",
+   "x": 137.0,
+   "y": 129.75,
+   "facing": 0,
+   "onRoad": true
+  },
+  {
+   "asset": "fixtures_inset_beacon",
+   "x": 74.0,
+   "y": 115.65,
+   "facing": 0,
+   "onRoad": true
+  },
+  {
+   "asset": "fixtures_inset_beacon",
+   "x": 78.0,
+   "y": 116.15,
+   "facing": 0,
+   "onRoad": true
+  },
+  {
+   "asset": "fixtures_inset_beacon",
+   "x": 82.0,
+   "y": 117.15,
+   "facing": 0,
+   "onRoad": true
+  },
+  {
+   "asset": "fixtures_inset_beacon",
+   "x": 86.0,
+   "y": 117.65,
+   "facing": 0,
+   "onRoad": true
+  },
+  {
+   "asset": "fixtures_inset_beacon",
+   "x": 90.0,
+   "y": 118.15,
+   "facing": 0,
+   "onRoad": true
+  },
+  {
+   "asset": "fixtures_inset_beacon",
+   "x": 94.0,
+   "y": 118.65,
+   "facing": 0,
+   "onRoad": true
+  },
+  {
+   "asset": "fixtures_inset_beacon",
+   "x": 98.0,
+   "y": 118.65,
+   "facing": 0,
+   "onRoad": true
+  },
+  {
+   "asset": "fixtures_inset_beacon",
+   "x": 106.0,
+   "y": 118.65,
+   "facing": 0,
+   "onRoad": true
+  },
+  {
+   "asset": "fixtures_inset_beacon",
+   "x": 76.0,
+   "y": 127.25,
+   "facing": 0,
+   "onRoad": true
+  },
+  {
+   "asset": "fixtures_inset_beacon",
+   "x": 80.0,
+   "y": 127.75,
+   "facing": 0,
+   "onRoad": true
+  },
+  {
+   "asset": "fixtures_inset_beacon",
+   "x": 84.0,
+   "y": 128.25,
+   "facing": 0,
+   "onRoad": true
+  },
+  {
+   "asset": "fixtures_inset_beacon",
+   "x": 88.0,
+   "y": 129.25,
+   "facing": 0,
+   "onRoad": true
+  },
+  {
+   "asset": "fixtures_inset_beacon",
+   "x": 92.0,
+   "y": 129.25,
+   "facing": 0,
+   "onRoad": true
+  },
+  {
+   "asset": "fixtures_inset_beacon",
+   "x": 96.0,
+   "y": 129.75,
+   "facing": 0,
+   "onRoad": true
+  },
+  {
+   "asset": "fixtures_inset_beacon",
+   "x": 100.0,
+   "y": 129.75,
+   "facing": 0,
+   "onRoad": true
+  },
+  {
+   "asset": "fixtures_inset_beacon",
+   "x": 104.0,
+   "y": 129.75,
+   "facing": 0,
+   "onRoad": true
+  },
+  {
+   "asset": "fixtures_inset_beacon",
+   "x": 108.0,
+   "y": 129.75,
+   "facing": 0,
+   "onRoad": true
+  }
+ ]
+}

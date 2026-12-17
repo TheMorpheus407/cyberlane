@@ -1,0 +1,9 @@
+pricing: every coefficient is data, finite, and carries its one-line reason
+pricing: the contract: pure, whole Credits, never negative, the empty build is free
+pricing: the breakdown explains the total: lines per Program and per term add up to it
+pricing: uses per minute: stored charges count once per fight, recharge during fights for its share
+pricing: the reference reaction time follows the mode's command window
+pricing: control elsewhere in the build makes a dodgeable delivery dearer, up to what dodging took away
+pricing: splitting one behaviour into several Programs is never cheaper
+pricing: scaling follows the purchased stats, in both orders of purchase
+pricing: the ordering holds: a skillshot is the base; targeted, piercing and effects each cost extra

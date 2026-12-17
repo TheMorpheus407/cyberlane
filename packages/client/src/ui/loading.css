@@ -1,0 +1,159 @@
+/* The loading screen between "match found" and the match (src/game/loading/), and the countdown over the match. */
+.match-loading {
+  position: fixed;
+  inset: 0;
+  z-index: 120;
+  isolation: isolate;
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  gap: var(--s-5);
+  padding: clamp(24px, 4vh, 56px) clamp(24px, 4vw, 72px);
+  color: var(--c-ink);
+  font-family: var(--font);
+  background:
+    radial-gradient(ellipse at 50% 0%, var(--loading-glow), transparent 60%),
+    linear-gradient(180deg, var(--c-bg), var(--c-void));
+}
+
+/* The map's key art behind everything, darkened where the titles, the cards and the status sit. */
+.ml-keyart {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  transition: opacity 400ms var(--ease);
+}
+.ml-keyart.shown { opacity: 1; }
+.match-loading::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: linear-gradient(180deg,
+    color-mix(in srgb, var(--c-void) 62%, transparent),
+    color-mix(in srgb, var(--c-void) 22%, transparent) 32%,
+    color-mix(in srgb, var(--c-void) 40%, transparent) 68%,
+    color-mix(in srgb, var(--c-void) 88%, transparent));
+}
+
+.ml-head { display: flex; align-items: center; justify-content: space-between; gap: var(--s-5); }
+/* Titles stand over the key art: a shadow of the void keeps them legible on its brightest lights. */
+.ml-titles, .ml-team-title, .ml-versus { text-shadow: 0 1px 2px var(--c-void), 0 0 16px var(--c-void); }
+.ml-titles { display: flex; flex-direction: column; gap: var(--s-1); }
+.ml-kicker { color: var(--terminal-blue); font-size: var(--t-small); font-weight: 700; letter-spacing: var(--track-label); text-transform: uppercase; }
+.ml-map { margin: 0; font: 900 var(--t-display) / 1 var(--menu-display); letter-spacing: var(--track-display); text-transform: uppercase; }
+.ml-mode { margin: 0; color: var(--c-ink-2); font-size: var(--t-lead); }
+.ml-minimap {
+  height: clamp(84px, 13vh, 150px);
+  image-rendering: auto;
+  border: 1px solid var(--hud-border);
+  box-shadow: var(--hud-shadow);
+}
+
+.ml-board { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: var(--s-4); min-height: 0; }
+.ml-board[data-size="1"],
+.ml-board[data-size="2"] { flex-direction: row; gap: var(--s-6); }
+.ml-team { --team: var(--c-ink-3); display: flex; flex-direction: column; gap: var(--s-2); min-height: 0; }
+.ml-team.team-A { --team: var(--c-team-a); }
+.ml-team.team-B { --team: var(--c-team-b); }
+.ml-team-title {
+  margin: 0;
+  color: var(--team);
+  font-size: var(--t-small);
+  font-weight: 700;
+  letter-spacing: var(--track-label);
+  text-transform: uppercase;
+}
+.ml-cards { display: flex; justify-content: center; gap: var(--s-4); min-height: 0; }
+.ml-versus {
+  align-self: center;
+  color: var(--c-ink-3);
+  font: 900 var(--t-title) / 1 var(--menu-display);
+  letter-spacing: var(--track-display);
+}
+
+.ml-card {
+  position: relative;
+  overflow: hidden;
+  width: clamp(130px, 14vw, 240px);
+  aspect-ratio: 3 / 4;
+  max-height: 34vh;
+  background: var(--terminal-cell);
+  border: 1px solid var(--hud-border);
+  border-top: 3px solid var(--team);
+  clip-path: var(--cut-panel);
+}
+.ml-board[data-size="1"] .ml-card { width: clamp(180px, 19vw, 320px); max-height: 54vh; }
+.ml-board[data-size="2"] .ml-card { width: clamp(150px, 16vw, 270px); max-height: 46vh; }
+.ml-card.you::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border: 2px solid var(--terminal-blue);
+  pointer-events: none;
+}
+.ml-art {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 12%;
+  transition: filter 240ms var(--ease);
+}
+.ml-art.is-bust { object-fit: contain; object-position: center bottom; }
+.ml-card[data-state="loading"] .ml-art,
+.ml-card[data-state="late"] .ml-art { filter: saturate(0.35) brightness(0.62); }
+.ml-who {
+  position: absolute;
+  inset: auto 0 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: var(--s-6) var(--s-2) calc(var(--s-2) + 6px);
+  background: linear-gradient(transparent, var(--hud-scrim) 45%, var(--c-void));
+}
+.ml-figure { font: 800 var(--t-lead) / 1 var(--menu-display); letter-spacing: .05em; }
+.ml-name { color: var(--c-ink-2); font-size: var(--t-small); overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.ml-bar { position: absolute; inset: auto 0 0; height: 4px; background: var(--hud-track); }
+.ml-fill { width: var(--p, 0%); height: 100%; background: var(--team); transition: width 160ms linear; }
+.ml-label {
+  position: absolute;
+  top: var(--s-2);
+  right: var(--s-2);
+  padding: 2px 6px;
+  color: var(--c-ink);
+  font: 700 var(--t-micro) / 1.4 var(--font-mono);
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  background: var(--hud-scrim);
+}
+.ml-card[data-state="ready"] .ml-label { color: var(--c-ok); }
+.ml-card[data-state="late"] .ml-label { color: var(--c-warn); }
+
+.ml-status {
+  justify-self: center;
+  margin: 0;
+  padding: var(--s-2) var(--s-4);
+  color: var(--c-ink);
+  font-size: var(--t-lead);
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+  background: var(--hud-scrim);
+}
+
+.match-countdown {
+  position: fixed;
+  left: 50%;
+  top: 24%;
+  z-index: 110;
+  transform: translate(-50%, -50%);
+  color: var(--c-ink);
+  font: 900 calc(var(--t-display) * 3) / 1 var(--menu-display);
+  text-shadow: 0 0 24px var(--loading-glow), 0 4px 18px var(--c-void);
+  pointer-events: none;
+}

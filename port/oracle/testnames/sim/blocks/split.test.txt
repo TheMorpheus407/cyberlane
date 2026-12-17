@@ -1,0 +1,2 @@
+del.split resolver: sends bolts to up to count nearest enemies within spread at share damage and respects proc
+del.split price: grows with count, spread, share, team size, weapon power and on-hit proc synergy

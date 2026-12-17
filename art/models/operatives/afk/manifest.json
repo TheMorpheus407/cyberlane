@@ -1,0 +1,227 @@
+{
+ "id": "afk",
+ "handle": "AFK",
+ "description": "a lanky bored young scripter (1.84 m to hood top) in an oversized heather-grey hoodie with half-up brick-red-lined hood, messy spiky black hair, chunky black/red neck headphones, glowing pixel-smiley chest Team LED, dark cargo shorts over leggings, asymmetric high white left sock, brick-red high-top sneakers, holding a checkered instant noodle cup with chopsticks in his right hand and a glowing smartphone in his left hand while his articulated black/red backpack rig arms aim an emitter gun and tactical screen",
+ "team_light": "the pixel display on the chest of his hoodie",
+ "concept": {
+  "jobs": [
+   "34d55523-8e8f-439c-ac8d-3abcb61a620c",
+   "4f93dc39-994e-4758-9fa8-4daf7b445226"
+  ]
+ },
+ "paths": {
+  "views_tag": "v1"
+ },
+ "scale": {
+  "height_m": 1.835,
+  "head_top_from_mesh": true
+ },
+ "texture": {
+  "toon_args": "--k 16 --island 3",
+  "head": {
+   "led": "none",
+   "k": 18
+  }
+ },
+ "face": {
+  "prompt": "AFK, dark brown skin, messy black hair falling over the forehead, tired half-lidded brown eyes with dark circles under them, thin straight eyebrows, a bored neutral mouth; the grey hood with brick-red lining pulled up around the head."
+ },
+ "fit": {
+  "drop_islands_below": 40
+ },
+ "hands": {
+  "right": {
+   "grip_deg": 48,
+   "holds": "noodles"
+  },
+  "left": {
+   "grip_deg": 42,
+   "holds": "phone"
+  }
+ },
+ "attachments": [
+  {
+   "name": "rig",
+   "kind": "glb",
+   "socket": "socket_back",
+   "aim": [
+    0,
+    1,
+    0
+   ],
+   "front": [
+    0,
+    0,
+    -1
+   ],
+   "offset": [
+    0,
+    -0.12,
+    -0.2
+   ],
+   "arms": {
+    "rig_arm_gun": {
+     "side": -1,
+     "pivot": [
+      -0.14,
+      0.0,
+      0.24
+     ]
+    },
+    "rig_arm_screen": {
+     "side": 1,
+     "pivot": [
+      0.14,
+      0.0,
+      0.24
+     ]
+    }
+   },
+   "frame_halfwidth": 0.16,
+   "frame_top": 0.26
+  },
+  {
+   "name": "phone",
+   "kind": "phone",
+   "socket": "socket_hand_r",
+   "length": 0.15,
+   "grip": 0.4,
+   "aim_hand": "finger_dir",
+   "front_hand": "palm_normal"
+  },
+  {
+   "name": "noodles",
+   "kind": "glb",
+   "socket": "socket_hand_l",
+   "length": 0.13,
+   "grip": 0.45,
+   "aim_hand": "-curl_axis",
+   "front_hand": "palm_normal"
+  }
+ ],
+ "extra_bones": [],
+ "palette": {
+  "black": {
+   "hex": "#16161a"
+  },
+  "screen": {
+   "hex": "#202634"
+  }
+ },
+ "spring": {},
+ "colliders": [],
+ "clips": {
+  "variants": {
+   "attack_ranged": {
+    "file": "clips/attack_ranged.json",
+    "why": "AFK 60 FPS Combo 1: gun arm whips forward over right shoulder with mechanical recoil while screen tracks"
+   },
+   "attack_melee": {
+    "file": "clips/attack_melee.json",
+    "why": "AFK 60 FPS Melee 1: gun arm rears and chops straight down like robotic flyswatter while AFK leans back protecting noodles"
+   },
+   "cast_line": {
+    "file": "clips/cast_line.json",
+    "why": "AFK 60 FPS cast_line: dual backpack arms lock straight forward as twin turret battery"
+   },
+   "cast_cone": {
+    "file": "clips/cast_cone.json",
+    "why": "AFK 60 FPS cast_cone: twin backpack arms counter-pan across a 140-deg radar sweep"
+   },
+   "cast_point": {
+    "file": "clips/cast_point.json",
+    "why": "AFK 60 FPS cast_point: gun arm elevates into automated mortar lob clear of health bar"
+   },
+   "cast_target": {
+    "file": "clips/cast_target.json",
+    "why": "AFK 60 FPS cast_target: screen arm snaps forward to paint target lock for gun arm"
+   },
+   "dash": {
+    "file": "clips/dash.json",
+    "why": "AFK 60 FPS dash: both backpack arms fold backward as twin thrusters while hands stay on noodles and phone"
+   },
+   "cast_self": {
+    "file": "clips/cast_self.json",
+    "why": "AFK 60 FPS cast_self: twin backpack arms splay out into wide mechanical X-flare below health bar"
+   },
+   "uplink": {
+    "file": "clips/uplink.json",
+    "why": "AFK 60 FPS uplink: slouched scrolling phone and holding noodles while twin rig arms scan calmly"
+   },
+   "uplink_depart": {
+    "file": "clips/uplink_depart.json",
+    "why": "AFK 60 FPS uplink_depart: twin rig arms point down as thrusters lifting AFK off the pad"
+   },
+   "uplink_arrive": {
+    "file": "clips/uplink_arrive.json",
+    "why": "AFK 60 FPS uplink_arrive: twin rig thrusters brake cleanly as AFK lands unbothered"
+   },
+   "attack_ranged_2": {
+    "file": "clips/attack_ranged_2.json",
+    "why": "AFK 60 FPS Combo 2: sweeping cross-shoulder snap shot while AFK glances up from phone"
+   },
+   "attack_ranged_3": {
+    "file": "clips/attack_ranged_3.json",
+    "why": "AFK 60 FPS Combo 3: high over-shoulder snap burst with crisp dual-arm sync"
+   },
+   "attack_melee_2": {
+    "file": "clips/attack_melee_2.json",
+    "why": "AFK 60 FPS Melee 2: reverse diagonal robotic whack clear of hood and noodles"
+   },
+   "channel": {
+    "file": "clips/channel.json",
+    "why": "AFK 60 FPS channel: continuous automated rig telemetry lock"
+   },
+   "hit": {
+    "file": "clips/hit.json",
+    "why": "AFK 60 FPS hit: grounded defensive flinch guarding noodle cup without backward topple"
+   }
+  },
+  "params": {}
+ },
+ "derived": {
+  "legScale": 0.94487,
+  "runSpeed": 4.1,
+  "height_m": 1.835,
+  "width_m": 0.7818,
+  "sockets": {
+   "socket_hand_r": [
+    -0.41333,
+    0.92177,
+    0.03527
+   ],
+   "socket_hand_l": [
+    0.44451,
+    0.92795,
+    0.04195
+   ],
+   "socket_shoulder_l": [
+    0.18,
+    1.38,
+    -0.0
+   ],
+   "socket_head_top": [
+    0.0,
+    1.835,
+    -0.0
+   ],
+   "socket_back": [
+    0.0,
+    1.32,
+    -0.19888
+   ],
+   "socket_tail": [
+    0.0,
+    0.94,
+    -0.14
+   ],
+   "socket_ground": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "glb": "art/models/operatives/afk/afk.glb",
+  "skeleton": "art/models/operatives/afk/afk_skeleton.json"
+ }
+}

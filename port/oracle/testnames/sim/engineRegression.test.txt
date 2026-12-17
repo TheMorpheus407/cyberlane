@@ -1,0 +1,13 @@
+del.split, del.chain, and hit.bounce ignore unseen stealthed units
+following wld.zone and orbiting wld.sensor hide when owner is stealthed or disguised
+vis.disguise masks Operative as authentic Drone; wld.decoy and wld.clone mask as Operative to enemies
+EntityView.attackCharge reveals partial fill to allies and strictly binary primed state (0|1) to enemies
+intra-tick relocation refreshes entity vision before follow-up heal events
+hashWorld covers full history, portal destinations, status kind strings, disguise strings, and fxDelayed
+vis.true_sight is rejected in standing, toggle, and self-overlapping periodic slots
+neutral monsters ignore cc.charm, cc.fear, cc.taunt, and mob.swap
+vis.remote_view ward sees into the cover patch or brush it stands inside while remaining visible to enemies
+homing shots expire within 15 s; wld.wall recast replaces prior wall; wards and sensors respect per-seat caps
+incremental buildCatalogue matches standalone quotes and findStep short-circuits cleanly
+spell shield breaks del.chain, cleanse(all) strips enemy stk.stack, and same-cast cnd.target_status sees prior cc.slow
+original naming, guise starter present, spatial index cleared, zero module singletons, dead code removed

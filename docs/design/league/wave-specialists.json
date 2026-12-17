@@ -1,0 +1,58 @@
+{
+  "note": "Three wave-clearing builds of the kind the search found under the first draft of the prices (one small zone on the wave, cheap Compute, a plain Augment cycle). Kept as a fixed family for `evaluate.ts --in` and `calibrate.ts --family file:`: they are the open case of chapter 9.",
+  "strong": [
+    {
+      "name": "wave-1",
+      "build": {
+        "name": "wave-1",
+        "idea": "one zone on the wave, Compute, Augments",
+        "opening": [
+          { "program": { "id": "uplink", "name": "Uplink", "root": { "block": "act.channel", "seconds": 5, "breaksOnDamage": true, "charges": { "block": "act.charges", "max": 1, "sources": [{ "block": "rch.time", "seconds": 40 }] }, "onComplete": [{ "block": "mob.teleport", "to": "base" }] } } },
+          { "augment": "compute" },
+          { "program": { "id": "p1", "root": { "block": "act.active", "charges": { "block": "act.charges", "max": 1, "sources": [{ "block": "rch.time", "seconds": 10 }] }, "cost": { "block": "res.cost", "bandwidth": 79 }, "do": [{ "block": "del.circle", "range": 11, "radius": 2.6, "delay": 0.4, "atPoint": [{ "block": "wld.zone", "radius": 1.85, "seconds": 4.55, "interval": 0.7, "effects": [{ "block": "dmg.direct", "amount": { "flat": 8, "compute": 0.1 } }] }] }] } } },
+          { "augment": "compute" }
+        ],
+        "kit": [],
+        "plans": [["compute", "integrity", "compute", "weapon", "plating", "bandwidth"]],
+        "dodge": true,
+        "uplink": "uplink"
+      }
+    },
+    {
+      "name": "wave-2",
+      "build": {
+        "name": "wave-2",
+        "idea": "a wider, shorter zone on the wave",
+        "opening": [
+          { "program": { "id": "uplink", "name": "Uplink", "root": { "block": "act.channel", "seconds": 5, "breaksOnDamage": true, "charges": { "block": "act.charges", "max": 1, "sources": [{ "block": "rch.time", "seconds": 40 }] }, "onComplete": [{ "block": "mob.teleport", "to": "base" }] } } },
+          { "program": { "id": "p1", "root": { "block": "act.active", "charges": { "block": "act.charges", "max": 1, "sources": [{ "block": "rch.time", "seconds": 10 }] }, "cost": { "block": "res.cost", "bandwidth": 79 }, "do": [{ "block": "del.circle", "range": 11, "radius": 2.6, "delay": 0.4, "atPoint": [{ "block": "wld.zone", "radius": 2.8, "seconds": 2.95, "interval": 0.7, "effects": [{ "block": "dmg.direct", "amount": { "flat": 8, "compute": 0.1 } }] }] }] } } },
+          { "augment": "compute" }
+        ],
+        "kit": [],
+        "plans": [["compute", "integrity", "compute", "weapon", "plating", "bandwidth"]],
+        "dodge": true,
+        "uplink": "uplink"
+      }
+    },
+    {
+      "name": "wave-3",
+      "build": {
+        "name": "wave-3",
+        "idea": "the zone with a targeted hit and a haste",
+        "opening": [
+          { "program": { "id": "p1", "root": { "block": "act.active", "charges": { "block": "act.charges", "max": 1, "sources": [{ "block": "rch.time", "seconds": 6.75 }] }, "cost": { "block": "res.cost", "bandwidth": 45 }, "do": [{ "block": "del.target_enemy", "range": 9.4, "affects": ["operative"], "effects": [{ "block": "dmg.direct", "amount": { "flat": 110, "compute": 0.8 } }] }] } } },
+          { "program": { "id": "uplink", "name": "Uplink", "root": { "block": "act.channel", "seconds": 5, "breaksOnDamage": true, "charges": { "block": "act.charges", "max": 1, "sources": [{ "block": "rch.time", "seconds": 40 }] }, "onComplete": [{ "block": "mob.teleport", "to": "base" }] } } },
+          { "program": { "id": "p2", "root": { "block": "act.active", "charges": { "block": "act.charges", "max": 2, "sources": [{ "block": "rch.distance", "metres": 110 }] }, "do": [{ "block": "mob.haste", "pct": 0.65, "seconds": 4.5 }] } } },
+          { "augment": "compute" },
+          { "program": { "id": "p3", "root": { "block": "act.active", "charges": { "block": "act.charges", "max": 1, "sources": [{ "block": "rch.time", "seconds": 10 }] }, "cost": { "block": "res.cost", "bandwidth": 79 }, "do": [{ "block": "del.circle", "range": 11, "radius": 2.6, "delay": 0.4, "atPoint": [{ "block": "wld.zone", "radius": 1.85, "seconds": 4.55, "interval": 0.7, "effects": [{ "block": "dmg.direct", "amount": { "flat": 8, "compute": 0.1 } }] }] }] } } },
+          { "augment": "compute" }
+        ],
+        "kit": [],
+        "plans": [["compute", "integrity", "compute", "weapon", "plating", "bandwidth"]],
+        "dodge": true,
+        "uplink": "uplink"
+      }
+    }
+  ],
+  "weak": []
+}

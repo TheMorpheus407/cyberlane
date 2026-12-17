@@ -1,0 +1,188 @@
+// Oma's mark pixels, from docs/unreal/modules/fx/oma.md, Pools / oma:marks.
+// Browser counterparts: omaFx/draft.ts (pool and quad) and omaFx/shaders.ts (ink).
+// OmaPools owns the slot count and draw order. OmaDraft supplies the pitched,
+// constant-size quad. Its upper edge is v = 0.
+static const float OmaMarkEdgeSoftnessPixels = 1.25;
+
+static float OmaMarkPixelFootprint(float distance)
+{
+    const float MinFootprint = 0.0001;
+    return max(fwidth(distance), MinFootprint);
+}
+
+static float OmaMarkStroke(float distance, float halfWidth)
+{
+    const float MinStrokeHalfWidthPixels = 0.75;
+    float pixel = OmaMarkPixelFootprint(distance);
+    float filteredHalfWidth = max(halfWidth, MinStrokeHalfWidthPixels * pixel);
+    return 1.0 - smoothstep(filteredHalfWidth, filteredHalfWidth + OmaMarkEdgeSoftnessPixels * pixel, abs(distance));
+}
+
+static float OmaMarkFill(float distance)
+{
+    return 1.0 - smoothstep(0.0, OmaMarkEdgeSoftnessPixels * OmaMarkPixelFootprint(distance), distance);
+}
+
+static float OmaMarkSpan(float x, float lo, float hi)
+{
+    return OmaMarkFill(max(lo - x, x - hi));
+}
+
+static float OmaMarkGlow(float distance, float halfWidth)
+{
+    const float GlowWidthScale = 2.6;
+    float offset = distance / (GlowWidthScale * halfWidth);
+    return exp(-offset * offset);
+}
+
+static float OmaMarkEase(float progress)
+{
+    float left = 1.0 - saturate(progress);
+    return 1.0 - left * left * left;
+}
+
+// omaFx/shaders.ts, woolBall(q, w), and oma.md lines 56–59 define this emblem.
+static float OmaMarkWoolBall(float2 q, float halfWidth)
+{
+    float radius = length(q);
+    float rim = OmaMarkStroke(radius - 0.5, 1.3 * halfWidth);
+    // Inside the rim, two bowed threads cross a warp that bends to the right.
+    float upperThread = OmaMarkStroke(q.y - 0.2 + 0.5 * q.x * q.x, halfWidth);
+    float lowerThread = OmaMarkStroke(q.y + 0.1 + 0.4 * q.x * q.x - 0.12 * q.x, halfWidth);
+    float warp = OmaMarkStroke(q.x - 0.08 - 0.6 * q.y * q.y, halfWidth);
+    float threads = max(upperThread, max(lowerThread, warp)) * OmaMarkFill(radius - 0.5);
+
+    // Folding gives both diagonal needles the same distance outside the rim.
+    float2 folded = abs(q);
+    float diagonal = (folded.x - folded.y) * rsqrt(2.0);
+    float needles = OmaMarkStroke(diagonal, 1.2 * halfWidth) * OmaMarkSpan(radius, 0.5, 0.98);
+    // Fold only x for the two round needle heads at the upper ends.
+    float caps = OmaMarkFill(length(float2(folded.x, q.y) - 0.7) - 0.08);
+    return max(max(rim, threads), max(needles, caps));
+}
+
+float4 FxOmaMarks(FCyberlaneFxPixel P)
+{
+    const float Tau = 6.28318530718;
+    float2 p = float2(2.0 * P.UV.x - 1.0, 1.0 - 2.0 * P.UV.y);
+    float lw = 0.034 / max(P.Extra.y, 0.2);
+    float age = saturate(P.T);
+    float r = length(p);
+    float ax = abs(p.x);
+    float turns = r > 0.0 ? atan2(p.x, p.y) / Tau : 0.0;
+    bool held = P.P1 == 1.0;
+    float teamLine = 0.0, accent = 0.0, hot = 0.0, halo = 0.0;
+
+    switch ((int)round(P.Mode))
+    {
+    case 0: // Caliper
+    {
+        float gap = lerp(0.86, 0.46, OmaMarkEase(3.4 * age));
+        float span = OmaMarkSpan(p.y, -0.55, 0.5);
+        float jaw = OmaMarkStroke(ax - gap, 1.3 * lw) * span;
+        float endDistance = max(0.0, max(-0.55 - p.y, p.y - 0.5));
+        halo = OmaMarkGlow(length(float2(ax - gap, endDistance)), 1.3 * lw);
+        float tip = OmaMarkStroke(p.y + 0.55, 1.3 * lw) * OmaMarkSpan(ax, gap - 0.14, gap);
+        float beamSpan = OmaMarkFill(ax - 0.9);
+        float beam = OmaMarkStroke(p.y - 0.5, 1.5 * lw) * beamSpan;
+        accent = max(jaw, max(tip, beam));
+
+        float tickCell = p.x * 6.0;
+        float tickTop = lerp(0.6, 0.66, frac(floor(tickCell) * 0.5) * 2.0);
+        float tickDistance = abs(frac(tickCell) - 0.5) / 6.0;
+        teamLine = OmaMarkStroke(tickDistance, 0.5 * lw) * OmaMarkSpan(p.y, 0.5, tickTop) * beamSpan;
+        float snap = 1.0 - smoothstep(0.0, 0.16, abs(age - 0.3));
+        float disc = snap > 0.0 ? OmaMarkFill(r - 0.07 * snap) : 0.0;
+        hot = max(jaw * snap, disc);
+        break;
+    }
+    case 1: // Crosshair
+    {
+        float e = OmaMarkEase(3.6 * age);
+        float s, c;
+        sincos(0.9 * (1.0 - e), s, c);
+        float2 q = float2(c * p.x - s * p.y, s * p.x + c * p.y) * lerp(1.7, 1.0, e);
+        float radius = length(q);
+        teamLine = OmaMarkStroke(radius - 0.52, 1.3 * lw);
+        halo = OmaMarkGlow(radius - 0.52, 1.3 * lw);
+        // Fold around the diagonals to draw the identical arms on both axes.
+        float major = max(abs(q.x), abs(q.y));
+        float minor = min(abs(q.x), abs(q.y));
+        teamLine = max(teamLine, OmaMarkStroke(minor, lw) * OmaMarkSpan(major, 0.2, 0.86));
+        float2 corner = abs(q) - 0.8;
+        accent = max(OmaMarkStroke(corner.x, lw) * OmaMarkSpan(corner.y, -0.22, 0.0),
+                     OmaMarkStroke(corner.y, lw) * OmaMarkSpan(corner.x, -0.22, 0.0));
+        hot = max(OmaMarkFill(radius - 0.06), teamLine * (1.0 - smoothstep(0.0, 0.3, age)));
+        break;
+    }
+    case 2: // Emblem
+    {
+        float e = held ? 1.0 : OmaMarkEase(4.0 * age);
+        float2 q = p * (1.5 - 0.5 * e) / 0.92;
+        hot = OmaMarkWoolBall(q, 1.1 * lw);
+        float ring = length(q) - 1.02;
+        float sector = frac(turns * 3.0);
+        float drawn = step(0.1, sector);
+        accent = OmaMarkStroke(ring, lw) * drawn;
+        halo = OmaMarkGlow(ring, lw) * drawn;
+        break;
+    }
+    case 3: // Dial
+    {
+        float e = OmaMarkEase(2.2 * age);
+        float r0 = lerp(0.12, 0.72, e);
+        float rayLength = lerp(0.3, 0.12, e);
+        float sector = turns * 16.0;
+        float longRay = 2.0 * frac(floor(sector) * 0.5);
+        float arcDistance = abs(frac(sector) - 0.5) * (Tau / 16.0) * r;
+        float ray = OmaMarkStroke(arcDistance, 0.9 * lw)
+                  * OmaMarkSpan(r, r0, r0 + rayLength * lerp(0.6, 1.2, longRay));
+        teamLine = ray * (1.0 - longRay);
+        accent = ray * longRay;
+        float discRadius = 0.16 * (1.0 - e);
+        hot = max(discRadius > 0.0 ? OmaMarkFill(r - discRadius) : 0.0,
+                  OmaMarkStroke(r - r0, lw) * 0.6 * (1.0 - e));
+        break;
+    }
+    case 4: // Spirit level
+    {
+        float e = held ? saturate(P.Extra.x) : OmaMarkEase(2.0 * age);
+        float vial = length(float2(max(ax - 0.62, 0.0), p.y)) - 0.17;
+        accent = OmaMarkStroke(vial, 1.2 * lw);
+        halo = OmaMarkGlow(vial, 1.2 * lw);
+        teamLine = max(OmaMarkStroke(ax - 0.17, 0.8 * lw) * OmaMarkFill(abs(p.y) - 0.17),
+                       OmaMarkStroke(p.y, 0.4 * lw) * OmaMarkSpan(ax, 0.85, 1.0));
+        float bubbleX = 0.3 * sin(11.0 * P.Time) * (1.0 - e);
+        hot = OmaMarkStroke(length(p - float2(bubbleX, 0.0)) - 0.11, 1.2 * lw)
+            + OmaMarkFill(vial) * 0.12 * e;
+        break;
+    }
+    }
+
+    // Shared OMA composition from oma.md lines 38–50 and omaFx/shaders.ts, compose().
+    const float TeamLineGain = 1.45;
+    const float AccentLineGain = 1.7;
+    const float GlowStrength = 0.3;
+    const float GlowColourGain = 1.3;
+    const float GlowAlphaShare = 0.35;
+    float minimum = min(P.Team.r, min(P.Team.g, P.Team.b));
+    float maximum = max(P.Team.r, max(P.Team.g, P.Team.b));
+    float3 team = P.Team - 0.9 * minimum;
+    float peak = max(team.r, max(team.g, team.b));
+    team *= maximum / (peak > 0.0 ? peak : 1.0);
+
+    float ink = saturate(max(teamLine, max(accent, hot)));
+    float denominator = ink > 0.0 ? ink : 1.0;
+    float3 colour = lerp(team * TeamLineGain, P.Accent * AccentLineGain, saturate(accent / denominator));
+    const float3 Cream = float3(1.0, 0.93, 0.80);
+    colour = lerp(colour, Cream * 2.5, saturate(hot / denominator));
+    // OMA_MARK_FRAG calls compose at shaders.ts:396, including its fade at line 79.
+    float fade = 1.0 - smoothstep(0.7, 1.0, age);
+    float seen = 0.25 + 0.75 * (1.0 - P.OverBody);
+    float opacity = ink * fade * seen;
+    float glow = halo * (1.0 - ink) * GlowStrength * fade * seen;
+    if (opacity + glow < 0.004)
+        return 0.0;
+    float3 glowColour = lerp(team, P.Accent, 0.5) * GlowColourGain;
+    return float4((colour * opacity + glowColour * glow) * P.Intensity, saturate(opacity + GlowAlphaShare * glow));
+}

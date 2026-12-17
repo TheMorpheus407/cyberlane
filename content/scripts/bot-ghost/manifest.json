@@ -1,0 +1,17 @@
+{
+  "name": "bot-ghost",
+  "version": "1.0.0",
+  "description": "No Programs: Augments only, and it leaves every shot, wind-up and zone that geometry lets it leave.",
+  "api": 1,
+  "automation": "full",
+  "main": "main.lua",
+  "modules": [
+    "common/pilot.lua",
+    "common/lane.lua",
+    "common/jungle.lua",
+    "common/objectives.lua",
+    "common/home.lua",
+    "common/tactics.lua",
+    "common/orders.lua"
+  ]
+}

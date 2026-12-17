@@ -1,0 +1,14 @@
+rule 1 (Feedback): Compute is Augment-only and scaling never reads buffs or debuffs
+rule 1 (Feedback / run-04): rch.hit cannot self-recharge, ping-pong, or multi-fill from one AoE cast
+rule 1 (Feedback / run-06): rch.damage_taken excludes shields and caps rolling 60 s credit; frm.stance never subsidises Integrity
+rule 1 (Feedback / run-07): multi-target deliveries never fan out stacked zones or repeated nested nova hits; timed haste scales with EHP
+rule 1 (Feedback / run-08): delayed del.circle[wld.zone] keeps persistent ground pricing, timed steroids price fight uptime, low-cadence Integrity cost stays bounded
+rule 1 (Feedback / run-09): self-silencing Programs never mutually subsidise each other and short combat steroids retain front-loaded fight value
+rule 1 (Feedback / run-10): wide fast-CD piercing wave-clear scales with width, falloff, and lane cadence; wld.pickup never heavily discounts self-heals
+rule 1 (Feedback / run-11): del.circle.atPoint[wld.zone] matches instant effects pricing even with tiny outer radius, and HoT discount stays bounded
+rule 1 (Feedback): an always-on recharge boost still speeds an accelerator, a cast's boost does not, and adding an accelerator beside OVERCLOCK never pays
+rule 2 (Uptime): rolling-window ceilings cap immunity, stealth, true_sight, damage_reduction, and CC
+rule 3 (Scaling): enforces 3-per-param, 24-per-build scaling budget, and relative parameter caps
+rule 4 (Target classes): neutral/drone effects keep full price and Pit/Marching Wreckers resist abuse
+rule 5 (Sell lock): locks dependent Augments, blocks enum morphing, locks in-base passives, allows unrelated sales
+rule 6 (Copy): copy reprices on commit, illusions hide HP, disguise matches Drone speed, hashWorld covers all fields

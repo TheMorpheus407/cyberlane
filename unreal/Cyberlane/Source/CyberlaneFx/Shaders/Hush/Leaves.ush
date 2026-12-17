@@ -1,0 +1,2 @@
+#include "Slabs.ush"
+float4 FxHushLeaves(FCyberlaneFxPixel P) { return FxHushSlabs(P); }

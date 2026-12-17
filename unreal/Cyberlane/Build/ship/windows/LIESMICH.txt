@@ -1,0 +1,84 @@
+CYBERLANE fuer Windows
+======================
+
+Lizenzen
+  Im Ordner Licenses/ neben dieser Datei stehen die Lizenz des Spielcodes, die Hinweise
+  zur Nutzung der Spielinhalte und die Lizenzen der verwendeten Bibliotheken und Schriften.
+
+Bildrate und Qualitaet (zuerst lesen)
+  Beim ersten Start prueft das Spiel die Grafikkarte und waehlt die Stufe, die zu ihr passt; auf
+  einer RTX 3090 ist das die hoechste, "Ultra", mit Renderskalierung 100 %. Gemessen auf einer
+  RTX 3090 in der Partie bei 3840 x 2560 auf Ultra:
+
+      Renderskalierung   Bilder pro Sekunde
+      100 %              20
+       75 %              32
+       67 %              37
+       50 %              54
+
+  Aendern: im Hauptmenue oben rechts "Graphics", Zeile "Render scale" (wirkt sofort, auch mitten in
+  der Partie, und bleibt gespeichert). Das Spiel senkt nichts von selbst: es laeuft, was die
+  Pruefung der Karte waehlt, bis man es aendert. Zu Beginn jeder Partie stockt das Bild einmal fuer
+  gut eine Sekunde.
+
+Starten
+  Cyberlane.exe im Spielordner doppelklicken (dem Ordner, in dem diese Datei liegt). Hat
+  package_windows.sh das Spiel installiert, liegt es in C:\Games\Cyberlane, und "Cyberlane" steht
+  auf dem Desktop und im Startmenue. Das Spiel startet im Vollbild auf dem Hauptbildschirm. Seinen
+  Matchserver mit den Bots faehrt es selbst hoch (Server\cyberlane-server.exe, ohne Fenster, nur
+  auf diesem Rechner erreichbar). Endet das Spiel, endet der Server mit ihm.
+
+Neue Fassung einspielen
+  Auf dem Rechner, der den Bau anstoesst, in einem Checkout des Spiels:
+      unreal/Cyberlane/Build/ship/package_windows.sh
+  Das baut den Stand auf dem Windows-Rechner (unter C:\cyberlane), prueft ihn und ersetzt
+  C:\Games\Cyberlane.
+  Vorher das Spiel schliessen: solange es laeuft, wird nichts ersetzt, und der Schritt sagt das.
+  Nur einspielen, was schon gebaut ist:  package_windows.sh install
+  Welcher Stand installiert ist, steht in C:\Games\Cyberlane\ship.json.
+  Einstellungen, Tasten und Build Orders bleiben dabei erhalten (siehe unten).
+
+Was der Rechner braucht
+  Windows 10 oder 11 (x64), eine Grafikkarte mit Direct3D 12 und Shader Model 6 (Raytracing fuer
+  Lumen), aktuelle Grafiktreiber. Beim ersten Start uebersetzt der Treiber die Shader; die ersten
+  Minuten koennen ruckeln, danach nicht mehr.
+
+Einstellungen, Tasten, Protokolle
+  Liegen ausserhalb des Spielordners in %LOCALAPPDATA%\Cyberlane\Saved:
+    Config\Windows\GameUserSettings.ini   Grafik, Fenster, Ton
+    User\client.json                      Tasten, Kamera, Build Orders
+    Logs\Cyberlane.log                    das Protokoll des Spiels
+    Logs\cyberlane-server.log             das Protokoll des Matchservers
+    Logs\lan-server.log                   das Protokoll eines gehosteten Spiels im lokalen Netz
+    Matches\                              die Partien des Servers
+  Darum ueberlebt alles eine neue Fassung.
+
+Bedienung
+  Wie unter Linux: im Hauptmenue auf der Karte "Quick match" "Play" (oder Enter) = Partie gegen Bots,
+  4 gegen 4 auf District. Die Karten und die Knoepfe oben rechts oeffnen ihre Leiste von rechts;
+  "Close" oder Escape schliesst sie. Escape ohne offene Leiste fragt nach dem Beenden. In "Graphics"
+  (oben rechts) stellt "Display mode" Vollbild, rahmenloses Fenster oder Fenster ein; das bleibt fuer
+  die naechsten Starts.
+
+Mehrspieler im lokalen Netz (ohne Konto), zusammen mit Linux
+  Im Hauptmenue die Karte "Local network".
+  Hosten:     "Host a game" auf der Karte. Im Raum steht oben rechts die Adresse fuer die
+              Mitspieler, zum Beispiel 192.168.1.20:8777. Freie Plaetze spielen Bots. "Start match"
+              startet, "End game" (im Raum) oder "Leave" (in der Partie) beendet das Spiel fuer alle.
+  Beitreten:  "Find games" oeffnet die Leiste; ein Spiel im Netz erscheint dort unter "Games in this
+              network" von selbst; anklicken. Erscheint es nicht: die Adresse des Hosts in "Host's
+              address" tippen und "Connect".
+  Firewall:   der Host braucht TCP-Port 8777 offen, die Liste der Spiele UDP-Port 8777. Die
+              Installation mit package_windows.sh legt dafuer die Regeln der Gruppe "Cyberlane" an:
+              erlaubt sind "Cyberlane LAN (host, TCP 8777)" fuer den Matchserver und "Cyberlane LAN
+              (list of games, UDP 8777)" fuer das Spiel, beide nur in privaten Netzen; alles andere,
+              was von aussen an die beiden Programme geht, ist gesperrt. Darum fragt Windows beim
+              Start nicht nach. Das Heimnetz muss in Windows als "Privat" gelten (Einstellungen,
+              Netzwerk); in einem oeffentlichen Netz bleibt der Rechner zu. Ein Linux-Rechner, der
+              hostet oder die Liste sehen will, braucht seine eigene Freigabe (steht in dessen
+              LIESMICH.txt).
+              Fragt Windows doch ("Moechten Sie ... den Zugriff auf diese App gestatten?"), etwa
+              weil das Spiel ohne diese Regeln aus einem kopierten Ordner laeuft: "Zulassen" mit
+              dem Haken nur bei "Private Netzwerke".
+
+Gebaut von unreal/Cyberlane/Build/ship/package_windows.sh; was gebaut wurde, steht in ship.json.

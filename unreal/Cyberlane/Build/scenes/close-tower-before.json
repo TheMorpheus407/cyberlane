@@ -1,0 +1,14 @@
+{
+ "_doc": "The camera of close-tower.json with the look of 2026-11-24 evening switched off, as the frame of before: the map as dumped, no wear, no film of rain on the road, the figures as the renderer lights them.",
+ "include": "lane-look.json",
+ "camera": {"focusX": 88.0, "focusY": 122.6, "distance": 12.5, "aspect": 2.3889, "pitch": 30, "fov": 46},
+ "radius": 70,
+ "dress": false,
+ "figureToon": {"scalars": {"Amount": 0.0}},
+ "materialScalars": {"EmissiveStrength": 1.5, "Wear": 0.0, "Wet": 0.0},
+ "assetMaterials": {"ground_floor": {"scalars": {"Wetness": 0.0}}},
+ "figures": [
+  {"id": "oma", "x": 85.2, "y": 125.6, "facing": 60, "team": "A"},
+  {"id": "mvp", "x": 91.2, "y": 125.9, "facing": 300, "team": "B"}
+ ]
+}

@@ -1,0 +1,168 @@
+{
+  "4v4": {
+    "maps": [
+      "district"
+    ],
+    "teamSize": 4,
+    "windowTicks": 3,
+    "automation": "scripted",
+    "defaultBots": [
+      {
+        "type": "laner",
+        "lane": "top"
+      },
+      {
+        "type": "laner",
+        "lane": "bottom"
+      },
+      {
+        "type": "denier",
+        "lane": "bottom"
+      },
+      {
+        "type": "jungler",
+        "lane": "top"
+      }
+    ]
+  },
+  "2v2": {
+    "maps": [
+      "backstreet"
+    ],
+    "teamSize": 2,
+    "windowTicks": 3,
+    "automation": "scripted",
+    "balanceOverrides": {
+      "operative": {
+        "integrity": 750
+      },
+      "drones": {
+        "firstWaveSeconds": 26,
+        "types": {
+          "melee": {
+            "lastHitCredits": 34
+          },
+          "ranged": {
+            "lastHitCredits": 27
+          },
+          "siege": {
+            "lastHitCredits": 75
+          }
+        }
+      },
+      "credits": {
+        "passivePerSecond": 5
+      },
+      "respawn": {
+        "perMinuteSeconds": 3,
+        "maxSeconds": 45
+      },
+      "structures": {
+        "outer": {
+          "integrity": 850
+        },
+        "middle": {
+          "integrity": 1020
+        },
+        "gate": {
+          "integrity": 1190,
+          "reinforcementSiegeDrones": 5
+        },
+        "core": {
+          "integrity": 1700
+        }
+      }
+    },
+    "defaultBots": [
+      {
+        "type": "laner",
+        "lane": "mid"
+      },
+      {
+        "type": "denier",
+        "lane": "mid"
+      }
+    ]
+  },
+  "1v1": {
+    "maps": [
+      "backstreet"
+    ],
+    "teamSize": 1,
+    "windowTicks": 3,
+    "automation": "scripted",
+    "balanceOverrides": {
+      "operative": {
+        "integrity": 750
+      },
+      "drones": {
+        "firstWaveSeconds": 26,
+        "types": {
+          "melee": {
+            "lastHitCredits": 34
+          },
+          "ranged": {
+            "lastHitCredits": 27
+          },
+          "siege": {
+            "lastHitCredits": 75
+          }
+        }
+      },
+      "credits": {
+        "passivePerSecond": 6
+      },
+      "respawn": {
+        "perMinuteSeconds": 3,
+        "maxSeconds": 45
+      },
+      "structures": {
+        "outer": {
+          "integrity": 850
+        },
+        "middle": {
+          "integrity": 1020
+        },
+        "gate": {
+          "integrity": 1190,
+          "reinforcementSiegeDrones": 4
+        },
+        "core": {
+          "integrity": 1700
+        }
+      }
+    },
+    "defaultBots": [
+      {
+        "type": "laner",
+        "lane": "mid"
+      }
+    ]
+  },
+  "4v4-human": {
+    "maps": [
+      "district"
+    ],
+    "teamSize": 4,
+    "windowTicks": 8,
+    "automation": "human",
+    "defaultBots": [
+      {
+        "type": "laner",
+        "lane": "top"
+      },
+      {
+        "type": "laner",
+        "lane": "bottom"
+      },
+      {
+        "type": "denier",
+        "lane": "bottom"
+      },
+      {
+        "type": "jungler",
+        "lane": "top"
+      }
+    ]
+  }
+}

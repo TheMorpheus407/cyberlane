@@ -1,0 +1,28 @@
+.move-guide {
+  padding: var(--s-1) var(--s-3);
+  border: 1px solid var(--hud-border);
+  border-radius: var(--radius);
+  background: var(--hud-surface);
+  color: var(--c-ink);
+  font: 500 clamp(var(--t-small), 1.95vh, var(--t-lead)) / 1.4 var(--font);
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+.move-guide-input {
+  color: var(--c-accent);
+  font-weight: 700;
+}
+
+.move-guide::before {
+  content: "";
+  display: inline-block;
+  box-sizing: border-box;
+  width: 0.87em;
+  height: 1.24em;
+  margin-right: var(--s-2);
+  vertical-align: -0.28em;
+  border: 1.5px solid var(--c-accent);
+  border-radius: 0.46em;
+  background: linear-gradient(to right, transparent 50%, var(--c-accent) 50%) top / 100% 48% no-repeat;
+}

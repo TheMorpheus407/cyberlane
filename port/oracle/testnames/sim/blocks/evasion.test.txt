@@ -1,0 +1,2 @@
+def.evasion resolver: evades basic attacks up to hit limit while Programs still land
+def.evasion price: grows with duration and hit cap

@@ -1,0 +1,14 @@
+// A lit seam on a falling Operative's arm: a flat bevelled strip. docs/unreal/modules/fx/shared.md, "Deaths.cpp"
+// ("Seams"); Fx.md 5.3. Browser reference: vfxGearSeams.ts:4-66.
+// Reads: UV.y = the strip's across value in metres (the shape carries it), Team, Extra.z (the seam's power).
+float4 FxSharedGearSeam(FCyberlaneFxPixel P)
+{
+    const float across = P.UV.y;
+    // The dark edge, the face, and the lit bevel on the far side.
+    float3 colour = P.Team;
+    if (across < -0.012) colour = P.Team * 0.30;
+    else if (across >= 0.023) colour = lerp(P.Team, float3(0.90, 0.90, 0.90), 0.64);
+    const float alpha = saturate(P.Extra.z);
+    clip(alpha - 0.004);
+    return float4(colour * alpha, alpha);
+}

@@ -1,0 +1,151 @@
+/* Cyberlane interface system: one set of values for lobby, room, HUD, bar, shop, editor, scoreboard, recap,
+   script panels, account and the labels in the world. Blue hour: deep blue-violet surfaces, cool white ink, one
+   neutral hologram accent. Magenta rose and lime yellow are reserved for the two teams and never used as a generic
+   accent. System fonts only (nothing is shipped or fetched). */
+:root {
+  /* surfaces, darkest to lightest */
+  --c-void: #05070d;
+  --c-bg: #0a0e1a;
+  --c-panel: #10162a;
+  --c-raised: #182039;
+  --c-hover: #212c4d;
+  --c-panel-glass: rgba(13, 18, 34, 0.9);
+  /* lines */
+  --c-line: #2a3557;
+  --c-line-strong: #4a5a8c;
+  /* ink */
+  --c-ink: #eef1fb;
+  --c-ink-2: #aab4d2;
+  --c-ink-3: #8390b5; /* still readable at 10 px on the panel surface */
+  /* the neutral accent: the cool white-blue of the holograms; focus, selection, links, neutral objectives */
+  --c-accent: #a8dcff;
+  --c-accent-dim: #3b5f86;
+  --c-accent-ink: #06101c; /* text on an accent fill */
+  --c-accent-wash: rgba(168, 220, 255, 0.1); /* selection behind a row */
+  /* meaning */
+  --c-gold: #ffd34d; /* Credits, prices */
+  --c-ok: #7be0a2;
+  --c-warn: #ffb347;
+  --c-bad: #ff6b6b;
+  --c-bad-wash: rgba(255, 107, 107, 0.1);
+  --c-bw: #4f9dff; /* Bandwidth */
+  --c-en: #b07cff; /* Energy */
+  --c-kinetic: #ffe9c9;
+  --c-tech: #7fd4ff;
+  --c-override: #c9a0ff;
+  /* teams: reserved */
+  --c-team-a: #ff4f9a;
+  --c-team-b: #d8f53a;
+  --c-team-a-dim: #5a1f3b;
+  --c-team-b-dim: #48531a;
+
+  /* type: one family, five sizes, two weights; labels are small caps with tracking */
+  --font: "Inter", "Noto Sans", "Segoe UI", system-ui, sans-serif;
+  --font-mono: ui-monospace, "JetBrains Mono", "DejaVu Sans Mono", "Noto Sans Mono", monospace;
+  --t-micro: 10px;
+  --t-small: 12px;
+  --t-body: 14px;
+  --t-lead: 17px;
+  --t-title: 22px;
+  --t-display: 40px;
+  --track-label: 0.14em;
+  --track-display: 0.32em;
+
+  /* space: a 4 px step */
+  --s-1: 4px;
+  --s-2: 8px;
+  --s-3: 12px;
+  --s-4: 16px;
+  --s-5: 24px;
+  --s-6: 32px;
+
+  /* shape: sharp, with one cut corner on panels and primary buttons */
+  --radius: 2px;
+  --cut: 10px;
+  --cut-panel: polygon(0 0, calc(100% - var(--cut)) 0, 100% var(--cut), 100% 100%, 0 100%);
+  --cut-both: polygon(0 0, calc(100% - var(--cut)) 0, 100% var(--cut), 100% 100%, var(--cut) 100%, 0 calc(100% - var(--cut)));
+  --shadow-panel: 0 10px 40px rgba(0, 0, 0, 0.55);
+  --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --fast: 90ms;
+  /* controls: two heights */
+  --h-control: 30px;
+  --h-control-sm: 24px;
+  /* glow: only for what matters right now (a purchase that is possible, the start of a match) */
+  --glow-accent: 0 0 14px rgba(168, 220, 255, 0.55);
+  --glow-gold: 0 0 12px rgba(255, 211, 77, 0.6);
+  /* the 1 px line along a cut corner, as a background layer (the clip removes the corner, this draws its edge) */
+  --cut-line: linear-gradient(to bottom left, transparent 50%, var(--c-line) 50% calc(50% + 1.3px), transparent calc(50% + 1.3px)) top right / var(--cut) var(--cut) no-repeat border-box;
+
+  /* the names the older rules use */
+  --bg: var(--c-void);
+  --panel: var(--c-panel-glass);
+  --line: var(--c-line);
+  --text: var(--c-ink);
+  --dim: var(--c-ink-2);
+  --a: var(--c-team-a);
+  --b: var(--c-team-b);
+  --gold: var(--c-gold);
+}
+
+/* Match HUD surfaces and marks. */
+:root {
+  --hud-surface: #0c1421;
+  --hud-inset: #080f19;
+  --hud-raised: #131f30;
+  --hud-border: #34465c;
+  --hud-border-soft: #26374b;
+  --hud-ink-soft: #aabbd0;
+  --hud-track: #0b1320;
+  --hud-shadow: 0 5px 18px rgba(4, 8, 14, 0.34);
+  --hud-scrim: rgba(5, 10, 18, 0.78);
+}
+
+/* League menu */
+:root {
+  --menu-display: "Arial Black", "Inter", "Segoe UI", system-ui, sans-serif;
+  --menu-paper: #f4f6ff;
+  --menu-hero-ink: #060a14;
+  --menu-hero-shade: rgba(6, 10, 20, 0.9);
+  --menu-max-width: 1680px;
+}
+
+/* Blue-hour terminal materials shared by loadout, broadcast HUD and lobby. */
+:root {
+  --alloy-edge: #527591;
+  --alloy-glint: #94bfd3;
+  --terminal-blue: #73daf1;
+  --terminal-metal: linear-gradient(155deg, #24394e -8%, #102338 15%, #071625 45%, #07121e 78%, #14273a);
+  --terminal-cell: linear-gradient(135deg, #142e47, #0b2037 38%, #0b1a2d 86%, #132941);
+  --terminal-edge: inset 0 1px 0 #6b91a7, inset 1px 0 0 #314d67, inset -1px -2px 0 #030c16;
+  --terminal-seam: #294c68;
+  --terminal-gold-well: linear-gradient(160deg, #4b493a, #1d2c38 45%, #111e2b 78%, #443a25);
+  --terminal-buy-edge: inset 0 1px 0 #ffecae65, inset 0 -2px 0 #050d16, 0 0 5px #ffca4838;
+  --terminal-bezel: url("../../../../art/ui/gen/bezel.webp") 45 / clamp(19px, 1.85vw, 36px) stretch;
+  --credit-mark: url("../../../../art/ui/gen/credit.webp");
+  --shell-cut: clamp(10px, .86vw, 18px);
+  --shell-shape: polygon(var(--shell-cut) 0, calc(100% - var(--shell-cut)) 0, 100% var(--shell-cut),
+    100% calc(100% - var(--shell-cut)), calc(100% - var(--shell-cut)) 100%, var(--shell-cut) 100%, 0 calc(100% - var(--shell-cut)), 0 var(--shell-cut));
+}
+
+/* Match transient layout */
+:root {
+  --transient-gap: 6px;
+  --transient-feed-width: min(28vw, 310px);
+  --hud-operative-units: 288;
+}
+
+/* Attack-move (the colour of MARKER_AMOVE in src/game/colors.ts) */
+:root {
+  --c-attack-move: #ff9a3c;
+}
+
+/* Concealment (spec v3 section 7): a figure hidden from the enemy (CONCEAL_TINT in src/game/colors.ts) */
+:root {
+  --c-conceal: #a9bcff;
+  --c-conceal-line: rgba(169, 188, 255, 0.6);
+}
+
+/* Loading screen and countdown (2026-11-24, src/ui/loading.css) */
+:root {
+  --loading-glow: rgba(115, 218, 241, 0.16);
+}

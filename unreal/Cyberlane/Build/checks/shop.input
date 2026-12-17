@@ -1,0 +1,21 @@
+# The real client against a match server: the shop's stand-in. Opens the shop at the spawn, opens the first row,
+# buys, closes, and takes stills.
+#   remote.sh server start 8787
+#   remote.sh play <scene> none <out dir> Build/checks/shop.input -- -CyberlaneServer=ws://127.0.0.1:8787/ws
+#   remote.sh server stop
+0.0 wait home
+1.0 key Enter tap
+0.0 wait loading
+0.0 wait match
+1.0 key P tap
+2.0 shot shop-open
+2.2 key Enter tap
+3.0 shot shop-first-row
+3.2 key Down tap
+3.4 key Enter tap
+3.8 key Enter tap
+4.6 shot shop-bought
+5.0 key P tap
+6.0 say after the shop
+6.0 shot after-shop
+6.5 quit

@@ -1,0 +1,5 @@
+loading: the clock waits for every human, counts down, and the first wave leaves 26 s after it
+loading: a player whose loading moves on is waited for past the stall time, until it stops
+loading: the cap ends the wait even for a player whose loading still moves on
+loading: after the stall time the match starts without the player still loading, who joins when done
+loading: a reconnect while the others load is waited for again; one in the countdown keeps the countdown

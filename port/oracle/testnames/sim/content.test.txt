@@ -1,0 +1,8 @@
+rules: seconds and metres per second become ticks and metres per tick
+rules: attack intervals are whole ticks, at least one
+rules: mode overrides patch the balance key by key and reject unknown keys
+content: every mode fits its maps and its bot roster
+content: a mode refuses a map it is not played on
+content: maps carry what the rules need
+hash: equal input gives equal digests, any difference a different one
+prng: reproducible from the seed and roughly uniform

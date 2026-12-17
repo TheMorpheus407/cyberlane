@@ -1,0 +1,45 @@
+// material: soft
+// Shared Splinters particle from fx/shared.md, "The shared particles" (shape 11), and Fx.md 5.3.
+// No dedicated browser file. G/vfxShaders.ts shaded the shared particle shapes.
+float4 FxSharedParticleSplinters(FCyberlaneFxPixel P)
+{
+    const float2 Position = 2.0 * P.UV - 1.0;
+    const float2 Entry = float2(-0.74, 0.0);
+    const float Remaining = 1.0 - P.T;
+    const float Eased = 1.0 - Remaining * Remaining * Remaining;
+    const float Travel = lerp(0.12, 0.91, Eased);
+    const float Taper = 1.0 - 0.45 * P.T;
+    const float RearSlope = 0.52 * Taper;
+    const float FrontSlope = 0.31 * Taper;
+
+    // Normalize each side's line equation so the inset colour bands keep their width.
+    const float RearNormalScale = rsqrt(1.0 + RearSlope * RearSlope);
+    const float FrontNormalScale = rsqrt(1.0 + FrontSlope * FrontSlope);
+    const float CreaseSlope = 0.54;
+    const float CreaseOffset = abs(Position.x + 0.70 - CreaseSlope * abs(Position.y));
+    const float CreaseSide = (lerp(0.115, 0.015, Eased) - CreaseOffset) * rsqrt(1.0 + CreaseSlope * CreaseSlope);
+    const float CreaseEnd = 0.58 * Remaining - abs(Position.y);
+    float Interior = min(CreaseSide, CreaseEnd);
+    [unroll]
+    for (int k = -2; k <= 2; ++k)
+    {
+        const float2 Axis = normalize(float2(1.0, 0.64 * k));
+        const float2 Offset = Position - Entry - Axis * Travel * (1.28 - 0.10 * abs(k));
+        const float Along = dot(Offset, Axis);
+        const float Across = abs(dot(Offset, float2(-Axis.y, Axis.x)));
+        const float Rear = (RearSlope * (Along + 0.26) - Across) * RearNormalScale;
+        const float Front = (FrontSlope * (0.33 - Along) - Across) * FrontNormalScale;
+        Interior = max(Interior, min(Rear, Front));
+    }
+
+    const float EdgePixels = 1.5;
+    const float MinimumFilterWidth = 0.00001;
+    const float FilterWidth = max(EdgePixels * fwidth(Interior), MinimumFilterWidth);
+    const float Coverage = saturate(0.5 + Interior / FilterWidth);
+    const float Face = saturate(0.5 + (Interior - 0.013) / FilterWidth);
+    const float Core = saturate(0.5 + (Interior - 0.051) / FilterWidth);
+    const float3 Colour = lerp(P.Team * lerp(0.30, 1.0, Face), float3(1.0, 1.0, 1.0), Core);
+    const float Alpha = Coverage * (1.0 - smoothstep(0.63, 1.0, P.T)) * P.Extra.z;
+    clip(Alpha - 0.004);
+    return float4(Colour * Alpha, Alpha);
+}

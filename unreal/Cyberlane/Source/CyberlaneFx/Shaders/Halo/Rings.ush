@@ -1,0 +1,124 @@
+// HALO sound rings and clockwise progress dial, from fx/halo.md, Pools / HaloRings.
+// Browser references in haloFx/: draw.ts, geometries.ts, shaders.ts and stageShaders.ts.
+// HaloPools supplies the ground square, its UVs, instance capacity and draw order.
+
+namespace Rings
+{
+    static const float Pi = 3.14159265359;
+    static const float Tau = 2.0 * Rings::Pi;
+    static const float3 Silver = float3(0.86, 0.92, 1.0);
+
+    static float ClockwiseAngle(float2 Offset)
+    {
+        return atan2(Offset.x, dot(Offset, Offset) > 0.0 ? Offset.y : 1.0);
+    }
+
+    static float PixelDistance(float Distance)
+    {
+        float UnitsPerPixel = length(float2(ddx(Distance), ddy(Distance)));
+        return abs(Distance) / max(UnitsPerPixel, 1e-5);
+    }
+
+    static float Line(float PixelDistance, float HalfWidth)
+    {
+        return 1.0 - smoothstep(HalfWidth - 0.75, HalfWidth + 0.75, PixelDistance);
+    }
+
+    // halo.md, Pools / electricTeam lifts blue in red-blue team colours for alternating rings and the ground pool.
+    static float3 ElectricTeam(float3 Colour)
+    {
+        const float FloorRemoval = 0.92;
+        const float MinPurePeak = 1e-4;
+        const float RedToGreenThreshold = 2.0;
+        const float BlueToGreenThreshold = 1.5;
+        const float BlueLift = 1.38;
+        float Peak = max(Colour.r, max(Colour.g, Colour.b));
+        float FloorChannel = min(Colour.r, min(Colour.g, Colour.b));
+        float3 Pure = max(Colour - FloorRemoval * FloorChannel, 0.0);
+        float PurePeak = max(Pure.r, max(Pure.g, Pure.b));
+        float3 Team = PurePeak < MinPurePeak ? Colour : Pure * (Peak / max(PurePeak, MinPurePeak));
+        if (Team.r > RedToGreenThreshold * Team.g && Team.b > BlueToGreenThreshold * Team.g)
+            Team.b = min(1.0, Team.b * BlueLift);
+        return Team;
+    }
+}
+
+float4 FxHaloRings(FCyberlaneFxPixel P)
+{
+    float2 Point = 2.0 * P.UV - 1.0;
+    float Weight = max(0.4, P.Extra.z);
+
+    float3 Team = Rings::ElectricTeam(P.Team);
+
+    int Mode = (int)round(P.Mode);
+    float3 Colour = 0.0;
+    float Alpha = 0.0;
+    if (Mode == 3)
+    {
+        float Angle = frac(Rings::ClockwiseAngle(Point) / Rings::Tau);
+        float Progress = P.Extra.x;
+        float Distance = Rings::PixelDistance(length(Point) - 0.9);
+        float Track = Rings::Line(Distance, 1.0);
+        float Fill = Rings::Line(Distance, 2.4 * Weight) * step(Angle, Progress);
+        float Tip = Fill * smoothstep(Progress - 0.05, Progress, Angle);
+        float Ticks = Rings::Line(Distance, 5.0) * step(0.9, frac(16.0 * Angle + 0.05)) * 0.6;
+
+        Colour = Team * 0.8 * (Track + Ticks);
+        Alpha = 0.5 * (Track + Ticks);
+        Colour = lerp(Colour, P.Accent * 1.5, Fill);
+        Alpha = max(Alpha, 0.9 * Fill);
+        Colour = lerp(Colour, Rings::Silver * 2.2, Tip);
+        Alpha = max(Alpha, Tip);
+    }
+    else
+    {
+        int Count = (int)clamp(round(P.P1), 1.0, 6.0);
+        bool Held = Mode == 1;
+        for (int i = 0; i < Count; ++i)
+        {
+            float Local = Held ? frac(P.Time * 0.9 - float(i) / Count)
+                               : saturate(P.T * (1.0 + 0.16 * Count) - 0.16 * i);
+            float Grow = 1.0 - pow(1.0 - Local, 2.6);
+            if (Mode == 4)
+                Grow = 1.0 - Grow;
+            float Radius = lerp(0.1, 0.96, Grow) * (1.0 - 0.035 * i);
+
+            bool Broken = i == 1;
+            float2 Q = Broken ? Point - float2(0.045, -0.03) : Point;
+            float Angle = Rings::ClockwiseAngle(Q);
+            float Cut = 1.0;
+            if (Broken)
+            {
+                float GapAngle = frac((Angle - P.Extra.y + Rings::Pi) / Rings::Tau) * Rings::Tau - Rings::Pi;
+                Cut = smoothstep(0.26, 0.4, abs(GapAngle));
+            }
+            if (Mode == 2)
+            {
+                float HalfSpan = P.Extra.x * 0.5;
+                Cut *= 1.0 - smoothstep(HalfSpan - 0.12, HalfSpan, abs(Angle));
+            }
+
+            float Life = Held ? sin(Rings::Pi * Local) : (Local > 0.001 ? 1.0 - smoothstep(0.7, 1.0, Local) : 0.0);
+            float Thick = Weight * lerp(2.6, 1.2, Local);
+            float Distance = Rings::PixelDistance(length(Q) - Radius);
+            float Sheath = Rings::Line(Distance, Thick + 1.8) * Cut * Life;
+            float Core = Rings::Line(Distance, 0.55 * Thick) * Cut * Life;
+            bool Even = (i % 2) == 0;
+            Colour = lerp(Colour, Even ? P.Accent * 1.45 : Team * 1.15, Sheath);
+            Alpha = max(Alpha, 0.82 * Sheath);
+            Colour = lerp(Colour, Rings::Silver * 2.1, Core * (Even ? 1.0 : 0.45));
+            Alpha = max(Alpha, Core);
+        }
+
+        float Pool = P.Extra.w * (1.0 - smoothstep(0.0, 0.95, length(Point))) * (1.0 - P.T);
+        Colour += Team * 0.6 * Pool * (1.0 - Alpha);
+        Alpha = max(Alpha, 0.3 * Pool);
+        if (!Held)
+            Alpha *= 1.0 - smoothstep(0.55, 1.0, P.T);
+    }
+
+    float Open = 1.0 - max(P.OverBody, P.OverRing);
+    Alpha *= lerp(0.14, 1.0, Open);
+    clip(Alpha - 0.012);
+    return float4(Colour * P.Intensity * Alpha, Alpha);
+}

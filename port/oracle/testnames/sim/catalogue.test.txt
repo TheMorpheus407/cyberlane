@@ -1,0 +1,13 @@
+all 23 body stats have up/down steps, hit their caps, and refund cleanly
+every starter active and every attack passive compiles, prices > 0, levels up/down, and removes cleanly
+scaling readout matches '20 + 50% Weapon power = 45' and updates with Augments
+attack passives expose their defining levellable axes
+block additions and removals respect validity, friendliness, and full refunds
+shields and heals where they land: on-hit Daemons, Mode switches both ways, shapes in a trigger, conditions, channels
+every registered block's non-inert numeric and amount parameters are offered by the catalogue
+findStep resolves every step in buildCatalogue and commits with exact quoted cost/refund
+additionSteps respects maxProgramsPerBuild
+reachability: every block in BLOCKS is reachable from the empty build using only catalogue steps
+round-trip: walking empty -> deep builds -> empty via catalogue steps restores exact Credits
+monotonicity: no free steps up and no zero-refund steps down across the whole catalogue
+shop metadata: all 23 stats, 66 programs, 82 additions carry core description/counterplay/family, and enum switches emit kind 'mode'

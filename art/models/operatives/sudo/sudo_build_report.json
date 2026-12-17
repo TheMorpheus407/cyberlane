@@ -1,0 +1,216 @@
+{
+ "name": "sudo",
+ "lod": "match",
+ "out": "art/models/operatives/sudo/sudo.glb",
+ "bytes": 4961340,
+ "mb": 4.73,
+ "body_tris": 25984,
+ "body_vertices": 13103,
+ "total_tris": 39604,
+ "bones": 62,
+ "deform_bones": 52,
+ "props": [
+  {
+   "name": "sudo_headset",
+   "tris": 1104
+  },
+  {
+   "name": "sudo_hair_strands",
+   "tris": 3796
+  },
+  {
+   "name": "sudo_hand_left",
+   "tris": 1152
+  },
+  {
+   "name": "sudo_hand_right",
+   "tris": 1152
+  },
+  {
+   "name": "sudo_lanyard",
+   "tris": 256
+  },
+  {
+   "name": "sudo_hoodie_trim",
+   "tris": 156
+  },
+  {
+   "name": "sudo_cuffs",
+   "tris": 344
+  },
+  {
+   "name": "sudo_sneaker_accents",
+   "tris": 792
+  },
+  {
+   "name": "sudo_tablet",
+   "tris": 36
+  },
+  {
+   "name": "sudo_tail_v2",
+   "tris": 4832
+  }
+ ],
+ "clips": [
+  {
+   "name": "attack_melee",
+   "fps": 60,
+   "frames": 45,
+   "duration": 0.7333,
+   "loop": false
+  },
+  {
+   "name": "attack_melee_2",
+   "fps": 60,
+   "frames": 45,
+   "duration": 0.7333,
+   "loop": false
+  },
+  {
+   "name": "attack_ranged",
+   "fps": 60,
+   "frames": 41,
+   "duration": 0.6667,
+   "loop": false
+  },
+  {
+   "name": "attack_ranged_2",
+   "fps": 60,
+   "frames": 41,
+   "duration": 0.6667,
+   "loop": false
+  },
+  {
+   "name": "attack_ranged_3",
+   "fps": 60,
+   "frames": 45,
+   "duration": 0.7333,
+   "loop": false
+  },
+  {
+   "name": "cast_cone",
+   "fps": 60,
+   "frames": 51,
+   "duration": 0.8333,
+   "loop": false
+  },
+  {
+   "name": "cast_line",
+   "fps": 60,
+   "frames": 51,
+   "duration": 0.8333,
+   "loop": false
+  },
+  {
+   "name": "cast_point",
+   "fps": 60,
+   "frames": 51,
+   "duration": 0.8333,
+   "loop": false
+  },
+  {
+   "name": "cast_self",
+   "fps": 60,
+   "frames": 47,
+   "duration": 0.7667,
+   "loop": false
+  },
+  {
+   "name": "cast_target",
+   "fps": 60,
+   "frames": 49,
+   "duration": 0.8,
+   "loop": false
+  },
+  {
+   "name": "channel",
+   "fps": 30,
+   "frames": 49,
+   "duration": 1.6,
+   "loop": true
+  },
+  {
+   "name": "dash",
+   "fps": 60,
+   "frames": 29,
+   "duration": 0.4667,
+   "loop": false
+  },
+  {
+   "name": "death",
+   "fps": 30,
+   "frames": 67,
+   "duration": 2.2,
+   "loop": false
+  },
+  {
+   "name": "hit",
+   "fps": 60,
+   "frames": 27,
+   "duration": 0.4333,
+   "loop": false
+  },
+  {
+   "name": "idle",
+   "fps": 60,
+   "frames": 241,
+   "duration": 4.0,
+   "loop": true
+  },
+  {
+   "name": "respawn",
+   "fps": 30,
+   "frames": 56,
+   "duration": 1.8333,
+   "loop": false
+  },
+  {
+   "name": "run",
+   "fps": 30,
+   "frames": 22,
+   "duration": 0.7,
+   "loop": true
+  },
+  {
+   "name": "stun",
+   "fps": 30,
+   "frames": 37,
+   "duration": 1.2,
+   "loop": true
+  },
+  {
+   "name": "uplink",
+   "fps": 60,
+   "frames": 97,
+   "duration": 1.6,
+   "loop": true
+  },
+  {
+   "name": "uplink_arrive",
+   "fps": 60,
+   "frames": 43,
+   "duration": 0.7,
+   "loop": false
+  },
+  {
+   "name": "uplink_depart",
+   "fps": 60,
+   "frames": 29,
+   "duration": 0.4667,
+   "loop": false
+  },
+  {
+   "name": "victory",
+   "fps": 30,
+   "frames": 64,
+   "duration": 2.1,
+   "loop": false
+  }
+ ],
+ "legScale": 0.88284,
+ "close_lod": {
+  "bytes": 13416760,
+  "mb": 12.8,
+  "total_tris": 171859
+ }
+}

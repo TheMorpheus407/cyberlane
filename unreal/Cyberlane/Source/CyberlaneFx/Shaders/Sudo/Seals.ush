@@ -1,0 +1,284 @@
+// SUDO ground seals, from fx/sudo.md, "Seal look" (Fx.md 5.3).
+// Replaces the seal shader in G/sudoFx/shaders.ts:309-572.
+
+namespace Seals
+{
+    static float Fill(float distance)
+    {
+        return 1 - smoothstep(0, max(fwidth(distance) * 1.4, 0.004), distance);
+    }
+
+    static float Ring(float r, float radius, float halfWidth)
+    {
+        return Seals::Fill(abs(r - radius) - halfWidth);
+    }
+
+    static float DoubleRing(float r, float radius, float width, float secondRadius, float secondWidth, float secondWeight)
+    {
+        return max(Seals::Ring(r, radius, width), Seals::Ring(r, secondRadius, secondWidth) * secondWeight);
+    }
+
+    static float Ticks(float r, float radius, float width, float phase, float threshold)
+    {
+        return step(threshold, frac(phase)) * Seals::Ring(r, radius, width);
+    }
+
+    // Both the channel and the re-entry stamp frame the spinner with a thin ring, a double rim and moving ticks.
+    static void Frame(float r, float2 innerBand, float4 outerBands, float outerWeight,
+                      float2 tickBand, float tickPhase, float threshold, float tickWeight,
+                      out float innerRing, out float outerRing, out float ticks)
+    {
+        innerRing = Seals::Ring(r, innerBand.x, innerBand.y);
+        outerRing = Seals::DoubleRing(r, outerBands.x, outerBands.y, outerBands.z, outerBands.w, outerWeight);
+        ticks = Seals::Ticks(r, tickBand.x, tickBand.y, tickPhase, threshold) * tickWeight;
+    }
+
+    static const float4 UplinkRim = float4(0.91, 0.018, 0.96, 0.010);
+    static const float4 ReentryRim = float4(0.88, 0.020, 0.96, 0.012);
+    static const float Turn = 6.283185307179586;
+
+    // atan2 with the seal's centre defined: there it is 0.
+    static float Angle(float y, float x)
+    {
+        return abs(x) + abs(y) > 1e-6 ? atan2(y, x) : 0.0;
+    }
+
+    static float TurnFraction(float angle)
+    {
+        return frac((angle + Seals::Turn) / Seals::Turn);
+    }
+
+    static float KeyPaw(float2 q)
+    {
+        float bow = abs(length(q - float2(-0.26, 0)) - 0.16) - 0.045;
+        float shaft = max(abs(q.y) - 0.042, abs(q.x - 0.08) - 0.23);
+        float tooth1 = max(abs(q.x - 0.18) - 0.036, abs(q.y + 0.095) - 0.075);
+        float tooth2 = max(abs(q.x - 0.27) - 0.036, abs(q.y + 0.085) - 0.065);
+        float pad = length((q - float2(0.05, 0.22)) * float2(0.84, 1.15)) - 0.115;
+        float toes = min(length(q - float2(-0.075, 0.35)) - 0.048,
+                     min(length(q - float2(0.05, 0.38)) - 0.052, length(q - float2(0.175, 0.35)) - 0.048));
+        return min(min(bow, shaft), min(min(tooth1, tooth2), min(pad, toes)));
+    }
+
+    static float CatPaw(float2 q)
+    {
+        float pad = length((q - float2(0, -0.08)) * float2(0.80, 1.12)) - 0.22;
+        float left = min(length(q - float2(-0.24, 0.14)) - 0.085, length(q - float2(-0.08, 0.26)) - 0.092);
+        float right = min(length(q - float2(0.09, 0.26)) - 0.092, length(q - float2(0.24, 0.14)) - 0.085);
+        return min(pad, min(left, right));
+    }
+
+    static float Segments(float phase, float4 edges)
+    {
+        return smoothstep(edges.x, edges.y, phase) * (1 - smoothstep(edges.z, edges.w, phase));
+    }
+
+    static float Spinner(float r, float radius, float width, float turn, float offset, float4 edges)
+    {
+        return Seals::Ring(r, radius, width) * Seals::Segments(frac(turn * 8 - offset), edges);
+    }
+
+    static float Mini(float2 q, float t)
+    {
+        float a = Seals::TurnFraction(Seals::Angle(q.y, q.x));
+        return Seals::Spinner(length(q), 0.68, 0.28, a, t, float4(0.10, 0.17, 0.83, 0.90));
+    }
+
+    static float2 FoldedPoint(float r, float angle, float offset, float period, float halfAngle)
+    {
+        float a = fmod(angle + Seals::Turn + offset, period) - halfAngle;
+        return float2(cos(a), sin(a)) * r;
+    }
+
+    static float Glow(float distance)
+    {
+        return exp(-distance * distance);
+    }
+
+    static float Expansion(float age, float rate)
+    {
+        float remaining = 1 - min(1, age * rate);
+        return 1 - remaining * remaining * remaining;
+    }
+
+    static float Spoke(float phase, float radialScale, float width, float r, float inner, float outer)
+    {
+        return Seals::Fill(abs(frac(phase) - 0.5) * radialScale - width) * step(inner, r) * step(r, outer);
+    }
+
+}
+
+float4 FxSudoSeals(FCyberlaneFxPixel P)
+{
+    float age = P.T;
+    // sudo:seals fades by ground: the run time puts the fade where other pools get Mode (Fx.md 5.2), so the look
+    // is the instance's P1 (SudoDraw::SealOn writes it there), as in the browser's shader.
+    const int mode = int(round(P.P1));
+    const float fade = P.Mode;
+    float2 p = P.UV * 2 - 1;
+    float r = length(p);
+    float ang = Seals::Angle(p.y, p.x);
+    float ua = Seals::TurnFraction(ang);
+    float nFlow = P.Noise(p * 0.65 + P.Time * float2(0.18, -0.12)).r;
+    float lineW, mask, accentMix, hot;
+    // Outside its shape a seal draws nothing. (No discard: the material is also compiled for hit shaders, where
+    // the statement does not exist; a premultiplied zero is the same picture.)
+    if (mode != 3 && r > 1.02)
+        return 0;
+
+    if (mode == 0) // Ultimate circuit seal
+    {
+        float e = Seals::Expansion(age, 2.4);
+        float outerEdge = Seals::DoubleRing(r, 0.965, 0.022, 0.915, 0.011, 0.85);
+        float outerGlow = Seals::Glow((r - 0.95) * 11) * 0.88;
+        float innerSpinner = Seals::Spinner(r, 0.34, 0.052, ua, P.Time * 0.72, float4(0.11, 0.17, 0.83, 0.89));
+        float ringA = Seals::Ring(r, 0.54, 0.012);
+        float ringB = Seals::Ring(r, 0.78, 0.015);
+        float ticks = Seals::Ticks(r, 0.86, 0.028, ua * 32 + P.Time * 0.15, 0.55) * 0.78;
+        float traces = Seals::Spoke(ua * 24 + 0.03, r * 1.45, 0.009, r, 0.38, 0.92) * (0.48 + 0.52 * nFlow);
+        float2 triA = Seals::FoldedPoint(r, ang, 1.0472, 2.0944, 1.0472);
+        float med = Seals::Mini((triA - float2(0.64, 0)) / 0.145, P.Time * 0.95);
+        float2 triB = Seals::FoldedPoint(r, ang, 2.0944, 2.0944, 1.0472);
+        float glyph = Seals::Fill(Seals::KeyPaw((triB - float2(0.66, 0)) / 0.16));
+        float wave = Seals::Glow((r - lerp(0.20, 0.98, e)) * 14) * (1 - age);
+        float wash = (1 - smoothstep(0.84, 0.98, r)) * (0.02 + 0.05 * nFlow) * (1 - age * 0.48);
+        lineW = max(max(max(outerEdge, innerSpinner), max(med, ringA * 0.8)),
+                    max(max(ringB * 0.9, ticks), max(traces * 0.72, glyph * 0.95)));
+        mask = max(max(lineW, outerGlow), max(wave, wash));
+        accentMix = saturate(innerSpinner * 0.72 + med * 0.65 + glyph * 0.90 + wave * 0.55 + ringB * 0.35);
+        hot = saturate(outerEdge * 0.55 + innerSpinner * 0.62 + med * 0.75 + wave * 0.72);
+    }
+    else if (mode == 1) // Slam crater
+    {
+        float e = Seals::Expansion(age, 2.8);
+        float outerRing = max(Seals::Ring(r, 0.96, lerp(0.026, 0.015, age)), Seals::Ring(r, 0.87, 0.011) * 0.85);
+        float outerGlow = Seals::Glow((r - 0.95) * 16) * 0.72;
+        float c1 = Seals::Spoke(ua * 12 + 0.09 * sin(r * 19 + nFlow * 5.6), r * 1.15, lerp(0.022, 0.009, r), r, 0.24, 0.95);
+        float c2 = Seals::Spoke(ua * 18 + 0.07 * cos(r * 28 - nFlow * 4.8) + 0.33, r * 1.25, lerp(0.014, 0.007, r), r, 0.36, 0.92) * 0.80;
+        float cracks = max(c1, c2);
+        float coreSpin = Seals::Mini(p / 0.36, P.Time * 0.55);
+        float coreRim = Seals::Ring(r, 0.38, 0.016);
+        float centerGlow = exp(-r * r * 11) * 0.42 * (1 - age * 0.62);
+        float shock = Seals::Glow((r - lerp(0.18, 0.96, e)) * 18) * (1 - age) * 0.65;
+        float scorch = (1 - smoothstep(0.66, 0.98, r)) * 0.06 * (1 - age * 0.55) * (0.45 + 0.55 * nFlow);
+        lineW = max(max(outerRing, cracks), max(coreSpin, coreRim));
+        mask = max(max(lineW, outerGlow), max(centerGlow, max(shock, scorch)));
+        accentMix = clamp(coreSpin * 0.94 + coreRim * 0.80 + centerGlow * 0.75 + cracks * 0.28, 0, 0.96);
+        hot = clamp(coreSpin * 0.52 + centerGlow * 0.48 + shock * 0.52 + cracks * 0.35, 0, 0.72);
+    }
+    else if (mode == 2) // Cone sector measured from the forward edge
+    {
+        float halfA = max(0.25, P.Extra.x);
+        float cA = abs(Seals::Angle(p.x, -p.y));
+        if (cA > halfA + 0.06)
+            return 0;
+        float angleFill = Seals::Fill(cA - halfA);
+        float radiusFill = Seals::Fill(r - 0.985);
+        float inSector = angleFill * radiusFill;
+        float edgeArc = Seals::DoubleRing(r, 0.965, 0.018, 0.915, 0.009, 0.85) * angleFill;
+        float arcGlow = Seals::Glow((r - 0.95) * 18) * inSector * 0.72;
+        float ticks = Seals::Ticks(r, 0.938, 0.018, cA / halfA * 18, 0.56) * inSector * 0.78;
+        float sideEdge = Seals::Fill(abs(cA - halfA) * max(r, 0.14) - 0.016) * radiusFill * step(0.08, r);
+        float sweepWave = Seals::Glow((r - lerp(0.28, 0.96, min(1, age * 2.2))) * 16) * inSector * 0.55;
+        float wash = inSector * (0.015 + 0.03 * nFlow) * (1 - age * 0.55);
+        lineW = max(edgeArc, max(sideEdge, ticks));
+        mask = max(max(lineW, arcGlow), max(sweepWave, wash));
+        accentMix = clamp(sweepWave * 0.65 + edgeArc * 0.42, 0, 0.82);
+        hot = clamp(edgeArc * 0.42 + sideEdge * 0.35 + sweepWave * 0.45, 0, 0.65);
+    }
+    else if (mode == 3) // Dash chevrons travel along the full quad.
+    {
+        float lane = abs(p.x);
+        if (lane > 0.86)
+            return 0;
+        float along = (1 - p.y) * 0.5;
+        float phase = frac((along + lane * 0.42) * 3.8 - P.Time * 3.4);
+        float chev = Seals::Fill(abs(phase - 0.5) - 0.115) * (1 - smoothstep(0.54, 0.74, lane))
+                   * smoothstep(0.05, 0.16, along) * (1 - smoothstep(0.86, 0.98, along));
+        float glow = Seals::Glow((phase - 0.5) * 6.2) * (1 - smoothstep(0.36, 0.78, lane))
+                   * smoothstep(0.04, 0.16, along) * (1 - smoothstep(0.84, 0.98, along)) * 0.72;
+        float boost = exp(-lane * lane * 12) * chev;
+        float wash = exp(-lane * lane * 6.5) * (0.10 + 0.20 * nFlow) * smoothstep(0.05, 0.18, along) * (1 - age * 0.45);
+        lineW = chev;
+        mask = max(chev, max(glow, wash));
+        accentMix = clamp(boost * 0.48 + chev * 0.18, 0, 0.65);
+        hot = clamp(boost * 0.52 + chev * 0.24, 0, 0.65);
+    }
+    else if (mode == 4) // Uplink progress runs clockwise from the forward edge.
+    {
+        float prog = saturate(P.Extra.x);
+        float ant = saturate(P.Extra.y);
+        bool enemy = P.Extra.z >= 0.5;
+        float cw = Seals::TurnFraction(Seals::Angle(p.x, -p.y));
+        float track = Seals::Ring(r, 0.76, 0.028) * 0.42;
+        float progArc = Seals::Ring(r, 0.76, lerp(0.048, 0.068, ant)) * step(cw, max(0.02, prog));
+        float innerSpin = Seals::Spinner(r, 0.46, 0.105, ua, P.Time * (0.58 + prog * 0.95), float4(0.09, 0.15, 0.85, 0.91));
+        float innerRing, outerRing, ticks;
+        Seals::Frame(r, float2(0.31, 0.016), Seals::UplinkRim, 0.8,
+                     float2(0.85, 0.028), ua * 24 + P.Time * 0.22, 0.58, 0.8, innerRing, outerRing, ticks);
+        float2 sym = Seals::FoldedPoint(r, ang, 0.7854, 1.5708, 0.7854);
+        float glyph = Seals::Fill(Seals::KeyPaw((sym - float2(0.84, 0)) / 0.165)) * 0.95;
+        float warn = enemy ? Seals::Ring(r, lerp(0.98, 0.82, frac(P.Time * 2)), 0.038) * step(0.52, abs(frac(ua * 4 + 0.125) - 0.5) * 2) : 0;
+        float squeeze = ant > 0.01 ? Seals::Ring(r, lerp(0.72, 0.24, ant * ant), 0.048) * ant : 0;
+        float coreGlow = smoothstep(0.18, 0.38, r) * Seals::Glow((r - 0.48) * 5.2) * (0.18 + 0.18 * prog + 0.18 * ant);
+        lineW = max(max(max(track, progArc), max(innerSpin, innerRing)),
+                    max(max(outerRing, ticks), max(glyph, max(warn, squeeze))));
+        mask = max(lineW, coreGlow);
+        accentMix = clamp(innerSpin * 0.78 + glyph * 0.96 + squeeze * 0.82 + coreGlow * 0.35, 0, 0.92);
+        hot = clamp(innerSpin * 0.36 + progArc * (0.30 + 0.35 * ant) + squeeze * 0.68, 0, 0.58);
+    }
+    else if (P.Extra.x < 0.5) // Mode 5, kill stamp
+    {
+        float ringS = Seals::Spinner(r, 0.64, 0.105, ua, P.Time * 0.65, float4(0.11, 0.17, 0.83, 0.89));
+        float innerRim = Seals::Ring(r, 0.49, 0.018);
+        float outerRim = Seals::DoubleRing(r, 0.84, 0.020, 0.94, 0.014, 0.85);
+        float stamp = Seals::Fill(Seals::KeyPaw(p / 0.62));
+        float rays = Seals::Spoke(ua * 12, r * 1.4, 0.011, r, 0.72, 0.96) * 0.78;
+        float glow = exp(-r * r * 4.5) * (1 - age * 0.45) * 0.34;
+        lineW = max(max(ringS, stamp), max(innerRim, max(outerRim, rays)));
+        mask = max(lineW, glow);
+        accentMix = saturate(ringS * 0.94 + stamp * 0.98 + innerRim * 0.65 + glow * 0.55);
+        hot = clamp(stamp * 0.72 + ringS * 0.48 + glow * 0.28, 0, 0.76);
+    }
+    else if (P.Extra.x < 1.5) // Re-entry stamp
+    {
+        float innerSpin = Seals::Spinner(r, 0.44, 0.082, ua, P.Time * 0.75, float4(0.10, 0.16, 0.84, 0.90));
+        float midRing, outerRing, ticks;
+        Seals::Frame(r, float2(0.68, 0.022), Seals::ReentryRim, 0.78,
+                     float2(0.78, 0.032), ua * 24 + P.Time * 0.25, 0.55, 0.84, midRing, outerRing, ticks);
+        float2 pawPoint = p - float2(0, -0.68);
+        float paw = Seals::Fill(Seals::CatPaw(pawPoint / 0.26));
+        float pawRing = Seals::Ring(length(pawPoint), 0.16, 0.016);
+        float glow = smoothstep(0.20, 0.42, r) * Seals::Glow((r - 0.48) * 4.5) * (0.28 + 0.24 * (1 - age));
+        lineW = max(max(innerSpin, paw), max(max(pawRing, midRing), max(outerRing, ticks)));
+        mask = max(lineW, glow);
+        accentMix = clamp(innerSpin * 0.82 + paw * 0.96 + pawRing * 0.75 + midRing * 0.45, 0, 0.96);
+        hot = clamp(innerSpin * 0.48 + paw * 0.78 + outerRing * 0.36, 0, 0.72);
+    }
+    else // Death stamp leaves the fallen figure's centre clear.
+    {
+        float e = Seals::Expansion(age, 2.3);
+        float jitter = 0.07 * sin(ua * 24 + age * 10);
+        float seg = Seals::Segments(frac(ua * 8 - age * 0.30), float4(0.13, 0.20, 0.76, 0.83));
+        float brokenRadius = lerp(0.48, 0.72, e) + jitter * step(0.5, frac(ua * 8));
+        float ringD = Seals::Fill(abs(abs(r - brokenRadius) - lerp(0.09, 0.045, age)) - 0.012) * seg;
+        float cracks = Seals::Spoke(ua * 14 + 0.09 * sin(r * 18 + nFlow * 4.5), r * 1.15, 0.016, r, 0.26, 0.96);
+        float glitch = Seals::Ring(r, lerp(0.58, 0.94, e), 0.018) * step(0.32, frac(ua * 12 + nFlow * 3));
+        float glow = smoothstep(0.22, 0.46, r) * Seals::Glow((r - 0.54) * 3.8) * (1 - age * 0.55) * 0.16;
+        float lying = smoothstep(0.32, 0.5, r);
+        lineW = max(ringD, max(cracks * 0.7, glitch)) * lying;
+        mask = max(lineW, glow * lying);
+        accentMix = clamp(ringD * 0.35 + cracks * 0.65, 0, 0.85);
+        hot = clamp(ringD * 0.52 + cracks * 0.34, 0, 0.68);
+    }
+
+    mask *= fade;
+    clip(mask - 0.01);
+    float3 team = CyberlaneElectricTeam(P.Team);
+    float3 accent = CyberlaneFieryAccent(P.Accent);
+    float3 colour = lerp(team * 1.12, accent * 1.3, accentMix);
+    colour = lerp(colour, float3(1, 0.95, 0.9) * 1.7, hot * hot * 0.38);
+    float open = 1 - max(P.OverBody, P.OverRing);
+    float k = lerp(0.1, 1, open);
+    return float4(colour * mask * P.Intensity * k, clamp(lineW * 0.42 + mask * 0.10, 0, 0.52) * k);
+}

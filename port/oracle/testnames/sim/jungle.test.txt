@@ -1,0 +1,8 @@
+jungle: a camp appears at the first spawn time and stands at its post
+jungle: neutrals leave a bystander alone and hit back when attacked
+jungle: neutrals give up beyond their leash, walk home and recover
+jungle: killing a camp member pays its last hitter; the camp returns after its respawn time
+jungle: Drones ignore neutrals
+jungle: the Relay is a mast that cannot be attacked or damaged
+jungle: a buff that is switched off in the data still drops a pickup, which can be collected and does nothing
+jungle: an uncollected pickup expires

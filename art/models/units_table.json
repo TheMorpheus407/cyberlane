@@ -1,0 +1,826 @@
+{
+ "_doc": "Field asset dimensions and retained gameplay rig metadata. GLBs: Y up, forward +Z, metres, feet at y=0, footprint centred. speed = ground speed (m/s) the move clip was authored for; scale the clip's timeScale by actual/speed.",
+ "drone_melee": {
+  "label": "Melee drone",
+  "kind": "lane",
+  "smooth": 2,
+  "glb": "field/units/drone_melee.glb",
+  "height": 0.55,
+  "radius": 0.6824,
+  "dims": [
+   1.035,
+   0.55,
+   1.074
+  ],
+  "speed": 1.6,
+  "clips": {
+   "idle": {
+    "duration": 2.0,
+    "loop": true,
+    "ik_max_residual_m": 0.0,
+    "floor": {
+     "min_z_m": -0.0,
+     "max_low_z_m": 0.0,
+     "end_low_z_m": -0.0,
+     "ground_lift_max_m": null,
+     "lowest_part": {
+      "frame": 18,
+      "group": "fft_L"
+     }
+    }
+   },
+   "move": {
+    "duration": 0.6,
+    "loop": true,
+    "ik_max_residual_m": 0.0,
+    "floor": {
+     "min_z_m": -0.0,
+     "max_low_z_m": 0.0003,
+     "end_low_z_m": -0.0,
+     "ground_lift_max_m": null,
+     "lowest_part": {
+      "frame": 36,
+      "group": "fft_L"
+     }
+    }
+   },
+   "attack": {
+    "duration": 0.9,
+    "loop": true,
+    "ik_max_residual_m": 0.0,
+    "floor": {
+     "min_z_m": -0.0,
+     "max_low_z_m": 0.0479,
+     "end_low_z_m": 0.0,
+     "ground_lift_max_m": null,
+     "lowest_part": {
+      "frame": 6,
+      "group": "fft_L"
+     }
+    },
+    "hit": 0.32
+   },
+   "death": {
+    "duration": 1.3,
+    "loop": false,
+    "ik_max_residual_m": 0.0,
+    "floor": {
+     "min_z_m": -0.0,
+     "max_low_z_m": 0.0,
+     "end_low_z_m": -0.0,
+     "ground_lift_max_m": 0.1748,
+     "lowest_part": {
+      "frame": 9,
+      "group": "bft_L"
+     }
+    }
+   }
+  },
+  "muzzle": [
+   0,
+   0.18,
+   0.67
+  ]
+ },
+ "drone_ranged": {
+  "label": "Ranged drone",
+  "kind": "lane",
+  "smooth": 2,
+  "glb": "field/units/drone_ranged.glb",
+  "height": 0.95,
+  "radius": 0.5867,
+  "dims": [
+   0.444,
+   0.95,
+   0.738
+  ],
+  "speed": 1.6,
+  "clips": {
+   "idle": {
+    "duration": 3.0,
+    "loop": true,
+    "ik_max_residual_m": 0.0,
+    "floor": {
+     "min_z_m": 0.0017,
+     "max_low_z_m": 0.0017,
+     "end_low_z_m": 0.0017,
+     "ground_lift_max_m": null,
+     "lowest_part": {
+      "frame": 48,
+      "group": "foot_L"
+     }
+    }
+   },
+   "move": {
+    "duration": 0.45,
+    "loop": true,
+    "ik_max_residual_m": 0.0,
+    "floor": {
+     "min_z_m": -0.0089,
+     "max_low_z_m": 0.0023,
+     "end_low_z_m": -0.0089,
+     "ground_lift_max_m": null,
+     "lowest_part": {
+      "frame": 27,
+      "group": "shin_L"
+     }
+    }
+   },
+   "attack": {
+    "duration": 1.0,
+    "loop": true,
+    "ik_max_residual_m": 0.0,
+    "floor": {
+     "min_z_m": 0.0017,
+     "max_low_z_m": 0.0017,
+     "end_low_z_m": 0.0017,
+     "ground_lift_max_m": null,
+     "lowest_part": {
+      "frame": 42,
+      "group": "foot_L"
+     }
+    },
+    "hit": 0.2
+   },
+   "death": {
+    "duration": 1.5,
+    "loop": false,
+    "ik_max_residual_m": 0.0,
+    "floor": {
+     "min_z_m": -0.0,
+     "max_low_z_m": 0.0,
+     "end_low_z_m": 0.0,
+     "ground_lift_max_m": 0.2113,
+     "lowest_part": {
+      "frame": 24,
+      "group": "foot_R"
+     }
+    }
+   }
+  },
+  "muzzle": [
+   -0.17,
+   0.74,
+   0.58
+  ]
+ },
+ "drone_siege": {
+  "label": "Siege drone",
+  "kind": "lane",
+  "smooth": 2,
+  "glb": "field/units/drone_siege.glb",
+  "height": 1.167,
+  "radius": 0.7086,
+  "dims": [
+   1.1945,
+   1.167,
+   1.2765
+  ],
+  "speed": 1.6,
+  "clips": {
+   "idle": {
+    "duration": 3.0,
+    "loop": true,
+    "ik_max_residual_m": 0.0,
+    "floor": {
+     "min_z_m": -0.0003,
+     "max_low_z_m": -0.0003,
+     "end_low_z_m": -0.0003,
+     "ground_lift_max_m": null,
+     "lowest_part": {
+      "frame": 78,
+      "group": "bft_R"
+     }
+    }
+   },
+   "move": {
+    "duration": 0.55,
+    "loop": true,
+    "ik_max_residual_m": 0.006,
+    "floor": {
+     "min_z_m": -0.0003,
+     "max_low_z_m": 0.0,
+     "end_low_z_m": -0.0,
+     "ground_lift_max_m": null,
+     "lowest_part": {
+      "frame": 12,
+      "group": "bft_R"
+     }
+    }
+   },
+   "attack": {
+    "duration": 1.6,
+    "loop": true,
+    "ik_max_residual_m": 0.0,
+    "floor": {
+     "min_z_m": -0.0003,
+     "max_low_z_m": -0.0003,
+     "end_low_z_m": -0.0003,
+     "ground_lift_max_m": null,
+     "lowest_part": {
+      "frame": 66,
+      "group": "bft_R"
+     }
+    },
+    "hit": 0.3
+   },
+   "death": {
+    "duration": 1.5,
+    "loop": false,
+    "ik_max_residual_m": 0.0,
+    "floor": {
+     "min_z_m": -0.0,
+     "max_low_z_m": 0.0172,
+     "end_low_z_m": -0.0,
+     "ground_lift_max_m": 0.32,
+     "lowest_part": {
+      "frame": 18,
+      "group": "bft_R"
+     }
+    }
+   }
+  },
+  "muzzle": [
+   0.0,
+   1.1077855825424194,
+   0.6957084536552429
+  ]
+ },
+ "scrap_hound": {
+  "label": "Scrap hound",
+  "kind": "neutral",
+  "smooth": 2,
+  "glb": "field/units/scrap_hound.glb",
+  "height": 1.0,
+  "radius": 0.7556,
+  "dims": [
+   0.319,
+   1.0,
+   1.3
+  ],
+  "speed": 2.4,
+  "clips": {
+   "idle": {
+    "duration": 3.0,
+    "loop": true,
+    "ik_max_residual_m": 0.0,
+    "floor": {
+     "min_z_m": -0.0,
+     "max_low_z_m": 0.0,
+     "end_low_z_m": 0.0,
+     "ground_lift_max_m": null,
+     "lowest_part": {
+      "frame": 69,
+      "group": "hl_ft_R"
+     }
+    }
+   },
+   "move": {
+    "duration": 0.3833,
+    "loop": true,
+    "ik_max_residual_m": 0.0,
+    "floor": {
+     "min_z_m": -0.0,
+     "max_low_z_m": 0.0008,
+     "end_low_z_m": 0.0008,
+     "ground_lift_max_m": null,
+     "lowest_part": {
+      "frame": 0,
+      "group": "hl_ft_R"
+     }
+    }
+   },
+   "attack": {
+    "duration": 1.0,
+    "loop": true,
+    "ik_max_residual_m": 0.0222,
+    "floor": {
+     "min_z_m": -0.0,
+     "max_low_z_m": 0.04,
+     "end_low_z_m": 0.0,
+     "ground_lift_max_m": null,
+     "lowest_part": {
+      "frame": 3,
+      "group": "hl_ft_R"
+     }
+    },
+    "hit": 0.42
+   },
+   "death": {
+    "duration": 1.5,
+    "loop": false,
+    "ik_max_residual_m": 0.0,
+    "floor": {
+     "min_z_m": -0.0,
+     "max_low_z_m": 0.0,
+     "end_low_z_m": 0.0,
+     "ground_lift_max_m": 0.3149,
+     "lowest_part": {
+      "frame": 57,
+      "group": "fl_ft_L"
+     }
+    }
+   }
+  }
+ },
+ "vending_mimic": {
+  "label": "Vending mimic",
+  "kind": "neutral",
+  "smooth": 2,
+  "glb": "field/units/vending_mimic.glb",
+  "height": 1.92,
+  "radius": 0.9322,
+  "dims": [
+   1.52,
+   1.92,
+   1.24
+  ],
+  "speed": 1.5,
+  "clips": {
+   "idle": {
+    "duration": 2.2,
+    "loop": true,
+    "ik_max_residual_m": 0.0,
+    "floor": {
+     "min_z_m": -0.0,
+     "max_low_z_m": 0.0,
+     "end_low_z_m": -0.0,
+     "ground_lift_max_m": null,
+     "lowest_part": {
+      "frame": 168,
+      "group": "fft_L"
+     }
+    }
+   },
+   "move": {
+    "duration": 0.72,
+    "loop": true,
+    "ik_max_residual_m": 0.0,
+    "floor": {
+     "min_z_m": -0.0,
+     "max_low_z_m": 0.0021,
+     "end_low_z_m": -0.0,
+     "ground_lift_max_m": null,
+     "lowest_part": {
+      "frame": 9,
+      "group": "fft_L"
+     }
+    }
+   },
+   "attack": {
+    "duration": 0.95,
+    "loop": true,
+    "ik_max_residual_m": 0.0,
+    "floor": {
+     "min_z_m": -0.0,
+     "max_low_z_m": 0.0043,
+     "end_low_z_m": -0.0,
+     "ground_lift_max_m": null,
+     "lowest_part": {
+      "frame": 36,
+      "group": "fft_L"
+     }
+    },
+    "hit": 0.4
+   },
+   "death": {
+    "duration": 1.3,
+    "loop": false,
+    "ik_max_residual_m": 0.0,
+    "floor": {
+     "min_z_m": -0.0,
+     "max_low_z_m": 0.1288,
+     "end_low_z_m": 0.0943,
+     "ground_lift_max_m": 0.0815,
+     "lowest_part": {
+      "frame": 15,
+      "group": "fft_L"
+     }
+    }
+   }
+  }
+ },
+ "wrecker_mech": {
+  "label": "Wrecker mech",
+  "kind": "neutral",
+  "smooth": 2,
+  "glb": "field/units/wrecker_mech.glb",
+  "height": 3.2,
+  "radius": 1.285,
+  "dims": [
+   2.569,
+   3.2,
+   1.345
+  ],
+  "speed": 1.4,
+  "clips": {
+   "idle": {
+    "duration": 4.0,
+    "loop": true,
+    "ik_max_residual_m": 0.0,
+    "floor": {
+     "min_z_m": -0.0,
+     "max_low_z_m": 0.0,
+     "end_low_z_m": 0.0,
+     "ground_lift_max_m": null,
+     "lowest_part": {
+      "frame": 6,
+      "group": "foot_L"
+     }
+    }
+   },
+   "move": {
+    "duration": 0.6667,
+    "loop": true,
+    "ik_max_residual_m": 0.0,
+    "floor": {
+     "min_z_m": 0.0,
+     "max_low_z_m": 0.0,
+     "end_low_z_m": 0.0,
+     "ground_lift_max_m": null,
+     "lowest_part": {
+      "frame": 18,
+      "group": "foot_L"
+     }
+    }
+   },
+   "attack": {
+    "duration": 1.8,
+    "loop": true,
+    "ik_max_residual_m": 0.0,
+    "floor": {
+     "min_z_m": 0.0,
+     "max_low_z_m": 0.0,
+     "end_low_z_m": 0.0,
+     "ground_lift_max_m": null,
+     "lowest_part": {
+      "frame": 63,
+      "group": "foot_L"
+     }
+    },
+    "hit": 0.8
+   },
+   "death": {
+    "duration": 2.0,
+    "loop": false,
+    "ik_max_residual_m": 0.0,
+    "floor": {
+     "min_z_m": -0.0,
+     "max_low_z_m": 0.0093,
+     "end_low_z_m": -0.0,
+     "ground_lift_max_m": 1.2146,
+     "lowest_part": {
+      "frame": 96,
+      "group": "flail"
+     }
+    }
+   }
+  }
+ },
+ "scrub_disc": {
+  "label": "Scrub disc",
+  "kind": "neutral",
+  "smooth": 2,
+  "glb": "field/units/scrub_disc.glb",
+  "height": 0.29,
+  "radius": 0.3512,
+  "dims": [
+   0.702,
+   0.29,
+   0.702
+  ],
+  "speed": 2.2,
+  "clips": {
+   "idle": {
+    "duration": 2.0,
+    "loop": true,
+    "ik_max_residual_m": 0.0,
+    "floor": {
+     "min_z_m": 0.8584,
+     "max_low_z_m": 0.9394,
+     "end_low_z_m": 0.8969,
+     "ground_lift_max_m": null,
+     "lowest_part": {
+      "frame": 84,
+      "group": "body"
+     }
+    }
+   },
+   "move": {
+    "duration": 1.0,
+    "loop": true,
+    "ik_max_residual_m": 0.0,
+    "floor": {
+     "min_z_m": 0.7665,
+     "max_low_z_m": 0.906,
+     "end_low_z_m": 0.8371,
+     "ground_lift_max_m": null,
+     "lowest_part": {
+      "frame": 51,
+      "group": "body"
+     }
+    }
+   },
+   "attack": {
+    "duration": 0.9,
+    "loop": true,
+    "ik_max_residual_m": 0.0,
+    "floor": {
+     "min_z_m": 0.2515,
+     "max_low_z_m": 1.111,
+     "end_low_z_m": 0.9,
+     "ground_lift_max_m": null,
+     "lowest_part": {
+      "frame": 27,
+      "group": "body"
+     }
+    },
+    "hit": 0.45
+   },
+   "death": {
+    "duration": 1.4,
+    "loop": false,
+    "ik_max_residual_m": 0.0,
+    "floor": {
+     "min_z_m": 0.0,
+     "max_low_z_m": 0.9,
+     "end_low_z_m": 0.0,
+     "ground_lift_max_m": 0.1367,
+     "lowest_part": {
+      "frame": 84,
+      "group": "body"
+     }
+    }
+   }
+  },
+  "hover": 0.36,
+  "muzzle": [
+   0,
+   0.36,
+   0.3
+  ]
+ },
+ "defense_node": {
+  "label": "Defense node",
+  "kind": "building",
+  "smooth": 2,
+  "glb": "defense_node/defense_node.glb",
+  "height": 6.0,
+  "radius": 1.406,
+  "dims": [
+   2.813,
+   6.0,
+   2.278
+  ],
+  "speed": 0,
+  "clips": {
+   "idle": {
+    "duration": 4.0,
+    "loop": true,
+    "ik_max_residual_m": 0.0,
+    "floor": {
+     "min_z_m": 0.0,
+     "max_low_z_m": 0.0,
+     "end_low_z_m": 0.0,
+     "ground_lift_max_m": null,
+     "lowest_part": {
+      "frame": 240,
+      "group": "base"
+     }
+    }
+   },
+   "attack": {
+    "duration": 1.2,
+    "loop": true,
+    "ik_max_residual_m": 0.0,
+    "floor": {
+     "min_z_m": 0.0,
+     "max_low_z_m": 0.0,
+     "end_low_z_m": 0.0,
+     "ground_lift_max_m": null,
+     "lowest_part": {
+      "frame": 72,
+      "group": "base"
+     }
+    },
+    "hit": 0.5
+   },
+   "destroyed": {
+    "duration": 2.4,
+    "loop": false,
+    "ik_max_residual_m": 0.0,
+    "floor": {
+     "min_z_m": 0.0,
+     "max_low_z_m": 0.0,
+     "end_low_z_m": 0.0,
+     "ground_lift_max_m": null,
+     "lowest_part": {
+      "frame": 144,
+      "group": "base"
+     }
+    }
+   }
+  }
+ },
+ "gate": {
+  "label": "Gate",
+  "kind": "building",
+  "smooth": 2,
+  "glb": "gate/gate.glb",
+  "height": 7.0,
+  "radius": 2.951,
+  "dims": [
+   5.901,
+   7.0,
+   5.818
+  ],
+  "speed": 0,
+  "clips": {
+   "idle": {
+    "duration": 4.0,
+    "loop": true,
+    "ik_max_residual_m": 0.0,
+    "floor": {
+     "min_z_m": 0.0,
+     "max_low_z_m": 0.0,
+     "end_low_z_m": 0.0,
+     "ground_lift_max_m": null,
+     "lowest_part": {
+      "frame": 240,
+      "group": "base"
+     }
+    }
+   },
+   "attack": {
+    "duration": 1.4,
+    "loop": true,
+    "ik_max_residual_m": 0.0,
+    "floor": {
+     "min_z_m": 0.0,
+     "max_low_z_m": 0.0,
+     "end_low_z_m": 0.0,
+     "ground_lift_max_m": null,
+     "lowest_part": {
+      "frame": 84,
+      "group": "base"
+     }
+    },
+    "hit": 0.3
+   },
+   "recharge": {
+    "duration": 2.4,
+    "loop": true,
+    "ik_max_residual_m": 0.0,
+    "floor": {
+     "min_z_m": 0.0,
+     "max_low_z_m": 0.0,
+     "end_low_z_m": 0.0,
+     "ground_lift_max_m": null,
+     "lowest_part": {
+      "frame": 144,
+      "group": "base"
+     }
+    }
+   },
+   "destroyed": {
+    "duration": 2.6,
+    "loop": false,
+    "ik_max_residual_m": 0.0,
+    "floor": {
+     "min_z_m": -0.25,
+     "max_low_z_m": 0.0,
+     "end_low_z_m": -0.25,
+     "ground_lift_max_m": null,
+     "lowest_part": {
+      "frame": 156,
+      "group": "base"
+     }
+    }
+   }
+  }
+ },
+ "core": {
+  "label": "Core",
+  "kind": "building",
+  "smooth": 2,
+  "glb": "core/core.glb",
+  "height": 8.0,
+  "radius": 3.988,
+  "dims": [
+   7.976,
+   8.0,
+   6.583
+  ],
+  "speed": 0,
+  "clips": {
+   "idle": {
+    "duration": 6.0,
+    "loop": true,
+    "ik_max_residual_m": 0.0,
+    "floor": {
+     "min_z_m": 0.0,
+     "max_low_z_m": 0.0,
+     "end_low_z_m": 0.0,
+     "ground_lift_max_m": null,
+     "lowest_part": {
+      "frame": 360,
+      "group": "base"
+     }
+    }
+   },
+   "attack": {
+    "duration": 1.2,
+    "loop": true,
+    "ik_max_residual_m": 0.0,
+    "floor": {
+     "min_z_m": 0.0,
+     "max_low_z_m": 0.0,
+     "end_low_z_m": 0.0,
+     "ground_lift_max_m": null,
+     "lowest_part": {
+      "frame": 72,
+      "group": "base"
+     }
+    },
+    "hit": 0.3
+   },
+   "destroyed": {
+    "duration": 3.0,
+    "loop": false,
+    "ik_max_residual_m": 0.0,
+    "floor": {
+     "min_z_m": -3.1227,
+     "max_low_z_m": 0.0,
+     "end_low_z_m": -3.1227,
+     "ground_lift_max_m": null,
+     "lowest_part": {
+      "frame": 180,
+      "group": "drum"
+     }
+    }
+   }
+  }
+ },
+ "relay": {
+  "label": "Relay",
+  "kind": "building",
+  "smooth": 2,
+  "glb": "field/units/relay.glb",
+  "height": 5.5,
+  "radius": 1.5053,
+  "dims": [
+   2.226,
+   5.5,
+   2.119
+  ],
+  "speed": 0,
+  "clips": {
+   "idle": {
+    "duration": 4.0,
+    "loop": true,
+    "ik_max_residual_m": 0.0,
+    "floor": {
+     "min_z_m": 0.0,
+     "max_low_z_m": 0.0,
+     "end_low_z_m": 0.0,
+     "ground_lift_max_m": null,
+     "lowest_part": {
+      "frame": 240,
+      "group": "base"
+     }
+    }
+   },
+   "attack": {
+    "duration": 1.0,
+    "loop": true,
+    "ik_max_residual_m": 0.0,
+    "floor": {
+     "min_z_m": 0.0,
+     "max_low_z_m": 0.0,
+     "end_low_z_m": 0.0,
+     "ground_lift_max_m": null,
+     "lowest_part": {
+      "frame": 60,
+      "group": "base"
+     }
+    },
+    "hit": 0.3
+   },
+   "destroyed": {
+    "duration": 2.4,
+    "loop": false,
+    "ik_max_residual_m": 0.0,
+    "floor": {
+     "min_z_m": -0.0506,
+     "max_low_z_m": 0.0,
+     "end_low_z_m": -0.0506,
+     "ground_lift_max_m": null,
+     "lowest_part": {
+      "frame": 144,
+      "group": "dish"
+     }
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,28 @@
+{
+  "recipe": 20,
+  "class": "Global strike on every enemy Operative, seen or not: damage and a short reveal",
+  "fidelity": "full",
+  "missing": [],
+  "programs": [
+    {
+      "id": "gridsurge",
+      "name": "Grid Surge",
+      "root": {
+        "block": "act.active",
+        "castTime": 0.4,
+        "charges": { "block": "act.charges", "max": 1, "sources": [{ "block": "rch.time", "seconds": 130 }] },
+        "cost": { "block": "res.cost", "bandwidth": 150 },
+        "do": [
+          {
+            "block": "del.global",
+            "affects": ["operative"],
+            "effects": [
+              { "block": "vis.reveal", "seconds": 3 },
+              { "block": "dmg.direct", "amount": { "flat": 250, "compute": 1 } }
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

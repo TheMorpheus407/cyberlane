@@ -1,0 +1,17 @@
+{
+  "name": "bot-carry",
+  "version": "1.0.0",
+  "description": "No Programs: Weapon Power and Fire Rate only. It keeps its distance, kites between shots and goes home early.",
+  "api": 1,
+  "automation": "full",
+  "main": "main.lua",
+  "modules": [
+    "common/pilot.lua",
+    "common/lane.lua",
+    "common/jungle.lua",
+    "common/objectives.lua",
+    "common/home.lua",
+    "common/tactics.lua",
+    "common/orders.lua"
+  ]
+}

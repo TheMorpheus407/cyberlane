@@ -1,0 +1,4 @@
+[
+ {"why": "image-to-3D invented a large circuit emblem on the coat back; the costume sheet has one vertical LED line there, so only the emblem's centre bars stay",
+  "remove_if": {"z_max": -0.03, "absx_min": 0.02, "absx_max": 0.25, "y_min": 0.12, "y_max": 0.74}}
+]

@@ -1,0 +1,92 @@
+// Halo's sound-wave strip, from docs/unreal/modules/fx/halo.md, Pools / HaloWave.
+// Browser references: haloFx/draw.ts, geometries.ts, shaders.ts and stageShaders.ts.
+// HaloPools.cpp supplies the strip geometry and UVs, instance count and draw order.
+float4 FxHaloWave(FCyberlaneFxPixel P)
+{
+    const float Pi = 3.141592653589793;
+    const float3 Silver = float3(0.86, 0.92, 1.0);
+    const float u = P.UV.x;
+    const float v = 2.0 * P.UV.y - 1.0;
+    float envelope = pow(max(0.0, sin(Pi * u)), 0.55);
+    float present = 1.0;
+    float flow = P.Time * 5.5;
+
+    if (P.Mode == 0.0) // Pulse travels along the strip.
+    {
+        float packet = P.Extra.z;
+        float head = P.T * (1.0 + packet);
+        float back = head - packet;
+        present = smoothstep(back - 0.02, back + 0.6 * packet, u)
+                * (1.0 - smoothstep(head - 0.03, head + 0.015, u));
+        envelope *= 0.35 + 0.65 * smoothstep(back, head, u);
+    }
+    else if (P.Mode == 1.0) // Pluck rings down from the instant of release.
+    {
+        envelope *= exp(-3.2 * P.T);
+        present = 1.0 - smoothstep(0.7, 1.0, P.T);
+        flow = P.T * 34.0;
+    }
+    // Held (mode 2) keeps the full envelope and runs on the effect clock.
+    else if (P.Mode == 3.0)
+    {
+        envelope *= 1.0 - smoothstep(0.08, 0.62, P.T);
+        present = 1.0 - smoothstep(0.78, 1.0, P.T);
+    }
+
+    float phase = 2.0 * Pi * P.P1 * u - flow;
+    const float amplitude = P.Extra.x;
+    const float overtoneStrength = P.Extra.y;
+    float swing = amplitude * envelope;
+    float fundamental = swing * sin(phase);
+    float overtoneOffset = 0.42 * swing * overtoneStrength * sin(2.0 * phase + 1.3);
+
+    // Measure each contour in screen pixels so a tilted strip keeps its stroke widths.
+    // The sheath and core share the fundamental's contour.
+    float3 contour = float3(v - fundamental - overtoneOffset, v - fundamental, v);
+    float3 dx = ddx(contour);
+    float3 dy = ddy(contour);
+    float3 distancePx = abs(contour) / max(sqrt(dx * dx + dy * dy), 1e-5);
+    float4 halfWidthPx = float4(1.1, 3.6, 1.3, 0.8);
+    float4 stroke = 1.0 - smoothstep(halfWidthPx - 0.75, halfWidthPx + 0.75, distancePx.xyyz);
+
+    // Pools' electricTeam removes the common grey component and restores peak brightness.
+    const float greyRemoval = 0.92;
+    const float minPurePeak = 1e-4;
+    const float magentaRedToGreen = 2.0;
+    const float magentaBlueToGreen = 1.5;
+    const float magentaBlueGain = 1.38;
+    float3 team = P.Team;
+    float brightest = max(team.r, max(team.g, team.b));
+    float darkest = min(team.r, min(team.g, team.b));
+    float3 pure = max(team - greyRemoval * darkest, 0.0);
+    float purePeak = max(pure.r, max(pure.g, pure.b));
+    if (purePeak >= minPurePeak)
+        team = pure * (brightest / purePeak);
+    if (team.r > magentaRedToGreen * team.g && team.b > magentaBlueToGreen * team.g)
+        team.b = min(1.0, team.b * magentaBlueGain);
+
+    float body = step(min(0.0, fundamental), v) * step(v, max(0.0, fundamental));
+    float3 colour = team * 0.9 * body;
+    float alpha = 0.22 * body;
+
+    float overtoneLine = stroke.x * step(0.01, overtoneStrength);
+    colour = lerp(colour, team * 1.2, overtoneLine);
+    alpha = max(alpha, overtoneLine * 0.85);
+
+    float sheath = stroke.y;
+    colour = lerp(colour, P.Accent * 1.5, sheath);
+    alpha = max(alpha, sheath * 0.8);
+
+    float core = stroke.z;
+    colour = lerp(colour, Silver * 2.1, core);
+    alpha = max(alpha, core);
+
+    float axis = stroke.w * 0.35;
+    colour = lerp(colour, team, axis * (1.0 - alpha));
+    alpha = max(alpha, axis * 0.5);
+
+    float open = 1.0 - max(P.OverBody, P.OverRing);
+    alpha *= present * lerp(lerp(0.08, 0.5, core), 1.0, open);
+    clip(alpha - 0.012);
+    return float4(colour * P.Intensity * alpha, alpha);
+}

@@ -1,0 +1,7 @@
+chassis: grows radius up to 1.25 m cap with +40 Integrity/lv and refunds cleanly on downgrade
+chassis: large bodies (1.25 m) have one connected navLarge region and route across both maps
+chassis: mass-weighted separation lets a large Operative body-block smaller units
+chassis: resists hostile knockback and pull proportionally while keeping full self-dash distance
+chassis: extends basic-attack and body-centred nova reach, and enlarges hitbox against enemy skillshots
+chassis pricing: strictly positive at every level including max EHP and prices aura synergy
+resilience: reduces stun, root, slow and silence durations by up to 50%, leaves airborne untouched, and prices convexly

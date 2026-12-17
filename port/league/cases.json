@@ -1,0 +1,32 @@
+{
+ "about": "The recorded runs of the league's commands: small, on fixed seeds. `ts` is the file below packages/league/src, `command` its name in cl-league, `{out}` the directory of the case. Standard output is always compared; `files` are compared too (below {out}). `env` is set for the run. `needs` names a case whose directory is read.",
+ "cases": [
+  {"name": "explain", "ts": "cli/explain.ts", "command": "explain", "args": ["--build", "burst"]},
+  {"name": "explain-augments", "ts": "cli/explain.ts", "command": "explain", "args": ["--build", "poke", "--augments", "--map", "district", "--mode", "4v4"]},
+  {"name": "genomes", "ts": "cli/genomes.ts", "command": "genomes", "args": ["--seed", "3", "--count", "12"]},
+  {"name": "genomes-validate", "ts": "cli/genomes.ts", "command": "genomes", "args": ["--seed", "5", "--validate", "300"]},
+  {"name": "recipes", "ts": "cli/recipes.ts", "command": "recipes", "args": []},
+  {"name": "reference-check", "ts": "cli/reference.ts", "command": "reference", "args": ["--check"]},
+  {"name": "dose", "ts": "cli/dose.ts", "command": "dose", "args": ["--objective", "relay", "--factor", "2"]},
+  {"name": "match", "ts": "cli/match.ts", "command": "match", "args": ["--map", "backstreet", "--mode", "1v1", "--seed", "3", "--out", "{out}"], "files": ["backstreet-1v1-seed3.log.jsonl", "backstreet-1v1-seed3.summary.json"]},
+  {"name": "replay", "ts": "cli/replay.ts", "command": "replay", "args": ["{out}/../match/backstreet-1v1-seed3.log.jsonl"], "needs": "match"},
+  {"name": "match-district", "ts": "cli/match.ts", "command": "match", "args": ["--map", "district", "--mode", "4v4", "--seed", "1", "--out", "{out}"], "files": ["district-4v4-seed1.log.jsonl", "district-4v4-seed1.summary.json"]},
+  {"name": "batch", "ts": "cli/batch.ts", "command": "batch", "args": ["--map", "backstreet", "--mode", "1v1", "--seeds", "1-3", "--verify"]},
+  {"name": "compare", "ts": "cli/compare.ts", "command": "compare", "args": ["--map", "backstreet", "--mode", "1v1", "--seeds", "1-2", "--builds", "poke,burst,tank", "--jobs", "6", "--out", "{out}/compare.json"], "files": ["compare.json"]},
+  {"name": "rates", "ts": "cli/rates.ts", "command": "rates", "args": ["--map", "backstreet", "--mode", "1v1", "--seeds", "1", "--builds", "poke,zone,onhit", "--jobs", "6", "--out", "{out}/rates.json"], "files": ["rates.json"]},
+  {"name": "search", "ts": "cli/search.ts", "command": "search", "args": ["--out", "{out}", "--seed", "2", "--generations", "2", "--population", "8", "--rounds", "1-2", "--elites", "4", "--top", "4", "--jobs", "8", "--no-confirm"], "files": ["entries.json", "report.txt", "report.json", "top.json"]},
+  {"name": "evaluate", "ts": "cli/evaluate.ts", "command": "evaluate", "args": ["--in", "{out}/../search/top.json", "--rounds", "1", "--jobs", "8", "--out", "{out}/evaluate.json"], "files": ["evaluate.json"], "needs": "search"},
+  {"name": "calibrate", "ts": "cli/calibrate.ts", "command": "calibrate", "args": ["--coef", "structureValue", "--values", "1,3", "--family", "control", "--rounds", "1", "--jobs", "8"]},
+  {"name": "hunt", "ts": "hunt/cli.ts", "command": "hunt", "args": ["--seconds", "100000", "--gens", "1", "--pop", "6", "--workers", "8", "--seed", "7", "--uptime-trials", "4", "--refund-seqs", "20", "--confirm-rounds", "1", "--commit", "recorded", "--out", "{out}/hunt.md"], "files": ["hunt.md"]},
+  {"name": "match-scripts", "ts": "cli/match.ts", "command": "match", "args": ["--map", "backstreet", "--mode", "1v1", "--seed", "1", "--a", "lua:bot-needle", "--b", "poke", "--out", "{out}"], "files": ["backstreet-1v1-seed1.log.jsonl", "backstreet-1v1-seed1.summary.json"]},
+  {"name": "scripts-duel", "ts": "cli/scripts.ts", "command": "scripts", "args": ["duel", "--a", "lua:bot-needle", "--b", "poke", "--seeds", "1-2", "--jobs", "4", "--verify", "--out", "{out}/records.json"], "files": ["records.json"]},
+  {"name": "scripts-table", "ts": "cli/scripts.ts", "command": "scripts", "args": ["table", "--bots", "needle,baseline,carry", "--seeds", "1", "--jobs", "6", "--out", "{out}/records.json"], "files": ["records.json"]},
+  {"name": "scripts-patched", "ts": "cli/scripts.ts", "command": "scripts", "args": ["duel", "--a", "gen:burst", "--b", "lua:bot-baseline", "--seeds", "1", "--jobs", "2", "--out", "{out}/records.json"], "files": ["records.json"], "env": {"CYBERLANE_PRICING": "{\"droneValue\":0.6}", "CYBERLANE_BALANCE": "{\"waveRules\":{\"areaDroneHits\":2}}"}},
+  {"name": "objectives", "ts": "cli/objectives.ts", "command": "objectives", "args": ["--in", "{out}/../scripts-table/records.json"], "needs": "scripts-table"},
+  {"name": "anatomy", "ts": "cli/anatomy.ts", "command": "anatomy", "args": ["--a", "lua:bot-needle", "--b", "burst", "--seeds", "1"]},
+  {"name": "feel", "ts": "cli/feel.ts", "command": "feel", "args": ["--out", "{out}", "--bots", "needle,carry", "--seeds", "1", "--opponents", "1", "--jobs", "2"], "files": []},
+  {"name": "fit", "ts": "cli/fit.ts", "command": "fit", "args": ["--out", "{out}", "--coef", "droneValue", "--seeds", "1", "--sweeps", "1", "--jobs", "8"], "files": []},
+  {"name": "orders", "ts": "cli/orders.ts", "command": "orders", "args": ["--out", "{out}", "--scripts", "needle", "--passes", "1", "--generations", "1", "--variants", "4", "--seed", "1", "--no-confirm", "--jobs", "8"], "files": []},
+  {"name": "meta", "ts": "cli/meta.ts", "command": "meta", "args": ["--out", "{out}", "--seeds", "1", "--table-only", "--jobs", "8"], "files": []}
+ ]
+}

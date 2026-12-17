@@ -1,0 +1,43 @@
+{
+  "recipe": 9,
+  "class": "A Daemon that sticks a barb into every unit attacked, and an active that rips all barbs out of everything nearby: damage per barb and a slow, recharged at once by a takedown",
+  "fidelity": "approximate",
+  "missing": ["res.refund: no Bandwidth comes back on a kill", "the recharge resets on any takedown, not only on a kill by the active itself"],
+  "programs": [
+    {
+      "id": "barbs",
+      "name": "Barbs",
+      "root": {
+        "block": "act.passive",
+        "trigger": { "block": "trg.on_attack_hit", "effects": [{ "block": "stk.stack", "key": "barb", "seconds": 4, "max": 12 }] }
+      }
+    },
+    {
+      "id": "rip",
+      "name": "Rip",
+      "root": {
+        "block": "act.active",
+        "charges": { "block": "act.charges", "max": 1, "sources": [{ "block": "rch.time", "seconds": 9 }, { "block": "rch.takedown", "count": 1 }] },
+        "cost": { "block": "res.cost", "bandwidth": 30 },
+        "do": [
+          {
+            "block": "del.nova",
+            "radius": 11,
+            "effects": [
+              {
+                "block": "stk.stack",
+                "key": "barb",
+                "op": "consume",
+                "max": 12,
+                "onConsume": [
+                  { "block": "dmg.direct", "type": "kinetic", "amount": { "flat": 20, "perStack": 14, "weaponPower": 0.3 } },
+                  { "block": "cc.slow", "pct": 0.3, "seconds": 2 }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

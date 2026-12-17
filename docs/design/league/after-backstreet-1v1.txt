@@ -1,0 +1,51 @@
+  112 of 1120 matches
+  224 of 1120 matches
+  336 of 1120 matches
+  448 of 1120 matches
+  560 of 1120 matches
+  672 of 1120 matches
+  784 of 1120 matches
+  896 of 1120 matches
+  1008 of 1120 matches
+  1120 of 1120 matches
+backstreet 1v1: 8 builds, 20 seeds, sides swapped: 40 matches per pairing, 1120 in all
+match length 7.9 to 32.6 minutes, 0 unfinished; 16379 game minutes in 49 s (334.3 game minutes per second)
+
+build          wins   rate   P@3min   P@6min   P@9min  P@12min     K     D  casts   min
+poke        165/280   59 %     2154     4435     6807     9222   2.1   2.2     91  15.9
+burst       167/280   60 %     2218     4318     6589     9002   2.4   1.3     54  15.8
+onhit       119/280   43 %     2056     4363     6697     9137   1.2   2.7     20  14.2
+tank        181/280   65 %     1894     4191     6407     8695   0.1   0.8     57  14.4
+assassin     60/280   21 %     2295     4681     7320    10002   4.2   1.3     35  13.6
+zone        120/280   43 %     2196     4372     6677     9046   0.8   2.3     63  15.2
+dodger      154/280   55 %     2069     4330     6760     9360   1.4   1.8      0  13.9
+augments    154/280   55 %     2068     4328     6775     9364   1.6   1.7      0  14.1
+
+wins of the row's build against the column's build, in percent of their matches:
+              poke    burst    onhit     tank assassin     zone   dodger augments
+poke             -       55       78       33       63       98       25       63
+burst           45        -       80       25       70       68       65       65
+onhit           23       20        -       43       88       45       40       40
+tank            68       75       57        -       90       73       45       45
+assassin        38       30       13       10        -       35       13       13
+zone             3       33       55       28       65        -       78       40
+dodger          75       35       60       55       88       23        -       50
+augments        38       35       60       55       88       60       50        -
+8 worker threads, 1120 matches played (386 s of simulation), 0 from the journal
+
+| build | wins | rate | 95 % interval | P at 3 min | P at 6 min | P at 9 min | P at 12 min | kills | deaths | casts |
+|---|---|---|---|---|---|---|---|---|---|---|
+| poke | 165/280 | 59 % | 53 to 65 % | 2154 | 4435 | 6807 | 9222 | 2.1 | 2.2 | 91 |
+| burst | 167/280 | 60 % | 54 to 65 % | 2218 | 4318 | 6589 | 9002 | 2.4 | 1.3 | 54 |
+| onhit | 119/280 | 43 % | 37 to 48 % | 2056 | 4363 | 6697 | 9137 | 1.2 | 2.7 | 20 |
+| tank | 181/280 | 65 % | 59 to 70 % | 1894 | 4191 | 6407 | 8695 | 0.1 | 0.8 | 57 |
+| assassin | 60/280 | 21 % | 17 to 27 % | 2295 | 4681 | 7320 | 10002 | 4.2 | 1.3 | 35 |
+| zone | 120/280 | 43 % | 37 to 49 % | 2196 | 4372 | 6677 | 9046 | 0.8 | 2.3 | 63 |
+| dodger | 154/280 | 55 % | 49 to 61 % | 2069 | 4330 | 6760 | 9360 | 1.4 | 1.8 | 0 |
+| augments | 154/280 | 55 % | 49 to 61 % | 2068 | 4328 | 6775 | 9364 | 1.6 | 1.7 | 0 |
+
+outlier: assassin at 21 %: wins less than its price says: overpriced, or played worse than the others
+
+real	0m49,175s
+user	7m5,432s
+sys	0m1,511s

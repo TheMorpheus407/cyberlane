@@ -1,0 +1,56 @@
+  34 of 336 matches
+  68 of 336 matches
+  101 of 336 matches
+  135 of 336 matches
+  168 of 336 matches
+  202 of 336 matches
+  236 of 336 matches
+  269 of 336 matches
+  303 of 336 matches
+  336 of 336 matches
+district 4v4: 8 builds, 6 seeds, sides swapped: 12 matches per pairing, 336 in all
+match length 9.4 to 37.9 minutes, 0 unfinished; 7373 game minutes in 86 s (85.5 game minutes per second)
+
+build          wins   rate   P@5min  P@10min  P@15min  P@20min     K     D  casts   min
+poke          47/84   56 %      832     2397     3611     5039   2.7   3.3    137  24.1
+burst         80/84   95 %     1275     2539     3945     5344   3.6   1.8     79  22.2
+onhit         15/84   18 %     1118     2231     3369     4568   1.4   2.9     25  20.9
+tank          26/84   31 %     1062     2050     3081     4316   0.6   2.6     78  22.4
+assassin      31/84   37 %     1059     2292     3985     5704   4.1   1.4     45  19.2
+zone          26/84   31 %     1192     2229     3376     4508   1.7   3.3    100  25.2
+dodger        55/84   65 %     1174     2476     3906     5481   2.4   2.4      0  20.3
+augments      56/84   67 %     1165     2438     3848     5338   2.5   2.3      0  21.3
+
+wins of the row's build against the column's build, in percent of their matches:
+              poke    burst    onhit     tank assassin     zone   dodger augments
+poke             -        0      100       92       50      100        8       42
+burst          100        -      100      100      100      100       83       83
+onhit            0        0        -       42       50       17        8        8
+tank             8        0       58        -       58       58       17       17
+assassin        50        0       50       42        -       67       25       25
+zone             0        0       83       42       33        -       50        8
+dodger          92       17       92       83       75       50        -       50
+augments        58       17       92       83       75       92       50        -
+8 worker threads, 336 matches played (681 s of simulation), 0 from the journal
+
+| build | wins | rate | 95 % interval | P at 5 min | P at 10 min | P at 15 min | P at 20 min | kills | deaths | casts |
+|---|---|---|---|---|---|---|---|---|---|---|
+| poke | 47/84 | 56 % | 45 to 66 % | 832 | 2397 | 3611 | 5039 | 2.7 | 3.3 | 137 |
+| burst | 80/84 | 95 % | 88 to 98 % | 1275 | 2539 | 3945 | 5344 | 3.6 | 1.8 | 79 |
+| onhit | 15/84 | 18 % | 11 to 27 % | 1118 | 2231 | 3369 | 4568 | 1.4 | 2.9 | 25 |
+| tank | 26/84 | 31 % | 22 to 41 % | 1062 | 2050 | 3081 | 4316 | 0.6 | 2.6 | 78 |
+| assassin | 31/84 | 37 % | 27 to 48 % | 1059 | 2292 | 3985 | 5704 | 4.1 | 1.4 | 45 |
+| zone | 26/84 | 31 % | 22 to 41 % | 1192 | 2229 | 3376 | 4508 | 1.7 | 3.3 | 100 |
+| dodger | 55/84 | 65 % | 55 to 75 % | 1174 | 2476 | 3906 | 5481 | 2.4 | 2.4 | 0 |
+| augments | 56/84 | 67 % | 56 to 76 % | 1165 | 2438 | 3848 | 5338 | 2.5 | 2.3 | 0 |
+
+outlier: burst at 95 %: wins more than its price says: underpriced, or played better than the others
+outlier: onhit at 18 %: wins less than its price says: overpriced, or played worse than the others
+outlier: tank at 31 %: wins less than its price says: overpriced, or played worse than the others
+outlier: zone at 31 %: wins less than its price says: overpriced, or played worse than the others
+outlier: dodger at 65 %: wins more than its price says: underpriced, or played better than the others
+outlier: augments at 67 %: wins more than its price says: underpriced, or played better than the others
+
+real	1m26,374s
+user	12m2,062s
+sys	0m2,523s

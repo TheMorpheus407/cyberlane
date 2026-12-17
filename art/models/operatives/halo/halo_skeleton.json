@@ -1,0 +1,377 @@
+{
+ "name": "halo",
+ "source": "Meshy 7 Ultra rigging (Higgsfield), joints as delivered",
+ "bones": [
+  {
+   "name": "root",
+   "parent": null,
+   "rest": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "name": "hips",
+   "parent": "root",
+   "rest": [
+    -0.0,
+    1.09901,
+    -0.02763
+   ]
+  },
+  {
+   "name": "spine",
+   "parent": "hips",
+   "rest": [
+    -0.00066,
+    1.21517,
+    -0.0256
+   ]
+  },
+  {
+   "name": "chest",
+   "parent": "spine",
+   "rest": [
+    -0.00132,
+    1.33133,
+    -0.02356
+   ]
+  },
+  {
+   "name": "upperChest",
+   "parent": "chest",
+   "rest": [
+    -0.002,
+    1.45101,
+    -0.02147
+   ]
+  },
+  {
+   "name": "neck",
+   "parent": "upperChest",
+   "rest": [
+    -0.00301,
+    1.52787,
+    -0.02012
+   ]
+  },
+  {
+   "name": "head",
+   "parent": "neck",
+   "rest": [
+    -0.00399,
+    1.60187,
+    -0.01883
+   ]
+  },
+  {
+   "name": "leftShoulder",
+   "parent": "upperChest",
+   "rest": [
+    0.0367,
+    1.48775,
+    -0.02078
+   ]
+  },
+  {
+   "name": "leftUpperArm",
+   "parent": "leftShoulder",
+   "rest": [
+    0.19556,
+    1.48775,
+    -0.04695
+   ]
+  },
+  {
+   "name": "leftLowerArm",
+   "parent": "leftUpperArm",
+   "rest": [
+    0.25942,
+    1.24429,
+    -0.04991
+   ]
+  },
+  {
+   "name": "leftHand",
+   "parent": "leftLowerArm",
+   "rest": [
+    0.35521,
+    1.00482,
+    -0.02223
+   ]
+  },
+  {
+   "name": "rightShoulder",
+   "parent": "upperChest",
+   "rest": [
+    -0.04232,
+    1.48775,
+    -0.02087
+   ]
+  },
+  {
+   "name": "rightUpperArm",
+   "parent": "rightShoulder",
+   "rest": [
+    -0.19956,
+    1.48775,
+    -0.04824
+   ]
+  },
+  {
+   "name": "rightLowerArm",
+   "parent": "rightUpperArm",
+   "rest": [
+    -0.2674,
+    1.23631,
+    -0.05344
+   ]
+  },
+  {
+   "name": "rightHand",
+   "parent": "rightLowerArm",
+   "rest": [
+    -0.3592,
+    1.00482,
+    -0.02033
+   ]
+  },
+  {
+   "name": "leftUpperLeg",
+   "parent": "hips",
+   "rest": [
+    0.10695,
+    0.99955,
+    -0.02763
+   ]
+  },
+  {
+   "name": "leftLowerLeg",
+   "parent": "leftUpperLeg",
+   "rest": [
+    0.15565,
+    0.60172,
+    0.01319
+   ]
+  },
+  {
+   "name": "leftFoot",
+   "parent": "leftLowerLeg",
+   "rest": [
+    0.2235,
+    0.16669,
+    -0.07502
+   ]
+  },
+  {
+   "name": "leftToes",
+   "parent": "leftFoot",
+   "rest": [
+    0.26538,
+    0.03412,
+    0.01918
+   ]
+  },
+  {
+   "name": "rightUpperLeg",
+   "parent": "hips",
+   "rest": [
+    -0.10688,
+    1.00035,
+    -0.02763
+   ]
+  },
+  {
+   "name": "rightLowerLeg",
+   "parent": "rightUpperLeg",
+   "rest": [
+    -0.15565,
+    0.60571,
+    0.01319
+   ]
+  },
+  {
+   "name": "rightFoot",
+   "parent": "rightLowerLeg",
+   "rest": [
+    -0.23148,
+    0.1587,
+    -0.07503
+   ]
+  },
+  {
+   "name": "rightToes",
+   "parent": "rightFoot",
+   "rest": [
+    -0.26766,
+    0.03404,
+    0.01898
+   ]
+  }
+ ],
+ "extra": {
+  "head_end": [
+   0.01614,
+   1.83335,
+   0.01548
+  ]
+ },
+ "legLength": 0.85678,
+ "hipHeight": 1.09901,
+ "legScale": 1.0586,
+ "canonicalLegLength": 0.80935,
+ "height_m": 1.85,
+ "skull_top_m": 1.85,
+ "sockets": [
+  {
+   "name": "socket_hand_r",
+   "parent": "mic",
+   "rest": [
+    -0.38661,
+    1.00147,
+    0.29199
+   ],
+   "purpose": "the microphone's head: muzzle effects"
+  },
+  {
+   "name": "socket_hand_l",
+   "parent": "leftHand",
+   "rest": [
+    0.38874,
+    0.92101,
+    -0.01255
+   ],
+   "purpose": "left-hand effects"
+  },
+  {
+   "name": "socket_shoulder_l",
+   "parent": "leftShoulder",
+   "rest": [
+    0.19556,
+    1.51775,
+    -0.04695
+   ],
+   "purpose": "left shoulder"
+  },
+  {
+   "name": "socket_head_top",
+   "parent": "head",
+   "rest": [
+    0.01614,
+    1.83335,
+    0.01548
+   ],
+   "purpose": "top of the hair"
+  },
+  {
+   "name": "socket_back",
+   "parent": "upperChest",
+   "rest": [
+    -0.002,
+    1.40101,
+    -0.18147
+   ],
+   "purpose": "the jacket's back"
+  },
+  {
+   "name": "socket_tail",
+   "parent": "hips",
+   "rest": [
+    -0.0,
+    1.01901,
+    -0.09763
+   ],
+   "purpose": "coccyx"
+  },
+  {
+   "name": "socket_ground",
+   "parent": "root",
+   "rest": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "purpose": "floor"
+  }
+ ],
+ "spring_chains": {},
+ "extra_bones": [
+  {
+   "name": "mic",
+   "kind": "prop",
+   "parent": "rightHand",
+   "rest": [
+    -0.38661,
+    0.93571,
+    0.02455
+   ]
+  }
+ ],
+ "hand_frames": {
+  "left": {
+   "wrist": [
+    0.35521,
+    1.00482,
+    -0.02223
+   ],
+   "knuckle": [
+    0.38475,
+    0.93097,
+    -0.0137
+   ],
+   "finger_dir": [
+    0.36927,
+    -0.92318,
+    0.10669
+   ],
+   "palm_normal": [
+    -0.92932,
+    -0.36683,
+    0.04239
+   ],
+   "curl_axis": [
+    0.0,
+    -0.1148,
+    -0.99339
+   ],
+   "fist_centre": [
+    0.38291,
+    0.93559,
+    -0.01423
+   ]
+  },
+  "right": {
+   "wrist": [
+    -0.3592,
+    1.00482,
+    -0.02033
+   ],
+   "knuckle": [
+    -0.38843,
+    0.93111,
+    -0.00979
+   ],
+   "finger_dir": [
+    -0.36541,
+    -0.92147,
+    0.1318
+   ],
+   "palm_normal": [
+    0.93085,
+    -0.36173,
+    0.05174
+   ],
+   "curl_axis": [
+    0.0,
+    -0.1416,
+    -0.98992
+   ],
+   "fist_centre": [
+    -0.38661,
+    0.93571,
+    0.02455
+   ]
+  }
+ }
+}

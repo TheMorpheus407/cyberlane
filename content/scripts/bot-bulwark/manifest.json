@@ -1,0 +1,19 @@
+{
+  "name": "bot-bulwark",
+  "version": "1.0.0",
+  "description": "Front line: a shield and a heal on top of Integrity; takes tower fire so that others do not have to.",
+  "api": 1,
+  "automation": "full",
+  "main": "main.lua",
+  "modules": [
+    "kit.lua",
+    "common/pilot.lua",
+    "common/lane.lua",
+    "common/jungle.lua",
+    "common/objectives.lua",
+    "common/home.lua",
+    "common/tactics.lua",
+    "common/orders.lua",
+    "common/uplink.lua"
+  ]
+}

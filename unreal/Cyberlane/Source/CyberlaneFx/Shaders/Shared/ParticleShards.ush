@@ -1,0 +1,50 @@
+// material: soft
+// Shared radial shard particle, fx/shared.md "The shared particles", Shards (2),
+// using the Fx.md 5.3 pixel contract. The browser used the common particle
+// renderer in G/vfx.ts, G/vfxParticle.ts and G/vfxShaders.ts for this shape.
+namespace ParticleShards
+{
+    static const float FullTurn = 6.28318530718;
+    static const float2 HashFrequency = float2(12.9898, 78.233);
+    static const float HashScale = 43758.5453;
+    static const float HalfWidth = 0.035;
+    static const float EdgePixels = 1.5;
+    static const float MinFootprint = 1e-6;
+}
+
+float4 FxSharedParticleShards(FCyberlaneFxPixel P)
+{
+    const float2 Position = P.UV * 2.0 - 1.0;
+    const float Count = max(P.Extra.x, 4.0);
+    const float Seed = P.Extra.y;
+    const float Turn = atan2(Position.y, dot(Position, Position) > 0.0 ? Position.x : 1.0)
+                     / ParticleShards::FullTurn;
+    const float Sector = floor(frac(Turn - Seed) * Count);
+    const float AxisAngle = ParticleShards::FullTurn * (Seed + (Sector + 0.5) / Count);
+    const float2 Axis = float2(cos(AxisAngle), sin(AxisAngle));
+    const float2 Across = float2(-Axis.y, Axis.x);
+
+    // Two fixed hash channels vary the start and length independently per sliver.
+    const float2 Variation = frac(sin((Sector + Seed + 1.0) * ParticleShards::HashFrequency)
+                                 * ParticleShards::HashScale);
+    const float Remaining = 1.0 - P.T;
+    const float Eased = 1.0 - Remaining * Remaining * Remaining;
+    const float Inner = lerp(0.16, 0.78, Eased) * lerp(0.75, 1.25, Variation.x);
+    const float Length = lerp(0.34, 0.06, P.T) * lerp(0.6, 1.4, Variation.y);
+
+    // Project the pixel footprint onto this shard's axes so neighbouring
+    // sectors' different lengths do not broaden its antialiased tips.
+    const float2 Dx = ddx(Position);
+    const float2 Dy = ddy(Position);
+    const float2 Filter = 0.5 * ParticleShards::EdgePixels * max(ParticleShards::MinFootprint, float2(
+        abs(dot(Dx, Axis)) + abs(dot(Dy, Axis)),
+        abs(dot(Dx, Across)) + abs(dot(Dy, Across))));
+    const float Along = dot(Position, Axis) - Inner;
+    const float EndDistance = min(Along, Length - Along);
+    const float SideDistance = ParticleShards::HalfWidth - abs(dot(Position, Across));
+    const float Coverage = smoothstep(-Filter.x, Filter.x, EndDistance)
+                         * smoothstep(-Filter.y, Filter.y, SideDistance);
+    const float Alpha = Coverage * (1.0 - P.T * P.T) * P.Extra.z;
+    clip(Alpha - 0.004);
+    return float4(P.Team * Alpha, Alpha);
+}

@@ -1,0 +1,59 @@
+// SUDO's volume: the open dome over a slam and the column of light of an Uplink, a kill or an arrival. The one
+// text of domes and columns (Columns.ush includes this file). Nearly additive: the colour is weighted by its mask
+// and the alpha stays small, so the shell lights what is behind it instead of covering it.
+// docs/unreal/modules/fx/sudo.md, "Volume look". Browser reference: sudoFx/shaders.ts:150-220.
+// Mode: 0 dome, 1 column held, 2 column burst. P1: the level 0..1 of a held column.
+// Fixed: the dome's crown band and lower fade, the column's 8 broad and 15 fine rays, its clear front window.
+#ifndef CYBERLANE_FX_SUDO_DOMES_USH
+#define CYBERLANE_FX_SUDO_DOMES_USH
+
+float4 FxSudoDomes(FCyberlaneFxPixel P)
+{
+    const float3 team = CyberlaneElectricTeam(P.Team);
+    const float3 accent = CyberlaneFieryAccent(P.Accent);
+    const float3 hot = float3(1.0, 0.94, 0.92);
+    const float around = P.UV.x;
+    const float h = P.UV.y;
+    const float burstFade = 1.0 - smoothstep(0.45, 1.0, P.T);
+
+    if (P.Mode < 0.5)
+    {
+        // The dome: h is 1 at the pole and 0 at the lower edge.
+        const float fres = pow(max(1.0 - P.Facing, 1e-4), 1.85);
+        const float flowA = P.Noise(float2(around * 3.0 + P.Time * 0.85, h * 2.4 - P.T * 1.4)).r;
+        const float flowB = P.Noise(float2(around * 5.0 - P.Time * 1.15, h * 3.2 - P.T * 2.1)).g;
+        const float veins = smoothstep(0.42, 0.88, flowA * 0.58 + flowB * 0.42);
+        const float crownBand = (1.0 - smoothstep(0.0, 0.20, 1.0 - h)) * 0.88;
+        const float edgeFade = smoothstep(0.0, 0.34, h);
+        const float mask = (fres * fres * 0.95 + veins * 0.38 * (0.35 + 0.65 * fres) + crownBand * 0.72) * edgeFade * burstFade;
+        clip(mask - 0.012);
+        const float3 colour = lerp(team * 1.35, accent * 1.45, clamp(veins * 0.45 + crownBand * 0.35, 0.0, 0.75)) + hot * pow(fres, 3.6) * 0.65;
+        return float4(colour * mask * P.Intensity, clamp(mask * 0.14, 0.0, 0.20));
+    }
+
+    // The column: h is 0 at the road.
+    const bool held = P.Mode < 1.5;
+    const float topFade = 1.0 - smoothstep(0.72, 1.0, h);
+    const float bottomFade = smoothstep(0.0, 0.04, h);
+    const float n1 = P.Noise(float2(around * 3.0 + P.Time * 0.22, h * 0.85 - P.Time * 1.65)).r;
+    const float n2 = P.Noise(float2(around * 6.0 - P.Time * 0.34, h * 1.75 - P.Time * 2.35)).b;
+    const float turn = 6.283185307;
+    const float rayA = pow(max(0.0, sin(around * turn * 8.0 + P.Time * 0.65) * 0.5 + 0.5), 14.0);
+    const float rayB = pow(max(0.0, sin(around * turn * 15.0 - P.Time * 1.05 + 1.1) * 0.5 + 0.5), 24.0);
+    const float rays = rayA * (0.58 + 0.42 * n1) + rayB * (0.85 + 0.15 * n2);
+
+    // The wall is near upright and the camera looks down at a fixed pitch: the pixel's facing stands in for the
+    // browser's flattened one (free: shading). The record has no face sign, so every pixel is shaded as the near
+    // shell: a clear window over the body (4 % at its middle, full at its left and right edges), no back glow.
+    const float hEdge = pow(saturate(1.0 - P.Facing), 2.2);
+    const float frontWindow = 0.04 + 0.96 * pow(hEdge, 1.6);
+    const float edgeCurtain = pow(hEdge, 1.8) * (0.55 + 0.45 * n1);
+    const float shell = edgeCurtain * (held ? 0.85 : 0.92) + rays * (held ? 1.05 : 1.15) * frontWindow;
+    const float fade = held ? 0.66 + 0.34 * P.P1 : burstFade;
+    const float mask = shell * topFade * bottomFade * fade * (held ? 0.52 : 0.62);
+    clip(mask - 0.01);
+    const float3 colour = lerp(team * 1.38, accent * 1.48, clamp(rayB * 0.68 + n2 * 0.22, 0.0, 0.72)) + hot * clamp(rayB * 0.48 * frontWindow, 0.0, 0.58);
+    return float4(colour * mask * P.Intensity, clamp(mask * 0.04, 0.0, 0.07));
+}
+
+#endif

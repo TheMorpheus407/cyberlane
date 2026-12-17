@@ -1,0 +1,7 @@
+universal Amount scaling: all 23 body stats compile, price strictly above base, synergise with their Augment, and match runtime damage
+universal numeric parameter scaling: all 23 body stats scale DoT duration, slow %, slow/stun duration, buffs, reveals, summons, zones, and cast range
+universal scaling runtime parity: scaled cast range, DoT duration, slow %, turret integrity, and zone radius match ValueBreakdown
+universal scaling safety: rejects permanent periodic true sight, circular standing buff self-scaling, and non-scalable drawback params
+readouts: ProgramCatalogue.values and describeValue expose structured multi-stat readouts for shops
+post-add editability: adding Burn (dmg.dot) to Needle exposes full numeric editing and all 23 body-stat scalings
+exhaustive post-add editability: every one of the 82 catalogue additions is editable after adding, with zero free steps

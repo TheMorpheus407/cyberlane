@@ -1,0 +1,207 @@
+{
+ "idle": {
+  "duration": 4.0,
+  "frames": 241,
+  "loop": true,
+  "markers": {},
+  "largest_step_deg": 25.6,
+  "wrap_step_deg": 0.0
+ },
+ "run": {
+  "duration": 0.5,
+  "frames": 31,
+  "loop": true,
+  "markers": {},
+  "largest_step_deg": 49.79,
+  "wrap_step_deg": 36.49,
+  "planted_boot": {
+   "left": {
+    "planted_speed_mps": 4.51,
+    "slide_cm": 3.27
+   },
+   "right": {
+    "planted_speed_mps": 4.51,
+    "slide_cm": 3.27
+   }
+  }
+ },
+ "attack_ranged": {
+  "duration": 0.7,
+  "frames": 43,
+  "loop": false,
+  "markers": {
+   "fire": 0.24
+  },
+  "largest_step_deg": 66.79,
+  "can_forward_peak_s": 0.25
+ },
+ "attack_ranged_2": {
+  "duration": 0.7,
+  "frames": 43,
+  "loop": false,
+  "markers": {
+   "fire": 0.24
+  },
+  "largest_step_deg": 77.49,
+  "can_forward_peak_s": 0.2833
+ },
+ "attack_ranged_3": {
+  "duration": 0.78,
+  "frames": 48,
+  "loop": false,
+  "markers": {
+   "fire": 0.24
+  },
+  "largest_step_deg": 70.15,
+  "can_forward_peak_s": 0.25
+ },
+ "attack_melee": {
+  "duration": 0.8,
+  "frames": 49,
+  "loop": false,
+  "markers": {
+   "hit": 0.26
+  },
+  "largest_step_deg": 46.95,
+  "can_forward_peak_s": 0.25
+ },
+ "attack_melee_2": {
+  "duration": 0.8,
+  "frames": 49,
+  "loop": false,
+  "markers": {
+   "hit": 0.26
+  },
+  "largest_step_deg": 117.82,
+  "can_forward_peak_s": 0.2667
+ },
+ "dash": {
+  "duration": 0.467,
+  "frames": 29,
+  "loop": false,
+  "markers": {
+   "go": 0.06,
+   "land": 0.3
+  },
+  "largest_step_deg": 97.93
+ },
+ "cast_line": {
+  "duration": 0.867,
+  "frames": 53,
+  "loop": false,
+  "markers": {
+   "cast": 0.32
+  },
+  "largest_step_deg": 59.49
+ },
+ "cast_cone": {
+  "duration": 0.833,
+  "frames": 51,
+  "loop": false,
+  "markers": {
+   "cast": 0.3
+  },
+  "largest_step_deg": 47.41
+ },
+ "cast_point": {
+  "duration": 0.867,
+  "frames": 53,
+  "loop": false,
+  "markers": {
+   "cast": 0.34
+  },
+  "largest_step_deg": 88.77
+ },
+ "cast_target": {
+  "duration": 0.8,
+  "frames": 49,
+  "loop": false,
+  "markers": {
+   "cast": 0.28
+  },
+  "largest_step_deg": 98.21
+ },
+ "cast_self": {
+  "duration": 0.9,
+  "frames": 55,
+  "loop": false,
+  "markers": {
+   "cast": 0.5
+  },
+  "largest_step_deg": 40.67
+ },
+ "hit": {
+  "duration": 0.6,
+  "frames": 37,
+  "loop": false,
+  "markers": {
+   "peak": 0.3
+  },
+  "largest_step_deg": 29.46
+ },
+ "stun": {
+  "duration": 1.2,
+  "frames": 73,
+  "loop": true,
+  "markers": {},
+  "largest_step_deg": 13.17,
+  "wrap_step_deg": 8.07
+ },
+ "death": {
+  "duration": 2.2,
+  "frames": 133,
+  "loop": false,
+  "markers": {
+   "down": 1.2
+  },
+  "largest_step_deg": 53.78
+ },
+ "respawn": {
+  "duration": 1.833,
+  "frames": 111,
+  "loop": false,
+  "markers": {},
+  "largest_step_deg": 49.86
+ },
+ "uplink": {
+  "duration": 1.6,
+  "frames": 97,
+  "loop": true,
+  "markers": {},
+  "largest_step_deg": 17.89,
+  "wrap_step_deg": 1.93
+ },
+ "uplink_depart": {
+  "duration": 0.467,
+  "frames": 29,
+  "loop": false,
+  "markers": {
+   "snap": 0.18
+  },
+  "largest_step_deg": 84.77
+ },
+ "uplink_arrive": {
+  "duration": 0.7,
+  "frames": 43,
+  "loop": false,
+  "markers": {
+   "land": 0.14
+  },
+  "largest_step_deg": 49.67
+ },
+ "channel": {
+  "duration": 1.6,
+  "frames": 97,
+  "loop": true,
+  "markers": {},
+  "largest_step_deg": 12.64,
+  "wrap_step_deg": 0.15
+ },
+ "victory": {
+  "duration": 2.1,
+  "frames": 127,
+  "loop": false,
+  "markers": {},
+  "largest_step_deg": 57.16
+ }
+}

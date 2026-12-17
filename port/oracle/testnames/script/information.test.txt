@@ -1,0 +1,7 @@
+a script observes nothing of what happens in the fog
+a script sees an enemy exactly while its team sees it, with true values
+a departed unit and its nested tables are unreachable from the next view
+damage from the fog arrives without the attacker
+status events of the host are made from the view alone
+the price preview answers from public content only
+protocol v5 attackCharge, attack.extraTargets, and attackArc arrive cleanly in Lua with strict fog filtering

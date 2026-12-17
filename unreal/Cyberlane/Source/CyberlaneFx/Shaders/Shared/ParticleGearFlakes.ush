@@ -1,0 +1,54 @@
+// Operative gear flakes, from fx/shared.md, "The shared particles" (Fx.md 5.3).
+// No standalone browser file. The shared particle shape was drawn by G/vfxShaders.ts.
+namespace ParticleGearFlakes
+{
+    static const float2 directions[3] = {
+        float2(0.77, 0.64), float2(-0.94, 0.34), float2(0.95, -0.31)
+    };
+    static const float edgePixels = 1.5;
+    static const float minFilterWidth = 1e-6;
+}
+
+float4 FxSharedParticleGearFlakes(FCyberlaneFxPixel P)
+{
+    const float2 p = P.UV * 2.0 - 1.0;
+    const float t = P.T;
+    const float remaining = 1.0 - t;
+    const float e = 1.0 - remaining * remaining * remaining;
+    const float scale = 1.0 - 0.68 * t;
+
+    float coverage = 0.0;
+    float3 colour = 0.0;
+    [unroll]
+    for (int chip = 0; chip < 3; ++chip)
+    {
+        const float2 axis = normalize(ParticleGearFlakes::directions[chip]);
+        const float travel = 0.22 + (chip == 2 ? 0.29 : 0.57) * e;
+        float2 centre = axis * travel;
+        centre.y -= 0.62 * t * t + (chip == 2 ? 0.18 : 0.0);
+
+        const float2 offset = p - centre;
+        const float u = dot(offset, axis);
+        const float v = dot(offset, float2(-axis.y, axis.x));
+        const float halfLength = chip == 0 ? 0.24 : 0.16;
+        const float side = 0.085 * scale - abs(v - 0.39 * u);
+        const float corner = 0.18 * scale - u - 1.4 * v;
+        const float inset = min(halfLength * scale - abs(u), min(side, corner));
+
+        const float halfFilter = 0.5 * ParticleGearFlakes::edgePixels
+                               * max(fwidth(inset), ParticleGearFlakes::minFilterWidth);
+        const float mask = smoothstep(-halfFilter, halfFilter, inset);
+        const float face = smoothstep(0.016 - halfFilter, 0.016 + halfFilter, inset);
+        const float3 faceColour = lerp(P.Team, 0.95, v > 0.012 ? 0.42 : 0.0);
+        if (mask > coverage)
+        {
+            coverage = mask;
+            colour = lerp(0.10 * P.Team, faceColour, face);
+        }
+    }
+
+    const float fade = 1.0 - smoothstep(0.61, 1.0, t);
+    const float alpha = coverage * fade * P.Extra.z;
+    clip(alpha - 0.004);
+    return float4(colour * alpha, alpha);
+}

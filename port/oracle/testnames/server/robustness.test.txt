@@ -1,0 +1,3 @@
+robustness: garbage before and after hello gets errors, never a crash
+robustness: hostile commands and floods in a running match; the match, the other client and the log are fine
+robustness: connection and room limits hold

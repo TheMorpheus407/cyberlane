@@ -1,0 +1,91 @@
+/* Build orders: the menu tile with the saved presets, and the editor (the shop's sheet with the purchase order
+   in the place of the Operative card). */
+
+/* ---- menu tile ---- */
+.preset-menu { display: grid; gap: var(--s-3); }
+.preset-choice { max-width: 420px; }
+.preset-list { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--s-1); }
+.preset-item {
+  display: flex; align-items: center; gap: var(--s-2);
+  padding: var(--s-2) var(--s-3);
+  background: var(--c-panel); border: 1px solid var(--c-line); border-radius: 3px;
+}
+.preset-item.active { border-color: var(--c-accent-dim); background: var(--c-accent-wash); }
+.preset-item-text { flex: 1; min-width: 0; display: grid; }
+.preset-item-text b { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.preset-item-meta { font-size: var(--t-small); color: var(--c-ink-2); }
+
+.preset-storage { margin: 0; }
+
+/* ---- editor ---- */
+.shop.preset-editor { position: fixed; z-index: 40; background: var(--c-void); }
+.preset-order {
+  grid-column: 1; grid-row: 1 / -1; min-height: 0;
+  display: flex; flex-direction: column; gap: var(--s-2);
+  padding: var(--s-3);
+  background: var(--shop-panel-bg); border: 1px solid var(--shop-line); border-radius: 4px;
+}
+.preset-order-fields { display: grid; gap: var(--s-2); }
+.preset-order-fields input, .preset-order-fields select { width: 100%; }
+.preset-name { font-weight: 700; }
+.preset-order-title {
+  font-size: var(--t-small); font-weight: 750; letter-spacing: 0.14em; text-transform: uppercase; color: var(--c-accent);
+  padding-top: var(--s-1);
+}
+.preset-order-list {
+  flex: 1; min-height: 0; overflow-y: auto;
+  list-style: none; margin: 0; padding: 0;
+  display: flex; flex-direction: column; gap: 2px;
+}
+.preset-order-empty { color: var(--c-ink-2); font-size: var(--t-small); line-height: 1.45; padding: var(--s-2) 0; }
+.preset-order-row {
+  display: grid; grid-template-columns: 2.2em minmax(0, 1fr) auto 3.6em 22px; align-items: center; gap: var(--s-2);
+  padding: 3px var(--s-2);
+  background: var(--shop-inset); border: 1px solid transparent; border-radius: 3px;
+  font-size: var(--t-small);
+}
+.preset-order-row:hover { border-color: var(--shop-line); }
+.preset-order-index { color: var(--c-ink-3); text-align: right; }
+.preset-order-text { min-width: 0; display: grid; }
+.preset-order-text b { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 650; }
+.preset-order-detail { color: var(--c-ink-2); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.preset-order-cost { color: var(--c-gold); white-space: nowrap; }
+.preset-order-sum { color: var(--c-ink-3); text-align: right; }
+.shop .preset-order-drop {
+  width: 22px; min-height: 22px; padding: 0;
+  border: 0; background: transparent; color: var(--c-ink-3); font-size: 15px; line-height: 1;
+}
+.shop .preset-order-drop:hover:not(:disabled) { color: var(--c-bad); background: transparent; }
+.preset-order-foot {
+  display: flex; align-items: center; justify-content: space-between; gap: var(--s-2);
+  padding-top: var(--s-2); border-top: 1px solid var(--shop-line);
+}
+.preset-order-total { color: var(--c-gold); font-weight: 700; }
+.shop .preset-save { border-color: var(--c-accent-dim); color: var(--c-accent); }
+
+/* ---- match shop: the pause control of auto-buy ---- */
+.shop .autobuy-toggle { max-width: 34ch; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.shop .autobuy-toggle[aria-pressed="true"] { border-color: var(--c-warn); color: var(--c-warn); }
+
+/* ---- passing build orders on: file, drop, clipboard ---- */
+.preset-actions { display: flex; flex-wrap: wrap; gap: var(--s-2); }
+.preset-item { flex-wrap: wrap; }
+.preset-share-note { margin: 0; }
+.preset-share-status {
+  margin: 0; padding: var(--s-2) var(--s-3);
+  border: 1px solid var(--c-accent-dim); border-radius: 3px; background: var(--c-accent-wash);
+  font-size: var(--t-small); overflow-wrap: anywhere;
+}
+.menu-tile-presets.is-drop { outline: 2px dashed var(--c-accent); outline-offset: -2px; }
+.shop.preset-editor.is-drop .shop-window { outline: 2px dashed var(--c-accent); outline-offset: -4px; }
+.preset-order-share { display: flex; gap: var(--s-2); }
+.preset-order-share .editor-link { flex: 1; }
+
+/* Entries that do not fit (entries.ts): kept in the list, marked with the reason; a repeat from an older build
+   order offers to be kept as a second copy. A further copy the player bought is marked as such. */
+.preset-order-row.has-problem { border-color: var(--c-warn); }
+.preset-order-row.has-problem .preset-order-cost { color: var(--c-ink-3); }
+.preset-order-problem { color: var(--c-warn); white-space: normal; line-height: 1.35; }
+.shop .preset-order-keep { justify-self: start; margin-top: 2px; min-height: 20px; padding: 0 var(--s-2); font-size: var(--t-small); }
+.preset-order-row.further-copy b { color: var(--c-warn); }
+.preset-item-warning { color: var(--c-warn); font-size: var(--t-small); line-height: 1.35; }

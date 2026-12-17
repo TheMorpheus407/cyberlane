@@ -1,0 +1,2 @@
+# The seam's adapters: the socket on native/net, the file store, the door that catches every exception.
+client/seam/*

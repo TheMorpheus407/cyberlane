@@ -1,0 +1,38 @@
+runtime: the embedded interpreter is Lua 5.4
+standard library: exactly the listed names are there
+escape: files, processes, the debug library, loaders and bytecode are not reachable
+escape: require gives only declared modules and the helper library
+escape: a precompiled chunk is refused when the package is locked
+escape: the text metatable cannot be read or replaced, and text methods are the sandbox's
+escape: nothing of the host is inside the Lua state
+escape: view tables that are reused between windows are read-only
+budget: a plain endless loop is stopped
+budget: shielded by pcall is stopped
+budget: nested pcall is stopped
+budget: inside a coroutine is stopped
+budget: many coroutines is stopped
+budget: in an error handler is stopped
+budget: in a comparator is stopped
+budget: in a metamethod is stopped
+budget: in a to-be-closed variable is stopped
+budget: in a handler after the budget error is stopped
+budget: in __tostring of an error is stopped
+budget: recursion without end is stopped
+budget: a goto loop is stopped
+budget: finalizers, which Lua would run outside the budget, are refused
+budget: a script that swallows the budget error and returns is halted all the same
+budget: a window inside the budget is not disturbed, and the count is deterministic
+time: few instructions can take long, and only the optional time limit ends that
+budget: loading the package and on_start have their own budget
+memory: a growing table is stopped at the limit
+memory: texts that double is stopped at the limit
+memory: many long texts is stopped at the limit
+memory: a hog that swallows the error is stopped at the limit
+memory: a huge concat is stopped at the limit
+crash: an error in the script halts it with the place and a stack trace
+crash: odd error values, deep recursion and runaway output do not take the host down
+crash: a syntax error or a failing module is reported at the start
+determinism: the same script, seed and views give the same random numbers and table order
+lock: the package is hashed, and the hash follows every part of it
+lock: a package with undeclared, missing or misnamed parts is refused with every reason
+lock: nothing can be loaded after the start
