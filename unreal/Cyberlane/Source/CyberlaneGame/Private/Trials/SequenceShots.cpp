@@ -72,7 +72,7 @@ struct FSequenceShots {
     if (bClose) Rig->DebugPose(ClosePitch, CyberlaneCamera::FovDegrees, CloseDistance);
     if (Watch >= 0 || bClose) Rig->JumpTo(Last.X, Last.Y);
     if (!bStarted || Replay->Now() < NextAt) return;
-    const FString File = FString::Printf(TEXT("%s-%06d.png"), *(FPaths::GetPath(Base) / FPaths::GetBaseFilename(Base)), FMath::RoundToInt(Replay->Now() * 1000.0));
+    const FString File = FString::Printf(TEXT("%s-%06d.png"), *(FPaths::GetPath(Base) / FPaths::GetBaseFilename(Base)), FMath::RoundToInt32(Replay->Now() * 1000.0));
     FScreenshotRequest::RequestScreenshot(File, false, false);
     ++Taken;
     while (NextAt <= Replay->Now()) NextAt += Step;

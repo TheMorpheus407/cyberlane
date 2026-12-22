@@ -192,10 +192,10 @@ void ACyberlaneGameMode::TickLive(float DeltaSeconds) {
     const int32 N = FrameMs.Num();
     float Sum = 0;
     for (float F : FrameMs) Sum += F;
-    const FString File = FPaths::GetPath(ShotFile) / FString::Printf(TEXT("%s-%04d.png"), *FPaths::GetBaseFilename(ShotFile), FMath::RoundToInt(Moments[MomentIndex]));
+    const FString File = FPaths::GetPath(ShotFile) / FString::Printf(TEXT("%s-%04d.png"), *FPaths::GetBaseFilename(ShotFile), FMath::RoundToInt32(Moments[MomentIndex]));
     const UCyberlaneFiguresSubsystem* Figures = GetWorld()->GetSubsystem<UCyberlaneFiguresSubsystem>();
     UE_LOG(LogCyberlane, Display, TEXT("CYBERLANE live %d:%02d: %d bodies, %d structures, frame time ms mean %.2f, p99 %.2f, max %.2f over %d frames (%.1f fps mean) -> %s"),
-      FMath::RoundToInt(Moments[MomentIndex]) / 60, FMath::RoundToInt(Moments[MomentIndex]) % 60, Figures->NumBodies(), Figures->NumStructures(),
+      FMath::RoundToInt32(Moments[MomentIndex]) / 60, FMath::RoundToInt32(Moments[MomentIndex]) % 60, Figures->NumBodies(), Figures->NumStructures(),
       N ? Sum / N : 0.f, N ? FrameMs[FMath::Min(N - 1, N * 99 / 100)] : 0.f, N ? FrameMs[N - 1] : 0.f, N, N ? 1000.f * N / Sum : 0.f, *File);
     FScreenshotRequest::RequestScreenshot(File, false, false);
     FrameMs.Reset();

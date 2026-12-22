@@ -113,7 +113,7 @@ void ACyberlaneStandInHUD::DrawHUD() {
         Y += 30;
       }
       if (F.loading.phase == LoadingPhase::Countdown)
-        Line(FString::Printf(TEXT("%d"), FMath::Max(1, FMath::CeilToInt(F.loading.countdownEndsAt - F.now))), Y + 40, 5.f);
+        Line(FString::Printf(TEXT("%d"), FMath::Max(1, FMath::CeilToInt32(F.loading.countdownEndsAt - F.now))), Y + 40, 5.f);
       else
         Line(Wide(F.loading.status), Y + 40, 1.4f, FLinearColor(0.7f, 0.7f, 0.75f));
       Line(TEXT("(stand-in for the loading screen)"), 650, 1.f, FLinearColor(0.45f, 0.45f, 0.5f));
@@ -259,7 +259,7 @@ void ACyberlaneStandInHUD::DrawMatchStandIn(const Frame& F, UCyberlaneMatchSubsy
   MeterRow(Me.bandwidth, Y0 + 40 * S, 14 * S, FLinearColor(0.7f, 0.4f, 0.95f), TEXT("Bandwidth"));
   DrawText(FString::Printf(TEXT("%d Credits"), FMath::RoundToInt(Me.credits)), FLinearColor(1.f, 0.85f, 0.35f), X0 + PanelW + 18 * S, Y0, Font, 1.1f * S);
   if (!Me.alive) {
-    const int32 Left = FMath::Max(0, FMath::CeilToInt(Me.respawnAt - F.now));
+    const int32 Left = FMath::Max(0, FMath::CeilToInt32(Me.respawnAt - F.now));
     Centred(FString::Printf(TEXT("Down. Back in %d s"), Left), W / 2, H * 0.3f, 2.4f, FLinearColor(1.f, 0.5f, 0.5f));
   }
   // Only what the build can hold a Program in: a slot with a key or a Program.

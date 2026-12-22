@@ -10,8 +10,39 @@ import os
 import runpy
 import sys
 import traceback
+import types
 
 import unreal
+
+_real_unreal = unreal
+
+
+class _MaterialEditingProxy:
+    """Delegates MaterialEditingLibrary, but lets recompile_material pass under -nullrhi (UE 5.9 raises)."""
+
+    def __getattr__(self, name):
+        return getattr(_real_unreal.MaterialEditingLibrary, name)
+
+    def recompile_material(self, material):
+        try:
+            return _real_unreal.MaterialEditingLibrary.recompile_material(material)
+        except Exception as error:
+            if "no renderer" in str(error):
+                _real_unreal.log_warning("CYBERLANE_MATERIAL recompile skipped without renderer: " + str(error))
+                return False
+            raise
+
+
+class _UnrealProxy(types.ModuleType):
+    def __getattr__(self, name):
+        if name == "MaterialEditingLibrary":
+            return _MaterialEditingProxy()
+        return getattr(_real_unreal, name)
+
+
+# The scripts run below `import unreal`; hand them this proxy so their material recompiles do not abort on UE 5.9
+# when the editor has no renderer (-nullrhi, how a delivery's asset steps run). The cook compiles the shaders.
+sys.modules["unreal"] = _UnrealProxy("unreal")
 
 script = os.path.abspath(sys.argv[1])
 name = os.path.basename(script)

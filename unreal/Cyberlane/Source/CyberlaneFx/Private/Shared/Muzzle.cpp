@@ -1,6 +1,7 @@
 // The flash at the bore of a structure or of a unit without a kit when its shot leaves.
 // docs/unreal/modules/fx/shared.md, "Muzzle.cpp"; Fx.md 7.1 (`shared.muzzle`: the dispatch gives the muzzle point,
 // the plume's direction and the radius, 0.28 m times the scale). Browser reference: vfx.ts:81-92, game.ts:4244, 4259-4262.
+#include "Runtime/Muzzle.h"
 #include "CyberlaneAbilityRegistry.h"
 #include "CyberlaneFxRuntime.h"
 #include "Shared/Particles.h"
