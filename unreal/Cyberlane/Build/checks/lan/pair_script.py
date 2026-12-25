@@ -1,7 +1,8 @@
+
 #!/usr/bin/env python3
 """The input script of one player of a whole match in the local network (pair.sh plays it on two machines).
 
-  pair_script.py <host|guest> <list|address> [--minutes 10.5] [--figure sudo] [--seat N] [--sound]
+  python3 pair_script.py <host|guest> <list|address> [--minutes 10.5] [--figure sudo] [--seat N]
 
 Both players act by the match's clock, so their logs line up: each buys three Programs and an Augment, fights up the
 top lane toward the other team (the two humans meet in the middle when they sit in opposite teams), casts every ten
