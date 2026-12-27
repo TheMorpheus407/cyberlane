@@ -9,7 +9,7 @@
 #   options    --compiler clang|gcc   (default clang)
 #              --type <CMake build type>   (default RelWithDebInfo)
 #              --sanitize             address and undefined-behaviour sanitizers, in a build directory of its own
-#              --jobs <n>             (default: all processors)
+#              --jobs <n>             (default: all processors, 4 if detection fails)
 #              --remote <host>        copy native/ and content/ to the host (an ssh name) and run there, when this
 #                                     machine should build nothing heavy
 #              --ephemeral            use a fresh remote directory and remove it on exit
@@ -17,7 +17,7 @@
 # Exit code: 0 if everything asked for succeeded.
 set -euo pipefail
 ROOT=$(cd "$(dirname "$0")/.." && pwd)
-COMPILER=clang; TYPE=RelWithDebInfo; SANITIZE=OFF; JOBS=$(nproc); REMOTE=""; EPHEMERAL=0; FORWARD=()
+COMPILER=clang; TYPE=RelWithDebInfo; SANITIZE=OFF; JOBS=""; REMOTE=""; EPHEMERAL=0; FORWARD=()
 while [ $# -gt 0 ]; do
   case "$1" in
     --compiler) COMPILER=$2; FORWARD+=("$1" "$2"); shift 2;;
@@ -81,6 +81,26 @@ if [ -n "$REMOTE" ]; then
   # A format run changes sources: bring them back.
   if [ "$COMMAND" = format ]; then rsync -a --exclude /out "$REMOTE:$DEST/native/" "$ROOT/native/"; fi
   exit $RC
+fi
+
+# Only a local build needs a job count, and an explicit --jobs always wins: detect
+# after parsing (and after --remote forwarding) so a machine without nproc, such as
+# stock macOS, can still start. Each probe is guarded so set -e cannot kill the
+# script, and a non-positive-integer result falls through to the next probe.
+if [ -z "$JOBS" ]; then
+  for probe in nproc sysctl getconf; do
+    command -v "$probe" >/dev/null 2>&1 || continue
+    case "$probe" in
+      nproc) JOBS=$(nproc 2>/dev/null) || JOBS="";;
+      sysctl) JOBS=$(sysctl -n hw.ncpu 2>/dev/null) || JOBS="";;
+      getconf) JOBS=$(getconf _NPROCESSORS_ONLN 2>/dev/null) || JOBS="";;
+    esac
+    case "$JOBS" in
+      ''|*[!0-9]*|0) JOBS="";;
+      *) break;;
+    esac
+  done
+  [ -n "$JOBS" ] || JOBS=4
 fi
 
 case "$COMPILER" in
