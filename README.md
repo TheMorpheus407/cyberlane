@@ -22,7 +22,7 @@ Cyberlane is in early development. Things break; the open points are in the issu
 | `docs/` | Designs: `docs/unreal/architecture.md` first, then `docs/unreal/modules/` (one design per engine module), `docs/unreal/shipping.md` (build and delivery), `docs/spec/`, `docs/rules/`, `docs/design/`, `docs/characters/`, `docs/scripting/`. |
 | `tools/` | `tools/design` draws the maps; `tools/public-check` keeps private material out of this repository; `tools/legacy-check` keeps the frozen legacy from changing or growing. |
 
-## Building and running
+## Building and running the game
 
 There are two builds. The rules, the server and the tools build with CMake and need no engine. The game itself needs
 Unreal Engine 5.8 and a graphics card with Vulkan (Linux) or Direct3D 12 (Windows).
