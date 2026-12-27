@@ -120,3 +120,6 @@ names and marks.
 You may copy and reuse the Higgsfield-generated assets under the [asset terms](LICENSING.md#assets).
 The assets are outside the AGPL. The restrictions on AI training and branding apply. Third-party code and
 fonts retain [their own licences](THIRD_PARTY_NOTICES.md).
+
+If this is your first build, run the native build and test script before opening the Unreal project. The native build needs no engine and gives a quick check of your compiler and tools before the larger Unreal import and first level build.
+
