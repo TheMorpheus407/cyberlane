@@ -97,6 +97,57 @@ CL_TEST("lobby: create, join by code, seats, host rights, mode change, start wit
   server->close();
 }
 
+/** Names of the bots in a roster, in the order of the seats. */
+static base::Array<std::string> botNames(base::Ref<protocol::MatchStart> start);
+static base::Array<std::string> botNames(base::Ref<protocol::MatchStart> start) {
+  return start->roster.filter([](base::Ref<protocol::RosterEntry> r) { return r->bot != base::none; }).map([](base::Ref<protocol::RosterEntry> r) {
+    return r->name;
+  });
+}
+
+/** Starts a match with one human, bots on every other seat, and returns what the human is told at the start. */
+static base::Ref<protocol::MatchStart> startAlone(base::Ref<RunningServer> server, std::string name, std::string mode, std::string map);
+static base::Ref<protocol::MatchStart> startAlone(base::Ref<RunningServer> server, std::string name, std::string mode, std::string map) {
+  const auto a = connect(server->wsUrl, name);
+  a->send(json({{"t", "create"}, {"mode", mode}, {"map", map}}));
+  a->until([&] { return a->room != base::none; }, 5000, "room");
+  a->send(json({{"t", "start"}}));
+  a->until([&] { return a->start != base::none; }, 5000, "start");
+  const auto start = *a->start;
+  a->close();
+  return start;
+}
+
+CL_TEST("lobby: bots of the same role in one match have distinct names, a role that appears once keeps its plain name") {
+  const auto server = startServer(base::make<ServerOptions>({.port = 0, .speed = 5, .log = quiet}));
+  try {
+    const auto names = botNames(startAlone(server, "Alice", "4v4", "district"));
+    test::equal(names.length(), 7);
+    test::equal(base::Set<std::string>::from(names).size(), 7, "every bot can be told from the others");
+    test::equal(names[0], "laner bot", "the first bot of a role keeps the plain name");
+    test::deepEqual(botNames(startAlone(server, "Alice", "1v1", "backstreet")), base::Array<std::string>{"laner bot"});
+    sleep(50);
+  } catch (...) {
+    server->close();
+    throw;
+  }
+  server->close();
+}
+
+CL_TEST("lobby: a bot does not take the name of a player") {
+  const auto server = startServer(base::make<ServerOptions>({.port = 0, .speed = 5, .log = quiet}));
+  try {
+    const auto start = startAlone(server, "laner bot", "1v1", "backstreet");
+    test::equal(start->roster[0]->name, "laner bot", "the player keeps their name");
+    test::deepEqual(botNames(start), base::Array<std::string>{"laner bot 2"});
+    sleep(50);
+  } catch (...) {
+    server->close();
+    throw;
+  }
+  server->close();
+}
+
 CL_TEST("lobby: the host leaving hands the room on; the last member leaving closes it and its match") {
   const auto server = startServer(base::make<ServerOptions>({.port = 0, .speed = 5, .log = quiet}));
   try {

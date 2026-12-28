@@ -405,13 +405,28 @@ base::Ref<protocol::MatchStart> Room::matchStart(double seat) {
   const auto match = this->match;
   if (!match) throw base::Error("no match running");
   const auto ctx = match->ctx;
+  const auto playerName = [&](double i) {
+    return seats[i] ? seats[i]->name : base::cat("Player ", i + 1);
+  };
+  // Bots are named after their role. A name that a player or an earlier seat has gets a number: "tank bot", "tank bot 2".
+  base::Set<std::string> taken;
+  match->seats.forEach([&](SeatPlan plan, double i) {
+    if (!plan.tryAs<SeatPlanBot>()) taken.add(playerName(i));
+  });
+  const auto botName = [&](std::string role) {
+    const auto plain = base::cat(role, " bot");
+    auto name = plain;
+    for (double n = 2; taken.has(name); n++) name = base::cat(plain, " ", n);
+    taken.add(name);
+    return name;
+  };
   const auto roster = match->seats.map([&](SeatPlan plan, double i) {
     const auto bot = plan.tryAs<SeatPlanBot>();
     const auto figure = matchFigures.get(i);
     const auto entry =
         base::make<protocol::RosterEntry>({.seat = i,
                                            .team = teamOf(i),
-                                           .name = bot ? base::cat(bot->bot, " bot") : (seats[i] ? seats[i]->name : base::cat("Player ", i + 1)),
+                                           .name = bot ? botName(bot->bot) : playerName(i),
                                            .bot = bot ? base::Null<std::string>(bot->bot) : base::none,
                                            .figure = figure.has() ? *figure : protocol::FIGURES()[base::mod(i, protocol::FIGURES().length())]});
     const auto script = matchScripts.get(i).orElse(base::none);
