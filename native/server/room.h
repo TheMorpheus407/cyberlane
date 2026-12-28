@@ -73,6 +73,8 @@ class Room : public base::Self {
   base::Array<base::Null<std::string>> owners = {};
   /** The Operative of every seat while a match runs (fixed at the start, so that a reconnect sees the same cast). */
   base::Array<protocol::FigureId> matchFigures = {};
+  /** The name of every bot by seat while a match runs (none: a human's seat), fixed at the start like the figures. */
+  base::Array<base::Null<std::string>> matchBotNames = {};
 
  public:
   /**
@@ -128,6 +130,11 @@ class Room : public base::Self {
 
  private:
   base::Ref<BotForResult> botFor(double seat);
+  /**
+   * The names of the bots, after their role. A name that a player or an earlier bot has gets a number: "tank bot",
+   * "tank bot 2".
+   */
+  base::Array<base::Null<std::string>> botNames(base::Array<SeatPlan> plans);
   sim::TeamName teamOf(double seat);
 
  public:
