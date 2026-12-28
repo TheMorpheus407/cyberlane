@@ -148,6 +148,36 @@ CL_TEST("lobby: a bot does not take the name of a player") {
   server->close();
 }
 
+CL_TEST("lobby: the bots keep their names for the whole match, also for a player who reconnects after another one left") {
+  const auto server = startServer(base::make<ServerOptions>({.port = 0, .speed = 5, .log = quiet}));
+  try {
+    const auto a = connect(server->wsUrl, "laner bot");
+    a->send(json({{"t", "create"}, {"mode", "4v4"}, {"map", "district"}}));
+    a->until([&] { return a->room != base::none; }, 5000, "room");
+    const auto b = connect(server->wsUrl, "Bob");
+    b->send(json({{"t", "join"}, {"code", a->room->code}}));
+    b->until([&] { return b->room != base::none; }, 5000, "join");
+    a->send(json({{"t", "start"}}));
+    b->until([&] { return b->start != base::none; }, 5000, "start");
+    const auto names = botNames(*b->start);
+    test::ok(!names.includes("laner bot"), "the player holds the plain name at the start");
+
+    a->send(json({{"t", "leave"}}));
+    a->until([&] { return !a->last("lobby").isUndefined(); }, 5000, "a in no room");
+    b->close();
+    const auto again = connect(server->wsUrl, "Bob", b->token);
+    again->until([&] { return again->start != base::none; }, 5000, "start after the reconnect");
+    test::deepEqual(botNames(*again->start), names);
+    again->close();
+    a->close();
+    sleep(50);
+  } catch (...) {
+    server->close();
+    throw;
+  }
+  server->close();
+}
+
 CL_TEST("lobby: the host leaving hands the room on; the last member leaving closes it and its match") {
   const auto server = startServer(base::make<ServerOptions>({.port = 0, .speed = 5, .log = quiet}));
   try {

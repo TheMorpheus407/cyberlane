@@ -349,6 +349,7 @@ void Room::begin() {
   };
   const auto match = base::create<LiveMatch>(opts);
   matchFigures = figures();
+  matchBotNames = botNames(plans);
   // Level and claims are fixed with the start: what the room showed is what the match is played under.
   matchAutomation = automation;
   matchScripts = seats.map([&](base::Null<base::Ref<Session>> s, double seat) { return s ? claimOf(*s, seat) : base::none; });
@@ -400,33 +401,33 @@ base::Null<protocol::ErrorCode> Room::loaded(base::Ref<Session> s, base::Null<do
   return base::none;
 }
 
+base::Array<base::Null<std::string>> Room::botNames(base::Array<SeatPlan> plans) {
+  base::Set<std::string> taken;
+  for (const auto& s : seats)
+    if (s) taken.add(s->name);
+  return plans.map([&](SeatPlan plan) -> base::Null<std::string> {
+    const auto bot = plan.tryAs<SeatPlanBot>();
+    if (!bot) return base::none;
+    const auto plain = base::cat(bot->bot, " bot");
+    auto name = plain;
+    for (double n = 2; taken.has(name); n++) name = base::cat(plain, " ", n);
+    taken.add(name);
+    return name;
+  });
+}
+
 /** What a seated player is told when the match starts, or again after a reconnect. */
 base::Ref<protocol::MatchStart> Room::matchStart(double seat) {
   const auto match = this->match;
   if (!match) throw base::Error("no match running");
   const auto ctx = match->ctx;
-  const auto playerName = [&](double i) {
-    return seats[i] ? seats[i]->name : base::cat("Player ", i + 1);
-  };
-  // Bots are named after their role. A name that a player or an earlier seat has gets a number: "tank bot", "tank bot 2".
-  base::Set<std::string> taken;
-  match->seats.forEach([&](SeatPlan plan, double i) {
-    if (!plan.tryAs<SeatPlanBot>()) taken.add(playerName(i));
-  });
-  const auto botName = [&](std::string role) {
-    const auto plain = base::cat(role, " bot");
-    auto name = plain;
-    for (double n = 2; taken.has(name); n++) name = base::cat(plain, " ", n);
-    taken.add(name);
-    return name;
-  };
   const auto roster = match->seats.map([&](SeatPlan plan, double i) {
     const auto bot = plan.tryAs<SeatPlanBot>();
     const auto figure = matchFigures.get(i);
     const auto entry =
         base::make<protocol::RosterEntry>({.seat = i,
                                            .team = teamOf(i),
-                                           .name = bot ? botName(bot->bot) : playerName(i),
+                                           .name = bot ? *matchBotNames[i] : (seats[i] ? seats[i]->name : base::cat("Player ", i + 1)),
                                            .bot = bot ? base::Null<std::string>(bot->bot) : base::none,
                                            .figure = figure.has() ? *figure : protocol::FIGURES()[base::mod(i, protocol::FIGURES().length())]});
     const auto script = matchScripts.get(i).orElse(base::none);
@@ -473,6 +474,7 @@ void Room::ended(base::Ref<LiveMatch> m) {
   if (kind == RoomKind::queue && services->onQueueMatchEnd.has()) (*services->onQueueMatchEnd)(base::self(this), m);
   owners = {};
   matchFigures = {};
+  matchBotNames = {};
   matchScripts = {};
   seatAccounts = {};
   leftSeats = {};
