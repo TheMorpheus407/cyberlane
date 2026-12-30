@@ -25,7 +25,8 @@ case "$cmd" in
       rsync -a "$work/sheet-$view.remote.json" "$AT$REL/clips/sheet-$view.json"
       rsync -a "$work/scene-$view.json" "$AT$REL/clips/scene-$view.json"
       "$HERE/remote.sh" run "rm -f \$U/clips/stills/$view-*; \$UE_ROOT/Engine/Binaries/Linux/UnrealEditor \$PROJECT -game -windowed -ResX=3440 -ResY=1440 -ForceRes -CyberlaneScene=\$U/clips/scene-$view.json -CyberlaneShot=\$U/clips/none.png -CyberlaneWarmup=999999 -CyberlaneClipSheet=\$U/clips/sheet-$view.json -RenderOffscreen -unattended -nosplash -nosound -stdout -trace=off -notraceserver > \$U/logs/clips-$view.log 2>&1; echo exit \$?; grep -E 'CYBERLANE clip|Fatal|Error: ' \$U/logs/clips-$view.log | cut -c1-300 | tail -12; ls \$U/clips/stills/$view-*.png | wc -l"
-      rsync -a "$AT$REL/clips/stills/$view-*" "$work/stills/"
+      # A filter, not a wildcard in the path: that one arrives nowhere when the build machine is this one (remote.sh, stills).
+      rsync -a --include "/$view-*" --exclude '*' "$AT$REL/clips/stills/" "$work/stills/"
     done ;;
   reference)
     work=$1; shift

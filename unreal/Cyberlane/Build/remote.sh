@@ -82,6 +82,12 @@ sync() {
     remote "for d in World Materials; do [ -e \$U/Cyberlane/Content/\$d ] || ln -s \$M/Cyberlane/Content/\$d \$U/Cyberlane/Content/\$d; done"
   fi
 }
+# The stills <prefix>-*.png of the copy into a folder here: stills <prefix> <out dir>. By a filter and not by a wildcard
+# in the path: rsync has that expanded by the other machine's shell, and there is none when the build machine is this one.
+stills() {
+  mkdir -p "$2"
+  rsync -a --include "/$1-*.png" --exclude '*' "$AT$REL/" "$2/"
+}
 # -trace=off -notraceserver: the trace thread crashed three editor starts in a row (SIGSEGV in
 # Writer_UpdateControl while the trace server was being forked); nothing here uses Unreal Insights. -notracethreading:
 # the same crash came back later (the trace's own thread logged while the editor made its console output device);
@@ -195,8 +201,7 @@ case "$cmd" in
       *) rsync -a "$replay" "$AT$REL/live.replay.jsonl" ;;
     esac
     remote "rm -f \$U/live-*.png; \$UE_ROOT/Engine/Binaries/Linux/UnrealEditor \$PROJECT -game -windowed -ResX=$rx -ResY=$ry -ForceRes -CyberlaneScene=\$U/scene-live.json -CyberlaneReplay=$rfile -CyberlaneMoments=$moments -CyberlaneShot=\$U/live.png -CyberlaneWarmup=$warm ${CYBERLANE_GAME_ARGS:-} $EDITOR_ARGS > \$U/logs/live.log 2>&1 & echo \$! > \$U/logs/live.pid; wait \$!; echo exit \$?; grep -E 'CYBERLANE|Fatal|Error: |error X' \$U/logs/live.log | cut -c1-420 | tail -\${LINES_OUT:-40}; ls \$U/live-*.png | wc -l"
-    mkdir -p "$outdir"
-    rsync -a "$AT$REL/live-*.png" "$outdir/" ;;
+    stills live "$outdir" ;;
   play)
     # The game as it starts (menu, loading, match), driven by a script of inputs (Build/checks/*.input); every intent
     # is logged with what the client would send. Stills the script asks for come back as <out dir>/play-<name>.png.
@@ -213,8 +218,7 @@ case "$cmd" in
       *) rsync -a "$replay" "$AT$REL/live.replay.jsonl" ;;
     esac
     remote "rm -f \$U/play-*.png; timeout 900 \$UE_ROOT/Engine/Binaries/Linux/UnrealEditor \$PROJECT -game -windowed -ResX=${RESX:-3440} -ResY=${RESY:-1440} -ForceRes -CyberlaneScene=\$U/scene-live.json ${rfile:+-CyberlaneReplay=$rfile} -CyberlaneInput=\$U/play.input -CyberlaneShot=\$U/play.png -CyberlaneLogIntents $* $EDITOR_ARGS > \$U/logs/play.log 2>&1; echo exit \$?; grep -E 'CYBERLANE|Fatal|Error: ' \$U/logs/play.log | sed 's/^\\[[^]]*\\]\\[[ 0-9]*\\]//' | cut -c1-\${COLS:-260} | tail -\${LINES_OUT:-120}"
-    mkdir -p "$outdir"
-    rsync -a "$AT$REL/play-*.png" "$outdir/" 2>/dev/null || true ;;
+    stills play "$outdir" ;;   # none when the script asks for none
   server)
     # The match server for checks: the C++ server cyberlane_server (native/server, the one the delivered game runs),
     # built with the engine's toolchain into <copy>/native-ue, on the build machine bound to 127.0.0.1.
