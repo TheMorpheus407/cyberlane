@@ -1,5 +1,5 @@
-// npm run match -- --map district --mode 4v4 --seed 1 [--out <dir>] [--max-minutes 90] [--no-log]
-// Writes <map>-<mode>-seed<n>.log.jsonl and .summary.json to packages/league/out/matches unless --out is given.
+// cl-league match --map district --mode 4v4 --seed 1 [--out <dir>] [--max-minutes 90] [--no-log]
+// Writes <map>-<mode>-seed<n>.log.jsonl and .summary.json to native/out/league/matches unless --out is given.
 // Exit code: 0 a Core was destroyed, 2 stopped by the safety limit (failed run) or a script was halted, 1 error.
 #include "league/cli/match.h"
 
@@ -17,9 +17,9 @@ namespace cl::league {
 
 static std::string DEFAULT_OUT();
 
-// Logs go below the league package unless --out says otherwise (the folder is ignored by git).
+// Logs go below the build folder unless --out says otherwise (it is ignored by git).
 static std::string DEFAULT_OUT() {
-  static thread_local const std::string value = base::repoPath("packages/league/out/matches");
+  static thread_local const std::string value = base::repoPath("native/out/league/matches");
   return value;
 }
 

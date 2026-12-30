@@ -17,6 +17,21 @@ struct ReachableResult {
 };
 CL_FIELDS(ReachableResult, x, y);
 
+/** Where a move order ends, for its marker. */
+struct MoveEnd {
+  double x;
+  double y;
+  /** The click was snapped to where the Operative already stands: the order leads nowhere. */
+  bool refused;
+};
+CL_FIELDS(MoveEnd, x, y, refused);
+
+/**
+ * The marker of an order from (fromX, fromY) to a click at (x, y) that walks `route` (flat x, y pairs): the route's
+ * last point, or the click itself, refused, if snapping it to walkable ground left the Operative where it is.
+ */
+base::Ref<MoveEnd> moveEnd(double fromX, double fromY, double x, double y, base::Array<double> route);
+
 class Nav {
  public:
   const base::Ref<sim::Grid> grid;

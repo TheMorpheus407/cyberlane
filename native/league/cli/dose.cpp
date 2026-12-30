@@ -1,9 +1,9 @@
-// node packages/league/src/cli/dose.ts --objective relay|wrecker|BITE|OVERCLOCK|ESCORT --factor 2 [--alone]
-// node packages/league/src/cli/dose.ts --off
+// cl-league dose --objective relay|wrecker|BITE|OVERCLOCK|ESCORT --factor 2 [--alone]
+// cl-league dose --off
 //
 // Prints a patch for CYBERLANE_BALANCE that scales the effect of one neutral objective (M5), for dose curves:
 //
-//   CYBERLANE_BALANCE="$(npm run -s dose -- --objective relay --factor 2)" npm run scripts -- duel ...
+//   CYBERLANE_BALANCE="$(cl-league dose --objective relay --factor 2)" cl-league scripts duel ...
 //
 // What "the effect" is, per objective:
 //   relay      the income per second (its sight is not scaled)
@@ -99,7 +99,8 @@ double doseMain(base::Array<std::string> argv) {
     return 0;
   }
   if (args->options.get("objective").orElse("").empty()) {
-    base::consoleError("usage: dose.ts --objective relay|wrecker|BITE|OVERCLOCK|ESCORT --factor <number> [--alone]   or   dose.ts --off");
+    base::consoleError(
+        "usage: cl-league dose --objective relay|wrecker|BITE|OVERCLOCK|ESCORT --factor <number> [--alone]   or   cl-league dose --off");
     return 1;
   }
   const auto balance = base::parse<base::Ref<sim::BalanceData>>(base::readTextFile(joinPath(CONTENT_DIR(), "balance.json")));

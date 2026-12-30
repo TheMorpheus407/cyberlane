@@ -470,7 +470,7 @@ CL_TEST("websocket: after a broken frame the connection closes as soon as the ot
   raw->send(std::string("\x81\x02hi", 4) + std::string("\x88\x82\0\0\0\0\x03\xe8", 8));
   test::ok(runUntil([&] { return server.closeCodes.length() == 1; }, 1000), "closed within a second");
   const double cpuMs = static_cast<double>(std::clock() - cpu) * 1000.0 / static_cast<double>(CLOCKS_PER_SEC);
-  test::ok(cpuMs < 500, "the processor was not kept busy (" + std::to_string(cpuMs) + " ms)");
+  test::ok(cpuMs < test::timeLimit(500), "the processor was not kept busy (" + std::to_string(cpuMs) + " ms)");
   test::ok(raw->got.find(std::string("\x88\x02\x03\xea", 4)) != std::string::npos, "the close frame said 1002");
   test::deepEqual(server.errors, base::Array<std::string>{"MASK must be set"});
   test::equal(server.closeCodes[0], CLOSE_ABNORMAL);
@@ -501,8 +501,8 @@ CL_TEST("websocket: a sender of tiny frames does not hold up another connection"
     slowest = std::max(slowest, now() - sent);
   }
   clearInterval(pump);
-  test::ok(server.empties > 100000, "the tiny frames were taken meanwhile (" + std::to_string(server.empties) + ")");
-  test::ok(slowest < 50, "every answer within 50 ms (the slowest took " + std::to_string(slowest) + " ms)");
+  test::ok(server.empties > 100000 / test::TIME_FACTOR, "the tiny frames were taken meanwhile (" + std::to_string(server.empties) + ")");
+  test::ok(slowest < test::timeLimit(50), "every answer in time (the slowest took " + std::to_string(slowest) + " ms)");
   flood->end();
 }
 

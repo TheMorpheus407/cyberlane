@@ -3,6 +3,8 @@
 // server makes on top (mirrored search for team B, bending the last leg for a nearby new goal) are copied from
 // packages/sim/src/systems/movement.ts and must follow it.
 #include "client/game/nav.h"
+
+#include "base/inexact.h"
 #include "sim/content/data.h"
 #include "sim/world/grid.h"
 #include "sim/world/pathfind.h"
@@ -10,6 +12,18 @@
 namespace cl::client {
 
 constexpr double RETARGET_RADIUS = 3;
+/** A snapped order that ends this close to the Operative (metres) goes nowhere. */
+constexpr double NOWHERE_RADIUS = 1;
+
+base::Ref<MoveEnd> moveEnd(double fromX, double fromY, double x, double y, base::Array<double> route) {
+  const double n = route.length();
+  if (n < 2) return base::make<MoveEnd>({.x = x, .y = y, .refused = false});
+  const double endX = route[n - 2];
+  const double endY = route[n - 1];
+  const bool snapped = endX != x || endY != y;
+  if (snapped && base::inexact::hypot(endX - fromX, endY - fromY) <= NOWHERE_RADIUS) return base::make<MoveEnd>({.x = x, .y = y, .refused = true});
+  return base::make<MoveEnd>({.x = endX, .y = endY, .refused = false});
+}
 
 Nav::Nav(base::Ref<sim::MapData> map, base::Ref<sim::BalanceData> balance, sim::TeamName team)
     : grid([&] {

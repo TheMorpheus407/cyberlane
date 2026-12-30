@@ -594,7 +594,10 @@ void Match::orderMove(double x, double y, bool marker, bool internal) {
   const bool routed = this->predictor->issueMove(n, p->x, p->y, this->estNow());
   if (!internal && routed && this->guides) this->guides->moveOrdered(n, this->predictor->route());
   if (marker) {
-    this->orderPoint = base::make<MatchOrderPoint>({.x = p->x, .y = p->y, .at = this->now, .kind = MatchOrderPointKind::move});
+    const auto end = this->marksRouteEnd && routed ? moveEnd(this->predictor->x, this->predictor->y, x, y, this->predictor->route())
+                                                   : base::make<MoveEnd>({.x = p->x, .y = p->y, .refused = false});
+    this->orderPoint = base::make<MatchOrderPoint>(
+        {.x = end->x, .y = end->y, .at = this->now, .kind = end->refused ? MatchOrderPointKind::refused : MatchOrderPointKind::move});
     this->orderTarget = base::none;
   }
 }

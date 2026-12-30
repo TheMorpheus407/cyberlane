@@ -47,7 +47,7 @@ static base::Ref<RunResult> run(base::Array<std::string> args, base::Opt<double>
 
 // Journals of the command-line test go into the league's output folder (ignored by the repository: out/).
 static std::string SCRATCH() {
-  static thread_local const auto value = joinPath(getEnv("CYBERLANE_TEST_SCRATCH").orElse(base::repoPath("packages/league/out")), "test-journals");
+  static thread_local const auto value = joinPath(getEnv("CYBERLANE_TEST_SCRATCH").orElse(base::repoPath("native/out/league")), "test-journals");
   return value;
 }
 
@@ -468,13 +468,13 @@ CL_TEST("cli: --help, help, -h and no task print the usage; an unknown task is a
   for (const auto& args : base::Array<base::Array<std::string>>{{"--help"}, {"help"}, {"-h"}, {}}) {
     // The usage and nothing else: no match is started (the command used to start the completion run instead).
     // How fast it answers is measured by `npm run perf`.
-    const auto r = run(args, 180000, "the usage should print without starting any match");
+    const auto r = run(args, test::timeLimit(180000), "the usage should print without starting any match");
     test::equal(r->code, 0, base::cat(args.join(" "), ": ", r->err));
-    test::ok(base::startsWith(r->out, "node packages/league/src/cli/scripts.ts <task>"), base::cat(args.join(" "), ": ", base::slice(r->out, 0, 80)));
+    test::ok(base::startsWith(r->out, "cl-league scripts <task>"), base::cat(args.join(" "), ": ", base::slice(r->out, 0, 80)));
     test::match(r->out, R"(Tasks\n {2}finish)");
-    test::ok(base::endsWith(r->out, "(see packages/league/src/content.ts).\n"),
+    test::ok(base::endsWith(r->out, "(see native/league/content.h).\n"),
              base::cat(args.join(" "), ": the output ends with the usage: ", base::stringify(base::slice(r->out, -120))));
-    test::equal(base::split(r->out, "node packages/league/src/cli/scripts.ts <task>").length(), 2, "the usage once");
+    test::equal(base::split(r->out, "cl-league scripts <task>").length(), 2, "the usage once");
   }
   const auto bad = run({"no-such-task"});
   test::equal(bad->code, 1);

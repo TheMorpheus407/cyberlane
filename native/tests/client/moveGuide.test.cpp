@@ -1,5 +1,7 @@
 #include "base/test.h"
 #include "client/game/guide/moveGuideModel.h"
+#include "client/game/nav.h"
+#include "league/content.h"
 #include "sim/systems/events.h"
 
 namespace cl::client {
@@ -104,6 +106,56 @@ CL_TEST("an acknowledged click that stays at the same point leaves the guide inc
   stationary->self->order = sim::SelfViewOrder::none;
   stationary->self->route = {};
   test::equal(guide->observe(position(), stationary), false);
+}
+
+// ---- The marker of a move order (nav.h moveEnd), on the routes the District gives.
+
+static base::Ref<Nav> district() {
+  static thread_local const auto content = league::loadContent("district", "4v4");
+  static thread_local const auto value = base::create<Nav>(content->map, content->balance, sim::TeamName::A);
+  return value;
+}
+
+/** The marker of a click at (x, y), given as Match::orderMove gives the order. */
+static base::Ref<MoveEnd> markerOf(double fromX, double fromY, double x, double y) {
+  const auto p = district()->reachable(fromX, fromY, x, y);
+  test::ok(p, "the server will route there");
+  const auto route = district()->path(fromX, fromY, p->x, p->y);
+  test::ok(route, "and gives a route");
+  const auto end = moveEnd(fromX, fromY, x, y, *route);
+  if (!end->refused) {
+    test::equal(end->x, (*route)[route->length() - 2], "the marker is the route's last point");
+    test::equal(end->y, (*route)[route->length() - 1]);
+  }
+  return end;
+}
+
+CL_TEST("a click on walkable ground is marked where it was made") {
+  const auto end = markerOf(39.75, 84.25, 36.25, 84.25);
+  test::equal(end->refused, false);
+  test::equal(end->x, 36.25);
+  test::equal(end->y, 84.25);
+}
+
+CL_TEST("a click that leads back to where the Operative stands is refused, at the click") {
+  // The District beside the lane: the nearest ground to the click is the Operative's own.
+  const auto end = markerOf(39.75, 84.25, 45.7, 87.2);
+  test::equal(end->refused, true);
+  test::equal(end->x, 45.7);
+  test::equal(end->y, 87.2);
+}
+
+CL_TEST("a click into a wall is marked where the walk ends") {
+  // The same click from farther away: the walk to that ground is worth it.
+  const auto end = markerOf(36.25, 84.25, 45.7, 87.2);
+  test::equal(end->refused, false);
+  test::ok(end->x != 45.7 || end->y != 87.2, "not under the pointer");
+}
+
+CL_TEST("a short step on open ground is no refusal") {
+  const auto end = moveEnd(10, 10, 10.4, 10, {10.4, 10});
+  test::equal(end->refused, false);
+  test::equal(end->x, 10.4);
 }
 
 }  // namespace cl::client

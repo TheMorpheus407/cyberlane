@@ -26,7 +26,7 @@ CL_TEST("live door: Client::create, QuickPlay, LoadingProgress and orders agains
   const auto created = std::chrono::steady_clock::now();
   const std::unique_ptr<view::Client> client = view::Client::create(config);
   const double createMs = std::chrono::duration<double, std::milli>(std::chrono::steady_clock::now() - created).count();
-  test::ok(createMs < 250, base::cat("Client::create does not wait for the network (", createMs, " ms)"));
+  test::ok(createMs < test::timeLimit(250), base::cat("Client::create does not wait for the network (", createMs, " ms)"));
 
   double home = 0;
   double loading = 0;
@@ -83,7 +83,7 @@ CL_TEST("live door: Client::create, QuickPlay, LoadingProgress and orders agains
   test::ok(match >= 60 * 15, base::cat("fifteen seconds of the match were played (", match, " frames)"));
   test::ok(withSelf > 60 * 8, base::cat("the own Operative is in the typed frame (", withSelf, " frames)"));
   test::ok(moved > 4, base::cat("it walked where the typed order sent it (", moved, " m)"));
-  test::ok(slowest < 100, base::cat("no advance() held the game thread (the slowest took ", slowest, " ms)"));
+  test::ok(slowest < test::timeLimit(100), base::cat("no advance() held the game thread (the slowest took ", slowest, " ms)"));
 }
 
 }  // namespace cl::client

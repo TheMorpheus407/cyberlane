@@ -61,6 +61,9 @@ constexpr double DENIED_FLOAT_LIFE_MS = 900;
 constexpr double CREDIT_HEIGHT_ELIMINATION = 3.05;
 constexpr double CREDIT_HEIGHT_WRECKER = 3.8;
 constexpr double CREDIT_HEIGHT_OTHER = 1.6;
+/** How long each message of the build order's start stands, and what keeps a plain message from replacing it. */
+constexpr double START_NOTICE_MS = 1500;
+constexpr double START_NOTICE_PRIORITY = 0.5;
 /** Off-map coordinate so an unseen Drone last hit shows as the off-screen chip beside Credits. */
 constexpr double OFFSCREEN_CREDIT_COORD = -100000;
 
@@ -339,12 +342,15 @@ Interface::Interface(base::Ref<protocol::MatchStart> start, base::Ref<Match> mat
           })),
       // game.ts constructor: the build order in force buys by itself; what it says at the start is a toast of the first frame.
       autoBuy(orders->startAutoBuy(
-          start, preview, [=](sim::Command cmd) { return match->sendCommand(cmd); }, [this](std::string text) { notices.push(text); })),
+          start, preview, [=](sim::Command cmd) { return match->sendCommand(cmd); },
+          [this](std::string text) { (constructed ? notices : startNotices).push(text); })),
       editor(base::create<ProgramEditor>(
           preview, reservedIds(base::castJson<base::Null<base::Ref<sim::ProgramDef>>>(base::toJson(innateUplinkDef(start->balance)))),
           [this](base::Ref<sim::BuildRequest> build, std::string name, double price, std::string rowKey) {
             buy(build, name, price, base::none, 0, rowKey, clock);
-          })) {}
+          })) {
+  constructed = true;
+}
 
 // ---- What the session hands on (game.ts onMessage).
 
@@ -363,11 +369,32 @@ void Interface::toast(std::string text, double now) {
   message = showMessage(message, text, now);
 }
 
+void Interface::showNotices(double now) {
+  if (startNoticesInTurn) {
+    // Nobody reads a message under the loading screen, and the second one would replace the first.
+    if (!onScreen || now < startNoticeUntil) return;
+    if (startNotices.length() > 0) {
+      // A halted script's words stay for their time; this message waits for them.
+      if (!visibleMessage(message, now).empty() && (*message)->priority >= 1) return;
+      startNotice = *startNotices.shift();
+      message = showMessage(message, startNotice, now, START_NOTICE_MS, START_NOTICE_PRIORITY);
+      startNoticeUntil = now + START_NOTICE_MS;
+      return;
+    }
+  }
+  for (const auto& text : startNotices.splice(0)) toast(text, now);
+  for (const auto& text : notices.splice(0)) toast(text, now);
+}
+
 void Interface::scriptToast(std::string text, double now) {
   toast(text, now);
 }
 
 void Interface::scriptHalted(std::string text, double now) {
+  if (startNoticesInTurn && now < startNoticeUntil) {
+    startNotices.unshift(startNotice);
+    startNoticeUntil = -base::Infinity;
+  }
   message = showMessage(message, text, now, 5000, 1);
 }
 
@@ -657,7 +684,7 @@ base::Ref<InterfaceFrameResult> Interface::frame(base::Ref<MatchFrame> fr, doubl
   const double listenX = cameraKnown ? cameraX : fr->self ? fr->self->x : view->self->x;
   const double listenY = cameraKnown ? cameraY : fr->self ? fr->self->y : view->self->y;
   if (audio->everyEvent) audio->setListener(listenX, listenY, cameraZoom, cameraWidth);
-  for (const auto& text : notices.splice(0)) toast(text, now);
+  showNotices(now);
   for (const auto& v : fr->arrived) audio->onView(now, v);
   for (const auto& v : fr->observed) {
     observe(v, now);
@@ -1044,7 +1071,7 @@ base::Ref<InterfaceFrameResult> Interface::frame(base::Ref<MatchFrame> fr, doubl
       // Its end on the client's clock and whether it is the one message of priority (hud.ts scriptHalted: a halted
       // script, 5 s, not replaced by a plain message; --c-bad in the tokens). Nothing shown: 0 and false.
       {"toastUntil", toastText.empty() ? 0 : (*message)->until},
-      {"toastBad", !toastText.empty() && (*message)->priority > 0},
+      {"toastBad", !toastText.empty() && (*message)->priority >= 1},
       {"killFeed", feed.map([&](base::Ref<InterfaceFeed> f) {
          const auto line = plain(f->line).asObject();
          line.set("until", f->until);

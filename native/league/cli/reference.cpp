@@ -1,4 +1,4 @@
-// node packages/league/src/cli/reference.ts [--check]
+// cl-league reference [--check]
 // Writes docs/design/programs-reference.md (block register, parameters, price coefficients) from code and data.
 // With --check it writes nothing and reports whether the file is up to date. Exit code: 0 ok, 2 out of date.
 #include "league/cli/reference.h"

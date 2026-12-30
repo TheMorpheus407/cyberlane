@@ -54,6 +54,13 @@ endif()
 
 add_library(cl_test_main STATIC "${NATIVE}/base/testMain.cpp")
 target_link_libraries(cl_test_main PUBLIC cl_base)
+# As in native/CMakeLists.txt: instrumented tests have ten times the time.
+set(CL_TEST_TIME_FACTOR 1)
+if(CL_SANITIZE)
+  set(CL_TEST_TIME_FACTOR 10)
+endif()
+math(EXPR CL_TEST_TIMEOUT "600 * ${CL_TEST_TIME_FACTOR}")
+target_compile_definitions(cl_test_main PUBLIC CL_TEST_TIME_FACTOR=${CL_TEST_TIME_FACTOR})
 
 enable_testing()
 function(cl_host_tests module)
@@ -64,7 +71,7 @@ function(cl_host_tests module)
     target_link_libraries(t.${module}.${name} PRIVATE ${ARGN} cl_test_main)
     set_target_properties(t.${module}.${name} PROPERTIES RUNTIME_OUTPUT_DIRECTORY "${CMAKE_BINARY_DIR}/tests")
     add_test(NAME ${module}.${name} COMMAND t.${module}.${name} WORKING_DIRECTORY "${NATIVE}/..")
-    set_tests_properties(${module}.${name} PROPERTIES ENVIRONMENT "CL_CONTENT=${CL_CONTENT_DIR}" TIMEOUT 600)
+    set_tests_properties(${module}.${name} PROPERTIES ENVIRONMENT "CL_CONTENT=${CL_CONTENT_DIR}" TIMEOUT ${CL_TEST_TIMEOUT})
   endforeach()
 endfunction()
 

@@ -164,7 +164,7 @@ CL_TEST("recipes: no name from another game is in the game's content") {
 CL_TEST("reference: docs/design/programs-reference.md is what the register and the pricing data say") {
   const auto text = programsReference(loadContent("district", "4v4")->pricing);
   const auto file = base::readTextFile(joinPath(CONTENT_DIR(), "..", "docs", "design", "programs-reference.md"));
-  test::equal(file, text, "out of date: run node packages/league/src/cli/reference.ts");
+  test::equal(file, text, "out of date: run cl-league reference");
   test::match(text, R"(\| `del\.line` \| 1 \| done \|)");
   test::match(text, R"(\| `creditsPerValue` \| 1\.3 \|)");
   test::match(text, R"(\| `speed` \| 5 to 80 m/s \|)");

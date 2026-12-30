@@ -1,6 +1,6 @@
-// node packages/league/src/cli/objectives.ts --in <records.json>[,<records.json>...]
+// cl-league objectives --in <records.json>[,<records.json>...]
 //
-// Reads records written by `scripts.ts --out` and prints what they say about the neutral objectives (M5): how
+// Reads records written by `cl-league scripts <task> --out` and prints what they say about the neutral objectives (M5): how
 // often each was taken, how often the team with more of one won, how that depends on the Credit lead the team
 // had anyway, and how often a team that was behind came back. See objectiveStats.ts for what the numbers mean.
 // Exit code: 0 fine, 1 error.
@@ -16,7 +16,7 @@ double objectivesMain(base::Array<std::string> argv) {
   const auto args = parseArgs(argv);
   if (args->options.has("help") || args->options.get("in").orElse("").empty()) {
     base::consoleLog(
-        base::cat("node packages/league/src/cli/objectives.ts --in <records.json>[,<records.json>...]\n\nRecords are what `npm run scripts -- <task> "
+        base::cat("cl-league objectives --in <records.json>[,<records.json>...]\n\nRecords are what `cl-league scripts <task> "
                   "--out <file.json>` writes. Several files are read as one run."));
     return !args->options.get("in").orElse("").empty() ? 0 : 1;
   }

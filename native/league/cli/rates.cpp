@@ -1,4 +1,4 @@
-// node packages/league/src/cli/rates.ts --map backstreet --mode 1v1 --seeds 1-4 [--builds poke,burst]
+// cl-league rates --map backstreet --mode 1v1 --seeds 1-4 [--builds poke,burst]
 //      [--field file.json] [--jobs 8] [--journal file.jsonl] [--out file.json]
 // Plays the builds against each other with telemetry and prints what players reach per minute: attacks landed
 // by class of target, Program hits, last hits, metres walked, Integrity lost. These are the numbers behind the

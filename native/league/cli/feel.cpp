@@ -1,4 +1,4 @@
-// node packages/league/src/cli/feel.ts --out <directory> [--map backstreet|district] [--seeds 1-3] [--opponents 2]
+// cl-league feel --out <directory> [--map backstreet|district] [--seeds 1-3] [--opponents 2]
 //      [--bots needle,carry,...] [--jobs 2] [--max-minutes 60]
 //
 // What a match feels like (feel.ts): plays matches of the example scripts and reports, with the 10th percentile,

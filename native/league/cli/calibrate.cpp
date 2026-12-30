@@ -1,4 +1,4 @@
-// node packages/league/src/cli/calibrate.ts --coef structureValue --values 1,2,3,4 --family control
+// cl-league calibrate --coef structureValue --values 1,2,3,4 --family control
 //      [--map backstreet --mode 1v1] [--rounds 3] [--set other=value,...] [--jobs 8] [--journal file.jsonl]
 // Sets one coefficient of the price function from data: for each value, a family of builds whose price hangs
 // on that coefficient plays the reference group (every build priced with the same value), and the table shows

@@ -1,4 +1,4 @@
-// node packages/league/src/cli/explain.ts --build burst [--budget 4500] [--map backstreet --mode 1v1]
+// cl-league explain --build burst [--budget 4500] [--map backstreet --mode 1v1]
 //      [--set name=value,...] [--augments]
 // Prints what a registered build owns at a budget and every line of its price. With --augments it prints the
 // price of the first level of every Augment instead. A tool for reading the price function.

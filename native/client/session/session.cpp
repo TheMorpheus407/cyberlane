@@ -111,6 +111,9 @@ Session::Session(base::Ref<Connection> net, base::Ref<Store> store, base::Opt<ba
   const auto picked = store->get(FIGURE_KEY);
   if (picked.has() && base::enumFrom<protocol::FigureId>(*picked).has()) this->figure = *picked;
   this->followFigure();
+  // The name of the last visit; an emptied one leaves the usual "Player".
+  const auto named = store->get(NAME_KEY);
+  if (named.has() && !base::trim(*named).empty()) this->name = *named;
   // Build orders saved while the menu knew no Operative were in force for none; the first that fits is, once.
   this->orders->adoptUnchosen();
 }
@@ -164,13 +167,29 @@ void Session::onMessage(protocol::ServerMessage msg, double now) {
 /** lobby.ts onMessage. */
 void Session::lobby(protocol::ServerMessage msg) {
   switch (CL_GET(msg, t)) {
-    case protocol::ServerMessageTag::welcome:
-      this->modes = msg.as<protocol::ServerMessageWelcome>()->modes;
+    case protocol::ServerMessageTag::welcome: {
+      const auto welcome = msg.as<protocol::ServerMessageWelcome>();
+      this->modes = welcome->modes;
+      // Welcomed as somebody new: the server was started again or gave the seat up. It says nothing about the room
+      // and the match it no longer has. (A game in the network watches over its host by itself, lanStep.)
+      if (this->lan->state == LanState::Off && this->welcomedAs.has() && *this->welcomedAs != welcome->token) {
+        if (this->serverLostAt.has() && (this->match ? !this->match->ended : this->room.has())) {
+          this->serverStopped();
+        } else if (this->room && (!this->match || this->match->ended)) {
+          this->room = base::none;
+          this->scripts->roomChanged(base::none);
+          this->followFigure();
+          this->figureSentTo = base::none;
+          if (this->screen == Screen::Room) this->screen = Screen::Home;
+        }
+      }
+      this->welcomedAs = welcome->token;
       if (this->screen == Screen::Boot) this->screen = Screen::Home;
       this->scripts->welcomed();
       if (!this->figure.orElse("").empty() && !this->room)
         this->net->send(base::make<protocol::ClientMessageFigure>({.figure = *base::enumFrom<protocol::FigureId>(*this->figure)}));
       break;
+    }
     case protocol::ServerMessageTag::room: {
       const auto msgRoom = msg.as<protocol::ServerMessageRoom>();
       const bool changed = !this->room || this->room->code != msgRoom->room->code;
@@ -229,6 +248,7 @@ void Session::lobby(protocol::ServerMessage msg) {
 void Session::startMatch(base::Ref<protocol::MatchStart> start) {
   this->start = start;
   this->match = base::create<Match>(start, base::create<ConnectionMatchLink>(this->net), this->settings);
+  this->match->marksRouteEnd = this->marksRouteEnd;
   this->match->guides =
       base::create<Guides>(start->map, start->team, this->match->nav, this->moveGuideProgress, this->firstCastProgress, this->desk->label("shop"));
   this->builder = base::create<FrameBuilder>(start);
@@ -323,8 +343,10 @@ const std::string LAN_TOKEN_KEY = "cyberlane.token.lan";
 constexpr double LAN_JOIN_MS = 6000;
 /** A connection to the host that stays closed this long is lost for good. */
 constexpr double LAN_LOST_MS = 12000;
+/** The same for the own server on this computer, while a match runs. */
+constexpr double SERVER_LOST_MS = 12000;
 
-void Session::lanSwitch(std::string url, std::string tokenKey, double now) {
+void Session::dropToHome() {
   if (this->match) {
     this->scripts->endMatch();
     this->match = base::none;
@@ -338,8 +360,15 @@ void Session::lanSwitch(std::string url, std::string tokenKey, double now) {
   this->followFigure();
   this->figureSentTo = base::none;
   this->pending = base::none;
+  this->quickStarting = false;
+  this->serverLostAt = base::none;
   this->status = "";
   this->screen = Screen::Home;
+}
+
+void Session::lanSwitch(std::string url, std::string tokenKey, double now) {
+  this->dropToHome();
+  this->welcomedAs = base::none;
   this->net->retarget(url, tokenKey);
   if (!url.empty()) this->identify(now);
 }
@@ -356,6 +385,39 @@ void Session::lanHome(double now, std::string notice, std::string error) {
   this->lanAsked = false;
   this->lanRefused = "";
   this->lanSwitch(this->homeUrl, "", now);
+}
+
+/** Whether a server's address is this computer's own (the server started with the game listens there). */
+static bool onThisComputer(std::string url) {
+  const auto scheme = base::indexOf(url, "://");
+  const auto rest = scheme < 0 ? url : base::slice(url, scheme + 3);
+  return base::startsWith(rest, "127.") || base::startsWith(rest, "localhost:") || base::startsWith(rest, "localhost/") ||
+         base::startsWith(rest, "[::1]");
+}
+
+void Session::serverStopped() {
+  const std::string gone = this->match ? "your match ended" : "your room closed";
+  this->dropToHome();
+  this->status = base::cat("The match server on this computer stopped, and ", gone, " with it. If Play does not work, restart the game.");
+}
+
+void Session::serverStep(double now) {
+  // A game in the network has its own watch and words (lanStep); a server elsewhere may be out of reach for a while.
+  // A room is watched as well: who leaves the match while the connection is down stands in it. A result stays.
+  const bool watched = this->lan->state == LanState::Off && (this->match ? !this->match->ended : this->room.has()) && !this->net->displaced &&
+                       onThisComputer(this->net->url);
+  if (!watched) {
+    this->serverLostAt = base::none;
+    return;
+  }
+  if (this->net->status == NetStatus::open) {
+    // Back, but only the welcome says whether the server still has this match.
+    if (this->net->welcomed) this->serverLostAt = base::none;
+    return;
+  }
+  if (!this->serverLostAt.has()) this->serverLostAt = now;
+  // Refused: nothing listens there any more, and a match does not outlive its server.
+  if ((this->net->failures >= 1 && this->net->lastFailure == "refused") || now - *this->serverLostAt > SERVER_LOST_MS) this->serverStopped();
 }
 
 void Session::lanStep(double now) {
@@ -491,6 +553,7 @@ void Session::intent(PlayerIntent i, double now) {
   // ---- Outside a match (lobby.ts, the actions of renderHome and renderRoom)
   if (type == "SetName") {
     this->name = base::str(i.get("name").orElse(base::Json{}));
+    this->store->set(NAME_KEY, base::trim(this->name));
     return;
   }
   if (type == "SetCode") {
@@ -732,10 +795,17 @@ base::Record<base::Json> Session::frame(double now, double seconds) {
                      {"connected", this->net->status == NetStatus::open},
                      {"ping", base::inexact::fround(this->net->stats->rttMs)}};
   this->lanStep(now);
+  this->serverStep(now);
   // The hosts in the network are listened for on every screen: what arrived during a match must not look new after it.
   if (this->lanGiven) this->lan->listen(now);
   const bool open = this->net->status == NetStatus::open;
   if (this->wasOpen && !open) this->scripts->disconnected();
+  // What was asked for on a closed connection never arrived, and what was asked before it closed may not have: the
+  // player asks again. A room the server still has comes back with the reconnect, and is then shown.
+  if (!open) {
+    this->pending = base::none;
+    this->quickStarting = false;
+  }
   this->wasOpen = open;
   this->syncScriptKeys();
   const auto m = this->match;
@@ -828,6 +898,10 @@ base::Record<base::Json> Session::frame(double now, double seconds) {
   if (this->iface) this->iface->audio->syncUplink(now, this->builder->uplinkChannels(), this->builder->uplinkTransitions);
   if (this->iface) this->iface->audio->matchSeen = !this->startWaitsForScreen || this->screen == Screen::Match || this->screen == Screen::Result;
   if (this->iface) this->iface->audio->everyEvent = this->everyEventSounds;
+  if (this->iface) {
+    this->iface->startNoticesInTurn = this->startWaitsForScreen;
+    this->iface->onScreen = this->screen == Screen::Match || this->screen == Screen::Result;
+  }
   const auto parts = this->iface ? base::toJson(this->iface->frame(*fr, now)).asObject() : Json{};
   const auto o = this->orders->frame(now);
   const auto result = frame.clone();

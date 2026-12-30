@@ -18,6 +18,13 @@ endif()
 
 option(CL_TIDY "Run clang-tidy on every file while building" OFF)
 option(CL_SANITIZE "Build with the address and undefined-behaviour sanitizers" OFF)
+# How much more time a test may take than in an ordinary build: its limit in CTest and every budget it checks on the
+# machine's clock (test::timeLimit in base/test.h) are multiplied by it. Ordinary builds keep their limits.
+set(CL_TEST_TIME_FACTOR 1)
+if(CL_SANITIZE)
+  set(CL_TEST_TIME_FACTOR 10)
+endif()
+math(EXPR CL_TEST_TIMEOUT "600 * ${CL_TEST_TIME_FACTOR}")
 set(CL_CONTENT_DIR "${CMAKE_CURRENT_SOURCE_DIR}/../content" CACHE PATH "The content/ directory the tests read")
 
 # ---- flags ---------------------------------------------------------------------------------------------------------
@@ -162,6 +169,7 @@ endif()
 # The `main` of the test programs.
 add_library(cl_test_main STATIC base/testMain.cpp)
 target_link_libraries(cl_test_main PUBLIC cl_base)
+target_compile_definitions(cl_test_main PUBLIC CL_TEST_TIME_FACTOR=${CL_TEST_TIME_FACTOR})
 
 # ---- tests ---------------------------------------------------------------------------------------------------------
 add_executable(cl-desk-fixture tests/client/deskFixture.cc)
@@ -230,7 +238,7 @@ foreach(module IN LISTS CL_MODULES)
     set_target_properties(t.${name} PROPERTIES RUNTIME_OUTPUT_DIRECTORY "${CMAKE_BINARY_DIR}/tests")
     # Tests run from the repository root: paths in them are relative to it.
     add_test(NAME ${name} COMMAND t.${name} WORKING_DIRECTORY "${CMAKE_CURRENT_SOURCE_DIR}/..")
-    set_tests_properties(${name} PROPERTIES ENVIRONMENT "CL_CONTENT=${CL_CONTENT_DIR}" TIMEOUT 600)
+    set_tests_properties(${name} PROPERTIES ENVIRONMENT "CL_CONTENT=${CL_CONTENT_DIR}" TIMEOUT ${CL_TEST_TIMEOUT})
   endforeach()
 endforeach()
 

@@ -136,6 +136,21 @@ void doesNotThrow(const std::function<void()>& body, const std::string& message 
  */
 inline void frozen(const std::string& /*what*/ = "") {}
 
+/**
+ * How much slower than an ordinary build this one may be before a test calls it too slow: 1, and in a build with the
+ * sanitizers what native/CMakeLists.txt says (CL_TEST_TIME_FACTOR).
+ */
+#ifdef CL_TEST_TIME_FACTOR
+constexpr double TIME_FACTOR = CL_TEST_TIME_FACTOR;
+#else
+constexpr double TIME_FACTOR = 1;
+#endif
+
+/** The time budget of an assertion on the machine's clock, given in ms as an ordinary build has to meet it. */
+constexpr double timeLimit(double ms) {
+  return ms * TIME_FACTOR;
+}
+
 /** Runs every registered test whose name contains `filter`; gives the number of failures. */
 int runAll(std::string_view filter);
 

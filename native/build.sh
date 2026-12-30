@@ -8,7 +8,8 @@
 #              tidy: build with clang-tidy on every file (slow; the per-file check does this for one file)
 #   options    --compiler clang|gcc   (default clang)
 #              --type <CMake build type>   (default RelWithDebInfo)
-#              --sanitize             address and undefined-behaviour sanitizers, in a build directory of its own
+#              --sanitize             address and undefined-behaviour sanitizers, in a build directory of its own; the
+#                                     tests' time limits are ten times the ordinary ones (CL_TEST_TIME_FACTOR)
 #              --jobs <n>             (default: all processors)
 #              --remote <host>        copy native/ and content/ to the host (an ssh name) and run there, when this
 #                                     machine should build nothing heavy

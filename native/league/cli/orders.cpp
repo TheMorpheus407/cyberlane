@@ -1,5 +1,5 @@
-// node packages/league/src/cli/orders.ts --out <directory> [--map backstreet --mode 1v1] [--scripts needle,mire]
-//      [--passes 1] [--generations 5] [--variants 20] [--seed 1] [--confirm-seeds 1-6] [--margin 0.03]
+// cl-league orders --out <directory> [--map backstreet --mode 1v1] [--scripts needle,mire]
+//      [--passes 1] [--generations 4] [--variants 20] [--seed 1] [--confirm-seeds 1-6] [--margin 0.03]
 //      [--jobs 8] [--no-confirm] [--write]
 //
 // Purchase orders that follow the prices: run it after every change to content/pricing.json.
@@ -266,7 +266,7 @@ double ordersMain(base::Array<std::string> argv) {
                           "\n");
   if (args->options.has("write")) {
     file->note =
-        "Purchase orders of the example scripts by team size, written by `npm run orders -- --write`. The scripts read common/orders.lua, which is "
+        "Purchase orders of the example scripts by team size, written by `cl-league orders --write`. The scripts read common/orders.lua, which is "
         "made from this file.";
     file->madeFor.set(size, content->fingerprint->pricing + content->fingerprint->balance);
     file->orders.set(size, {});

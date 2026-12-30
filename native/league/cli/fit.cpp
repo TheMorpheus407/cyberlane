@@ -1,11 +1,11 @@
-// node packages/league/src/cli/fit.ts --out <directory> --coef burstIntegrity,regenPerPoint,... [--panel a.json,b.json]
+// cl-league fit --out <directory> --coef burstIntegrity,regenPerPoint,... [--panel a.json,b.json]
 //      [--map backstreet --mode 1v1] [--seeds 1-2] [--sweeps 3] [--step 2] [--span 4] [--anchor 0.001] [--jobs 8]
 //      [--scan name=v1,v2,v3] [--set name=value,...]
 //
 // Sets several coefficients of the price function together (meta/fit.ts): the panel plays a round robin with
 // the TypeScript tactic under a vector of coefficients, and a coordinate search moves the vector until no
 // member wins or loses much against the rest. The panel is the ten example scripts with their purchase orders
-// for the prices in force, plus the builds of --panel (a search's top.json, the finds.json of `npm run meta`, a
+// for the prices in force, plus the builds of --panel (a search's top.json, the finds.json of `cl-league meta`, a
 // list of { name, build } or { name: build }); builds of one family share the weight of one member.
 //
 // --scan plays the panel at each of the given values of one coefficient, everything else as it is (or as --set

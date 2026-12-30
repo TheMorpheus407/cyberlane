@@ -51,6 +51,10 @@ struct Run {
   /** The Build orders tile at home, before Play: for whom, what it says, what is in force. */
   std::string figure, chooserLabel, chosen, note;
   base::Array<std::string> toasts;
+  /** How long each of `toasts` stood, on the client's clock. */
+  base::Array<double> toastMs;
+  /** What a toast said while the loading screen was up. */
+  base::Array<std::string> hidden;
   std::string autoBuyLabel;
   double matchFrames = 0;
   /** Match tick of the first window the client saw running. */
@@ -59,7 +63,8 @@ struct Run {
 };
 
 /** Home: `home(frame, n)` is asked on every home frame and returns the intents to send; Play once it returns QuickPlay. */
-Run play(base::Ref<Store> store, base::Fn<base::Array<base::Record<base::Json>>(base::Record<base::Json>, double)> home, double seconds) {
+Run play(base::Ref<Store> store, base::Fn<base::Array<base::Record<base::Json>>(base::Record<base::Json>, double)> home, double seconds,
+         bool waitsForScreen = false) {
   Run run;
   double revision = 0;
   const auto options = base::make<server::ServerOptions>({});
@@ -81,6 +86,7 @@ Run play(base::Ref<Store> store, base::Fn<base::Array<base::Record<base::Json>>(
   const auto server = server::startServer(options);
   const auto client =
       base::create<HeadlessClient>(base::make<ClientOptions>({.serverUrl = server->wsUrl, .transport = createNetTransport(), .store = store}));
+  client->session->startWaitsForScreen = waitsForScreen;
 
   double homeFrames = 0, loaded = 0;
   bool asked = false;
@@ -118,11 +124,17 @@ Run play(base::Ref<Store> store, base::Fn<base::Array<base::Record<base::Json>>(
                                               {"settled", loaded >= 1},
                                               {"ready", loaded >= 1}}));
     }
+    if (screen == "Loading" && frame["hud"].isObject() && frame["hud"]["toast"].isString() && !frame["hud"]["toast"].asString().empty())
+      run.hidden.push(frame["hud"]["toast"].asString());
     if (screen != "Match") continue;
     run.matchFrames++;
     if (run.firstTick < 0 && frame["serverTick"].isNumber()) run.firstTick = frame["serverTick"].asNumber();
     const std::string toast = frame["hud"]["toast"].isString() ? frame["hud"]["toast"].asString() : "";
-    if (!toast.empty() && (run.toasts.length() == 0 || run.toasts[run.toasts.length() - 1] != toast)) run.toasts.push(toast);
+    if (!toast.empty() && (run.toasts.length() == 0 || run.toasts[run.toasts.length() - 1] != toast)) {
+      run.toasts.push(toast);
+      run.toastMs.push(0);
+    }
+    if (!toast.empty()) run.toastMs.set(run.toastMs.length() - 1, run.toastMs[run.toastMs.length() - 1] + delta * 1000);
     const base::Json shop = frame["shop"];
     if (shop.isObject() && shop["autoBuy"].isObject()) run.autoBuyLabel = shop["autoBuy"]["label"].asString();
   }
@@ -260,6 +272,63 @@ CL_TEST("live: a build order made in the tile is in force at once and buys in it
   test::equal(off.chosen, std::string("Off: buy by hand"), "the tile shows auto-buy off");
   test::equal(off.bought.length(), 0.0, "with auto-buy off nothing was bought");
   test::equal(off.autoBuyLabel, std::string(""), "and the shop has no auto-buy control");
+}
+
+CL_TEST("live: what the build order says at the start is read on the match's screen, one message after the other") {
+  // An order with an entry no shop has: it says that auto-buy is on, and that an entry does not fit.
+  const auto store = createMemoryStore();
+  store->set("cyberlane.presets.v1", R"({"version":2,"presets":[{"id":"p1","name":"Odd order","figure":null,"steps":[
+"stat:weapon:up","stat:nothing:up"]}],"chosen":{}})");
+  const auto run = play(
+      store,
+      [](base::Record<base::Json>, double n) -> base::Array<base::Record<base::Json>> {
+        if (n == 6) return {intent("QuickPlay")};
+        return {};
+      },
+      8, true);
+  base::consoleLog(base::cat("# toasts: ", run.toasts.join(" / "), " | ms: ", run.toastMs.map([](double ms) { return base::round(ms); }).join(", ")));
+  test::equal(run.hidden.length(), 0, base::cat("nothing is said under the loading screen: ", run.hidden.join(" / ")));
+  test::ok(run.toasts.length() >= 2, "both messages came");
+  test::equal(run.toasts[0], "Build order Odd order: auto-buy is on (pause it in the shop)");
+  test::ok(base::startsWith(run.toasts[1], "Build order Odd order: ") && run.toasts[1] != run.toasts[0], run.toasts[1]);
+  // A frame's length less: the message ends within a frame.
+  test::ok(run.toastMs[0] >= 1450 && run.toastMs[1] >= 1450, "each had its time");
+  // The same message again right after itself would only add to its time.
+  test::ok(run.toastMs[0] < 2000 && run.toastMs[1] < 2000, "and no more than that");
+  for (double k = 0; k < 2; k++)
+    test::equal(run.toasts.filter([&](std::string t) { return t == run.toasts[k]; }).length(), 1, base::cat("once: ", run.toasts[k]));
+}
+
+CL_TEST("live: a script that halts under a message of the start does not swallow it") {
+  const auto store = createMemoryStore();
+  store->set("cyberlane.presets.v1", R"({"version":2,"presets":[{"id":"p1","name":"Odd order","figure":null,"steps":[
+"stat:weapon:up","stat:nothing:up"]}],"chosen":{}})");
+  // The player's script fails in its third window, while the first message stands.
+  const std::string failing =
+      "local windows = 0\nfunction on_window(view)\n  windows = windows + 1\n  if windows == 3 then error('broken') end\nend\n";
+  const auto run = play(
+      store,
+      [&](base::Record<base::Json>, double n) -> base::Array<base::Record<base::Json>> {
+        if (n == 2) return {intent("ScriptsOpen", {{"open", true}})};
+        if (n == 3) return {intent("ScriptNew")};
+        if (n == 4)
+          return {intent("ScriptDraftField", {{"field", "name"}, {"value", "fails"}}), intent("ScriptDraftText", {{"text", failing}}),
+                  intent("ScriptCheck")};
+        if (n == 5) return {intent("ScriptSave", {{"use", true}})};
+        if (n == 6) return {intent("ScriptEditorClose")};
+        if (n == 10) return {intent("QuickPlay")};
+        return {};
+      },
+      12, true);
+  base::consoleLog(base::cat("# toasts: ", run.toasts.join(" / "), " | ms: ", run.toastMs.map([](double ms) { return base::round(ms); }).join(", ")));
+  test::ok(run.toasts.length() >= 4, "the interrupted message, the halt, and both messages");
+  test::ok(base::startsWith(run.toasts[0], "Build order Odd order: "), run.toasts[0]);
+  test::ok(run.toastMs[0] < 1450, "the halt cut the first message short");
+  test::ok(!base::startsWith(run.toasts[1], "Build order"), base::cat("the halt: ", run.toasts[1]));
+  test::equal(run.toasts[2], run.toasts[0], "the interrupted message comes again");
+  test::ok(base::startsWith(run.toasts[3], "Build order Odd order: ") && run.toasts[3] != run.toasts[2], run.toasts[3]);
+  test::ok(run.toastMs[1] >= 4900, "the halt had its time");
+  test::ok(run.toastMs[2] >= 1450 && run.toastMs[3] >= 1450, "and so had both messages");
 }
 
 }  // namespace cl::client

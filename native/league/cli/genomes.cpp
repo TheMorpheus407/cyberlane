@@ -1,4 +1,4 @@
-// node packages/league/src/cli/genomes.ts [--seed 1] [--count 10] [--validate 500]
+// cl-league genomes [--seed 1] [--count 10] [--validate 500]
 // Prints random builds of the search's generator with their prices, or (with --validate) draws many Programs and
 // reports how many are legal and why the others are not. A tool for working on the generator.
 #include "league/cli/genomes.h"

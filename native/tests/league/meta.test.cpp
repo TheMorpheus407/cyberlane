@@ -190,7 +190,7 @@ CL_TEST("orders: the Lua module is made from the order file, and the file in the
   const auto file = joinPath(CONTENT_DIR(), "scripts", "orders.json");
   if (base::fileExists(file))
     test::equal(base::readTextFile(joinPath(CONTENT_DIR(), "scripts", "common", "orders.lua")), ordersLua(readOrderFile()),
-                "run `npm run orders -- --write` or regenerate common/orders.lua");
+                "run `cl-league orders --write` or regenerate common/orders.lua");
 }
 
 static base::Ref<MatchRecord> record(std::string a, std::string b, double seed, base::Null<std::string> winner) {

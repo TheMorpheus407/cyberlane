@@ -1569,9 +1569,9 @@ CL_TEST("invariant (k): 24-Program buildCatalogue, findStep, and quoteBuild stay
   const double quoteMs = base::nowMs() - t2;
   test::ok(stepHit != base::none, "findStep locates stat:weapon:up");
   test::equal(q->ok, true, "24-Program build quotes cleanly");
-  test::ok(catMs < 600, base::cat("24-Program buildCatalogue within budget: ", base::toFixed(catMs, 1), " ms"));
-  test::ok(findMs < 50, base::cat("24-Program findStep within budget: ", base::toFixed(findMs, 1), " ms"));
-  test::ok(quoteMs < 50, base::cat("24-Program quoteBuild within budget: ", base::toFixed(quoteMs, 1), " ms"));
+  test::ok(catMs < test::timeLimit(600), base::cat("24-Program buildCatalogue within budget: ", base::toFixed(catMs, 1), " ms"));
+  test::ok(findMs < test::timeLimit(50), base::cat("24-Program findStep within budget: ", base::toFixed(findMs, 1), " ms"));
+  test::ok(quoteMs < test::timeLimit(50), base::cat("24-Program quoteBuild within budget: ", base::toFixed(quoteMs, 1), " ms"));
   // Verify exact price parity between incremental buildCatalogue (including fast-path universal scaling steps) and standalone buildPrice.
   const auto sampled = base::Array<base::Ref<CatalogueStep>>{*cat->stats[0]->up}
                            .concat(cat->programs.slice(0, 6).flatMap([&](base::Ref<ProgramCatalogue> p) { return p->steps.slice(0, 2); }))
