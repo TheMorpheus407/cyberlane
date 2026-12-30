@@ -32,7 +32,8 @@ class UCyberlaneFiguresSubsystem;
  *   pixel <x> <y>                             the pointer at a pixel (negative: from the right or bottom edge)
  *   over enemy | ally | structure | self      the pointer over the nearest such body to the view's middle
  *   over <subtype>                            the pointer over the nearest body of that subtype (vendor, hounds, melee, hush)
- *   beside <east> <south>                     the pointer over the ground that many metres beside the own Operative
+ *   beside <east> <south>                     the pointer over the ground that many metres beside the own Operative (nearer
+ *                                             where the view does not reach that far)
  *   wheel <notches>                           positive: away from the ground
  *   look <x> <y>                              the camera's focus on that map point (the camera is free by default)
  *   look fight <east> <south> [<x> <y>]       from now on the camera keeps the nearest fight (the middle of the bodies
@@ -46,6 +47,9 @@ class UCyberlaneFiguresSubsystem;
  *   burst <name> <seconds> <interval>         async PPM frames `<shot file>-<name>-NNNN.ppm` without stalling
  *   figure <id>                               choose an Operative before starting (RoomFigure intent)
  *   walk <x> <y>                              a walk order to a map point (MoveTo intent), also where the view does not show it
+ *   shop click <row> [-]                      a click on the shown + (or −) of that row of the open shop (slot:0,
+ *                                             starter:0:needle, stat:weapon), wherever the layout put it
+ *   shop toggle | up | down <row>             the intents of a shop row, without the shop's controls
  *   say <text>                                a line in the log
  *   exec <console command>                    a console command of the engine (a proof switches a pass between two stills)
  *   unload                                    take the world down (the next loading builds it again)

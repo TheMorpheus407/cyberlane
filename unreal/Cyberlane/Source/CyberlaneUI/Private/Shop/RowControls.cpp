@@ -231,7 +231,10 @@ void SShopStepButton::Construct(const FArguments& InArgs) {
 }
 
 void SShopStepButton::Set(const cl::view::Step& Step, const std::string& InRowKey, bool bInRepeats, bool bOpensWhileLocked) {
-  if (RowKey != InRowKey) RowKey = InRowKey;
+  if (RowKey != InRowKey) {
+    RowKey = InRowKey;
+    SetTag(FName(*(FString(UTF8_TO_TCHAR(RowKey.c_str())) + (IsUp() ? TEXT(" +") : TEXT(" -")))));  // for a script's `shop click`
+  }
   bRepeats = bInRepeats;
   const bool bLocked = !Step.lock.empty();
   const bool bWasLit = bLit;

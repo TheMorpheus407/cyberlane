@@ -78,6 +78,16 @@ void FindLabelled(const TSharedRef<SWidget>& Widget, const FString& Label, const
   FChildren* Children = Widget->GetChildren();
   for (int32 I = 0; Children && I < Children->Num(); ++I) FindLabelled(Children->GetChildAt(I), Label, Control, Found);
 }
+
+/** The shown widget with that tag (the shop's step buttons carry their row's key and their sign), or none. */
+TSharedPtr<SWidget> FindTagged(const TSharedRef<SWidget>& Widget, const FName& Tag) {
+  if (!Widget->GetVisibility().IsVisible()) return nullptr;
+  if (Widget->GetTag() == Tag) return Widget;
+  FChildren* Children = Widget->GetChildren();
+  for (int32 I = 0; Children && I < Children->Num(); ++I)
+    if (TSharedPtr<SWidget> Found = FindTagged(Children->GetChildAt(I), Tag)) return Found;
+  return nullptr;
+}
 }  // namespace
 bool FCyberlaneInputScript::Load(const FString& File) {
   TArray<FString> Raw;
@@ -223,8 +233,14 @@ bool FCyberlaneInputScript::Run(double DeltaSeconds, const Frame& Frame, FCyberl
       FVector2D At;
       int32 Id = -1;
       if (Figures.Nearest(3, FVector2D(Rig.FocusX, Rig.FocusY), At, Id)) {
-        At += FVector2D(FCString::Atod(*W[1]), FCString::Atod(*W[2]));
-        bInside = Rig.ToScreen(At.X, 0.0, At.Y, ViewSize.X, ViewSize.Y, Pixel);
+        // A narrower view shows less ground: there the point moves towards the Operative until the view has it.
+        const FVector2D Own = At;
+        FVector2D Beside(FCString::Atod(*W[1]), FCString::Atod(*W[2]));
+        for (int32 Try = 0; Try < 20; ++Try, Beside *= 0.9) {
+          At = Own + Beside;
+          bInside = Rig.ToScreen(At.X, 0.0, At.Y, ViewSize.X, ViewSize.Y, Pixel);
+          if (bInside) break;
+        }
         UE_LOG(LogCyberlaneScript, Display, TEXT("CYBERLANE script: pointer beside the own Operative %d at %.1f/%.1f"), Id, At.X, At.Y);
       } else {
         UE_LOG(LogCyberlaneScript, Warning, TEXT("CYBERLANE script: the own Operative is not in the frame"));
@@ -453,6 +469,18 @@ bool FCyberlaneInputScript::Run(double DeltaSeconds, const Frame& Frame, FCyberl
     } else if (Command == TEXT("figure") && W.Num() >= 2) {
       Send(cl::view::RoomFigure{TCHAR_TO_UTF8(*W[1])});
       UE_LOG(LogCyberlaneScript, Display, TEXT("CYBERLANE script: chose figure %s"), *W[1]);
+    } else if (Command == TEXT("shop") && W.Num() >= 3 && W[1] == TEXT("click")) {
+      const bool bLess = W.Num() >= 4 && W[3] == TEXT("-");
+      const TSharedPtr<SWindow> Window = GameWindow();
+      const TSharedPtr<SWidget> Button = Window ? FindTagged(Window.ToSharedRef(), FName(*(W[2] + (bLess ? TEXT(" -") : TEXT(" +"))))) : nullptr;
+      const FVector2D At = Button ? Button->GetTickSpaceGeometry().GetAbsolutePositionAtCoordinates(FVector2D(0.5, 0.5)) - Window->GetPositionInScreen() : FVector2D::ZeroVector;
+      if (Button && PathAt(*Window, At, true).ContainsWidget(Button.Get())) {
+        const bool bEnabled = Button->IsEnabled();
+        UE_LOG(LogCyberlaneScript, Display, TEXT("CYBERLANE script: shop click %s at %.0f/%.0f, %s; click on %s"), *W[2], At.X, At.Y,
+               bEnabled ? TEXT("enabled") : TEXT("disabled"), *ClickAt(*Window, At));
+      } else {
+        UE_LOG(LogCyberlaneScript, Warning, TEXT("CYBERLANE script: shop click %s: %s"), *W[2], Button ? TEXT("the pointer cannot reach the button") : TEXT("no such row is shown"));
+      }
     } else if (Command == TEXT("shop") && W.Num() >= 3) {
       const std::string Row = TCHAR_TO_UTF8(*W[2]);
       if (W[1] == TEXT("toggle")) Send(cl::view::ShopRowToggle{Row});

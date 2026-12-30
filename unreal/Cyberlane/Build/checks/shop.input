@@ -1,5 +1,6 @@
-# The real client against a match server: the shop's stand-in. Opens the shop at the spawn, opens the first row,
-# buys, closes, and takes stills.
+# The real client against a match server: the shop. Opens it at the spawn, opens the first empty slot, buys Needle and a
+# step of Weapon power with clicks on the shown buttons, closes, and takes stills. Works at every size of the view; the
+# log's `compare` lines name the Credits before and after.
 #   remote.sh server start 8787
 #   remote.sh play <scene> none <out dir> Build/checks/shop.input -- -CyberlaneServer=ws://127.0.0.1:8787/ws
 #   remote.sh server stop
@@ -8,14 +9,15 @@
 0.0 wait loading
 0.0 wait match
 1.0 key P tap
+1.8 compare before
 2.0 shot shop-open
-2.2 key Enter tap
+2.2 shop click slot:0
 3.0 shot shop-first-row
-3.2 key Down tap
-3.4 key Enter tap
-3.8 key Enter tap
-4.6 shot shop-bought
-5.0 key P tap
-6.0 say after the shop
-6.0 shot after-shop
-6.5 quit
+3.2 shop click starter:0:needle
+4.4 shop click stat:weapon
+5.6 shot shop-bought
+5.8 compare after
+6.0 key P tap
+7.0 say after the shop
+7.0 shot after-shop
+7.5 quit
