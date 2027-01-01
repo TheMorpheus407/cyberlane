@@ -65,7 +65,7 @@ void Stream::write(std::string_view bytes) {
 void Stream::flush() {
   while (!out_.empty() && fd_ != NO_FD) {
     const std::ptrdiff_t n = writeSome(fd_, out_.data(), out_.size());
-    if (n == -1) return;
+    if (n == -1) break;
     if (n == -2) {
       out_.clear();
       inputEnded_ = true;
@@ -74,6 +74,7 @@ void Stream::flush() {
     }
     out_.erase(0, static_cast<std::size_t>(n));
   }
+  if (fd_ != NO_FD) onFlushed();
   if (out_.empty() && endRequested_ && !writeShut_ && fd_ != NO_FD) {
     writeShut_ = true;
     shutdownWrite(fd_);

@@ -5,6 +5,7 @@
 #include <cstdint>
 #include <cstdlib>
 #include <cstring>
+#include <optional>
 #include <utility>
 
 #include "net/detail.h"
@@ -18,8 +19,8 @@ namespace {
 
 constexpr std::string_view GUID = "258EAFA5-E914-47DA-95CA-C5AB0DC85B11";
 constexpr std::size_t MAX_HANDSHAKE_BYTES = 16 * 1024;
-/** Above this many unsent bytes a ping gets no pong: a peer that pings and never reads must not fill the memory. RFC 6455
- *  5.5.3 lets an endpoint answer only the latest of several pings; the next ping after the buffer drains is answered. */
+/** Above this many unsent bytes a pong waits until the buffer drains, and only the latest ping keeps its place: a peer that
+ *  pings and never reads must not fill the memory. RFC 6455 5.5.3 lets an endpoint answer only the latest of several pings. */
 constexpr std::size_t MAX_PONG_BACKLOG = 64 * 1024;
 
 bool validCloseCode(int code) {
@@ -162,6 +163,13 @@ class WebSocketImpl : public WebSocket, public Stream {
       in_.clear();
       inPos_ = 0;
     }
+  }
+
+  void onFlushed() override {
+    if (!pendingPong_ || state_ != OPEN || buffered() > MAX_PONG_BACKLOG) return;
+    // Taken first: sending flushes again.
+    const std::string payload = *std::exchange(pendingPong_, std::nullopt);
+    sendFrame(0xA, payload);
   }
 
   void onEndOfInput(bool /*broken*/) override {
@@ -325,7 +333,13 @@ class WebSocketImpl : public WebSocket, public Stream {
 
   void handleControl(int opcode, const std::string& payload) {
     if (opcode == 0x9) {
-      if (state_ == OPEN && buffered() <= MAX_PONG_BACKLOG) sendFrame(0xA, payload);
+      if (state_ != OPEN) return;
+      if (buffered() > MAX_PONG_BACKLOG) {
+        pendingPong_ = payload;
+        return;
+      }
+      pendingPong_.reset();
+      sendFrame(0xA, payload);
       return;
     }
     if (opcode == 0xA) {
@@ -452,6 +466,8 @@ class WebSocketImpl : public WebSocket, public Stream {
   bool errorEmitted_ = false;
   double receivedCode_ = CLOSE_NO_STATUS;
   std::string receivedReason_;
+  /** The payload of the latest ping whose pong waits for the buffer to drain. */
+  std::optional<std::string> pendingPong_;
   base::Ref<Timer> handshakeTimer_;
   base::Ref<Timer> closeTimer_;
   base::Fn<void()> onOpen_;

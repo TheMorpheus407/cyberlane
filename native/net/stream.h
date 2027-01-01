@@ -45,6 +45,8 @@ class Stream : public Pollable, public base::Self {
   virtual void onConnectFailed(const std::string& /*why*/) {}
   /** New bytes are in `in_`: called after every read, at most READS_PER_TURN times in one turn of the loop. */
   virtual void onInput() = 0;
+  /** The system took what it could of the queued bytes; `buffered()` says what is left. May write more. */
+  virtual void onFlushed() {}
   /** The other side ended its writing side (or the connection broke: `broken`). The default closes the socket. */
   virtual void onEndOfInput(bool broken);
   /** The socket is closed; called once. */
