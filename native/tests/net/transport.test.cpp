@@ -532,4 +532,30 @@ CL_TEST("websocket: a client that pings and never reads cannot fill the server's
   raw->end();
 }
 
+CL_TEST("websocket: after a slowdown the latest waiting ping is answered and messages go on") {
+  EchoServer server;
+  server.start();
+  const auto raw = RawClient::open(server.http);
+  test::ok(runUntil([&] { return raw->upgraded() && server.sockets.length() == 1; }, 5000), "upgraded");
+  const auto ws = server.sockets[0];
+  raw->reading = false;
+  // More than the system's buffers on both ends hold, so that the server's own buffer stays above the pong limit.
+  const std::string update(1024 * 1024, 'u');
+  for (int i = 0; i < 32; i++) ws->sendBinary(update);
+  test::ok(ws->bufferedAmount() > 1024 * 1024, "the connection is backed up");
+  // Two pings, then an empty text, counted once both are taken.
+  raw->send(std::string("\x89\x83\0\0\0\0old", 9) + std::string("\x89\x83\0\0\0\0new", 9) + emptyFrames(1));
+  test::ok(runUntil([&] { return server.empties == 1; }, 5000), "the server took both pings");
+  test::ok(ws->bufferedAmount() > 1024 * 1024, "the connection is still backed up");
+  raw->reading = true;
+  const std::string pong("\x8a\x03new", 5);
+  test::ok(runUntil([&] { return raw->got.find(pong) != std::string::npos; }, 20000), "the latest ping is answered");
+  test::ok(raw->got.find(std::string("\x8a\x03old", 5)) == std::string::npos, "the earlier ping is not");
+  ws->send("next update");
+  test::ok(runUntil([&] { return raw->got.ends_with("next update"); }, 5000), "messages go on");
+  test::equal(raw->got.find(pong), raw->got.rfind(pong), "one pong for one ping");
+  test::equal(ws->readyState(), WebSocket::OPEN);
+  raw->end();
+}
+
 }  // namespace cl::net
