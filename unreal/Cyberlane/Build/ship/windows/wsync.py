@@ -3,7 +3,7 @@
 
 Windows has no rsync. This lists both sides (path, size, time), sends the files that differ as one tar stream through
 this workstation (Windows' own tar unpacks it and keeps the times), and deletes at the destination what the source no
-longer has. A side without --*-host is this workstation.
+longer has. A side without --*-host, or with the host `local`, is this workstation.
 
   wsync.py --src-host buildhost --src cyberlane-build/copies/ship/Cyberlane/Content \\
            --dst-host windows-pc --dst C:/cyberlane/copies/ship/unreal/Cyberlane/Content
@@ -128,6 +128,9 @@ def main():
     a.add_argument("--dst", required=True)
     a.add_argument("--no-delete", action="store_true")
     o = a.parse_args()
+    # A build machine called `local` is this workstation (machines.sh).
+    o.src_host = None if o.src_host == "local" else o.src_host
+    o.dst_host = None if o.dst_host == "local" else o.dst_host
     src = listing(o.src_host, o.src)
     if not src:
         sys.exit(f"wsync: nothing at {o.src_host or 'here'}:{o.src}")
