@@ -73,6 +73,7 @@ static void main(base::Array<std::string> args) {
     serverOptions->logDir = std::filesystem::absolute(path.empty() ? "." : path).lexically_normal().string();
   }
   serverOptions->trustProxy = args.includes("--trust-proxy");
+  serverOptions->prepare = true;
   // Two options main.ts did not have, for checks from outside (the TypeScript tests set them through startServer):
   // --seed fixes the seed of every match, --speed the pace of the matches' clock (1 is real time).
   const auto seedArg = option(args, "seed");

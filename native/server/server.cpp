@@ -71,6 +71,8 @@ class StartServerObject : public RunningServer, public base::Self {
         .onMatchEnd = hooks->matchEnd,
     });
 
+    if (options->prepare.orElse(false)) prepare();
+
     http = net::createServer();
     http->onRequest([self](base::Ref<net::HttpRequest> req, base::Ref<net::HttpResponse> res) { self->onRequest(req, res); });
     http->onUpgrade([self](base::Ref<net::HttpRequest> req, base::Ref<net::Upgrade> up) { self->onUpgrade(req, up); });
@@ -123,6 +125,19 @@ class StartServerObject : public RunningServer, public base::Self {
   }
 
  private:
+  /** Nobody waits yet: the time to build what every match needs. A pair that cannot be played fails its own rooms only. */
+  void prepare() {
+    for (const auto& mode : catalog->modeInfos()) {
+      for (const auto& map : mode->maps) {
+        try {
+          catalog->basis(mode->id, map);
+        } catch (const std::exception& err) {
+          log(base::cat("mode ", mode->id, " on ", map, " cannot be played: ", err.what()));
+        }
+      }
+    }
+  }
+
   base::Ref<ServerOptions> options;
   base::Ref<Limits> limits;
   base::Fn<void(std::string)> log;

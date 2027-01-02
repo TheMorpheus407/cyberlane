@@ -4,6 +4,9 @@
 // for a transaction is the answer to a `quote` command.
 #include "sim/pricing/preview.h"
 
+#include <algorithm>
+#include <cmath>
+
 #include "sim/content/rules.h"
 #include "sim/pricing/price.h"
 #include "sim/pricing/stats.h"
@@ -112,6 +115,53 @@ class CreatePreviewObject : public Preview {
   base::Ref<PriceContext> pc;
 };
 
+/** Whether the JSON text says everything about a value: it knows no -0, no number that is not finite, no undefined. */
+bool textTellsAll(const base::Json& value) {
+  if (value.isUndefined()) return false;
+  if (const double* number = value.ifNumber()) return base::isFinite(*number) && !(*number == 0 && std::signbit(*number));
+  if (const auto* list = value.ifArray()) return std::ranges::all_of(list->peek(), textTellsAll);
+  bool all = true;
+  if (const auto* object = value.ifObject())
+    object->eachEntry([&](const std::string&, const base::Json& member) { return all = textTellsAll(member); });
+  return all;
+}
+
+class SharedPreviewObject : public CreatePreviewObject {
+ public:
+  using CreatePreviewObject::CreatePreviewObject;
+
+  double price(base::Json build) override {
+    return remembered(prices, build, "", [&] { return CreatePreviewObject::price(build); });
+  }
+
+  base::Null<base::Ref<CatalogueStep>> findStep(base::Ref<BuildRequest> build, std::string stepId, base::Opt<base::Ref<CatalogueData>> data,
+                                                base::Opt<base::Ref<CatalogueOptions>> options) override {
+    const auto look = [&] {
+      return CreatePreviewObject::findStep(build, stepId, data, options);
+    };
+    return data.has() || options.has() ? look() : remembered(steps, base::toJson(build), stepId, look);
+  }
+
+ private:
+  /** Many times what the bots of a match ask in one window; then the memory starts anew, so that it cannot grow. */
+  static constexpr double kRemembered = 128;
+
+  template <class T, class Look>
+  static T remembered(base::Map<std::string, T> answers, const base::Json& build, const std::string& stepId, Look look) {
+    if (!textTellsAll(build)) return look();
+    const std::string question = stepId + "\n" + base::stringify(build);
+    const auto known = answers.get(question);
+    if (known.has()) return *known;
+    const T answer = look();
+    if (answers.size() >= kRemembered) answers.clear();
+    answers.set(question, answer);
+    return answer;
+  }
+
+  const base::Map<std::string, double> prices;
+  const base::Map<std::string, base::Null<base::Ref<CatalogueStep>>> steps;
+};
+
 }  // namespace
 
 /**
@@ -120,6 +170,10 @@ class CreatePreviewObject : public Preview {
  */
 base::Ref<Preview> createPreview(base::Ref<BalanceData> balance, base::Ref<PricingData> pricing, double windowTicks, double teamSize) {
   return base::create<CreatePreviewObject>(balance, pricing, windowTicks, teamSize);
+}
+
+base::Ref<Preview> createSharedPreview(base::Ref<BalanceData> balance, base::Ref<PricingData> pricing, double windowTicks, double teamSize) {
+  return base::create<SharedPreviewObject>(balance, pricing, windowTicks, teamSize);
 }
 
 }  // namespace cl::sim

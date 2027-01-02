@@ -13,6 +13,12 @@ namespace cl::sim {
 /** The filtered snapshot and events for one team. */
 base::Ref<TeamView> buildTeamView(base::Ref<MatchContext> ctx, base::Ref<World> world, double team);
 
+/** What a player knows about the own Operative. */
+base::Ref<SelfView> buildSelfView(base::Ref<MatchContext> ctx, base::Ref<World> world, double seat);
+
+/** The team's events and the seat's own, in the order of their ticks. */
+base::Array<ViewEvent> seatEventsOf(base::Ref<World> world, base::Ref<TeamView> view, double seat);
+
 /** The filtered snapshot and events for one player: the team view plus the own Operative in full. */
 base::Ref<PlayerView> buildPlayerView(base::Ref<MatchContext> ctx, base::Ref<World> world, double seat);
 

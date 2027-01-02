@@ -1,23 +1,32 @@
 // A* on the nav layer of the grid, followed by string pulling. Integer costs keep the search exact.
 #pragma once
 
+#include <cstdint>
+#include <vector>
+
 #include "base/base.h"
 #include "sim/world/grid.h"
 
 namespace cl::sim {
 
+/** What a search knows of a cell, together in memory: a step of the search reads one place per neighbour, not five. */
+struct PathNode {
+  std::int32_t f = 0;
+  std::int32_t g = 0;
+  std::int32_t parent = 0;
+  /** Twice the search that reached it last, one more once that search closed it. */
+  std::uint32_t stamp = 0;
+};
+
 /** Search buffers, reused between searches. A generation stamp makes each search independent of the last. */
 struct PathScratch {
-  base::Int32Array g;
-  base::Int32Array f;
-  base::Int32Array parent;
-  base::Uint32Array seen;
-  base::Uint32Array closed;
+  std::vector<PathNode> nodes;
   double generation;
-  base::Array<double> heap;
+  /** Cells to look at next, a binary heap. Kept so that a search needs no new memory. */
+  std::vector<std::int32_t> heap;
   base::Array<double> cells;
 };
-CL_FIELDS(PathScratch, g, f, parent, seen, closed, generation, heap, cells);
+CL_FIELDS(PathScratch, nodes, generation, heap, cells);
 
 base::Ref<PathScratch> createPathScratch(base::Ref<Grid> grid);
 

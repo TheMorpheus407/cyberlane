@@ -310,7 +310,7 @@ base::Null<protocol::ErrorCode> Room::start(base::Ref<Session> by) {
 /** Starts the match with the seats as they are. Queue rooms are started by the matchmaker, others by their host. */
 void Room::begin() {
   if (match) return;
-  const auto content = services->catalog->load(modeId, mapId);
+  const auto basis = services->catalog->basis(modeId, mapId);
   const double seed = services->nextSeed();
   const auto plans = seats.map([&](base::Null<base::Ref<Session>> s, double seat) -> SeatPlan {
     if (s) return base::make<SeatPlanHuman>({});
@@ -328,11 +328,17 @@ void Room::begin() {
   const base::WeakRef<Room> weak = self;
   const auto log = services->log;
   const std::string roomCode = code;
-  const auto opts = base::make<LiveMatchOptions>(
-      {.content = content, .seed = seed, .seats = plans, .speed = services->speed, .clock = services->clock, .logFile = logFile});
-  opts->onView = [weak](double seat, protocol::Snapshot snapshot, base::Array<sim::ViewEvent> events) {
+  const auto opts = base::make<LiveMatchOptions>({.content = basis->content,
+                                                  .basis = basis,
+                                                  .seed = seed,
+                                                  .seats = plans,
+                                                  .speed = services->speed,
+                                                  .clock = services->clock,
+                                                  .logFile = logFile});
+  opts->onView = [weak, deltas = base::create<protocol::SharedDeltas>()](double seat, protocol::Snapshot snapshot,
+                                                                         base::Array<sim::ViewEvent> events) {
     if (const auto room = weak.lock())
-      if (const auto s = room->seats[seat]) s->sendView(snapshot, events);
+      if (const auto s = room->seats[seat]) s->sendView(snapshot, events, deltas);
   };
   opts->onBoundary = [weak](base::Ref<LiveMatch> m) {
     if (const auto room = weak.lock())

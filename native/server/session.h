@@ -63,8 +63,8 @@ class Session {
 
   void send(protocol::ServerMessage msg);
 
-  /** Sends a window's view, delta-encoded against the last one this connection received. */
-  void sendView(protocol::Snapshot snapshot, base::Array<sim::ViewEvent> events);
+  /** Sends a window's view, delta-encoded against the last one this connection received. `shared`: the match's. */
+  void sendView(protocol::Snapshot snapshot, base::Array<sim::ViewEvent> events, base::Ref<protocol::SharedDeltas> shared);
 };
 
 }  // namespace cl::server

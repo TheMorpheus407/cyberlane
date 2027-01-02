@@ -1,16 +1,17 @@
 // A* on the nav layer of the grid, followed by string pulling. Integer costs keep the search exact.
 #include "sim/world/pathfind.h"
 
+#include <algorithm>
+#include <cstdint>
+#include <cstdlib>
+#include <vector>
+
 namespace cl::sim {
 
-static bool before(base::Ref<PathScratch> s, double a, double b);
-static void heapPush(base::Ref<PathScratch> s, double c);
-static double heapPop(base::Ref<PathScratch> s);
-static double octile(double cols, double a, double b);
 static bool search(base::Ref<Grid> grid, base::Ref<PathScratch> s, double start, double goal, base::Uint8Array nav, base::Int32Array region);
 
-constexpr double STRAIGHT = 10;
-constexpr double DIAGONAL = 14;
+constexpr std::int32_t STRAIGHT = 10;
+constexpr std::int32_t DIAGONAL = 14;
 /** How far (in cells) a start or goal outside the nav layer is snapped onto it. */
 constexpr double START_SNAP_RINGS = 8;
 constexpr double GOAL_SNAP_RINGS = 16;
@@ -18,110 +19,143 @@ constexpr double GOAL_SNAP_RINGS = 16;
 base::Ref<PathScratch> createPathScratch(base::Ref<Grid> grid) {
   const double n = grid->cols * grid->rows;
   return base::make<PathScratch>({
-      .g = base::Int32Array(n),
-      .f = base::Int32Array(n),
-      .parent = base::Int32Array(n),
-      .seen = base::Uint32Array(n),
-      .closed = base::Uint32Array(n),
+      .nodes = std::vector<PathNode>(static_cast<std::size_t>(n)),
       .generation = 0,
-      .heap = base::Array<double>{},
+      .heap = {},
       .cells = base::Array<double>{},
   });
 }
 
-/** Heap order: lower f first, then the deeper node, then the lower cell index. Total, hence deterministic. */
-static bool before(base::Ref<PathScratch> s, double a, double b) {
-  const double fa = s->f[a];
-  const double fb = s->f[b];
-  if (fa != fb) return fa < fb;
-  const double ga = s->g[a];
-  const double gb = s->g[b];
-  if (ga != gb) return ga > gb;
-  return a < b;
-}
+namespace {
 
-static void heapPush(base::Ref<PathScratch> s, double c) {
-  const base::Array<double> h = s->heap;
-  double i = h.length();
-  h.push(c);
-  while (i > 0) {
-    const double p = base::shr(i - 1, 1);
-    if (!before(s, c, h[p])) break;
-    h.set(i, h[p]);
-    i = p;
+/**
+ * One search on whole numbers and unchecked arrays. Cells, costs and stamps fit into 32 bits on any map (a cost is at
+ * most 14 per cell), so this is the arithmetic of doubles. The heap compares the costs a cell has now, not those it was
+ * pushed with: which of two equally short routes is found depends on that, and with it every recorded match.
+ */
+class Search {
+ public:
+  Search(base::Ref<Grid> grid, base::Ref<PathScratch> s, base::Uint8Array nav, double target)
+      : nodes(s->nodes.data()),
+        nav(nav.data()),
+        heap(s->heap),
+        cols(static_cast<std::int32_t>(grid->cols)),
+        rows(static_cast<std::int32_t>(grid->rows)),
+        goal(static_cast<std::int32_t>(target)),
+        goalX(goal % cols),
+        goalY(goal / cols),
+        gen(2 * static_cast<std::uint32_t>(++s->generation)) {
+    heap.clear();
   }
-  h.set(i, c);
-}
 
-static double heapPop(base::Ref<PathScratch> s) {
-  const base::Array<double> h = s->heap;
-  const double top = h[0];
-  const double last = *h.pop();
-  const double n = h.length();
-  if (n > 0) {
-    double i = 0;
+  /** Whether there is a way from `start` to the goal; `parent` then leads back along it. */
+  bool run(std::int32_t start) {
+    reach(start, start % cols, start / cols, 0, -1);
+    while (!heap.empty()) {
+      const std::int32_t cur = pop();
+      if (nodes[cur].stamp == gen + 1) continue;
+      nodes[cur].stamp = gen + 1;
+      if (cur == goal) return true;
+      expand(cur);
+    }
+    return false;
+  }
+
+ private:
+  void expand(std::int32_t cur) {
+    const std::int32_t x = cur % cols;
+    const std::int32_t y = cur / cols;
+    const std::int32_t costHere = nodes[cur].g;
+    // Nav cells never touch the map border (erosion), so the eight neighbours always exist; nothing below checks it.
+    if (x < 1 || y < 1 || x >= cols - 1 || y >= rows - 1) throw base::Error("path search: a nav cell on the border of the map");
+    for (std::int32_t oy = -1; oy <= 1; oy++) {
+      for (std::int32_t ox = -1; ox <= 1; ox++) {
+        if (ox == 0 && oy == 0) continue;
+        const std::int32_t nb = cur + oy * cols + ox;
+        if (nav[nb] == 0) continue;
+        const PathNode& next = nodes[nb];
+        if (next.stamp == gen + 1) continue;
+        const bool diagonal = ox != 0 && oy != 0;
+        if (diagonal && (nav[cur + ox] == 0 || nav[cur + oy * cols] == 0)) continue;
+        const std::int32_t cost = costHere + (diagonal ? DIAGONAL : STRAIGHT);
+        if (next.stamp == gen && cost >= next.g) continue;
+        reach(nb, x + ox, y + oy, cost, cur);
+      }
+    }
+  }
+
+  void reach(std::int32_t c, std::int32_t x, std::int32_t y, std::int32_t cost, std::int32_t from) {
+    nodes[c] = {.f = cost + octile(x, y), .g = cost, .parent = from, .stamp = gen};
+    push(c);
+  }
+
+  [[nodiscard]] std::int32_t octile(std::int32_t x, std::int32_t y) const {
+    const std::int32_t dx = std::abs(x - goalX);
+    const std::int32_t dy = std::abs(y - goalY);
+    return STRAIGHT * (dx + dy) + (DIAGONAL - 2 * STRAIGHT) * std::min(dx, dy);
+  }
+
+  /** Heap order: lower f first, then the deeper node, then the lower cell index. Total, hence deterministic. */
+  [[nodiscard]] bool before(std::int32_t a, std::int32_t b) const {
+    const PathNode& na = nodes[a];
+    const PathNode& nb = nodes[b];
+    if (na.f != nb.f) return na.f < nb.f;
+    if (na.g != nb.g) return na.g > nb.g;
+    return a < b;
+  }
+
+  void push(std::int32_t c) {
+    std::size_t i = heap.size();
+    heap.push_back(c);
+    while (i > 0) {
+      const std::size_t p = (i - 1) / 2;
+      if (!before(c, heap[p])) break;
+      heap[i] = heap[p];
+      i = p;
+    }
+    heap[i] = c;
+  }
+
+  std::int32_t pop() {
+    const std::int32_t top = heap.front();
+    const std::int32_t last = heap.back();
+    heap.pop_back();
+    const std::size_t n = heap.size();
+    if (n == 0) return top;
+    std::size_t i = 0;
     for (;;) {
-      double child = 2 * i + 1;
+      std::size_t child = 2 * i + 1;
       if (child >= n) break;
-      if (child + 1 < n && before(s, h[child + 1], h[child])) child++;
-      if (!before(s, h[child], last)) break;
-      h.set(i, h[child]);
+      if (child + 1 < n && before(heap[child + 1], heap[child])) child++;
+      if (!before(heap[child], last)) break;
+      heap[i] = heap[child];
       i = child;
     }
-    h.set(i, last);
+    heap[i] = last;
+    return top;
   }
-  return top;
-}
 
-static double octile(double cols, double a, double b) {
-  const double ax = base::mod(a, cols);
-  const double bx = base::mod(b, cols);
-  const double dx = base::abs(ax - bx);
-  const double dy = base::abs((a - ax) / cols - (b - bx) / cols);
-  return STRAIGHT * (dx + dy) + (DIAGONAL - 2 * STRAIGHT) * base::min(dx, dy);
-}
+  PathNode* nodes;
+  const std::uint8_t* nav;
+  std::vector<std::int32_t>& heap;
+  std::int32_t cols;
+  std::int32_t rows;
+  std::int32_t goal;
+  std::int32_t goalX;
+  std::int32_t goalY;
+  std::uint32_t gen;
+};
+
+}  // namespace
 
 /** Cell path from start to goal (both nav cells) into s.cells, goal first. Returns false if unreachable. */
 static bool search(base::Ref<Grid> grid, base::Ref<PathScratch> s, double start, double goal, base::Uint8Array nav, base::Int32Array region) {
   if (region[start] != region[goal]) return false;
-  const double cols = grid->cols;
-  s->generation++;
-  const double gen = s->generation;
-  s->heap.setLength(0);
-  s->g.set(start, 0);
-  s->f.set(start, octile(cols, start, goal));
-  s->parent.set(start, -1);
-  s->seen.set(start, gen);
-  heapPush(s, start);
-  while (s->heap.length() > 0) {
-    const double cur = heapPop(s);
-    if (s->closed[cur] == gen) continue;
-    s->closed.set(cur, gen);
-    if (cur == goal) {
-      s->cells.setLength(0);
-      for (double c = cur; c != -1; c = s->parent[c]) s->cells.push(c);
-      return true;
-    }
-    const double gCur = s->g[cur];
-    // Nav cells never touch the map border (erosion), so the eight neighbours always exist.
-    for (double oy = -1; oy <= 1; oy++) {
-      for (double ox = -1; ox <= 1; ox++) {
-        if (ox == 0 && oy == 0) continue;
-        const double nb = cur + oy * cols + ox;
-        if (nav[nb] == 0 || s->closed[nb] == gen) continue;
-        const bool diagonal = ox != 0 && oy != 0;
-        if (diagonal && (nav[cur + ox] == 0 || nav[cur + oy * cols] == 0)) continue;
-        const double g = gCur + (diagonal ? DIAGONAL : STRAIGHT);
-        if (s->seen[nb] == gen && g >= s->g[nb]) continue;
-        s->seen.set(nb, gen);
-        s->g.set(nb, g);
-        s->f.set(nb, g + octile(cols, nb, goal));
-        s->parent.set(nb, cur);
-        heapPush(s, nb);
-      }
-    }
-  }
-  return false;
+  if (static_cast<double>(s->nodes.size()) != nav.length()) throw base::Error("path search: the buffers belong to another grid");
+  if (!Search(grid, s, nav, goal).run(static_cast<std::int32_t>(start))) return false;
+  s->cells.setLength(0);
+  for (auto c = static_cast<std::int32_t>(goal); c != -1; c = s->nodes[static_cast<std::size_t>(c)].parent) s->cells.push(c);
+  return true;
 }
 
 /**

@@ -53,10 +53,10 @@ struct Sent {
 };
 
 struct Run {
-  std::vector<Sent> tx;        // every message the client sent, with its frame
-  std::vector<Sent> rx;        // every message the server sent (views as their envelope), with the frame it arrived
+  std::vector<Sent> tx;              // every message the client sent, with its frame
+  std::vector<Sent> rx;              // every message the server sent (views as their envelope), with the frame it arrived
   std::vector<std::string> screens;  // per frame
-  double planStart = -1;       // the frame the first planned intent went in with
+  double planStart = -1;             // the frame the first planned intent went in with
   double firstMatchPlayers = -1;
   base::Json welcome;
 

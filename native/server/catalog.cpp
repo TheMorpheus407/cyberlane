@@ -42,4 +42,14 @@ base::Ref<league::MatchContent> ContentCatalog::load(std::string modeId, std::st
   return *c;
 }
 
+base::Ref<MatchBasis> ContentCatalog::basis(std::string modeId, std::string mapId) {
+  const auto key = base::cat(modeId, "/", mapId);
+  auto b = bases.get(key);
+  if (!b) {
+    b = createMatchBasis(load(modeId, mapId));
+    bases.set(key, *b);
+  }
+  return *b;
+}
+
 }  // namespace cl::server

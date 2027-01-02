@@ -15,6 +15,8 @@
 #include "league/log.h"
 #include "net/loop.h"
 #include "protocol/snapshot.h"
+#include "protocol/windowViews.h"
+#include "server/basis.h"
 #include "server/matchlog.h"
 #include "sim/context.h"
 #include "sim/systems/events.h"
@@ -65,6 +67,8 @@ class LiveMatch;
 
 struct LiveMatchOptions {
   base::Ref<league::MatchContent> content;
+  /** What matches with this content share, if the caller keeps it; else the match makes its own. */
+  base::Opt<base::Ref<MatchBasis>> basis = base::none;
   double seed;
   base::Array<SeatPlan> seats;
   /** 1 = real time. Tests run the clock faster. */
@@ -82,7 +86,7 @@ struct LiveMatchOptions {
   /** An exception inside the tick loop; the match is ended as aborted. */
   base::Opt<base::Fn<void(base::Json err)>> onError = base::none;
 };
-CL_FIELDS(LiveMatchOptions, content, seed, seats, speed, clock, logFile, onView, onEnd, onBoundary, onBotError, onError);
+CL_FIELDS(LiveMatchOptions, content, basis, seed, seats, speed, clock, logFile, onView, onEnd, onBoundary, onBotError, onError);
 
 struct SubmitResultTrue {
   bool ok = true;
@@ -138,6 +142,7 @@ class LiveMatch : public base::Self {
 
   base::Array<base::Null<base::Ref<bots::Bot>>> bots;
   base::Array<double> perWindow;
+  const base::Ref<protocol::ShownDefinitions> definitions = base::create<protocol::ShownDefinitions>();
   base::Null<base::Ref<MatchLogWriter>> log;
   base::Ref<LiveMatchOptions> opts;
   double tickMs;
@@ -178,8 +183,11 @@ class LiveMatch : public base::Self {
   /** `toHumans` false: the humans have this window's view already (the start, see showStart). */
   void boundary(bool toHumans = true);
   /** A bot gets exactly what a remote client reconstructs from its messages, and its commands take the same path. */
-  void runBot(double seat, base::Ref<bots::Bot> bot, protocol::Snapshot snapshot, base::Array<sim::ViewEvent> events);
+  void runBot(double seat, base::Ref<bots::Bot> bot, base::Ref<sim::PlayerView> view);
   void finish(bool aborted, bool sendFinalViews);
+  /** The views of this moment. */
+  protocol::WindowViews views();
+  void sendView(double seat, protocol::WindowViews& views);
 };
 
 }  // namespace cl::server

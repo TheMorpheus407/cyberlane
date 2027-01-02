@@ -26,8 +26,7 @@ void rebuildSpatialIndex(base::Ref<SpatialIndex> index, base::Array<base::Ref<En
       counts.set(b, 0);
     }
   }
-  for (double i = 0; i < entities.length(); i++) {
-    const auto e = entities[i];
+  for (const auto& e : entities.peek()) {
     if (!e->alive || e->removed || e->kind == EntityKind::projectile || e->kind == EntityKind::pickup || e->kind == EntityKind::zone) continue;
     const double b = bucketOf(index, e->x, e->y);
     const double count = counts[b];
@@ -60,10 +59,11 @@ base::Array<base::Ref<Entity>> queryRadius(base::Ref<SpatialIndex> index, double
   const double r2 = radius * radius;
   for (double r = r0; r <= r1; r++) {
     for (double c = c0; c <= c1; c++) {
-      const auto bucket = index->buckets[r * index->cols + c];
-      const double n = index->counts[r * index->cols + c];
-      for (double i = 0; i < n; i++) {
-        const auto e = bucket[i];
+      const auto at = static_cast<std::size_t>(r * index->cols + c);
+      const auto& bucket = index->buckets.peek().at(at).peek();
+      const auto n = static_cast<std::size_t>(index->counts[static_cast<double>(at)]);
+      for (std::size_t i = 0; i < n; i++) {
+        const auto& e = bucket[i];
         const double dx = e->x - x;
         const double dy = e->y - y;
         if (dx * dx + dy * dy <= r2) out.push(e);

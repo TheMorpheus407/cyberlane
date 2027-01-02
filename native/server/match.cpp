@@ -15,13 +15,9 @@
 #include "sim/systems/commands.h"
 #include "sim/systems/hashState.h"
 #include "sim/systems/step.h"
-#include "sim/view/view.h"
 #include "sim/world/world.h"
 
 namespace cl::server {
-
-template <class T>
-static T cloneJson(T v);
 
 namespace {
 class RealClockObject : public MatchClock {
@@ -39,17 +35,14 @@ base::Ref<MatchClock> REAL_CLOCK() {
 
 constexpr double TICK_RATE_FALLBACK = 30;
 
-template <class T>
-static T cloneJson(T v) {
-  return base::deepClone(v);
-}
-
 LiveMatch::LiveMatch(base::Ref<LiveMatchOptions> opts) {
   this->opts = opts;
   clock = opts->clock.has() ? *opts->clock : REAL_CLOCK();
   content = opts->content;
   seed = opts->seed;
-  ctx = sim::createContext(content->map, content->balance, content->mode, content->pricing);
+  const auto basis = opts->basis.has() ? *opts->basis : createMatchBasis(content);
+  if (basis->content != content) throw base::Error("match: the basis belongs to other content");
+  ctx = basis->ctx;
   if (opts->seats.length() != ctx->seats) throw base::Error(base::cat("match needs ", ctx->seats, " seats, got ", opts->seats.length()));
   world = sim::createWorld(ctx, opts->seed);
   seats = opts->seats.slice();
@@ -65,12 +58,12 @@ LiveMatch::LiveMatch(base::Ref<LiveMatchOptions> opts) {
                                                             .seed = opts->seed,
                                                             .tickRate = ctx->rules->tickRate,
                                                             .windowTicks = ctx->windowTicks,
-                                                            // Each bot gets its own copy of the public content.
-                                                            .map = cloneJson(ctx->map),
-                                                            .balance = cloneJson(ctx->balance),
-                                                            .mode = cloneJson(ctx->mode),
-                                                            .pricing = cloneJson(opts->content->pricing),
+                                                            .map = basis->map,
+                                                            .balance = basis->balance,
+                                                            .mode = basis->mode,
+                                                            .pricing = basis->pricing,
                                                             .lane = plan.as<SeatPlanBot>()->lane,
+                                                            .preview = basis->preview,
                                                         }));
   });
   const double tickRate = base::truthyOr(ctx->rules->tickRate, TICK_RATE_FALLBACK);
@@ -131,12 +124,10 @@ void LiveMatch::start() {
 void LiveMatch::showStart(base::Opt<double> seat) {
   if (running || ended) return;
   shownStart = true;
+  auto views = this->views();
   for (double i = 0; i < ctx->seats; i++) {
     if ((seat.has() && i != *seat) || seats[i].is<SeatPlanBot>()) continue;
-    const auto wireViewResult = protocol::wireView(sim::buildPlayerView(ctx, world, i));
-    const auto snapshot = wireViewResult->snapshot;
-    const auto events = wireViewResult->events;
-    if (opts->onView.has()) (*opts->onView)(i, snapshot, events);
+    sendView(i, views);
   }
 }
 
@@ -244,20 +235,24 @@ void LiveMatch::boundary(bool toHumans) {
   const double started = base::nowMs();
   const auto ctx = this->ctx;
   const auto world = this->world;
-  if (entry && log) log->window(*entry);
-  entry = base::make<league::LogWindow>({.w = sim::currentWindow(ctx, world), .h = sim::hashWorld(world)});
+  // Only the log has a use for the hash of the world, which costs more than the views of a seat.
+  if (log) {
+    if (entry) log->window(*entry);
+    entry = base::make<league::LogWindow>({.w = sim::currentWindow(ctx, world), .h = sim::hashWorld(world)});
+  }
   perWindow.fill(0);
   stats->windows++;
+  auto views = this->views();
+  for (double seat = 0; toHumans && opts->onView.has() && seat < ctx->seats; seat++) {
+    if (seats[seat].is<SeatPlanHuman>()) views.prepare(seat);
+  }
   for (double seat = 0; seat < ctx->seats; seat++) {
     const auto bot = bots[seat];
     if (!bot && !toHumans) continue;
-    const auto wireViewResult = protocol::wireView(sim::buildPlayerView(ctx, world, seat));
-    const auto snapshot = wireViewResult->snapshot;
-    const auto events = wireViewResult->events;
     if (bot) {
-      runBot(seat, *bot, snapshot, events);
+      runBot(seat, *bot, views.forBot(seat));
     } else {
-      if (opts->onView.has()) (*opts->onView)(seat, snapshot, events);
+      sendView(seat, views);
     }
   }
   if (opts->onBoundary.has()) (*opts->onBoundary)(base::self(this));
@@ -267,10 +262,10 @@ void LiveMatch::boundary(bool toHumans) {
 }
 
 /** A bot gets exactly what a remote client reconstructs from its messages, and its commands take the same path. */
-void LiveMatch::runBot(double seat, base::Ref<bots::Bot> bot, protocol::Snapshot snapshot, base::Array<sim::ViewEvent> events) {
+void LiveMatch::runBot(double seat, base::Ref<bots::Bot> bot, base::Ref<sim::PlayerView> view) {
   base::Json cmds;
   try {
-    cmds = base::toJson(bot->onWindow(protocol::toPlayerView(snapshot, events)));
+    cmds = base::toJson(bot->onWindow(view));
   } catch (const std::exception& err) {
     bots.set(seat, base::none);
     if (opts->onBotError.has()) (*opts->onBotError)(seat, base::Json(std::string(err.what())));
@@ -299,15 +294,23 @@ void LiveMatch::finish(bool aborted, bool sendFinalViews) {
   }
   if (sendFinalViews) {
     // The match ended inside a window: humans get one last view with the end of the match in it.
+    auto views = this->views();
     for (double seat = 0; seat < ctx->seats; seat++) {
       if (bots[seat] || seats[seat].is<SeatPlanBot>()) continue;
-      const auto wireViewResult = protocol::wireView(sim::buildPlayerView(ctx, world, seat));
-      const auto snapshot = wireViewResult->snapshot;
-      const auto events = wireViewResult->events;
-      if (opts->onView.has()) (*opts->onView)(seat, snapshot, events);
+      sendView(seat, views);
     }
   }
   if (opts->onEnd.has()) (*opts->onEnd)(base::self(this));
+}
+
+protocol::WindowViews LiveMatch::views() {
+  return {ctx, world, definitions};
+}
+
+void LiveMatch::sendView(double seat, protocol::WindowViews& views) {
+  if (!opts->onView.has()) return;
+  const auto wire = views.wire(seat);
+  (*opts->onView)(seat, wire->snapshot, wire->events);
 }
 
 }  // namespace cl::server

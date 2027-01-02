@@ -2,6 +2,7 @@
 #pragma once
 
 #include "base/base.h"
+#include "server/basis.h"
 #include "server/catalog.h"
 #include "server/loading.h"
 #include "server/match.h"

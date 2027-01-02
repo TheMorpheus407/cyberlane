@@ -98,9 +98,11 @@ struct ServerOptions {
   base::Opt<bool> singleRoom = base::none;
   /** Announces the room to the local network once a second on this UDP port (net/lan.h); absent: no announcements. */
   base::Opt<double> announcePort = base::none;
+  /** Before it listens the server builds what the matches of every mode and map share, so that no start has to. */
+  base::Opt<bool> prepare = base::none;
 };
 CL_FIELDS(ServerOptions, port, host, speed, clock, loading, logDir, contentDir, limits, hooks, seed, log, trustProxy, allowedOrigins, singleRoom,
-          announcePort);
+          announcePort, prepare);
 
 class RunningServer {
  public:

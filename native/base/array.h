@@ -3,9 +3,9 @@
 // makes a copy. Positions and lengths are numbers (`double`).
 //
 // Reading is `a[i]` and gives the element by value; writing is `a.set(i, value)`, which also grows the list as
-// `a[a.length] = value` does. There is no way to get a C++ reference to an element, so nothing can dangle when the
-// list grows. Reading outside the list fails loudly instead of giving `undefined`; where the TypeScript relies on
-// `undefined` there, read with `a.get(i)`, which gives an `Opt<T>`.
+// `a[a.length] = value` does. No element is handed out as a C++ reference, so nothing can dangle when the list grows;
+// the one exception is `peek()`, for inner loops that change nothing. Reading outside the list fails loudly instead of
+// giving `undefined`; where the TypeScript relies on `undefined` there, read with `a.get(i)`, which gives an `Opt<T>`.
 #pragma once
 
 #include <algorithm>
@@ -91,6 +91,9 @@ class Array {
   [[nodiscard]] double length() const { return countOf(items().size()); }
   /** `a.length = n`. */
   void setLength(double length) const { items().resize(count(length)); }
+
+  /** The elements in place, for an inner loop that copies none of them. Valid until the list changes. */
+  [[nodiscard]] const std::vector<Stored>& peek() const { return items(); }
 
   /** `a[i]` read; fails outside the list. */
   T operator[](double index) const {

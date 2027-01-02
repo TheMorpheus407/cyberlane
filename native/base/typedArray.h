@@ -49,6 +49,9 @@ class TypedArray {
   /** `a.length`. */
   [[nodiscard]] double length() const { return countOf(data_->items.size()); }
 
+  /** The numbers in place, for the inner loop of a search: unchecked. Valid as long as the array (its length is fixed). */
+  [[nodiscard]] E* data() const noexcept { return data_->items.data(); }
+
   /** `a[i]` read. */
   double operator[](double index) const {
     const std::vector<E>& items = data_->items;

@@ -27,6 +27,7 @@ server when the process that started it is gone.
 | `server.h/.cpp` | `server.ts` | written by hand: connections, limits, hello and reconnect, rooms |
 | `match`, `room`, `session`, `loading`, `catalog`, `index` | the files of the same names | translated from the file of the same name, with the design's notes |
 | `main.h/.cpp`, `program.cc` | `main.ts` | translated and by hand: options, `runMain`; the entry point |
+| `basis.h/.cpp` | new | what all matches of a mode on a map share (rules context, the bots' copy of the content and their price preview); the program builds it for every pair before it listens, so that a start does not hold up running matches |
 | `matchlog.h/.cpp`, `random.h/.cpp` | `matchlog.ts`, `node:crypto` | written by hand (platform code) |
 | `accounts.h/.cpp` | new | written by hand: what the server asks the accounts service |
 

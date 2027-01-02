@@ -14,7 +14,7 @@ class Hasher {
   virtual void num(double v) = 0;
   virtual void int_(double v) = 0;
   virtual void bool_(bool v) = 0;
-  virtual void str(std::string v) = 0;
+  virtual void str(std::string_view v) = 0;
   virtual std::string digest() = 0;
 };
 
