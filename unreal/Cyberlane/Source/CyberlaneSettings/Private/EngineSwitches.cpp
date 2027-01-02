@@ -69,11 +69,6 @@ void SetResolutionScale(float Percent) {
   if (UGameUserSettings* Settings = UserSettings()) Settings->ScalabilityQuality.ResolutionQuality = Percent;
 }
 
-void SetFrameLimit(float FramesPerSecond) {
-  if (UGameUserSettings* Settings = UserSettings()) Settings->SetFrameRateLimit(FramesPerSecond);
-  if (GEngine) GEngine->SetMaxFPS(FramesPerSecond);
-}
-
 UGameUserSettings* UserSettings() {
   return GEngine ? GEngine->GetGameUserSettings() : nullptr;
 }

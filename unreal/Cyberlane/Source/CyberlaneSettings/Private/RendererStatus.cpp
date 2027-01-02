@@ -31,7 +31,7 @@ FCyberlaneRendererStatus UCyberlaneSettingsSubsystem::Status() const {
   Result.Driver = GRHIAdapterUserDriverVersion.IsEmpty() ? GRHIAdapterInternalDriverVersion : GRHIAdapterUserDriverVersion;
   Result.bSoftware = IsSoftware(Result.Adapter);
 
-  // The preset in force: all twelve levels in force are one preset's values (a choice waiting for the next match
+  // The preset in force: all eleven levels in force are one preset's values (a choice waiting for the next match
   // can leave a mix of two).
   Result.Preset = ECyberlanePreset::Custom;
   for (int32 Column = 0; Column < static_cast<int32>(ECyberlanePreset::Custom); ++Column) {

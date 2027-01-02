@@ -37,6 +37,8 @@ struct FCyberlaneSettingEntry {
   ECyberlaneApply When = ECyberlaneApply::Now;
   /** Applies the level that comes into force, given its index in Options. */
   TFunction<void(int32 Level)> Apply;
+  /** The options are whole numbers, ascending after a first one that stands for none: the menu offers a field to type one into. */
+  bool bNumber = false;
 };
 /** Graphics settings keyed by id. */
 using FCyberlaneSettingRegistry = TCyberlaneRegistry<FCyberlaneSettingEntry>;

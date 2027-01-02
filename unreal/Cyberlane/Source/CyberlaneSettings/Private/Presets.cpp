@@ -1,6 +1,6 @@
-// The four presets as values of the twelve settings of the picture (settings/sheet.md section 4.2, the port's table;
+// The four presets as values of the eleven settings of the picture (settings/sheet.md section 4.2, the port's table;
 // the browser's presets are Q/game/render/graphicsOptions.ts). This table is also what makes a setting one "of the
-// picture": the window's mode, its resolution and vertical sync have no row, belong to no preset and never count
+// picture": the frame limit, the window's mode, its resolution and vertical sync have no row, belong to no preset and never count
 // for Custom.
 #include "Algo/AllOf.h"
 #include "CyberlaneSettingsSubsystem.h"
@@ -27,7 +27,6 @@ const TArray<FRow>& Rows() {
       {TEXT("post.grade"), {TEXT("off"), TEXT("on"), TEXT("on"), TEXT("on")}},
       {TEXT("post.antialias"), {TEXT("off"), TEXT("taa"), TEXT("tsr"), TEXT("tsr")}},
       {TEXT("display.scale"), {TEXT("75"), TEXT("100"), TEXT("100"), TEXT("100")}},
-      {TEXT("display.frameLimit"), {TEXT("0"), TEXT("0"), TEXT("0"), TEXT("0")}},
   };
   return Table;
 }

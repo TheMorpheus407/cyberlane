@@ -5,10 +5,13 @@
 // force. The engine puts its record in force again whenever code calls UGameUserSettings::ApplySettings or
 // ApplyNonResolutionSettings (the engine itself at its start); with the record kept equal to the levels in force,
 // that never undoes a player's choice. (The console's `scalability` sets the groups past the record; the launcher's
-// `scalability auto` at a first start is such a call.) Console variables that are no
-// group of the engine's are set at the engine's priority for a player's game settings (ECVF_SetByGameOverride):
-// above the groups, the project's DefaultEngine.ini and device profiles (the project names anti-aliasing and
-// traced light there, and a lower priority is ignored), below the command line and the console.
+// `scalability auto` at a first start is such a call.) One exception: the record of the frame limit is the player's own
+// number, while the display's rate may hold less in force (FramePacing.cpp); code that made either
+// call would have to put the frame limit in force again.
+//
+// Console variables that are no group of the engine's are set at the engine's priority for a player's game settings
+// (ECVF_SetByGameOverride): above the groups, the project's DefaultEngine.ini and device profiles (the project names
+// anti-aliasing and traced light there, and a lower priority is ignored), below the command line and the console.
 #pragma once
 
 #include "CoreMinimal.h"
@@ -39,8 +42,17 @@ void SetGroup(EGroup Group, int32 Level);
 /** Puts the render scale in force (`sg.ResolutionQuality`, percent of the window's pixels per axis) and records it. */
 void SetResolutionScale(float Percent);
 
-/** Puts a frame limit in force (`t.MaxFPS`; 0 = none) and records it. */
+/** Puts the player's frame limit in force (`t.MaxFPS`; 0 = none) and records it (FramePacing.cpp). */
 void SetFrameLimit(float FramesPerSecond);
+
+/** Turns vertical sync on or off and records it; on Linux also holds the rate of the window's display (FramePacing.cpp). */
+void SetVerticalSync(bool bOn);
+
+/** The rate that vertical sync holds on Linux for a display of this rate; 60, the engine's own, where it is not known (0). */
+float RateOf(float Known);
+
+/** The frame limit out of the player's and the display's, 0 for none: the lower one that is set. */
+float LimitOf(float Player, float Display);
 
 /** The engine's record of the player's video settings; null while the engine has none (a commandlet). */
 UGameUserSettings* UserSettings();

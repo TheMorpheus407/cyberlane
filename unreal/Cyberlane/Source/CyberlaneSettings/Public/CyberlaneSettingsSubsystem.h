@@ -10,14 +10,14 @@
 #include "Subsystems/GameInstanceSubsystem.h"
 #include "CyberlaneSettingsSubsystem.generated.h"
 
-/** The four presets of the twelve settings of the picture, and none of them. */
+/** The four presets of the eleven settings of the picture, and none of them. */
 enum class ECyberlanePreset : uint8 {
   Low,
   Medium,
   High,
   /** Everything as delivered: the models as Meshy delivered them, traced light. */
   Ultra,
-  /** The twelve chosen values match no preset. */
+  /** The eleven chosen values match no preset. */
   Custom
 };
 
@@ -51,7 +51,7 @@ struct FCyberlaneRendererStatus {
   FString Driver;
   /** No graphics chip draws (a software rasteriser). */
   bool bSoftware = false;
-  /** The preset whose twelve values are all in force, else Custom. */
+  /** The preset whose eleven values are all in force, else Custom. */
   ECyberlanePreset Preset = ECyberlanePreset::High;
   /** A frame-time figure exists (this match's, or the last match's in the menu). */
   bool bMeasured = false;
@@ -77,9 +77,9 @@ public:
   TArray<FCyberlaneOption> Options(FName Id) const;
   /** The player chooses a level: stored at once, in force at once or when its time comes (`When`). */
   void Choose(FName Id, int32 Level);
-  /** The player chooses a preset for the twelve settings of the picture; nothing for Custom. */
+  /** The player chooses a preset for the eleven settings of the picture; nothing for Custom. */
   void ChoosePreset(ECyberlanePreset Preset);
-  /** The preset whose twelve values all equal the chosen ones, else Custom. */
+  /** The preset whose eleven values all equal the chosen ones, else Custom. */
   ECyberlanePreset Preset() const;
   /** A match's loading starts: the frame-time figure of the frames so far is kept, waiting `NextMatch` settings come into force. */
   void BeginMatch();
@@ -100,7 +100,7 @@ private:
   void Load();
   /** Store.cpp: writes the section and flushes the file. */
   void Save() const;
-  /** HardwareChoice.cpp: the engine's benchmark chooses a preset for the twelve settings of the picture, and saves. */
+  /** HardwareChoice.cpp: the engine's benchmark chooses a preset for the eleven settings of the picture, and saves. */
   void ChooseByHardware();
   /** The chosen level comes into force: applied and told to listeners if it differs from the level in force. */
   void Enforce(FName Id);

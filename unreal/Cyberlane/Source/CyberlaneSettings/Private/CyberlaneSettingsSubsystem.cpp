@@ -72,7 +72,7 @@ void UCyberlaneSettingsSubsystem::Choose(FName Id, int32 NewLevel) {
   const TArray<FCyberlaneOption>* Choices = ChoicesOf(Id);
   if (!Entry || !Choices || !Choices->IsValidIndex(NewLevel)) return;
   ChosenValue.Add(Id, (*Choices)[NewLevel].Value);
-  // A change of the picture makes the whole choice the player's; window, resolution and sync are no part of it.
+  // A change of the picture makes the whole choice the player's; frame limit, window, resolution and sync are no part of it.
   if (!PresetValue(ECyberlanePreset::High, Id).IsNone()) Machine.By = ECyberlaneChosenBy::Player;
   Save();
   if (Entry->When == ECyberlaneApply::Now) Enforce(Id);

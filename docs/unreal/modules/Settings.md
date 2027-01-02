@@ -43,8 +43,8 @@ no meaning in Unreal is dropped, not emulated.
 | (browser fullscreen button) | `display.mode`: window, borderless, fullscreen; `display.resolution`; `display.vsync` | `UGameUserSettings` |
 
 Titles, option labels, defaults, cost lines and when each applies: `settings/sheet.md`, section 4.5. Presets
-(Low, Medium, High, Ultra) set the twelve settings of the picture and leave `display.mode`, `display.resolution`
-and `display.vsync` as they are: `settings/sheet.md`, section 4.2.
+(Low, Medium, High, Ultra) set the eleven settings of the picture and leave `display.frameLimit`, `display.mode`,
+`display.resolution` and `display.vsync` as they are: `settings/sheet.md`, section 4.2.
 
 ## 3. The choice by hardware
 The browser drew a test scene for 0.18 s and scored the frame rate (ultra from 250, high from 90, medium from 25
@@ -63,14 +63,15 @@ measurements on real machines (section 6), not guessed here.
 
 ## 4. Files
 `Public/`: `CyberlaneRegistry.h` (exists), `CyberlaneSettingRegistry.h` (exists, grows by FCyberlaneOption,
-ECyberlaneApply and six members of FCyberlaneSettingEntry, with FName and FText from the engine's core header it
+ECyberlaneApply and seven members of FCyberlaneSettingEntry, with FName and FText from the engine's core header it
 already includes:
 `struct FCyberlaneOption { FName Value; FText Label; };`
 `enum class ECyberlaneApply : uint8 { Now, NextMatch, Restart };`
-`struct FCyberlaneSettingEntry { FName Category; FText Label; FText Cost; TArray<FCyberlaneOption> Options; FName Default; ECyberlaneApply When = ECyberlaneApply::Now; TFunction<void(int32 Level)> Apply; };`
+`struct FCyberlaneSettingEntry { FName Category; FText Label; FText Cost; TArray<FCyberlaneOption> Options; FName Default; ECyberlaneApply When = ECyberlaneApply::Now; TFunction<void(int32 Level)> Apply; bool bNumber = false; };`
 `Category` is `graphics` for every setting of this module; `Label` is the title of the row; `Cost` is the cost
 line, empty for none; `Options` are the choices in the menu's order, a level is an index into them; `Default`
 is the `Value` of the option in force before anything is chosen; `Apply` gets the level that comes into force;
+`bNumber` makes the row a field to type a whole number into;
 the two lines after the struct stay as they are), `CyberlaneSettingsSubsystem.h`
 (new; declares ECyberlanePreset, ECyberlaneChosenBy, FCyberlaneHardware, FCyberlaneRendererStatus,
 FOnCyberlaneSettingChanged and UCyberlaneSettingsSubsystem; it includes the setting registry's header for
@@ -85,13 +86,14 @@ own generated header; FName and FString are the engine's. Exactly:
 What each member does is `settings/sheet.md`, section 2.2; the delegate's parameters are the setting's id and the
 level that came into force).
 
-The files of `Private/` have no headers of their own: each defines members of `UCyberlaneSettingsSubsystem`
-(named in its row), which the Public header declares.
+Most files of `Private/` define members of `UCyberlaneSettingsSubsystem` (named in their row), which the Public header
+declares.
 
 | File | Purpose | Reference |
 |---|---|---|
 | `Private/Settings/<Name>.cpp`: `WorldDetail`, `WorldTextures`, `WorldShadows`, `WorldLight`, `WorldWeather`, `WorldPlants`, `FxDensity`, `PostBloom`, `PostGrade`, `PostAntialias`, `DisplayScale`, `DisplayFrameLimit`, `DisplayMode`, `DisplayResolution`, `DisplayVsync` | one setting each: `CYBERLANE_REGISTER(Setting, <Name>)` adds its id with title, cost line, options, default, when it applies and what applying does (its row of `settings/sheet.md`, section 4.5) | `Q/game/render/graphicsOptions.ts`, `Q/game/render/graphicsText.ts`, `C/game/render/quality.ts` |
-| `Private/Presets.cpp` | the four presets as values of the twelve settings of the picture (`settings/sheet.md`, section 4.2); defines `ChoosePreset`, `Preset` and the private `PresetValue` | `Q/game/render/graphicsOptions.ts` |
+| `Private/EngineSwitches.cpp`, `Private/FramePacing.cpp` (with `EngineSwitches.h`) | the engine's side of the settings: its console variables and its own record; the frame limit out of the player's and the display's | |
+| `Private/Presets.cpp` | the four presets as values of the eleven settings of the picture (`settings/sheet.md`, section 4.2); defines `ChoosePreset`, `Preset` and the private `PresetValue` | `Q/game/render/graphicsOptions.ts` |
 | `Private/HardwareChoice.cpp` | the benchmark, the three rules, the thresholds; defines the private `ChooseByHardware` and `Hardware` | `Q/game/render/gpuProbe.ts`, `Q/game/render/graphicsChoice.ts`, `C/game/render/rendererInfo.ts` |
 | `Private/Store.cpp` | reads and writes the choices (`GameUserSettings.ini`, section `Cyberlane`): value per setting, `By`, adapter, indices, the last frame-time figure, `StoreVersion`; one rule for the store of an earlier game (a `display.mode=borderless` without `StoreVersion` 2 was the old default and is no choice, settings/sheet.md section 2.1); defines the private `Load` and `Save` | `C/settings.ts` |
 | `Private/CyberlaneSettingsSubsystem.cpp` | holds the chosen values and the levels in force, applies at start in registration order, applies a choice when it is due, tells listeners (`settings/sheet.md`, section 2.2); defines `Initialize`, `Level`, `Chosen`, `Options`, `Choose`, `BeginMatch`, `Waiting`, `MenuOrder`, `Enforce` | |
@@ -103,8 +105,8 @@ starts and `NoteFrame` once per drawn frame.
 
 ## 5. Checks
 - Automation tests (`Cyberlane.Settings`): every registered setting has a default inside its options
-  (`display.resolution`: inside `Options("display.resolution")`); each preset names a value for each of the twelve
-  settings of the picture and none for `display.mode`, `display.resolution`, `display.vsync`; `Choose` marks the player's choice and survives a restart of the subsystem;
+  (`display.resolution`: inside `Options("display.resolution")`); each preset names a value for each of the eleven
+  settings of the picture and none for `display.frameLimit`, `display.mode`, `display.resolution`, `display.vsync`; `Choose` marks the player's choice and survives a restart of the subsystem;
   the hardware rules (changed adapter with `by = hardware` re-measures, with `by = player` does not).
 - Per preset: the proof scene's still and frame time on the build machine, and the same on the weakest machine
   available, in `docs/unreal/modules/settings/measurements.md`.

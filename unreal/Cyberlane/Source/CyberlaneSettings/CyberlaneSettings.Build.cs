@@ -14,6 +14,11 @@ public class CyberlaneSettings : ModuleRules {
     PublicDependencyModuleNames.AddRange(new string[] { "Core", "CoreUObject", "Engine", "CyberlaneNative" });
     // The adapter, its driver and ray tracing support (RHI); whether ray tracing is on for this run (RenderCore); the
     // monitors where the graphics interface lists no modes (ApplicationCore).
-    PrivateDependencyModuleNames.AddRange(new string[] { "RHI", "RenderCore", "ApplicationCore" });
+    PrivateDependencyModuleNames.AddRange(new string[] { "RHI", "RenderCore", "ApplicationCore", "Slate", "SlateCore" });
+    // The display's rate comes from the engine's own SDL. Only in one linked program is it the same SDL: in the editor's
+    // separate libraries this module would get a second one that knows no window.
+    bool bReadsDisplayRate = Target.IsInPlatformGroup(UnrealPlatformGroup.Linux) && Target.LinkType == TargetLinkType.Monolithic;
+    PrivateDefinitions.Add("CYBERLANE_READS_DISPLAY_RATE=" + (bReadsDisplayRate ? "1" : "0"));
+    if (bReadsDisplayRate) AddEngineThirdPartyPrivateStaticDependencies(Target, "SDL3");
   }
 }

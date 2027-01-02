@@ -971,7 +971,9 @@ notice) is in `settings/sheet.md`. This section fixes only its place and form in
 3. Twelve option rows and the "Match start" row, gap 8 px. A row is a grid of two columns minmax(0, 13 em) and
    minmax(0, 1fr), gap 4 px 12 px: title (`--c-ink`) and select in the first line, the cost line (`--c-ink-2`)
    under the select in the second column. In the in-match menu a row is one column (title, select, cost stacked
-   with gap 2 px) and rows have gap 12 px.
+   with gap 2 px) and rows have gap 12 px. A setting that is a number (`bNumber`, `settings/sheet.md` section 4.5) has
+   a field 7 em wide for up to four digits in place of the select. Leaving it or Enter takes the number: one out of
+   range becomes the nearest in it, empty or 0 is none, and text that is no number changes nothing.
 4. The download line (`--c-ink-2`).
 5. The pending line (`--c-accent`).
 6. Button "Reload now" (main menu only, only while a change waits for a restart), left aligned.

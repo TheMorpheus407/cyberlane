@@ -191,7 +191,7 @@ level is always an index into `Options(Id)`.
 
 - `Initialize`: (1) `ChosenValue[Id]` = the entry's `Default` for every id of `CyberlaneSettingRegistry().Ids()`;
   (2) `Load()`; (3) if `Machine.By` is `Unset`, or it is `Hardware` and `Machine.Adapter` differs from the
-  adapter's name now (`GRHIAdapterName`): `ChooseByHardware()` (section 5; it sets the twelve settings of the
+  adapter's name now (`GRHIAdapterName`): `ChooseByHardware()` (section 5; it sets the eleven settings of the
   picture, `By`, the adapter and the indices, and saves); (4) every `-CyberlaneSetting=<id>=<value>` of the
   command line replaces that id's chosen value if the value is one of its options (tests only; not saved by
   itself); (5) `Enforce(Id)` for every id in registration order. This is the only moment a setting with
@@ -203,11 +203,11 @@ level is always an index into `Options(Id)`.
 - `Options(Id)`: the entry's `Options`; for `display.resolution`, whose entry registers none, the monitor's modes
   as section 4.5 gives them. Empty for an unknown id.
 - `Choose(Id, Level)`: nothing for an unknown id or a level outside the options. Otherwise the option becomes the
-  chosen one; if the id is one of the twelve settings of the picture `Machine.By` becomes `Player`; `Save()`; if
+  chosen one; if the id is one of the eleven settings of the picture `Machine.By` becomes `Player`; `Save()`; if
   the entry's `When` is `Now`, `Enforce(Id)`.
-- `ChoosePreset(Preset)` (in `Presets.cpp`): nothing for `Custom`. Otherwise each of the twelve settings gets
+- `ChoosePreset(Preset)` (in `Presets.cpp`): nothing for `Custom`. Otherwise each of the eleven settings gets
   `PresetValue(Preset, Id)` as its chosen value, `Machine.By` becomes `Player`, one `Save()`, then `Enforce(Id)`
-  for those with `When == Now`. `Preset()`: the preset whose twelve values all equal the chosen ones, else
+  for those with `When == Now`. `Preset()`: the preset whose eleven values all equal the chosen ones, else
   `Custom`.
 - `BeginMatch()` (called by CyberlaneGame when a match's loading starts): if `FrameMs` holds at least 10 frames,
   their figure becomes `LastAverageMs`, `LastP95Ms`, `bLastMeasured` and is saved; `FrameMs` is emptied; then
@@ -333,7 +333,7 @@ The preset shown is the one whose twelve values all match; as soon as one option
 High preset's (`Q/game/render/graphicsChoice.ts:19`).
 
 **In the port** (`Private/Presets.cpp`: `PresetValue(Preset, Id)`, `ChoosePreset`, `Preset`). The four presets
-as option values of the twelve settings of the picture (section 4.5); each column follows the browser's column
+as option values of the eleven settings of the picture (section 4.5); each column follows the browser's column
 above, with the port's levels where the browser had fewer:
 
 | Setting | Browser option | Low | Medium | High | Ultra |
@@ -349,11 +349,10 @@ above, with the port's levels where the browser had fewer:
 | `post.grade` | `grade` | off | on | on | on |
 | `post.antialias` | `antialias` | off | taa | tsr | tsr |
 | `display.scale` | `renderScale` | 75 | 100 | 100 | 100 |
-| `display.frameLimit` | `frameLimit` | 0 | 0 | 0 | 0 |
 
-`display.mode`, `display.resolution` and `display.vsync` belong to no preset: a preset never changes them, and
-they do not count for "Custom". `PresetValue` of one of these three, and of any id for `Custom`, is `NAME_None`.
-The preset shown is the one whose twelve values all equal the chosen ones, else "Custom"; the names are those
+`display.frameLimit`, `display.mode`, `display.resolution` and `display.vsync` belong to no preset: a preset never changes them, and
+they do not count for "Custom". `PresetValue` of one of these four, and of any id for `Custom`, is `NAME_None`.
+The preset shown is the one whose eleven values all equal the chosen ones, else "Custom"; the names are those
 above. `ChooseByHardware` (section 5) sets a preset through the same table.
 
 ### 4.3 The match start
@@ -422,10 +421,10 @@ title and wording from; "new" in the last column marks a text the browser did no
 | `post.grade` | `grade` | `PostGrade` | "Colour grade" | off "Off", on "On" | on | "The night's colour finish: one full-screen pass." | `Now` | nothing of the engine's: the World module's post-process volume reads the level (off: its grade's blend weight 0) | browser's |
 | `post.antialias` | `antialias` | `PostAntialias` | "Anti-aliasing" | off "Off", taa "TAA", tsr "TSR" | tsr | "Smooth edges: TAA blends frames, TSR also rebuilds a lower render scale." | `Now` | `r.AntiAliasingMethod` = 0, 2, 4 | labels and cost line new |
 | `display.scale` | `renderScale` | `DisplayScale` | "Render scale" | 50 "50 %", 67 "67 %", 75 "75 %", 85 "85 %", 100 "100 %" | 100 | "Pixels drawn against the display: 50 % draws a quarter of the pixels of 100 %." | `Now` | `r.ScreenPercentage` = 50, 67, 75, 85, 100 | cost line shortened (no values above 100 %) |
-| `display.frameLimit` | `frameLimit` | `DisplayFrameLimit` | "Frame limit" | 0 "Off", 30 "30 FPS", 60 "60 FPS", 120 "120 FPS", 144 "144 FPS", 165 "165 FPS", 240 "240 FPS" | 0 | "A lower limit saves power and heat." | `Now` | `t.MaxFPS` = the value (0 = no limit) | "Off" and the cost line shortened (the display's rate is `display.vsync`'s now) |
+| `display.frameLimit` | `frameLimit` | `DisplayFrameLimit` | "Frame limit" | 0 "Off", then every whole number from 30 to 500; the menu offers a field to type it into (`bNumber`), empty is 0, text that is no number changes nothing | 0 | "Frames per second, 30 to 500; empty for no limit. A lower limit saves power and heat." | `Now` | `t.MaxFPS` = the value (0 = no limit); with vertical sync on Linux the display's rate when that is lower (`FramePacing.cpp`) | any number instead of six steps; no part of a preset |
 | `display.mode` | none | `DisplayMode` | "Display mode" | windowed "Windowed", borderless "Borderless", fullscreen "Fullscreen" | fullscreen | none (empty) | `Now` | `UGameUserSettings::SetFullscreenMode` (`EWindowMode::Windowed`, `WindowedFullscreen`, `Fullscreen`), then `ApplyResolutionSettings(false)` and `SaveSettings()`; on Linux the engine shows both full-screen modes as a full-screen window of the desktop's size (SDL's desktop full screen, the screen's mode is never changed) | title new; the rest is the port's own; the default is full screen (it was borderless) |
 | `display.resolution` | none | `DisplayResolution` | "Resolution" | the monitor's modes, see below | `desktop` | "More pixels cost graphics time in proportion." | `Now` | `UGameUserSettings::SetScreenResolution` of the option, then `ApplyResolutionSettings(false)` and `SaveSettings()`; in the mode borderless the engine draws at the desktop's resolution whatever is chosen | title new; the rest is the port's own |
-| `display.vsync` | none | `DisplayVsync` | "Vertical sync" | off "Off", on "On" | on | "Off: lower delay, tearing possible." | `Now` | `UGameUserSettings::SetVSyncEnabled`, then `ApplySettings(false)` | title new; the rest is the port's own |
+| `display.vsync` | none | `DisplayVsync` | "Vertical sync" | off "Off", on "On" | on | "On: no tearing, never faster than the display. Off: lower delay, tearing possible." | `Now` | `r.VSync` and `UGameUserSettings::SetVSyncEnabled`; on Linux the rate of the window's display as a frame limit (60 where it is not known: a display that does not say, the editor), because the engine's Vulkan pacer there always holds 60 (`r.Vulkan.CPURHIThreadFramePacer=0` in `Config/Linux/LinuxEngine.ini`) | title new; the rest is the port's own |
 
 - **`display.resolution`'s options** are not registered (its entry's `Options` is empty): `Options("display.resolution")`
   asks `UKismetSystemLibrary::GetSupportedFullscreenResolutions` and gives one option per mode, ascending by width
@@ -490,7 +489,7 @@ Ultra, an RTX 3060 at High, Iris Xe at Medium, UHD 620 at Low.
 design). The module keeps the record of section 2.1 (the chosen values, `By`, the adapter, the engine's CPU and
 GPU index in place of the score), measures with the engine's benchmark in place of the probe, and keeps "never
 over the player" and "again only for a new adapter while the hardware's choice stands" (`Initialize`, section
-2.2). Nothing is migrated. `ChooseByHardware` sets the twelve settings of the picture to a preset's values
+2.2). Nothing is migrated. `ChooseByHardware` sets the eleven settings of the picture to a preset's values
 (section 4.2), `Machine.By` to `Hardware`, `Machine.Adapter` to `GRHIAdapterName`, the two indices and
 `bRayTracing`, and saves; it enforces nothing itself. The adapter's name comes from the engine, and a software
 adapter is the engine's software rasteriser (WARP and its kin; the name patterns of section 3 are the browser's).
@@ -593,7 +592,8 @@ draws, until "Understood" is pressed; it is remembered per renderer name and sho
   registers `Restart`; what waits is `Waiting(ECyberlaneApply::Restart)` and `Waiting(ECyberlaneApply::NextMatch)`
   with the titles of section 4.5. The rule "say what waits" stays.
 - The rows are the fifteen settings of section 4.5 in `MenuOrder()`, each with title, select and cost line (none
-  for `display.mode`); the match start row of 4.3 is gone.
+  for `display.mode`); the match start row of 4.3 is gone. A setting that is a number (`bNumber`: `display.frameLimit`)
+  has a field to type it into in place of the select.
 - The adapter lines come from `Status()`: "Adapter" = `Adapter`, the frame-time figure from `AverageMs`,
   `P95Ms`, `bMeasured`; a software adapter is `bSoftware`.
 - The download line's "kept by the browser after the first time", the whole kept-downloads block with its two

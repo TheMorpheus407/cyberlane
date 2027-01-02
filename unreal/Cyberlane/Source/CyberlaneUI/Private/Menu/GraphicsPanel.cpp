@@ -9,6 +9,7 @@
 #include "SettingRows.h"
 
 #include "Common/SButton.h"
+#include "Common/SField.h"
 #include "CyberlaneSettingRegistry.h"
 #include "CyberlaneSettingsSubsystem.h"
 #include "Engine/Engine.h"
@@ -28,6 +29,9 @@ constexpr float MaxWidth = 640.f, StatusMaxWidth = 560.f;
 // A row's title column: 13 em of the panel's text.
 constexpr float TitleEm = 13.f;
 constexpr int32 PresetTitleWeight = 650, SoftwareWeight = 700;
+// The field of a setting that is a number: its width in em of the panel's text, and the most digits it takes.
+constexpr float NumberEm = 7.f;
+constexpr int32 NumberDigits = 4;
 // Inside a match a row is one column: title, select and cost 2 px apart.
 constexpr float StackedGap = 2.f;
 // Inside a match the frame-time line is read anew every 500 ms.
@@ -65,6 +69,22 @@ void RestartGame() {
   if (!Started.IsValid()) return;
   FPlatformProcess::CloseProc(Started);
   FPlatformMisc::RequestExit(false, TEXT("CyberlaneMenu graphics: Restart now"));
+}
+
+/** The level a typed number stands for: none for nothing or 0, else the option nearest to it; INDEX_NONE for text that is no whole number. */
+int32 LevelOfNumber(const TArray<FCyberlaneOption>& Numbers, const FString& Typed) {
+  const FString Digits = Typed.TrimStartAndEnd();
+  for (const TCHAR Letter : Digits) {
+    if (Letter < TEXT('0') || Letter > TEXT('9')) return INDEX_NONE;
+  }
+  const int32 Number = FCString::Atoi(*Digits);
+  if (Number <= 0 || Numbers.Num() < 2) return 0;
+  int32 Best = 1;
+  for (int32 Index = 1; Index < Numbers.Num(); ++Index) {
+    const auto Away = [&](int32 Of) { return FMath::Abs(FCString::Atoi(*Numbers[Of].Value.ToString()) - Number); };
+    if (Away(Index) < Away(Best)) Best = Index;
+  }
+  return Best;
 }
 
 /** Sets a line's text when it differs from the one shown. */
@@ -138,6 +158,20 @@ public:
         Cost = Line(Style.CInk2);
         Cost->SetText(Entry->Cost);
       }
+      if (Entry->bNumber) {
+        const TSharedRef<SCyberlaneField> Field = SNew(SCyberlaneField).Context(&Context).MaxLength(NumberDigits).HintText(Entry->Options[0].Label)
+          .OnTextCommitted_Lambda([this, Id, Entry](const FText& Typed, ETextCommit::Type) {
+            if (UCyberlaneSettingsSubsystem* Model = Settings.Get()) {
+              const int32 Level = LevelOfNumber(Entry->Options, Typed.ToString());
+              // Letters are no wish for "no limit": what was chosen stays, and the field shows it again.
+              if (Level != INDEX_NONE && Level != Model->Chosen(Id)) Model->Choose(Id, Level);
+            }
+            bStale = true;
+          });
+        Made.Field = Field;
+        Options->Add(Row(Title, SNew(SBox).HAlign(HAlign_Left)[SNew(SBox).WidthOverride(NumberEm * Style.TSmall)[Field]], Cost));
+        continue;
+      }
       Options->Add(Row(Title, SAssignNew(Made.Select, SCyberlaneSelect).Context(&Context).OnSelectionChanged_Lambda([this, Id](int32 Index) {
         if (UCyberlaneSettingsSubsystem* Model = Settings.Get()) Model->Choose(Id, Index);
         bStale = true;
@@ -187,6 +221,12 @@ public:
     }
     // Seen again after a time unseen: the other form of this panel or a match's start may have changed what holds.
     if (GFrameCounter > SeenAtFrame + UnseenAfterFrames) bStale = true;
+    // A field that was left shows what is chosen: a number out of range was moved into it, Escape changed nothing.
+    for (FOptionRow& Row : Rows) {
+      const bool bTyping = Row.Field && Row.Field->HasFieldFocus();
+      if (Row.bTyping && !bTyping) bStale = true;
+      Row.bTyping = bTyping;
+    }
     SeenAtFrame = GFrameCounter;
     const double Time = FPlatformTime::Seconds();
     if (bStale) {
@@ -204,9 +244,12 @@ public:
 private:
   struct FOptionRow {
     FName Id;
+    /** One of the two: the select of the options, or the field a number is typed into. */
     TSharedPtr<SCyberlaneSelect> Select;
+    TSharedPtr<SCyberlaneField> Field;
     /** The labels the select holds. */
     TArray<FText> Labels;
+    bool bTyping = false;
   };
 
   void SettingCameIntoForce(FName, int32) { bStale = true; }
@@ -238,6 +281,13 @@ private:
     ShowLine(*ChosenLine, ChosenShown, MoveTemp(Chosen));
 
     for (FOptionRow& Row : Rows) {
+      if (Row.Field) {
+        // What is being typed is the player's until it is committed; none is the empty field with its hint.
+        const FCyberlaneSettingEntry* Entry = CyberlaneSettingRegistry().Find(Row.Id);
+        const int32 Level = Model.Chosen(Row.Id);
+        if (!Row.Field->HasFieldFocus()) Row.Field->SetText(Level > 0 && Entry ? Entry->Options[Level].Label : FText::GetEmpty());
+        continue;
+      }
       const TArray<FCyberlaneOption> Choices = Model.Options(Row.Id);
       bool bSame = Choices.Num() == Row.Labels.Num();
       for (int32 Index = 0; bSame && Index < Choices.Num(); ++Index) bSame = Choices[Index].Label.EqualTo(Row.Labels[Index]);

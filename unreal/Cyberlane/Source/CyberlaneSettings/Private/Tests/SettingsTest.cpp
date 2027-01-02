@@ -4,6 +4,7 @@
 // the section back as it found it.
 #include "Algo/Find.h"
 #include "CyberlaneSettingsSubsystem.h"
+#include "EngineSwitches.h"
 #include "Engine/Engine.h"
 #include "Engine/GameInstance.h"
 #include "GameFramework/GameUserSettings.h"
@@ -18,7 +19,7 @@ namespace SettingsTest {
 const EAutomationTestFlags Flags = EAutomationTestFlags::EditorContext | EAutomationTestFlags::ProductFilter;
 const TCHAR* const Section = TEXT("Cyberlane");
 const FName Resolution(TEXT("display.resolution"));
-const FName Display[] = {TEXT("display.mode"), TEXT("display.resolution"), TEXT("display.vsync")};
+const FName Display[] = {TEXT("display.frameLimit"), TEXT("display.mode"), TEXT("display.resolution"), TEXT("display.vsync")};
 
 /** A section of an ini file as it was, put back when the test ends (also when it fails). */
 class FKeptSection {
@@ -128,7 +129,7 @@ bool FCyberlaneSettingsPresetsTest::RunTest(const FString&) {
     TestEqual(TEXT("a preset leaves the window's mode alone"), Stored(TEXT("display.mode")), ModeBefore);
     TestEqual(TEXT("a preset leaves vertical sync alone"), Stored(TEXT("display.vsync")), SyncBefore);
   }
-  TestEqual(TEXT("twelve settings belong to the picture"), PictureSettings, 12);
+  TestEqual(TEXT("eleven settings belong to the picture"), PictureSettings, 11);
   // Ultra is everything as delivered.
   Settings->ChoosePreset(ECyberlanePreset::Ultra);
   TestEqual(TEXT("Ultra draws the models as delivered"), Stored(TEXT("world.detail")), FString(TEXT("ultra")));
@@ -244,6 +245,44 @@ bool FCyberlaneSettingsDisplayModeTest::RunTest(const FString&) {
   TestEqual(TEXT("the player's borderless after a restart"), Start(Collection)->Chosen(Mode), Borderless);
   Chooser->Choose(Mode, Fullscreen);
   TestEqual(TEXT("the player's full screen after a restart"), Start(Collection)->Chosen(Mode), Fullscreen);
+  return true;
+}
+
+// Any number of frames per second, kept through a preset and a restart; with vertical sync the display's rate holds too.
+IMPLEMENT_SIMPLE_AUTOMATION_TEST(FCyberlaneSettingsFrameLimitTest, "Cyberlane.Settings.FrameLimit", SettingsTest::Flags)
+bool FCyberlaneSettingsFrameLimitTest::RunTest(const FString&) {
+  using namespace SettingsTest;
+  FKeptFiles Kept;
+  const FName Limit(TEXT("display.frameLimit"));
+  const float Before = GEngine->GetMaxFPS();
+  FSubsystemCollection<UGameInstanceSubsystem> Collection;
+  GConfig->EmptySection(Section, GGameUserSettingsIni);
+  UCyberlaneSettingsSubsystem* Settings = Start(Collection);
+  TestEqual(TEXT("no limit at first"), GEngine->GetMaxFPS(), 0.f);
+  TestEqual(TEXT("29 is no limit offered"), IndexOf(*Settings, Limit, TEXT("29")), static_cast<int32>(INDEX_NONE));
+  TestEqual(TEXT("501 is no limit offered"), IndexOf(*Settings, Limit, TEXT("501")), static_cast<int32>(INDEX_NONE));
+  for (const TCHAR* Number : {TEXT("30"), TEXT("97"), TEXT("240"), TEXT("500")}) {
+    Settings->Choose(Limit, IndexOf(*Settings, Limit, Number));
+    TestEqual(*FString::Printf(TEXT("%s is in force"), Number), GEngine->GetMaxFPS(), FCString::Atof(Number));
+  }
+  Settings->Choose(Limit, IndexOf(*Settings, Limit, TEXT("97")));
+  Settings->ChoosePreset(ECyberlanePreset::Ultra);
+  TestEqual(TEXT("a preset leaves the limit alone"), Stored(Limit), FString(TEXT("97")));
+  TestEqual(TEXT("a limit does not make a preset Custom"), static_cast<int32>(Settings->Preset()), static_cast<int32>(ECyberlanePreset::Ultra));
+  UCyberlaneSettingsSubsystem* Again = Start(Collection);
+  TestEqual(TEXT("the limit after a restart"), Again->Chosen(Limit), IndexOf(*Again, Limit, TEXT("97")));
+  TestEqual(TEXT("and in force"), GEngine->GetMaxFPS(), 97.f);
+  Again->Choose(Limit, 0);
+  TestEqual(TEXT("off again"), GEngine->GetMaxFPS(), 0.f);
+
+  TestEqual(TEXT("a display of 144"), EngineSwitches::RateOf(144.f), 144.f);
+  TestEqual(TEXT("a display that does not say"), EngineSwitches::RateOf(0.f), 60.f);
+  TestEqual(TEXT("neither: none"), EngineSwitches::LimitOf(0.f, 0.f), 0.f);
+  TestEqual(TEXT("the display alone"), EngineSwitches::LimitOf(0.f, 240.f), 240.f);
+  TestEqual(TEXT("the player alone"), EngineSwitches::LimitOf(97.f, 0.f), 97.f);
+  TestEqual(TEXT("the lower of both"), EngineSwitches::LimitOf(300.f, 240.f), 240.f);
+  TestEqual(TEXT("the lower of both, the player's"), EngineSwitches::LimitOf(97.f, 240.f), 97.f);
+  GEngine->SetMaxFPS(Before);
   return true;
 }
 
