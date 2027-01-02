@@ -32,15 +32,23 @@ namespace cl::net {
 struct WebSocketOptions {
   /** Largest message (all frames of it together) that is accepted; above it the connection is closed with 1009. */
   base::Opt<double> maxPayload = base::none;
+  /**
+   * Most bytes that may wait for the other side to read them (`bufferedAmount`). A connection that has more waiting
+   * when the next frame is to be sent is dropped, as `terminate` does, after an `onError`: a peer that never reads must
+   * not fill the memory. One frame may be larger than this. Default DEFAULT_MAX_BUFFERED at the server's end, none at
+   * the client's.
+   */
+  base::Opt<double> maxBufferedBytes = base::none;
   /** Client only: milliseconds the opening handshake may take before the connection fails. Default 10000. */
   base::Opt<double> handshakeTimeout = base::none;
   /** Client only: header lines sent with the opening handshake (an Origin, for example). */
   base::Opt<base::Record<std::string>> headers = base::none;
 };
-CL_FIELDS(WebSocketOptions, maxPayload, handshakeTimeout, headers);
+CL_FIELDS(WebSocketOptions, maxPayload, maxBufferedBytes, handshakeTimeout, headers);
 
-/** Defaults of `WebSocketOptions`: 100 MiB, as in `ws`, and 10 s. */
+/** Defaults of `WebSocketOptions`: 100 MiB, as in `ws`, 2 MiB and 10 s. */
 inline constexpr double DEFAULT_MAX_PAYLOAD = 100 * 1024 * 1024;
+inline constexpr double DEFAULT_MAX_BUFFERED = 2 * 1024 * 1024;
 inline constexpr double DEFAULT_HANDSHAKE_TIMEOUT = 10000;
 /** How long a closing handshake waits for the other side's close frame before the socket is dropped (as `ws`). */
 inline constexpr double CLOSE_TIMEOUT = 30000;
@@ -62,11 +70,13 @@ class WebSocket {
   virtual void sendBinary(const std::string& bytes) = 0;
   /** Bytes handed to `send` that the operating system has not taken yet. */
   virtual double bufferedAmount() = 0;
-  /** Sends a ping; the other side's pong reaches `onPong`. */
+  /** Sends a ping with a random payload; the pong that carries the same payload reaches `onPong`. */
   virtual void ping() = 0;
   /**
    * Starts the closing handshake with a code (1000 normal, 4000 to 4999 for the application) and a reason of at most
-   * 123 bytes. `onClose` follows when the other side answered, or after CLOSE_TIMEOUT.
+   * 123 bytes. `onClose` follows when the other side answered, or after CLOSE_TIMEOUT. Until then its messages still
+   * arrive, as in `ws`; after CLOSE_POLICY none does, also not its close frame (`onClose` tells 1006 then), and the other
+   * side has only a few seconds to end.
    */
   virtual void close(double code = 1000, const std::string& reason = "") = 0;
   /** Drops the connection at once, without a closing handshake; `onClose` follows with 1006. */
@@ -76,6 +86,10 @@ class WebSocket {
   virtual void onOpen(base::Fn<void()> fn) = 0;
   /** A whole message: a text frame (`isBinary` false, the text checked to be UTF-8) or a binary one. */
   virtual void onMessage(base::Fn<void(std::string data, bool isBinary)> fn) = 0;
+  /**
+   * The other side answered the latest ping, told once per ping: it has read everything sent before it. A pong nobody
+   * asked for, or one to an earlier ping, is ignored.
+   */
   virtual void onPong(base::Fn<void()> fn) = 0;
   /**
    * The connection is gone, once, last of all events, from the loop (never inside `send`, `close` or `terminate`): the

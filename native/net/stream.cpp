@@ -29,11 +29,13 @@ void Stream::ready(bool readable, bool writable, bool failed) {
   }
   if (writable && !out_.empty()) {
     flush();
+    if (fd_ != NO_FD && out_.empty()) onDrained();
     if (fd_ == NO_FD) return;
   }
   if (readable && !inputEnded_) {
     char buffer[65536];
-    for (int reads = 0; reads < READS_PER_TURN && fd_ != NO_FD && !inputEnded_; reads++) {
+    // The first read is made whatever `wantsRead` says: a connection that hung up is reported as readable all the same.
+    for (int reads = 0; reads < READS_PER_TURN && fd_ != NO_FD && !inputEnded_ && (reads == 0 || wantsRead()); reads++) {
       const std::ptrdiff_t n = readSome(fd_, buffer, sizeof buffer);
       if (n > 0) {
         in_.append(buffer, static_cast<std::size_t>(n));

@@ -1,5 +1,6 @@
 // HTTP/1.1 as the game needs it: a server for a few plain requests and for the upgrade to a WebSocket, and a client
-// for JSON requests to another service. Bodies are held whole in memory; nothing here streams.
+// for JSON requests to another service. Bodies are held whole in memory; nothing here streams. The server faces whoever
+// reaches its port: what one connection can make it hold, and for how long, has a limit (`HttpServerOptions`).
 //
 // Server, as node:http is used by the TypeScript match server:
 //
@@ -46,7 +47,8 @@ class HttpResponse {
  public:
   virtual ~HttpResponse() = default;
   virtual void writeHead(double status, base::Record<std::string> headers = {}) = 0;
-  /** Sends the body (with its Content-Length) and finishes the answer. May be called later than the handler returned. */
+  /** Sends the body (with its Content-Length) and finishes the answer. May be called later than the handler returned.
+   * The other side has `HttpServerOptions::requestTimeout` to take it, and `keepAliveTimeout` on a connection kept alive. */
   virtual void end(const std::string& body = "") = 0;
   virtual bool headersSent() = 0;
 };
@@ -68,16 +70,35 @@ class Upgrade {
 };
 
 struct HttpServerOptions {
-  /** Largest request line plus headers; above it 431 and the connection closes. Default 16 KiB (Node's). */
+  /**
+   * Largest request line plus headers; above it, or with more than 100 header lines, 431 and the connection closes.
+   * Default 16 KiB (Node's).
+   */
   base::Opt<double> maxHeaderBytes = base::none;
-  /** Largest request body; above it 413 and the connection closes. Default 1 MiB. */
+  /** Largest request body; above it 413 and the connection closes. Default 0: a server that reads bodies says so. */
   base::Opt<double> maxBodyBytes = base::none;
-  /** Milliseconds a connection may take to send a whole request; then it is closed. Default 30000. */
+  /** Milliseconds a connection may take to send the request line and the headers; then it is closed. Default 10000. */
+  base::Opt<double> headerTimeout = base::none;
+  /**
+   * Milliseconds the rest of a request may take after its headers, the body and the handler's answer (or its decision
+   * on an upgrade); then the connection is closed. Also the most `headerTimeout` can be. Default 30000.
+   */
   base::Opt<double> requestTimeout = base::none;
   /** Milliseconds an idle kept-alive connection stays open. Default 5000 (Node's). */
   base::Opt<double> keepAliveTimeout = base::none;
+  /**
+   * Most HTTP connections open at once. For one more, the oldest is closed that has not sent a whole request or has got
+   * its last answer; the new one itself if there is none. A WebSocket handed out by `accept` does not count any more:
+   * whoever takes it counts it. Keep both together well below the process's limit on open files. Default 256.
+   */
+  base::Opt<double> maxConnections = base::none;
+  /**
+   * Most of them from one address (HttpRequest::remoteAddress, IPv6 addresses compared whole). Default: no limit of its
+   * own, since behind a reverse proxy every connection comes from the proxy's address.
+   */
+  base::Opt<double> maxConnectionsPerAddress = base::none;
 };
-CL_FIELDS(HttpServerOptions, maxHeaderBytes, maxBodyBytes, requestTimeout, keepAliveTimeout);
+CL_FIELDS(HttpServerOptions, maxHeaderBytes, maxBodyBytes, headerTimeout, requestTimeout, keepAliveTimeout, maxConnections, maxConnectionsPerAddress);
 
 class HttpServer {
  public:
@@ -90,6 +111,8 @@ class HttpServer {
   virtual void listen(double port, const std::string& host) = 0;
   /** The port it listens on. */
   virtual double port() = 0;
+  /** The HTTP connections open now (not the WebSockets handed out by `accept`). */
+  virtual double connections() = 0;
   /** Stops accepting connections; open ones go on until they end. */
   virtual void close() = 0;
   /** Ends every open HTTP connection at once (not the WebSockets handed out by `accept`). */

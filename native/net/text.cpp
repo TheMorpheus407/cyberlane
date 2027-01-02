@@ -148,13 +148,16 @@ bool hasToken(std::string_view value, std::string_view token) {
   while (start <= value.size()) {
     std::size_t end = value.find(',', start);
     if (end == std::string_view::npos) end = value.size();
-    std::string_view part = value.substr(start, end - start);
-    while (!part.empty() && (part.front() == ' ' || part.front() == '\t')) part.remove_prefix(1);
-    while (!part.empty() && (part.back() == ' ' || part.back() == '\t')) part.remove_suffix(1);
-    if (lower(part) == want) return true;
+    if (lower(trim(value.substr(start, end - start))) == want) return true;
     start = end + 1;
   }
   return false;
+}
+
+std::string_view trim(std::string_view text) {
+  const std::size_t start = text.find_first_not_of(" \t");
+  if (start == std::string_view::npos) return {};
+  return text.substr(start, text.find_last_not_of(" \t") + 1 - start);
 }
 
 std::string statusText(int status) {

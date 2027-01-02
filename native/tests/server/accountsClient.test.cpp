@@ -13,7 +13,7 @@ namespace {
 
 /** The service's internal routes, answered as the design says, and what was asked. */
 struct Service {
-  base::Ref<net::HttpServer> http = net::createServer();
+  base::Ref<net::HttpServer> http = net::createServer(base::make<net::HttpServerOptions>({.maxBodyBytes = 64.0 * 1024}));
   base::Array<std::string> asked{};
   std::string secret = "s3cret";
   bool broken = false;

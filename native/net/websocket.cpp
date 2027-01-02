@@ -2,9 +2,11 @@
 // the close handshake, what is an error and with which close code, ping answered by pong, the close timeout.
 #include "net/websocket.h"
 
+#include <algorithm>
 #include <cstdint>
 #include <cstdlib>
 #include <cstring>
+#include <limits>
 #include <utility>
 
 #include "net/detail.h"
@@ -21,6 +23,12 @@ constexpr std::size_t MAX_HANDSHAKE_BYTES = 16 * 1024;
 /** Above this many unsent bytes a ping gets no pong: a peer that pings and never reads must not fill the memory. RFC 6455
  *  5.5.3 lets an endpoint answer only the latest of several pings; the next ping after the buffer drains is answered. */
 constexpr std::size_t MAX_PONG_BACKLOG = 64 * 1024;
+/** Pings and pongs one connection may send: this many at once, and this many a second after that. Above it the
+ *  connection is closed with 1008. No listener sees the pings, so none can count them; a client that pings to keep its
+ *  connection sends one every few seconds. */
+constexpr double CONTROL_BURST = 100;
+constexpr double CONTROL_PER_SECOND = 10;
+constexpr std::size_t PING_PAYLOAD_BYTES = 8;
 
 bool validCloseCode(int code) {
   return (code >= 1000 && code <= 1014 && code != 1004 && code != 1005 && code != 1006) || (code >= 3000 && code <= 4999);
@@ -28,7 +36,10 @@ bool validCloseCode(int code) {
 
 class WebSocketImpl : public WebSocket, public Stream {
  public:
-  WebSocketImpl(bool server, double maxPayload) : server_(server), maxPayload_(maxPayload) {}
+  WebSocketImpl(bool server, base::Ref<WebSocketOptions> options)
+      : server_(server),
+        maxPayload_(options->maxPayload.orElse(DEFAULT_MAX_PAYLOAD)),
+        maxBuffered_(options->maxBufferedBytes.orElse(server ? DEFAULT_MAX_BUFFERED : std::numeric_limits<double>::infinity())) {}
 
   // ---- the two ways a connection starts ----
 
@@ -100,7 +111,8 @@ class WebSocketImpl : public WebSocket, public Stream {
   double bufferedAmount() override { return static_cast<double>(buffered()); }
   void ping() override {
     if (state_ != OPEN) return;
-    sendFrame(0x9, "");
+    pingPayload_ = randomBytes(PING_PAYLOAD_BYTES);
+    sendFrame(0x9, pingPayload_);
   }
 
   void close(double code, const std::string& reason) override {
@@ -114,7 +126,9 @@ class WebSocketImpl : public WebSocket, public Stream {
       return;
     }
     state_ = CLOSING;
-    sendClose(static_cast<int>(code), reason, true);
+    // Whoever is thrown out for what it sends is not listened to any more.
+    if (code == CLOSE_POLICY) receiverFailed_ = true;
+    sendClose(static_cast<int>(code), reason);
   }
 
   void terminate() override {
@@ -156,8 +170,9 @@ class WebSocketImpl : public WebSocket, public Stream {
       if (!readHandshake()) return;
     }
     readFrames();
-    // After a broken frame or the other side's close frame nothing more is taken (as `ws`): what comes is dropped, and
-    // reading goes on until the other side ends.
+    answerPing();
+    // After a broken frame, a policy close or the other side's close frame nothing more is taken: what comes is dropped,
+    // and reading goes on until the other side ends.
     if (receiverFailed_ || closeReceived_) {
       in_.clear();
       inPos_ = 0;
@@ -218,12 +233,7 @@ class WebSocketImpl : public WebSocket, public Stream {
       if (next == std::string::npos) next = head.size();
       const std::string line = head.substr(at, next - at);
       const std::size_t colon = line.find(':');
-      if (colon != std::string::npos) {
-        std::string value = line.substr(colon + 1);
-        while (!value.empty() && (value.front() == ' ' || value.front() == '\t')) value.erase(0, 1);
-        while (!value.empty() && (value.back() == ' ' || value.back() == '\t')) value.pop_back();
-        headers.set(lower(line.substr(0, colon)), value);
-      }
+      if (colon != std::string::npos) headers.set(lower(line.substr(0, colon)), std::string(trim(std::string_view(line).substr(colon + 1))));
       at = next + 2;
     }
     if (code != 101) {
@@ -324,11 +334,15 @@ class WebSocketImpl : public WebSocket, public Stream {
   }
 
   void handleControl(int opcode, const std::string& payload) {
+    if (opcode != 0x8 && !takeControlToken()) return receiverFail(CLOSE_POLICY, "Too many control frames");
     if (opcode == 0x9) {
-      if (state_ == OPEN && buffered() <= MAX_PONG_BACKLOG) sendFrame(0xA, payload);
+      pongDue_ = true;
+      pongPayload_ = payload;
       return;
     }
     if (opcode == 0xA) {
+      if (pingPayload_.empty() || payload != pingPayload_) return;
+      pingPayload_.clear();
       const auto fn = onPong_;
       if (fn) fn();
       return;
@@ -351,7 +365,23 @@ class WebSocketImpl : public WebSocket, public Stream {
       return;
     }
     state_ = CLOSING;
-    sendClose(code == static_cast<int>(CLOSE_NO_STATUS) ? -1 : code, reason, true);
+    sendClose(code == static_cast<int>(CLOSE_NO_STATUS) ? -1 : code, reason);
+  }
+
+  /** One pong for all pings of a read, to the latest of them (RFC 6455 5.5.3), however many there were. */
+  void answerPing() {
+    if (!pongDue_) return;
+    pongDue_ = false;
+    if (state_ == OPEN && buffered() <= MAX_PONG_BACKLOG) sendFrame(0xA, pongPayload_);
+  }
+
+  bool takeControlToken() {
+    const double at = now();
+    controlTokens_ = std::min(CONTROL_BURST, controlTokens_ + (at - controlRefilledAt_) / 1000 * CONTROL_PER_SECOND);
+    controlRefilledAt_ = at;
+    if (controlTokens_ < 1) return false;
+    controlTokens_ -= 1;
+    return true;
   }
 
   /** A broken frame: tell the listener, send a close frame with the code and take no more frames (as `ws`). */
@@ -359,14 +389,14 @@ class WebSocketImpl : public WebSocket, public Stream {
     receiverFailed_ = true;
     if (state_ == OPEN) {
       state_ = CLOSING;
-      sendClose(static_cast<int>(code), "", true);
+      sendClose(static_cast<int>(code), "");
     } else if (closeSent_) {
       endAfterFlush();
     }
     emitError(message);
   }
 
-  void sendClose(int code, const std::string& reason, bool startTimer) {
+  void sendClose(int code, const std::string& reason) {
     std::string payload;
     if (code >= 0) {
       payload.push_back(static_cast<char>((code >> 8) & 0xff));
@@ -376,13 +406,20 @@ class WebSocketImpl : public WebSocket, public Stream {
     sendFrame(0x8, payload);
     closeSent_ = true;
     if (closeReceived_ || receiverFailed_) endAfterFlush();
-    if (startTimer && !closeTimer_) {
+    // Writing may have found the connection broken: then it is closed already, and nothing is left to wait for.
+    if (isOpen() && !closeTimer_) {
       const auto keep = base::self(this);
-      closeTimer_ = setTimeout([keep] { keep->destroy(); }, CLOSE_TIMEOUT);
+      closeTimer_ = setTimeout([keep] { keep->destroy(); }, receiverFailed_ ? LINGER_TIMEOUT : CLOSE_TIMEOUT);
     }
   }
 
   void sendFrame(int opcode, const std::string& payload) {
+    if (static_cast<double>(buffered()) > maxBuffered_) {
+      state_ = CLOSING;
+      emitError("Too much output is waiting to be read");
+      destroy();
+      return;
+    }
     std::string frame;
     frame.push_back(static_cast<char>(0x80 | opcode));
     const std::size_t n = payload.size();
@@ -439,6 +476,7 @@ class WebSocketImpl : public WebSocket, public Stream {
 
   bool server_;
   double maxPayload_;
+  double maxBuffered_;
   double state_ = CONNECTING;
   std::string key_;
   std::string request_;
@@ -450,6 +488,13 @@ class WebSocketImpl : public WebSocket, public Stream {
   bool closeReceived_ = false;
   bool receiverFailed_ = false;
   bool errorEmitted_ = false;
+  /** What the pong to the latest ping of this end must carry; empty if none is awaited. */
+  std::string pingPayload_;
+  /** The latest ping of the other side waits for its pong until the bytes read are worked through. */
+  bool pongDue_ = false;
+  std::string pongPayload_;
+  double controlTokens_ = CONTROL_BURST;
+  double controlRefilledAt_ = now();
   double receivedCode_ = CLOSE_NO_STATUS;
   std::string receivedReason_;
   base::Ref<Timer> handshakeTimer_;
@@ -466,7 +511,7 @@ class WebSocketImpl : public WebSocket, public Stream {
 }  // namespace
 
 base::Ref<WebSocket> adoptServerSocket(Fd fd, std::string leftover, std::string remote, base::Ref<WebSocketOptions> options) {
-  const auto ws = base::create<WebSocketImpl>(true, options->maxPayload.orElse(DEFAULT_MAX_PAYLOAD));
+  const auto ws = base::create<WebSocketImpl>(true, options);
   ws->adopt(fd, std::move(leftover), std::move(remote));
   return ws;
 }
@@ -479,7 +524,7 @@ std::string acceptKey(const std::string& key) {
 
 base::Ref<WebSocket> connect(const std::string& url, base::Opt<base::Ref<WebSocketOptions>> options) {
   const auto opts = options.has() ? *options : base::make<WebSocketOptions>({});
-  const auto ws = base::create<detail::WebSocketImpl>(false, opts->maxPayload.orElse(DEFAULT_MAX_PAYLOAD));
+  const auto ws = base::create<detail::WebSocketImpl>(false, opts);
   ws->open(url, opts);
   return ws;
 }

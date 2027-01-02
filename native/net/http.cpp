@@ -1,7 +1,9 @@
 // HTTP/1.1: the server (requests read whole, kept-alive connections, the upgrade to a WebSocket) and the client.
 #include "net/http.h"
 
+#include <algorithm>
 #include <cctype>
+#include <limits>
 #include <utility>
 
 #include "net/detail.h"
@@ -14,37 +16,43 @@ namespace detail {
 namespace {
 
 constexpr double DEFAULT_MAX_HEADER = 16 * 1024;
-constexpr double DEFAULT_MAX_BODY = 1024 * 1024;
+constexpr double DEFAULT_MAX_BODY = 0;
+constexpr double DEFAULT_HEADER_TIMEOUT = 10000;
 constexpr double DEFAULT_REQUEST_TIMEOUT = 30000;
 constexpr double DEFAULT_KEEP_ALIVE = 5000;
+constexpr double DEFAULT_MAX_CONNECTIONS = 256;
+/** The most header lines either end takes. */
+constexpr int MAX_HEADER_LINES = 100;
 /** The longest chunk-size line, and the longest trailer section, either end takes. */
 constexpr std::size_t MAX_CHUNK_LINE = 16 * 1024;
+/** Connections the listener takes in one turn of the loop at most, so that a rush of them leaves the others time. */
+constexpr int ACCEPTS_PER_TURN = 256;
+/** How long the listener rests when there is no descriptor left for another connection: it stays readable meanwhile. */
+constexpr double ACCEPT_PAUSE = 100;
 
-std::string trim(std::string text) {
-  while (!text.empty() && (text.front() == ' ' || text.front() == '\t')) text.erase(0, 1);
-  while (!text.empty() && (text.back() == ' ' || text.back() == '\t')) text.pop_back();
-  return text;
-}
-
-/** Splits a head (without the empty line) into its first line and its headers; false if a line is malformed. */
-bool parseHead(const std::string& head, std::string& first, base::Record<std::string> headers) {
+/**
+ * Splits a head (without the empty line) into its first line and its headers. Returns 0, or the status that refuses the
+ * head: 400 if a line is malformed, 431 if there are too many.
+ */
+int parseHead(const std::string& head, std::string& first, base::Record<std::string> headers) {
   std::size_t lineEnd = head.find("\r\n");
   first = head.substr(0, lineEnd);
   std::size_t at = lineEnd == std::string::npos ? head.size() : lineEnd + 2;
-  while (at < head.size()) {
+  for (int lines = 0; at < head.size(); lines++) {
+    if (lines == MAX_HEADER_LINES) return 431;
     std::size_t next = head.find("\r\n", at);
     if (next == std::string::npos) next = head.size();
     const std::string line = head.substr(at, next - at);
     const std::size_t colon = line.find(':');
-    if (colon == std::string::npos || colon == 0) return false;
+    if (colon == std::string::npos || colon == 0) return 400;
     const std::string name = lower(line.substr(0, colon));
-    if (name.find_first_of(" \t") != std::string::npos) return false;
-    const std::string value = trim(line.substr(colon + 1));
+    if (name.find_first_of(" \t") != std::string::npos) return 400;
+    const std::string value(trim(std::string_view(line).substr(colon + 1)));
     const auto previous = headers.get(name);
     headers.set(name, previous.has() ? *previous + ", " + value : value);
     at = next + 2;
   }
-  return true;
+  return 0;
 }
 
 /** A Content-Length value: digits only (no sign, exponent, hexadecimal or second value); false if it is anything else. */
@@ -59,49 +67,74 @@ bool parseLength(const std::string& text, double& length) {
 }
 
 /**
- * Reads a body framed by chunked transfer coding from `in` at `pos`. Returns 1 and the body when it is complete, 0 if
- * more bytes are needed, -1 if it is malformed (a chunk-size line or the trailers longer than MAX_CHUNK_LINE included),
- * -2 if it is larger than `limit`.
+ * A body framed by chunked transfer coding, read as it arrives: what is read leaves the input, so that every byte is
+ * looked at once and only the body itself is kept.
  */
-int readChunked(const std::string& in, std::size_t& pos, std::string& body, double limit) {
-  std::size_t at = pos;
-  std::string out;
-  for (;;) {
-    const std::size_t lineEnd = in.find("\r\n", at);
-    if ((lineEnd == std::string::npos ? in.size() : lineEnd) - at > MAX_CHUNK_LINE) return -1;
-    if (lineEnd == std::string::npos) return 0;
-    // Hexadecimal digits, then nothing, an extension (";name=value") or white space before one.
-    double size = 0;
-    std::size_t i = at;
-    for (; i < lineEnd && std::isxdigit(static_cast<unsigned char>(in[i])) != 0; i++) {
-      const int c = in[i];
-      size = size * 16 + (c <= '9' ? c - '0' : (c | 0x20) - 'a' + 10);
-    }
-    if (i == at || (i < lineEnd && in[i] != ';' && in[i] != ' ' && in[i] != '\t')) return -1;
-    at = lineEnd + 2;
-    if (static_cast<double>(out.size()) + size > limit) return -2;
-    if (size == 0) {
-      // Trailers, then the empty line.
-      const std::size_t trailers = at;
-      for (;;) {
-        const std::size_t trailerEnd = in.find("\r\n", at);
-        if ((trailerEnd == std::string::npos ? in.size() : trailerEnd) - trailers > MAX_CHUNK_LINE) return -1;
-        if (trailerEnd == std::string::npos) return 0;
-        const bool empty = trailerEnd == at;
-        at = trailerEnd + 2;
-        if (empty) break;
-      }
-      pos = at;
-      body = std::move(out);
-      return 1;
-    }
-    const auto n = static_cast<std::size_t>(size);
-    if (in.size() < at + n + 2) return 0;
-    if (in.compare(at + n, 2, "\r\n") != 0) return -1;
-    out.append(in, at, n);
-    at += n + 2;
+class ChunkedBody {
+ public:
+  /**
+   * Takes what it can from the front of `in`. Returns 1 when the body is complete (what follows it stays in `in`), 0 if
+   * more bytes are needed, -1 if it is malformed (a chunk-size line or the trailers longer than MAX_CHUNK_LINE
+   * included), -2 if it is larger than `limit`.
+   */
+  int read(std::string& in, double limit) {
+    std::size_t at = 0;
+    const int result = take(in, at, limit);
+    in.erase(0, at);
+    return result;
   }
-}
+  std::string body;
+
+ private:
+  enum class Next { size, data, dataEnd, trailer };
+
+  int take(const std::string& in, std::size_t& at, double limit) {
+    for (;;) {
+      if (next_ == Next::data) {
+        const std::size_t n = std::min(left_, in.size() - at);
+        body.append(in, at, n);
+        at += n;
+        left_ -= n;
+        if (left_ > 0) return 0;
+        next_ = Next::dataEnd;
+      }
+      if (next_ == Next::dataEnd) {
+        if (in.size() - at < 2) return 0;
+        if (in.compare(at, 2, "\r\n") != 0) return -1;
+        at += 2;
+        next_ = Next::size;
+      }
+      const std::size_t lineEnd = in.find("\r\n", at);
+      const std::size_t length = (lineEnd == std::string::npos ? in.size() : lineEnd) - at;
+      if (length + trailerBytes_ > MAX_CHUNK_LINE) return -1;
+      if (lineEnd == std::string::npos) return 0;
+      const std::size_t line = at;
+      at = lineEnd + 2;
+      if (next_ == Next::trailer) {
+        // Trailers, then the empty line.
+        if (length == 0) return 1;
+        trailerBytes_ += length + 2;
+        continue;
+      }
+      // Hexadecimal digits, then nothing, an extension (";name=value") or white space before one.
+      double size = 0;
+      std::size_t i = line;
+      for (; i < lineEnd && std::isxdigit(static_cast<unsigned char>(in[i])) != 0; i++) {
+        const int c = in[i];
+        size = size * 16 + (c <= '9' ? c - '0' : (c | 0x20) - 'a' + 10);
+      }
+      if (i == line || (i < lineEnd && in[i] != ';' && in[i] != ' ' && in[i] != '\t')) return -1;
+      if (static_cast<double>(body.size()) + size > limit) return -2;
+      left_ = static_cast<std::size_t>(size);
+      next_ = left_ == 0 ? Next::trailer : Next::data;
+    }
+  }
+
+  Next next_ = Next::size;
+  /** Bytes of the current chunk still to come. */
+  std::size_t left_ = 0;
+  std::size_t trailerBytes_ = 0;
+};
 
 class HttpServerImpl;
 
@@ -118,27 +151,46 @@ class HttpConn : public Stream {
   /** Answers a broken request with `status` and closes. */
   void refuse(int status);
   void close() { destroy(); }
-  /** Hands the socket and what was read after the request to a WebSocket. */
-  Fd takeSocket(std::string& leftover) {
-    leftover = std::move(in_);
-    in_.clear();
-    return detach();
-  }
+  /** Hands the socket and what was read after the request to a WebSocket; the server forgets this connection. */
+  Fd takeSocket(std::string& leftover);
   [[nodiscard]] const std::string& remote() const { return remote_; }
-  [[nodiscard]] bool busy() const { return busy_; }
-  bool wantsRead() override { return !busy_ && Stream::wantsRead(); }
+  /** The server waits for the other side: for a request to arrive whole, or for the end after the last answer. */
+  [[nodiscard]] bool waits() const { return !busy_ || finished_; }
+  /**
+   * Nothing is read while a request is being answered, while the other side leaves an answer unread, or while bytes of
+   * the next request wait: requests sent ahead stay with the operating system, which stops the sender.
+   */
+  bool wantsRead() override { return !busy_ && buffered() == 0 && !(idle_ && !in_.empty()) && Stream::wantsRead(); }
 
  protected:
   void onInput() override;
+  void onDrained() override;
   void onClosed() override;
 
  private:
+  /** Reads the request line and the headers into `req_`; false if they are not complete or were refused. */
+  bool readHead();
+  /** Reads the body `req_` announced; false if it is not complete or was refused. */
+  bool readBody();
+  /** Writes what is queued and ends. The other side has `requestTimeout` to take it, and from then LINGER_TIMEOUT to end too. */
+  void finish();
   void armTimer(double ms);
 
   base::Ref<HttpServerImpl> server_;
   bool busy_ = false;
+  /** The last answer was written. */
+  bool finished_ = false;
   /** Between two requests of a kept-alive connection: the next byte starts a request, and its one timer. */
   bool idle_ = false;
+  /** Where the search for the end of the head goes on. */
+  std::size_t headSearched_ = 0;
+  /** The request whose head was read, until its body is complete. */
+  base::Ref<HttpRequest> req_;
+  bool keepAlive_ = false;
+  bool chunked_ = false;
+  ChunkedBody chunks_;
+  double length_ = 0;
+  /** One timer runs as long as the connection is open: every state it can be in ends. */
   base::Ref<Timer> timer_;
 };
 
@@ -248,17 +300,29 @@ class Listener : public Pollable {
   ~Listener() override { closeSocket(fd_); }
   Fd fd() override { return fd_; }
   bool wantsWrite() override { return false; }
+  bool wantsRead() override { return now() >= restsUntil_; }
   void ready(bool /*readable*/, bool /*writable*/, bool /*failed*/) override {
-    for (;;) {
+    for (int i = 0; i < ACCEPTS_PER_TURN; i++) {
       std::string address;
       const Fd conn = acceptTcp(fd_, address);
-      if (conn == NO_FD) return;
+      if (conn == NO_FD) {
+        if (outOfSockets()) rest();
+        return;
+      }
       accepted_(conn, address);
     }
   }
 
  private:
+  /** The connections that wait keep the socket readable: without a rest the loop would turn without a pause. */
+  void rest() {
+    restsUntil_ = now() + ACCEPT_PAUSE;
+    // The loop has to wake up for it.
+    setTimeout([] {}, ACCEPT_PAUSE)->unref();
+  }
+
   Fd fd_;
+  double restsUntil_ = 0;
   base::Fn<void(Fd, std::string)> accepted_;
 };
 
@@ -268,7 +332,10 @@ class HttpServerImpl : public HttpServer, public base::Self {
       : maxHeader(options->maxHeaderBytes.orElse(DEFAULT_MAX_HEADER)),
         maxBody(options->maxBodyBytes.orElse(DEFAULT_MAX_BODY)),
         requestTimeout(options->requestTimeout.orElse(DEFAULT_REQUEST_TIMEOUT)),
-        keepAliveTimeout(options->keepAliveTimeout.orElse(DEFAULT_KEEP_ALIVE)) {}
+        headerTimeout(std::min(options->headerTimeout.orElse(DEFAULT_HEADER_TIMEOUT), requestTimeout)),
+        keepAliveTimeout(options->keepAliveTimeout.orElse(DEFAULT_KEEP_ALIVE)),
+        maxConnections_(options->maxConnections.orElse(DEFAULT_MAX_CONNECTIONS)),
+        maxPerAddress_(options->maxConnectionsPerAddress.orElse(std::numeric_limits<double>::infinity())) {}
 
   void onRequest(base::Fn<void(base::Ref<HttpRequest>, base::Ref<HttpResponse>)> fn) override { requestHandler = std::move(fn); }
   void onUpgrade(base::Fn<void(base::Ref<HttpRequest>, base::Ref<Upgrade>)> fn) override { upgradeHandler = std::move(fn); }
@@ -280,6 +347,10 @@ class HttpServerImpl : public HttpServer, public base::Self {
     port_ = bound;
     const auto self = base::self(this);
     listener_ = base::create<Listener>(fd, [self](Fd conn, std::string address) {
+      if (!self->admits(address) || !self->makeRoom()) {
+        closeSocket(conn);
+        return;
+      }
       const auto c = base::create<HttpConn>(self, std::move(address));
       self->conns_.push_back(c);
       c->start(conn);
@@ -288,6 +359,7 @@ class HttpServerImpl : public HttpServer, public base::Self {
   }
 
   double port() override { return port_; }
+  double connections() override { return static_cast<double>(conns_.size()); }
 
   void close() override {
     if (!listener_) return;
@@ -313,11 +385,35 @@ class HttpServerImpl : public HttpServer, public base::Self {
   double maxHeader;
   double maxBody;
   double requestTimeout;
+  double headerTimeout;
   double keepAliveTimeout;
   base::Fn<void(base::Ref<HttpRequest>, base::Ref<HttpResponse>)> requestHandler;
   base::Fn<void(base::Ref<HttpRequest>, base::Ref<Upgrade>)> upgradeHandler;
 
  private:
+  /**
+   * Makes room for one more connection if all places are taken: of those the server waits for, the oldest goes. A client
+   * sends its request at once, so that connections that only hold a place keep nobody out. False if every place is
+   * taken by a request that is being answered.
+   */
+  bool makeRoom() {
+    if (static_cast<double>(conns_.size()) < maxConnections_) return true;
+    // The oldest come first.
+    const auto oldest = std::find_if(conns_.begin(), conns_.end(), [](const base::Ref<HttpConn>& c) { return c->waits(); });
+    if (oldest == conns_.end()) return false;
+    const base::Ref<HttpConn> conn = *oldest;
+    conn->close();
+    return true;
+  }
+
+  /** Whether one more connection from this address is within its limit. */
+  [[nodiscard]] bool admits(const std::string& address) const {
+    const auto same = std::count_if(conns_.begin(), conns_.end(), [&](const base::Ref<HttpConn>& c) { return c->remote() == address; });
+    return static_cast<double>(same) < maxPerAddress_;
+  }
+
+  double maxConnections_;
+  double maxPerAddress_;
   base::Ref<Listener> listener_;
   double port_ = 0;
   std::vector<base::Ref<HttpConn>> conns_;
@@ -329,7 +425,15 @@ HttpConn::HttpConn(base::Ref<HttpServerImpl> server, std::string remote) : serve
 
 void HttpConn::start(Fd fd) {
   begin(fd, false);
-  armTimer(server_->requestTimeout);
+  armTimer(server_->headerTimeout);
+}
+
+Fd HttpConn::takeSocket(std::string& leftover) {
+  leftover = std::move(in_);
+  in_.clear();
+  clearTimeout(timer_);
+  server_->forget(this);
+  return detach();
 }
 
 void HttpConn::armTimer(double ms) {
@@ -340,65 +444,54 @@ void HttpConn::armTimer(double ms) {
 }
 
 void HttpConn::refuse(int status) {
-  busy_ = true;
   write("HTTP/1.1 " + std::to_string(status) + " " + statusText(status) + "\r\nConnection: close\r\nContent-Length: 0\r\n\r\n");
+  finish();
+}
+
+void HttpConn::finish() {
+  busy_ = true;
+  finished_ = true;
+  if (!isOpen()) return;
+  // A long answer over a slow line is still on its way: LINGER_TIMEOUT counts from when it is taken (`onDrained`).
+  armTimer(buffered() > 0 ? server_->requestTimeout : LINGER_TIMEOUT);
   endAfterFlush();
 }
 
 void HttpConn::responded(bool keepAlive) {
   if (!keepAlive) {
-    busy_ = true;
-    endAfterFlush();
+    finish();
     return;
   }
+  if (!isOpen()) return;
   busy_ = false;
   idle_ = true;
   armTimer(server_->keepAliveTimeout);
-  if (!in_.empty()) {
+  // The next request may be here already. It waits until this answer is taken (`onDrained`).
+  if (!in_.empty() && buffered() == 0) {
     const auto keep = base::self(this);
     setImmediate([keep] {
-      if (keep->isOpen() && !keep->busy()) keep->onInput();
+      if (keep->isOpen()) keep->onInput();
     });
   }
+}
+
+void HttpConn::onDrained() {
+  if (finished_) armTimer(LINGER_TIMEOUT);
+  if (idle_ && !in_.empty()) onInput();
 }
 
 void HttpConn::onInput() {
   if (busy_) return;
   if (idle_) {
     idle_ = false;
-    armTimer(server_->requestTimeout);
+    armTimer(server_->headerTimeout);
   }
-  const std::size_t end = in_.find("\r\n\r\n");
-  if (end == std::string::npos) {
-    if (static_cast<double>(in_.size()) > server_->maxHeader) refuse(431);
-    return;
-  }
-  if (static_cast<double>(end) > server_->maxHeader) {
-    refuse(431);
-    return;
-  }
-  std::string first;
-  const base::Record<std::string> headers;
-  if (!parseHead(in_.substr(0, end), first, headers)) {
-    refuse(400);
-    return;
-  }
-  const std::size_t sp1 = first.find(' ');
-  const std::size_t sp2 = sp1 == std::string::npos ? std::string::npos : first.find(' ', sp1 + 1);
-  if (sp2 == std::string::npos || first.compare(sp2 + 1, 5, "HTTP/") != 0) {
-    refuse(400);
-    return;
-  }
-  const std::string method = first.substr(0, sp1);
-  const std::string url = first.substr(sp1 + 1, sp2 - sp1 - 1);
-  const std::string version = first.substr(sp2 + 1);
-  const auto req = base::make<HttpRequest>({.method = method, .url = url, .headers = headers, .body = "", .remoteAddress = remote_});
+  if (!req_ && !readHead()) return;
   const auto self = base::self(this);
-  const bool upgrade = headers.has("upgrade") && hasToken(headers.get("connection").orElse(""), "upgrade");
-  if (upgrade) {
-    in_.erase(0, end + 4);
+  const auto headers = req_->headers;
+  if (headers.has("upgrade") && hasToken(headers.get("connection").orElse(""), "upgrade")) {
+    const auto req = std::exchange(req_, nullptr);
     busy_ = true;
-    clearTimeout(timer_);
     if (!server_->upgradeHandler) {
       destroy();
       return;
@@ -406,41 +499,78 @@ void HttpConn::onInput() {
     server_->upgradeHandler(req, base::create<UpgradeImpl>(self, req));
     return;
   }
-  std::size_t pos = end + 4;
-  std::string body;
-  if (hasToken(headers.get("transfer-encoding").orElse(""), "chunked")) {
-    const int r = readChunked(in_, pos, body, server_->maxBody);
-    if (r == 0) return;
-    if (r < 0) {
-      refuse(r == -2 ? 413 : 400);
-      return;
-    }
-  } else if (headers.has("content-length")) {
-    double length = 0;
-    if (!parseLength(*headers.get("content-length"), length)) {
-      refuse(400);
-      return;
-    }
-    if (length > server_->maxBody) {
-      refuse(413);
-      return;
-    }
-    if (static_cast<double>(in_.size() - pos) < length) return;
-    body = in_.substr(pos, static_cast<std::size_t>(length));
-    pos += static_cast<std::size_t>(length);
-  }
-  in_.erase(0, pos);
-  req->body = std::move(body);
-  const std::string connection = headers.get("connection").orElse("");
-  const bool keepAlive = version == "HTTP/1.0" ? hasToken(connection, "keep-alive") : !hasToken(connection, "close");
+  if (!readBody()) return;
+  const auto req = std::exchange(req_, nullptr);
   busy_ = true;
-  const auto res = base::create<HttpResponseImpl>(self, keepAlive, method == "HEAD");
+  const auto res = base::create<HttpResponseImpl>(self, keepAlive_, req->method == "HEAD");
   if (!server_->requestHandler) {
     res->writeHead(404, {});
     res->end("");
     return;
   }
   server_->requestHandler(req, res);
+}
+
+bool HttpConn::readHead() {
+  const std::size_t end = in_.find("\r\n\r\n", headSearched_);
+  if (static_cast<double>(end == std::string::npos ? in_.size() : end) > server_->maxHeader) {
+    refuse(431);
+    return false;
+  }
+  if (end == std::string::npos) {
+    headSearched_ = in_.size() < 3 ? 0 : in_.size() - 3;
+    return false;
+  }
+  headSearched_ = 0;
+  std::string first;
+  const base::Record<std::string> headers;
+  if (const int status = parseHead(in_.substr(0, end), first, headers); status != 0) {
+    refuse(status);
+    return false;
+  }
+  in_.erase(0, end + 4);
+  const std::size_t sp1 = first.find(' ');
+  const std::size_t sp2 = sp1 == std::string::npos ? std::string::npos : first.find(' ', sp1 + 1);
+  if (sp1 == 0 || sp2 == std::string::npos || sp2 == sp1 + 1 || first.compare(sp2 + 1, 5, "HTTP/") != 0) {
+    refuse(400);
+    return false;
+  }
+  const std::string connection = headers.get("connection").orElse("");
+  keepAlive_ = first.substr(sp2 + 1) == "HTTP/1.0" ? hasToken(connection, "keep-alive") : !hasToken(connection, "close");
+  chunked_ = headers.has("transfer-encoding");
+  chunks_ = ChunkedBody();
+  length_ = 0;
+  if (!chunked_ && headers.has("content-length") && !parseLength(*headers.get("content-length"), length_)) {
+    refuse(400);
+    return false;
+  }
+  if (length_ > server_->maxBody || (chunked_ && server_->maxBody <= 0)) {
+    refuse(413);
+    return false;
+  }
+  // A body in a coding this server does not read has no end it could find: what follows would be taken for a request.
+  if (chunked_ && lower(*headers.get("transfer-encoding")) != "chunked") {
+    refuse(501);
+    return false;
+  }
+  req_ = base::make<HttpRequest>(
+      {.method = first.substr(0, sp1), .url = first.substr(sp1 + 1, sp2 - sp1 - 1), .headers = headers, .body = "", .remoteAddress = remote_});
+  armTimer(server_->requestTimeout);
+  return true;
+}
+
+bool HttpConn::readBody() {
+  if (chunked_) {
+    const int r = chunks_.read(in_, server_->maxBody);
+    if (r < 0) refuse(r == -2 ? 413 : 400);
+    if (r <= 0) return false;
+    req_->body = std::move(chunks_.body);
+    return true;
+  }
+  if (static_cast<double>(in_.size()) < length_) return false;
+  req_->body = in_.substr(0, static_cast<std::size_t>(length_));
+  in_.erase(0, static_cast<std::size_t>(length_));
+  return true;
 }
 
 void HttpConn::onClosed() {
@@ -520,7 +650,7 @@ class FetchConn : public Stream {
       if (end == std::string::npos) return;
       std::string first;
       const base::Record<std::string> headers;
-      if (!parseHead(in_.substr(0, end), first, headers) || first.compare(0, 5, "HTTP/") != 0 || first.size() < 12) {
+      if (parseHead(in_.substr(0, end), first, headers) != 0 || first.compare(0, 5, "HTTP/") != 0 || first.size() < 12) {
         finish(nullptr, "a broken answer");
         return;
       }
@@ -535,13 +665,11 @@ class FetchConn : public Stream {
       return;
     }
     if (hasToken(headers.get("transfer-encoding").orElse(""), "chunked")) {
-      std::size_t pos = 0;
-      std::string body;
-      const int r = readChunked(in_, pos, body, 1e15);
+      const int r = chunks_.read(in_, 1e15);
       if (r < 0) {
         finish(nullptr, "a broken chunked answer");
       } else if (r > 0) {
-        response_->body = std::move(body);
+        response_->body = std::move(chunks_.body);
         finish(response_, "");
       }
       return;
@@ -583,6 +711,7 @@ class FetchConn : public Stream {
   bool head_ = false;
   bool finished_ = false;
   base::Ref<FetchResponse> response_;
+  ChunkedBody chunks_;
   base::Ref<Timer> timer_;
 };
 

@@ -27,8 +27,13 @@ std::string lastSocketError();
 
 /** Opens a listening TCP socket; throws base::Error. Returns the socket and fills `port` with the port it got. */
 Fd listenTcp(const std::string& host, int port, int& boundPort);
-/** Accepts one connection, non-blocking; NO_FD if none is waiting. `address` gets the peer's address. */
+/** Accepts one connection, non-blocking; NO_FD if none is waiting or it failed. `address`: the peer's address. */
 Fd acceptTcp(Fd listener, std::string& address);
+/**
+ * True if the last socket call failed because the process or the machine has no descriptor or memory left for another
+ * socket. A connection that `acceptTcp` could not take for that reason waits on, and the listener stays readable.
+ */
+bool outOfSockets();
 /**
  * Starts a non-blocking connection to host:port (the name looked up first, blocking). Throws base::Error if the
  * name cannot be resolved or no socket can be made. The connection completes when the socket becomes writable.
@@ -88,6 +93,8 @@ bool validUtf8(std::string_view bytes);
 std::string randomBytes(std::size_t n);
 /** Lower case of ASCII letters. */
 std::string lower(std::string_view text);
+/** A header's value without the blanks and tabs around it. */
+std::string_view trim(std::string_view text);
 /** True if a comma-separated header value has the token (case-insensitive): "keep-alive, Upgrade" has "upgrade". */
 bool hasToken(std::string_view value, std::string_view token);
 /** The text of an HTTP status ("Not Found" for 404). */

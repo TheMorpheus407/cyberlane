@@ -45,6 +45,9 @@ bool wouldBlock(int e) {
 bool connecting(int e) {
   return e == WSAEWOULDBLOCK || e == WSAEINPROGRESS;
 }
+bool exhausted(int e) {
+  return e == WSAEMFILE || e == WSAENOBUFS;
+}
 void setNonBlocking(Native s) {
   u_long on = 1;
   ioctlsocket(s, static_cast<long>(FIONBIO), &on);
@@ -63,6 +66,9 @@ bool wouldBlock(int e) {
 }
 bool connecting(int e) {
   return e == EINPROGRESS || e == EINTR;
+}
+bool exhausted(int e) {
+  return e == EMFILE || e == ENFILE || e == ENOBUFS || e == ENOMEM;
 }
 void setNonBlocking(Native s) {
   const int flags = fcntl(s, F_GETFL, 0);
@@ -190,6 +196,10 @@ Fd acceptTcp(Fd listener, std::string& address) {
   setNoDelay(s);
   address = addressText(reinterpret_cast<sockaddr*>(&peer));
   return static_cast<Fd>(s);
+}
+
+bool outOfSockets() {
+  return exhausted(lastError());
 }
 
 Fd connectTcp(const std::string& host, int port, std::string& address) {

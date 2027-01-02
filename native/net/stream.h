@@ -15,6 +15,11 @@ class Stream : public Pollable, public base::Self {
  public:
   /** Reads of 64 KiB one connection makes in one turn of the loop at most, so that a fast sender leaves the others time. */
   static constexpr int READS_PER_TURN = 4;
+  /**
+   * Milliseconds a connection that was refused or answered for the last time may take to end from the other side; then
+   * the socket is dropped. A peer that never closes would hold a descriptor for ever otherwise.
+   */
+  static constexpr double LINGER_TIMEOUT = 5000;
 
   ~Stream() override;
   Fd fd() override { return fd_; }
@@ -34,7 +39,10 @@ class Stream : public Pollable, public base::Self {
   void write(std::string_view bytes);
   /** Closes the socket now; `onClosed` follows once. */
   void destroy();
-  /** Writes what is queued, then ends the writing side; the socket closes when the other side ends too (or `destroy`). */
+  /**
+   * Writes what is queued, then ends the writing side; the socket closes when the other side ends too (or `destroy`).
+   * Whoever calls it has a timer running that calls `destroy`: the other side may never end.
+   */
   void endAfterFlush();
   /** Takes the socket away from this stream without closing it (an upgrade hands it to a WebSocket). */
   Fd detach();
@@ -43,8 +51,13 @@ class Stream : public Pollable, public base::Self {
   virtual void onConnected() {}
   /** The connection could not be made. `onClosed` follows. */
   virtual void onConnectFailed(const std::string& /*why*/) {}
-  /** New bytes are in `in_`: called after every read, at most READS_PER_TURN times in one turn of the loop. */
+  /**
+   * New bytes are in `in_`: called after every read, at most READS_PER_TURN times in one turn of the loop, and no more
+   * in this turn once `wantsRead` says no.
+   */
   virtual void onInput() = 0;
+  /** Output that had to wait has been taken by the operating system, all of it. */
+  virtual void onDrained() {}
   /** The other side ended its writing side (or the connection broke: `broken`). The default closes the socket. */
   virtual void onEndOfInput(bool broken);
   /** The socket is closed; called once. */

@@ -1,2 +1,3 @@
 # The host's own test programs (sockets, processes, bytes).
 tests/net/*.cpp
+tests/net/helpers.h
