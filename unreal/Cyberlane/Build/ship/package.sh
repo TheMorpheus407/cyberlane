@@ -290,6 +290,9 @@ step_cook() {
     [ -x \$U/package.next/Linux/Cyberlane.sh ] || { echo 'no Cyberlane.sh in the archive'; exit 1; }
     # The C++ match server, once native/ builds one (step native), travels with the game.
     if [ -x \$U/native-ue/bin/cyberlane-server ]; then mkdir -p \$U/package.next/Server; cp \$U/native-ue/bin/cyberlane-server \$U/package.next/Server/; fi
+    # Nobody who plays needs the engine's Vulkan debug layers (270 MB; the loader beside them stays) or the lists of the
+    # staged files, which hold the time of the build.
+    find \$U/package.next/Linux -type f \\( -name 'libVkLayer_*.so' -o -name 'VkLayer_*.json' -o -name 'Manifest_*Files_Linux.txt' \\) -delete
     if [ -n \"$SHIP_REPLAY\" ]; then
       mkdir -p \$U/package.next/Replays
       case \"$SHIP_REPLAY\" in

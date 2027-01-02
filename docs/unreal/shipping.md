@@ -91,6 +91,21 @@ shared as hard links; the content container changes with every cook). The cook t
 that the editors of a build machine share: 10,914 shaders of the editor's and 2,935 of the game's library. On a
 machine whose cache is empty the first cook compiles them and takes longer; this was not measured.
 
+### What a package leaves out
+- **The engine's Vulkan debug layers** (`libVkLayer_*`, `VkLayer_*.json`, 271 MB on Linux). They load only with
+  `-vulkandebug` or `r.Vulkan.EnableValidation`. The Vulkan loader beside them stays. For a start with the layers set
+  `VK_LAYER_PATH`, which the game only adds to, to the engine's `Engine/Binaries/ThirdParty/Vulkan/Linux`.
+- **The neural denoiser of the path tracer** (`NNEDenoiser` with the ONNX runtime), which the engine switches on for
+  every project: the game never draws with the path tracer. `Cyberlane.uproject` switches it off.
+- **The lists of staged files** (`Manifest_*Files_*.txt`): nothing reads them on a PC, and the times in them change
+  with every build.
+
+The content container is packed with Oodle Kraken at level 7 (`DefaultGame.ini`), the engine's own level for a
+distribution; its default for a Development build is 4. Measured on one cook: 1,887 MB instead of 1,977 MB, 99 s instead
+of 8 s to pack, and 2.5 s instead of 2.2 s of processor time to unpack all of it in one thread.
+
+Together these took the game folder of the Linux package from 2,753 MB to 2,242 MB.
+
 ## 3. The machines, and what the game needs of them
 
 ### `machines.env`

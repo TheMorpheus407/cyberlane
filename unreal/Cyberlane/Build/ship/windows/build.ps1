@@ -344,6 +344,10 @@ function Step-Cook {
   if ($rc -ne 0) { throw "BuildCookRun failed ($rc)" }
   $game = "$next\Windows"
   if (-not (Test-Path "$game\Cyberlane.exe")) { throw 'no Cyberlane.exe in the archive' }
+  # Nobody who plays needs the engine's Vulkan debug layers or the lists of the staged files, which hold the time of the
+  # build.
+  Get-ChildItem "$game\Engine\Binaries\ThirdParty\Vulkan" -Recurse -File -Filter 'VkLayer_*' -EA SilentlyContinue | Remove-Item -Force
+  Remove-Item "$game\Manifest_*Files_Win64.txt" -Force -EA SilentlyContinue
   # -prereqs: Unreal's installer of the Visual C++ runtime travels with the game; Cyberlane.exe offers it when missing.
   # What the launcher hands over on Linux travels as files on Windows, where the game starts itself:
   # the match server (Client/LocalServer.cpp starts it), the match scenes as district.json and backstreet.json

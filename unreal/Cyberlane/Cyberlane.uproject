@@ -56,6 +56,10 @@
     {
       "Name": "ProceduralMeshComponent",
       "Enabled": true
+    },
+    {
+      "Name": "NNEDenoiser",
+      "Enabled": false
     }
   ]
 }
