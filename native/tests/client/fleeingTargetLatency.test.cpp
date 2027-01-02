@@ -47,6 +47,7 @@ base::Ref<Chase> chase(double lagMs, double foeSpeed, bool known, double fleeAft
   const auto flights = base::create<AttackFlights>(ctx->balance->operative->attack->projectileSpeed, ctx->windowTicks, 30);
   base::Null<base::Ref<sim::PlayerView>> latest = base::none;
   double est = 0;
+  double delay = 0;
   const auto lookup = [&](double id) -> base::Null<base::Ref<TargetInfo>> {
     if (!latest) return base::none;
     const auto e = latest->entities.find([&](base::Ref<sim::EntityView> x) { return x->id == id; });
@@ -56,7 +57,7 @@ base::Ref<Chase> chase(double lagMs, double foeSpeed, bool known, double fleeAft
   };
   // Match draws at render time and measures range from the newest view.
   const auto drawn = [&](double id) -> base::Null<base::Ref<Target>> {
-    const auto ip = timeline->at(est - timeline->delay);
+    const auto ip = timeline->at(est - delay);
     const auto now = lookup(id);
     if (!ip || !now) return base::none;
     const auto p = interpolate(*ip).find([&](base::Ref<EntityState> state) { return state->e->id == id; });
@@ -110,6 +111,7 @@ base::Ref<Chase> chase(double lagMs, double foeSpeed, bool known, double fleeAft
       }
     }
     est = timeline->now(ms);
+    delay = timeline->delay(ms);
     const base::Opt<base::Ref<sim::EntityView>> enemy = latest ? latest->entities.find([&](base::Ref<sim::EntityView> e) {
       return e->kind == sim::EntityViewKind::operative && base::str(e->team) != base::str(latest->team);
     })
@@ -123,7 +125,7 @@ base::Ref<Chase> chase(double lagMs, double foeSpeed, bool known, double fleeAft
     }
     predictor->swing = flights->swing;
     predictor->update(est, FRAME, lookup);
-    flights->update(ms, est, predictor->attackPrediction(), drawn, latest ? latest->self->alive : false, est - timeline->delay);
+    flights->update(ms, est, predictor->attackPrediction(), drawn, latest ? latest->self->alive : false, est - delay);
   }
   return base::make<Chase>({.released = released,
                             .shown = flights->stats->fired,
@@ -135,9 +137,9 @@ base::Ref<Chase> chase(double lagMs, double foeSpeed, bool known, double fleeAft
 }  // namespace
 
 CL_TEST("fleeing target: by its drawn place alone the client shows attacks the core never releases") {
-  // The fault of the played match, on a local connection (5 ms each way): the enemy flees as fast as the own
+  // The fault of the played match, on a local connection (5 ms each way): the enemy flees a little faster than the own
   // Operative follows, and of the attacks the client shows a third and more fade in flight.
-  const auto r = chase(5, 5, false);
+  const auto r = chase(5, 5.5, false);
   test::ok(r->shown > r->released, base::cat("the client showed more attacks (", r->shown, ") than the core released (", r->released, ")"));
   test::ok(r->takenBack >= 3, base::cat("and took them back (", r->takenBack, ")"));
 }

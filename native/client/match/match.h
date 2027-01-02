@@ -24,6 +24,7 @@
 #include "client/game/fog.h"
 #include "client/game/guide/chargeWaitModel.h"
 #include "client/game/holoShape.h"
+#include "client/game/lateViews.h"
 #include "client/game/nav.h"
 #include "client/game/orderGate.h"
 #include "client/game/timeline.h"
@@ -428,6 +429,7 @@ class Match {
   const base::Ref<MatchSettings> settings;
   const base::Ref<protocol::ViewDecoder> decoder = base::create<protocol::ViewDecoder>();
   const base::Ref<ShotContacts> shotContacts = base::create<ShotContacts>();
+  const base::Ref<LateViews> lateViews;
   const base::Ref<ContactViews<base::Ref<sim::PlayerView>>> contactViews = base::create<ContactViews<base::Ref<sim::PlayerView>>>();
   const base::Ref<ActionGate> gate;
   const base::Ref<OrderGate> orders = base::create<OrderGate>();

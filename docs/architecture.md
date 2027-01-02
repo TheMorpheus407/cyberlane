@@ -205,9 +205,9 @@ The league (section 8) exists to find the errors in these numbers.
 - *As built in M2:* the first view on a connection is a full snapshot, every later one a delta (changed fields,
   added and removed entities); District 4v4 averages 1.2 to 1.4 KB per window per client. Each command is
   acknowledged with the window it was stamped with, so the client knows the tick it takes effect. The client draws
-  everything 1.5 windows in the past and plays events at their tick; the own Operative moves at the click on the
-  route the server will plan and is reconciled against the server one lead earlier. The match seed is not sent
-  (it would reveal bot personas).
+  everything up to 1.5 windows in the past (less where every view comes in time) and plays events at their tick; the
+  own Operative moves at the click on the route the server will plan and is reconciled against the server one lead
+  earlier. The match seed is not sent (it would reveal bot personas).
 - *M2 placeholder rendering:* flat-shaded shapes and a fog field computed by the client from its own units in the
   view; the toon shader and GLB models below come with M6 (an optional model switch exists, see the client README).
 - *As built in the M2/M3 merge:* the client predicts the own basic attack as well as the own movement; casts are

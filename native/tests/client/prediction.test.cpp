@@ -244,7 +244,7 @@ CL_TEST("prediction: spam clicks converge without large corrections") {
   test::ok(sim->predictor->stats->largest < 0.6, base::cat("largest correction ", base::toFixed(sim->predictor->stats->largest, 3), " m"));
 }
 
-CL_TEST("interpolation: other units are drawn between two views, 1.5 windows back") {
+CL_TEST("interpolation: other units are drawn between two views, more than one and at most 1.5 windows back") {
   const auto sim = setup(25);
   double checked = 0;
   sim->run(20000, [&](double ms) {
@@ -254,7 +254,8 @@ CL_TEST("interpolation: other units are drawn between two views, 1.5 windows bac
     const auto ip = tl->at(rt);
     if (!ip || !ip->b) return;
     test::ok(ip->a->tick <= rt + 1e-9 && rt <= ip->b->tick + 1e-9, "render time lies between the two views");
-    test::ok(tl->now(ms) - rt == tl->delay);
+    test::equal(rt, tl->now(ms) - tl->delay(ms));
+    test::ok(tl->delay(ms) > tl->windowTicks && tl->delay(ms) < 1.5 * tl->windowTicks);
     for (const auto& s : interpolate(*ip)) {
       const auto b = ip->b->entities.find([&](base::Ref<sim::EntityView> e) { return e->id == s->e->id; });
       const auto a = ip->a->entities.find([&](base::Ref<sim::EntityView> e) { return e->id == s->e->id; });

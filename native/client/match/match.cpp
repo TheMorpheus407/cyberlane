@@ -70,6 +70,7 @@ Match::Match(base::Ref<protocol::MatchStart> match, base::Ref<MatchLink> link, b
            .height = match->map->height}))),
       link(link),
       settings(settings),
+      lateViews(base::create<LateViews>(nav, match->tickRate)),
       gate(base::create<ActionGate>(match->windowTicks)),
       revealTicks(base::round(match->balance->operative->revealAfterActSeconds.orElse(2) * match->tickRate)),
       lookup([this](double id) -> base::Null<base::Ref<TargetInfo>> {
@@ -1177,8 +1178,8 @@ void Match::updateQueuedCast(double est) {
               : base::none,
       .died = this->deadUnits.has(q->target),
       .castRange = q->info->stages[base::min(stage, q->info->stages.length() - 1)]->castRange,
-      // The unit is drawn 1.5 windows in the past, and a cast applies about one window from now.
-      .aheadTicks = this->timeline->delay + this->match->windowTicks,
+      // The unit is drawn in the past, and a cast applies about one window from now.
+      .aheadTicks = this->timeline->delay(this->now) + this->match->windowTicks,
       .tickRate = this->match->tickRate,
       .check = [&](double tx, double ty) { return probe(tx, ty)->reason; },
   }));
@@ -1322,7 +1323,7 @@ base::Null<base::Ref<MatchFrame>> Match::step(double now, double dtMs) {
   if (!view) return base::none;
   const auto seconds = dtMs / 1000;
   const auto est = this->timeline->now(now);
-  const auto renderTick = est - this->timeline->delay;
+  const auto renderTick = this->timeline->renderTick(now);
   this->renderTick = renderTick;
   if (!view->self->alive) this->conceal->reset();
   const auto ownConcealed = view->self->alive && this->conceal->hidden(view->self->hidden, est);
@@ -1346,7 +1347,7 @@ base::Null<base::Ref<MatchFrame>> Match::step(double now, double dtMs) {
     copy->structures = presented->structures;
     return copy;
   }();
-  const auto states = ip ? interpolate(*ip) : base::Array<base::Ref<EntityState>>{};
+  const auto states = this->lateViews->draw(this->timeline, renderTick, view->self->id);
   this->statesNow.clear();
   for (const auto& s : states) {
     this->setLastPos(s->e->id, s->x, s->y, s->e->radius, s->e->team, base::str(s->e->kind), s->e->subtype, s->e->maxIntegrity);

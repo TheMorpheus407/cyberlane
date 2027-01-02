@@ -1,9 +1,10 @@
 // Server time on the client, the buffer of received views, and interpolation.
 //
 // The server tick "now" is estimated from view arrivals: a view for tick T arrives at the earliest when the
-// server reached T, so the client keeps the largest offset seen (local clock to server tick) and lets it creep
-// back slowly to follow clock drift. Everything except the own Operative is drawn `delay` ticks in the past
-// (1.5 windows), between the two views around that time.
+// server reached T, so the largest offset (local clock to server tick) of the last seconds counts. The clock that is
+// shown glides towards that estimate, so that no arrival makes it jump, but it is never behind a view that is here.
+// Everything except the own Operative is drawn `delay` ticks in the past, between the two views around that time: a
+// little more than a window where every view comes in time, 1.5 windows where some do not.
 
 #pragma once
 
@@ -25,18 +26,43 @@ class Timeline {
  public:
   const double tickRate;
   const double windowTicks;
-  const double delay;
   const base::Array<base::Ref<sim::PlayerView>> views = {};
 
  private:
+  /** The estimate: server tick minus local clock. */
   base::Null<double> offset = base::none;
-  double lastSampleMs = 0;
+  /** What each view of the last seconds said by itself, oldest first. */
+  const base::Array<double> samples = {};
+  /** How many ticks behind the shown clock the views of the last minute came, oldest first. */
+  const base::Array<double> lateness = {};
+  /** The shown clock's offset and the delay, both gliding, and how far they have glided (ms). */
+  double shownOffset = 0;
+  double shownDelay;
+  double wantedDelay;
+  double glidedMs = 0;
+  /** The first of the far too late views in a row: when it came and what it said. */
+  base::Null<double> stoodSince = base::none;
+  double stoodSample = 0;
+  /** When the first of the views in a row came that were more than a window late. */
+  base::Null<double> lateSince = base::none;
 
  public:
   Timeline(double tickRate, double windowTicks);
 
  private:
   double localTicks(double ms);
+
+  /** Whether one more view makes it certain that the server's clock stood still and is now far behind the estimate. */
+  bool serverStood(double sample, double arrivalMs);
+
+  /** Takes what one more view said into the estimate. */
+  void estimate(double sample, double arrivalMs);
+
+  /** Puts the shown clock on the estimate at once. */
+  void jump();
+
+  /** Moves the shown clock and the delay on to `ms`. */
+  void glide(double ms);
 
  public:
   void push(base::Ref<sim::PlayerView> view, double arrivalMs);
@@ -48,6 +74,9 @@ class Timeline {
 
   /** Estimated server tick right now (fractional); 0 before the clock runs. */
   double now(double ms);
+
+  /** How many ticks in the past everything but the own Operative is drawn at `ms`. */
+  double delay(double ms);
 
   double renderTick(double ms);
 

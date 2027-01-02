@@ -1,7 +1,7 @@
 // Prediction of the own casts, the pattern of the predicted basic attack (attackPredict.ts) applied to Programs.
 //
 // Between the release of a Program key and the server's cast drawn at render time lie the wait for the command
-// window, the view after it and the render delay (170 to 260 ms in the 4v4 modes, measured). The own Operative
+// window, the view after it and the render delay (up to 260 ms in the 4v4 modes, measured). The own Operative
 // already lives in the present (predict.ts), so its casts are predicted there too: at the release the wind-up
 // starts at the drawn Operative, and what the core will create when the wind-up ends (travelling shots, homing
 // shots, zones, telegraphs, traps, the flash of an instant area) is drawn from then on, with the core's timing
