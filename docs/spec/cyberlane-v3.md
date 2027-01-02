@@ -72,17 +72,19 @@ spawns); the rules core takes team size and map from the mode definition.
   their effect kits and the sounds are loaded and drawn once. The clock stands at tick 0 until every human is ready;
   a player whose loading moves on is waited for however large the download (the loading screen is there for
   that), one whose loading makes no progress for `60 s`, or is still loading after `10 min`,
-  is not and joins when done, as after a reconnect; bots are ready at once. A countdown of `3 s` follows, then the
-  clock starts for everybody at the same moment. Commands before it are refused. *(default: the waits and the
-  countdown)*
+  is not and joins when done, as after a reconnect; bots are ready at once. A server that is open to strangers waits
+  less: `3 min` at most, and its `60 s` begin anew only with every further `5 %` of the loading. Whoever reconnects
+  while the others still load starts again and is waited for once more, but only once in a match. A countdown of `3 s`
+  follows, then the clock starts for everybody at the same moment. Commands before it are refused. *(default: the waits
+  and the countdown)*
 - The simulation advances in fixed ticks of 1/30 s.
 - **Command windows:** commands take effect only at window boundaries. A window is 3 ticks (100 ms) in scripted
   modes and 8 ticks (267 ms) in the human mode *(default)*. Everything received within a window is applied at its
   end, in a deterministic order. Snapshots are sent once per window. The client shows the player's own movement
   immediately and corrects it when the server disagrees.
 - The server validates every command against the rules: range, charges, costs, vision, state. It never sends a
-  client anything its team cannot see. It cannot and does not try to tell whether a command came from a hand or a
-  script.
+  client anything its team cannot see. It cannot tell whether a command came from a hand or a script, and no command
+  is refused for that; what it notes for its operator stands in section 5.
 - No randomness in the rules *(default)*. Effects that other games roll for are expressed as "every N-th".
   Matches are replayable from seed, mode and the ordered command log.
 
@@ -96,7 +98,9 @@ spawns); the rules core takes team size and map from the mode definition.
 | Fully scripted | everything | yes |
 
 The level is a permission of the locked script package and is enforced by the official client. Only the last
-level can be enforced against a modified client, which is why only it carries a rating.
+level can be enforced against a modified client, which is why only it carries a rating. At the other levels the room
+relies on its players: a server notes input that no hand produces for its operator, but takes no action on it and
+misses whoever hides a script on purpose.
 
 A manual command takes priority for one second only in the control it touched, leaving every other control of the
 script active:

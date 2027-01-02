@@ -7,7 +7,13 @@
 
 namespace cl::server {
 
-TestClient::TestClient(std::string url) : ws(net::connect(url)) {}
+static base::Ref<net::WebSocketOptions> forwardedFor(base::Opt<std::string> address) {
+  const auto options = base::make<net::WebSocketOptions>({});
+  if (address.has()) options->headers = base::Record<std::string>{{"X-Forwarded-For", *address}};
+  return options;
+}
+
+TestClient::TestClient(std::string url, base::Opt<std::string> address) : ws(net::connect(url, forwardedFor(address))) {}
 
 TestClient::~TestClient() {
   // The socket may outlive the test that made the client (the loop holds it until it is closed): it forgets the client.
@@ -47,11 +53,12 @@ void TestClient::listen() {
       if (v) self->views.push(*v);
     }
   });
-  ws->onClose([weak](double code, std::string /*reason*/) {
+  ws->onClose([weak](double code, std::string reason) {
     const base::Ref<TestClient> self = weak.lock();
     if (!self) return;
     self->closed = true;
     self->closeCode = code;
+    self->closeReason = reason;
   });
 }
 
@@ -137,8 +144,8 @@ void TestClient::close() {
   ws->close();
 }
 
-base::Ref<TestClient> connect(std::string url, std::string name, base::Opt<std::string> token, bool ready) {
-  const base::Ref<TestClient> c = base::create<TestClient>(url);
+base::Ref<TestClient> connect(std::string url, std::string name, base::Opt<std::string> token, bool ready, base::Opt<std::string> address) {
+  const base::Ref<TestClient> c = base::create<TestClient>(url, address);
   c->listen();
   c->autoReady = ready;
   c->opened();

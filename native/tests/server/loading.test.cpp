@@ -21,13 +21,13 @@ struct TwoHumansResult {
 };
 
 /** A 2v2 on Backstreet with two humans who do not say `ready` by themselves: Ann on seat 0, Ben on seat 3. */
-TwoHumansResult twoHumans(double stallMs, double capMs = 600000) {
+TwoHumansResult twoHumans(double stallMs, double capMs = 600000, double progressStep = 0) {
   const auto clock = base::create<ManualClock>();
   const auto live = base::create<base::Ref<LiveMatch>>();
   const auto server = startServer(base::make<ServerOptions>({
       .port = 0,
       .clock = clock,
-      .loading = base::make<LoadingTimesPatch>({.stallMs = stallMs, .capMs = capMs, .countdownMs = 3000}),
+      .loading = base::make<LoadingTimesPatch>({.stallMs = stallMs, .capMs = capMs, .countdownMs = 3000, .step = progressStep}),
       .hooks = base::make<ServerHooks>({.matchStart = [live](base::Ref<Room>, base::Ref<LiveMatch> m) { *live = m; }}),
       .log = quiet,
   }));
@@ -214,6 +214,77 @@ CL_TEST("loading: a reconnect while the others load is waited for again; one in 
       5000, "Ben's next view");
   b2->close();
   b3->close();
+}
+
+/** Ben reports progress and the server has read it. */
+static void report(base::Ref<TestClient> ben, double progress) {
+  ben->send(json({{"t", "loading"}, {"progress", progress}}));
+  ben->flush();
+}
+
+CL_TEST("loading: a bar that falls and rises again is not waited for") {
+  const auto [url, clock, a, b, match, close] = twoHumans(10000);
+  a->send(json({{"t", "ready"}}));
+  b->until([&] { return b->loading->ready[0]; }, 5000, "Ann ready");
+  report(b, 0.4);
+  for (double i = 0; i < 4; i++) {
+    clock->advance(2400);
+    report(b, 0.1);
+    report(b, 0.4);
+  }
+  test::deepEqual(phaseAndMs(a), json({{"phase", "loading"}, {"ms", 10000}}), "nothing new since the first report");
+  test::equal(b->loading->progress[3], 0.4, "loading never goes backwards");
+  clock->advance(400);
+  a->until([&] { return a->loading->phase == Phase::countdown; }, 5000, "the countdown without Ben");
+}
+
+CL_TEST("loading: where steps are asked for, a crawl of one percent at a time is not waited for") {
+  const auto [url, clock, a, b, match, close] = twoHumans(10000, 180000, 0.05);
+  a->send(json({{"t", "ready"}}));
+  b->until([&] { return b->loading->ready[0]; }, 5000, "Ann ready");
+  // 5 % in 8 s: waited for anew.
+  for (double percent = 1; percent <= 5; percent++) {
+    clock->advance(1600);
+    report(b, percent / 100);
+  }
+  a->flush();
+  test::deepEqual(phaseAndMs(a), json({{"phase", "loading"}, {"ms", 10000}}));
+  // 1 % every 3 s: 8 % when the 10 s are over.
+  for (double percent = 6; percent <= 8; percent++) {
+    clock->advance(3000);
+    report(b, percent / 100);
+  }
+  a->flush();
+  test::equal(a->loading->phase, Phase::loading);
+  test::equal(a->loading->progress[3], 0.08, "shown to the others all the same");
+  clock->advance(1000);
+  a->until([&] { return a->loading->phase == Phase::countdown; }, 5000, "the countdown without Ben");
+}
+
+CL_TEST("loading: whoever reconnects again and again is waited for anew once") {
+  const auto [url, clock, a, b, match, close] = twoHumans(10000);
+  a->send(json({{"t", "ready"}}));
+  b->until([&] { return b->loading->ready[0]; }, 5000, "Ann ready");
+  auto ben = b;
+  const auto again = [&] {
+    const auto next = connect(url, "Ben", ben->token, false);
+    next->until([&] { return next->start && next->loading; }, 5000, "the loading screen again");
+    ben = next;
+    a->flush();
+  };
+  clock->advance(8000);
+  again();
+  test::deepEqual(phaseAndMs(a), json({{"phase", "loading"}, {"ms", 10000}}), "the new page loads from the start");
+  report(ben, 0.3);
+  clock->advance(8000);
+  again();
+  report(ben, 0.3);
+  a->flush();
+  test::equal(a->loading->ready[3], false);
+  test::equal(a->loading->phase, Phase::loading);
+  clock->advance(2000);
+  a->until([&] { return a->loading->phase == Phase::countdown; }, 5000, "the countdown without Ben");
+  ben->close();
 }
 
 }  // namespace cl::server

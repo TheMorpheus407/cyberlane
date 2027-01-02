@@ -217,17 +217,13 @@ base::Ref<TeamView> buildTeamView(base::Ref<MatchContext> ctx, base::Ref<World> 
   });
 }
 
-/** The filtered snapshot and events for one player: the team view plus the own Operative in full. */
-base::Ref<PlayerView> buildPlayerView(base::Ref<MatchContext> ctx, base::Ref<World> world, double seat) {
+/** What a player knows about the own Operative. */
+base::Ref<SelfView> buildSelfView(base::Ref<MatchContext> ctx, base::Ref<World> world, double seat) {
   const auto player = world->players.get(seat);
   if (!player) throw base::Error(base::cat("no seat ", seat));
   const auto team = player->team;
   const auto e = *getEntity(world, player->entityId);
-  const auto view = buildTeamView(ctx, world, team);
-  const auto events = view->events.concat(world->seatEvents[seat].map(copyEvent));
-  // Team events and private events are each in tick order; a stable sort merges them.
-  events.sort([&](ViewEvent a, ViewEvent b) { return CL_GET(a, tick) - CL_GET(b, tick); });
-  const auto self = base::make<SelfView>({
+  return base::make<SelfView>({
       .id = e->alias[team],
       .seat = seat,
       .team = teamName(team),
@@ -286,8 +282,23 @@ base::Ref<PlayerView> buildPlayerView(base::Ref<MatchContext> ctx, base::Ref<Wor
       .healPower = e->healPower * 100,
       .rechargeHaste = e->rechargeBoost * 100,
   });
-  const auto result = base::make<PlayerView>({*view, seat, self});
-  result->events = events;
+}
+
+/** The team's events and the seat's own, in the order of their ticks. */
+base::Array<ViewEvent> seatEventsOf(base::Ref<World> world, base::Ref<TeamView> view, double seat) {
+  const auto events = view->events.concat(world->seatEvents[seat].map(copyEvent));
+  // Team events and private events are each in tick order; a stable sort merges them.
+  events.sort([&](ViewEvent a, ViewEvent b) { return CL_GET(a, tick) - CL_GET(b, tick); });
+  return events;
+}
+
+/** The filtered snapshot and events for one player: the team view plus the own Operative in full. */
+base::Ref<PlayerView> buildPlayerView(base::Ref<MatchContext> ctx, base::Ref<World> world, double seat) {
+  const auto player = world->players.get(seat);
+  if (!player) throw base::Error(base::cat("no seat ", seat));
+  const auto view = buildTeamView(ctx, world, player->team);
+  const auto result = base::make<PlayerView>({*view, seat, buildSelfView(ctx, world, seat)});
+  result->events = seatEventsOf(world, view, seat);
   return result;
 }
 

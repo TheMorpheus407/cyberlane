@@ -228,6 +228,27 @@ CL_TEST("sanitizeName: strips control and formatting characters, collapses white
   test::equal(sanitizeName("<b>Neo</b>", 16, "Player"), "<b>Neo</b>", "HTML is escaped by the client, not mangled here");
 }
 
+CL_TEST("sanitizeName: a name nobody can see is no name, and an invisible character makes no second Neo") {
+  // Hangul fillers, Arabic letter mark, soft hyphen, the empty Braille pattern, a variation selector.
+  for (const double code : {0x3164, 0x115f, 0x1160, 0xffa0, 0x61c, 0xad, 0x34f, 0x180e, 0x2800, 0xfe0f}) {
+    const auto blank = base::fromCharCode(code);
+    test::equal(sanitizeName(blank + " " + blank, 16, "Player"), "Player", base::cat("only ", code));
+    test::equal(sanitizeName("N" + blank + "eo" + blank, 16, "Player"), "Neo", base::cat("with ", code));
+  }
+  test::equal(sanitizeName("Neo\U000E0041\U000E007F", 16, "Player"), "Neo", "tags beyond the basic plane");
+  test::equal(sanitizeName("\U000E0041", 16, "Player"), "Player");
+  test::equal(sanitizeName("Zoë 네오 Нео 😀", 16, "Player"), "Zoë 네오 Нео 😀", "letters of every script stay");
+}
+
+CL_TEST("validateCommand: a text inside a build keeps the characters it could always hold") {
+  const auto build = [](const std::string& name) {
+    return base::Json::parse(
+        base::cat(R"({"type":"quote","build":{"augments":{},"programs":[{"id":"p","name":")", name, R"(","root":{"block":"act.active"}}]}})"));
+  };
+  test::ok(validateCommand(build("Heart \u2764\uFE0F")).ok, "recorded matches hold such names");
+  test::ok(!validateCommand(build("Heart \u200B")).ok);
+}
+
 // ---- M3 commands over the protocol (M2/M3 merge) ---------------------------------------------------------------
 
 static base::Json NEEDLE() {

@@ -4,6 +4,7 @@
 
 #include <ctime>
 
+#include "protocol/validate.h"
 #include "server/session.h"
 
 namespace cl::server {
@@ -137,11 +138,11 @@ base::Ref<protocol::RoomInfo> Room::info(base::Ref<Session> viewer) {
        .mode = modeId,
        .map = mapId,
        .state = *base::enumFrom<protocol::RoomInfoState>(base::str(state())),
-       .hostName = host ? host->name : "",
+       .hostName = host ? host->roomName : "",
        .isHost = host == viewer,
        .you = seatOf(viewer),
        .seats = seats,
-       .watching = members.filter([&](base::Ref<Session> m) { return !seatOf(m).has(); }).map([&](base::Ref<Session> m) { return m->name; }),
+       .watching = members.filter([&](base::Ref<Session> m) { return !seatOf(m).has(); }).map([&](base::Ref<Session> m) { return m->roomName; }),
        .lastWinner = lastWinner.has() ? base::enumFrom<protocol::RoomInfoLastWinner>(base::str(*lastWinner)) : base::none,
        .bots = bots,
        .kind = base::enumFrom<protocol::RoomInfoKind>(base::str(kind)),
@@ -150,13 +151,30 @@ base::Ref<protocol::RoomInfo> Room::info(base::Ref<Session> viewer) {
 }
 
 base::Ref<protocol::SeatInfoHuman> Room::humanInfo(base::Ref<Session> s, double seat) {
-  const auto human = base::make<protocol::SeatInfoHuman>({.name = s->name, .connected = s->connected()});
+  const auto human = base::make<protocol::SeatInfoHuman>({.name = s->roomName, .connected = s->connected()});
   if (s->account) human->account = true;
   const auto tier = seatTiers.get(seat).orElse(base::none);
   if (ranked && s->account && tier.has() && !tier->empty()) human->tier = *tier;
   const auto script = claimOf(s, seat);
   if (script) human->script = *script;
   return human;
+}
+
+/** Two members never look the same in the list: "Neo" and "Neo (2)". */
+void Room::nameMember(base::Ref<Session> s) {
+  for (double n = 1;; n++) {
+    const std::string number = n == 1 ? "" : base::cat(" (", n, ")");
+    const std::string name = n == 1 ? s->name : protocol::sanitizeName(s->name, protocol::MAX_NAME_LENGTH - base::length(number), "") + number;
+    if (members.some([&](base::Ref<Session> m) { return m != s && m->roomName == name; })) continue;
+    s->roomName = name;
+    return;
+  }
+}
+
+void Room::rename(base::Ref<Session> s, std::string name) {
+  if (s->name == name) return;
+  s->name = name;
+  nameMember(s);
 }
 
 void Room::broadcast() {
@@ -167,6 +185,7 @@ void Room::add(base::Ref<Session> s) {
   if (members.includes(s)) return;
   members.push(s);
   s->room = base::self(this);
+  nameMember(s);
   if (!host && kind == RoomKind::custom) host = s;
   if (match) {
     // The seat goes back to the session that held it, or (a new connection of the same player) to its account.
@@ -195,6 +214,7 @@ void Room::handover(base::Ref<Session> old, base::Ref<Session> s) {
   members.set(i, s);
   old->room = base::none;
   s->room = base::self(this);
+  nameMember(s);
   const double seat = seats.indexOf(old);
   if (seat != -1) {
     seats.set(seat, s);
@@ -212,11 +232,29 @@ void Room::place(base::Ref<Session> s, double seat) {
   if (!members.includes(s)) {
     members.push(s);
     s->room = base::self(this);
+    nameMember(s);
   }
   seats.set(seat, s);
 }
 
-/** First free seat on the team with fewer humans. */
+/** Whether two players of one address would face each other in a match with others (room.h). */
+bool Room::sharedAddress(base::Null<base::Ref<Session>> s, double seat) {
+  const double n = mode()->teamSize;
+  const auto seated = seats.map([&](base::Null<base::Ref<Session>> x, double i) { return i == seat ? s : s && x == s ? base::none : x; });
+  // An address that is not known (Session::address is empty) is nobody's.
+  const auto addresses = [&](double team) {
+    return seated.slice(team * n, team * n + n)
+        .filter([](base::Null<base::Ref<Session>> x) { return x && !x->address.empty(); })
+        .map([](base::Null<base::Ref<Session>> x) { return x->address; });
+  };
+  const auto a = addresses(0);
+  const auto b = addresses(1);
+  const auto all = a.concat(b);
+  return a.some([&](const std::string& x) { return b.includes(x) && (!s || x == s->address); }) &&
+         all.some([&](const std::string& x) { return x != all[0]; });
+}
+
+/** First free seat on the team with fewer humans; where Limits::addressOneTeam holds, one the address may take (room.h). */
 void Room::autoSeat(base::Ref<Session> s) {
   const double n = mode()->teamSize;
   const auto humans = [&](double team) {
@@ -225,7 +263,7 @@ void Room::autoSeat(base::Ref<Session> s) {
   const auto order = humans(0) <= humans(1) ? base::Array<double>{0, 1} : base::Array<double>{1, 0};
   for (const double team : order) {
     for (double i = team * n; i < team * n + n; i++) {
-      if (!seats[i]) {
+      if (!seats[i] && !(services->addressOneTeam && sharedAddress(s, i))) {
         seats.set(i, s);
         return;
       }
@@ -260,11 +298,14 @@ base::Null<protocol::ErrorCode> Room::configure(base::Ref<Session> by, std::stri
   if (!mode) return protocol::ErrorCode::unknownMode;
   if (!services->catalog->has(modeId, mapId)) return protocol::ErrorCode::unknownMap;
   if (bots.has()) this->bots = *bots;
+  const auto before = this->automation;
   // The level the host names; a new mode without one brings its own.
   if (automation.has())
     this->automation = *automation;
   else if (modeId != this->modeId)
     this->automation = protocol::automationOfMode(mode->automation);
+  if ((modeId != this->modeId || mapId != this->mapId || this->automation != before) && members.some([&](base::Ref<Session> m) { return m != by; }))
+    changedAt = base::nowMs();
   if (modeId == this->modeId && mapId == this->mapId) {
     broadcast();
     return base::none;
@@ -291,6 +332,7 @@ base::Null<protocol::ErrorCode> Room::takeSeat(base::Ref<Session> s, base::Null<
   const auto holder = seats[*seat];
   if (holder == s) return base::none;
   if (holder) return protocol::ErrorCode::seatTaken;
+  if (services->addressOneTeam && sharedAddress(s, *seat)) return protocol::ErrorCode::badSeat;
   const auto cur = seatOf(s);
   if (cur.has()) seats.set(*cur, base::none);
   seats.set(*seat, s);
@@ -303,14 +345,30 @@ base::Null<protocol::ErrorCode> Room::start(base::Ref<Session> by) {
   if (host != by) return protocol::ErrorCode::notHost;
   if (match) return protocol::ErrorCode::notInLobby;
   if (!seats.some([&](base::Null<base::Ref<Session>> s) { return s.has(); })) return protocol::ErrorCode::noHumans;
+  if (startsIn() > 0) return protocol::ErrorCode::rateLimited;
+  if (services->addressOneTeam && sharedAddress()) return protocol::ErrorCode::badSeat;
+  if (services->admits.has() && !(*services->admits)(base::self(this))) return protocol::ErrorCode::serverFull;
   begin();
   return base::none;
+}
+
+/** Milliseconds until the host may start; whoever is alone in the room has nobody to wait for. */
+double Room::startsIn() {
+  if (changedAt == 0 || members.length() < 2) return 0;
+  return base::max(0, changedAt + services->startDelayMs - base::nowMs());
+}
+
+void Room::ordered(double seat, const sim::Command& cmd) {
+  const auto hand = hands.get(seat).orElse(base::none);
+  if (!hand) return;
+  const std::string odd = hand->ordered(cmd, (services->clock.has() ? *services->clock : REAL_CLOCK())->now());
+  if (!odd.empty()) services->log(base::cat("room ", code, ": seat ", seat, " plays at the level \"", matchAutomation, "\" as no hand does: ", odd));
 }
 
 /** Starts the match with the seats as they are. Queue rooms are started by the matchmaker, others by their host. */
 void Room::begin() {
   if (match) return;
-  const auto content = services->catalog->load(modeId, mapId);
+  const auto basis = services->catalog->basis(modeId, mapId);
   const double seed = services->nextSeed();
   const auto plans = seats.map([&](base::Null<base::Ref<Session>> s, double seat) -> SeatPlan {
     if (s) return base::make<SeatPlanHuman>({});
@@ -328,11 +386,21 @@ void Room::begin() {
   const base::WeakRef<Room> weak = self;
   const auto log = services->log;
   const std::string roomCode = code;
-  const auto opts = base::make<LiveMatchOptions>(
-      {.content = content, .seed = seed, .seats = plans, .speed = services->speed, .clock = services->clock, .logFile = logFile});
-  opts->onView = [weak](double seat, protocol::Snapshot snapshot, base::Array<sim::ViewEvent> events) {
-    if (const auto room = weak.lock())
-      if (const auto s = room->seats[seat]) s->sendView(snapshot, events);
+  const auto opts = base::make<LiveMatchOptions>({.content = basis->content,
+                                                  .basis = basis,
+                                                  .seed = seed,
+                                                  .seats = plans,
+                                                  .speed = services->speed,
+                                                  .clock = services->clock,
+                                                  .logFile = logFile,
+                                                  .logStore = services->logStore});
+  opts->onView = [weak, deltas = base::create<protocol::SharedDeltas>()](double seat, protocol::Snapshot snapshot,
+                                                                         base::Array<sim::ViewEvent> events) {
+    const auto room = weak.lock();
+    if (!room) return;
+    if (const auto s = room->seats[seat]) s->sendView(snapshot, events, deltas);
+    if (const auto hand = room->hands.get(seat).orElse(base::none))
+      hand->seen((room->services->clock.has() ? *room->services->clock : REAL_CLOCK())->now());
   };
   opts->onBoundary = [weak](base::Ref<LiveMatch> m) {
     if (const auto room = weak.lock())
@@ -352,7 +420,13 @@ void Room::begin() {
   // Level and claims are fixed with the start: what the room showed is what the match is played under.
   matchAutomation = automation;
   matchScripts = seats.map([&](base::Null<base::Ref<Session>> s, double seat) { return s ? claimOf(*s, seat) : base::none; });
+  const bool byHand = matchAutomation == protocol::AutomationLevelName::human || matchAutomation == protocol::AutomationLevelName::base_;
+  const double windowMs = (match->ctx->windowTicks * 1000) / (match->ctx->rules->tickRate * services->speed);
+  hands = seats.map([&](base::Null<base::Ref<Session>> s) {
+    return s && byHand ? base::Null<base::Ref<HandWatch>>(base::create<HandWatch>(windowMs)) : base::Null<base::Ref<HandWatch>>(base::none);
+  });
   this->match = match;
+  activeAt = base::nowMs();
   owners = seats.map([&](base::Null<base::Ref<Session>> s) { return s ? base::Null<std::string>(s->token) : base::none; });
   seatAccounts = seats.map([&](base::Null<base::Ref<Session>> s) { return s && s->account ? base::Null<std::string>(s->account->id) : base::none; });
   leftSeats = seats.map([&](base::Null<base::Ref<Session>>) { return false; });
@@ -368,7 +442,8 @@ void Room::begin() {
   const auto times = services->loading;
   loading = base::create<LoadingGate>(
       plans.map([&](SeatPlan p) { return p.is<SeatPlanHuman>(); }),
-      base::make<LoadingTimes>({.stallMs = times->stallMs, .capMs = times->capMs, .countdownMs = times->countdownMs / services->speed}),
+      base::make<LoadingTimes>(
+          {.stallMs = times->stallMs, .capMs = times->capMs, .countdownMs = times->countdownMs / services->speed, .step = times->step}),
       services->clock.has() ? *services->clock : REAL_CLOCK(),
       [weak] {
         if (const auto room = weak.lock()) room->sendLoading();
@@ -378,7 +453,16 @@ void Room::begin() {
   broadcast();
   services->log(base::cat("room ", code, ": match started (", modeId, " on ", mapId, ", seed ", seed, ", ",
                           plans.filter([&](SeatPlan p) { return p.is<SeatPlanHuman>(); }).length(), " human)"));
+  sharedAddressSaid = false;
+  saySharedAddress();
   if (services->onMatchStart.has()) (*services->onMatchStart)(self, match);
+}
+
+/** Nobody is thrown out for it: a family whose own line fails comes back over a neighbour's or a phone's. */
+void Room::saySharedAddress() {
+  if (sharedAddressSaid || !sharedAddress()) return;
+  sharedAddressSaid = true;
+  services->log(base::cat("room ", code, ": players of one address play in opposite teams"));
 }
 
 void Room::sendLoading() {
@@ -411,7 +495,7 @@ base::Ref<protocol::MatchStart> Room::matchStart(double seat) {
     const auto entry =
         base::make<protocol::RosterEntry>({.seat = i,
                                            .team = teamOf(i),
-                                           .name = bot ? base::cat(bot->bot, " bot") : (seats[i] ? seats[i]->name : base::cat("Player ", i + 1)),
+                                           .name = bot ? base::cat(bot->bot, " bot") : (seats[i] ? seats[i]->roomName : base::cat("Player ", i + 1)),
                                            .bot = bot ? base::Null<std::string>(bot->bot) : base::none,
                                            .figure = figure.has() ? *figure : protocol::FIGURES()[base::mod(i, protocol::FIGURES().length())]});
     const auto script = matchScripts.get(i).orElse(base::none);
@@ -440,6 +524,7 @@ base::Ref<protocol::MatchStart> Room::matchStart(double seat) {
 void Room::resume(base::Ref<Session> s) {
   const auto seat = seatOf(s);
   if (!match || !loading || !seat.has()) return;
+  saySharedAddress();
   s->encoder->reset();
   s->send(base::make<protocol::ServerMessageStart>({.match = matchStart(*seat)}));
   match->showStart(*seat);
@@ -452,6 +537,7 @@ void Room::resume(base::Ref<Session> s) {
 void Room::ended(base::Ref<LiveMatch> m) {
   if (match != m) return;
   match = base::none;
+  activeAt = base::nowMs();
   if (loading) loading->stop();
   loading = base::none;
   // The booking needs to know who sat where and who left, so it runs before that is forgotten.
@@ -459,6 +545,7 @@ void Room::ended(base::Ref<LiveMatch> m) {
   owners = {};
   matchFigures = {};
   matchScripts = {};
+  hands = {};
   seatAccounts = {};
   leftSeats = {};
   lastOnSeat = {};
@@ -466,7 +553,9 @@ void Room::ended(base::Ref<LiveMatch> m) {
   lastWinner = winner.has() ? base::enumFrom<RoomLastWinner>(base::str(*winner)) : base::none;
   const std::string how = m->aborted ? "aborted" : base::cat("winner ", m->winnerName().has() ? base::str(*m->winnerName()) : "null");
   const auto logFile = m->logFile();
-  const std::string where = logFile.has() && !logFile->empty() ? base::cat(", log ", *m->logFile()) : "";
+  const auto logError = m->logError();
+  const std::string where =
+      logFile.has() ? logError.has() ? base::cat(", log ", *logFile, " incomplete: ", *logError) : base::cat(", log ", *logFile) : std::string();
   services->log(base::cat("room ", code, ": match ended at tick ", m->world->tick, ", ", how, where));
   if (services->onMatchEnd.has()) (*services->onMatchEnd)(base::self(this), m);
   broadcast();

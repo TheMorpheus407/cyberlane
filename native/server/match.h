@@ -15,6 +15,8 @@
 #include "league/log.h"
 #include "net/loop.h"
 #include "protocol/snapshot.h"
+#include "protocol/windowViews.h"
+#include "server/basis.h"
 #include "server/matchlog.h"
 #include "sim/context.h"
 #include "sim/systems/events.h"
@@ -65,6 +67,8 @@ class LiveMatch;
 
 struct LiveMatchOptions {
   base::Ref<league::MatchContent> content;
+  /** What matches with this content share, if the caller keeps it; else the match makes its own. */
+  base::Opt<base::Ref<MatchBasis>> basis = base::none;
   double seed;
   base::Array<SeatPlan> seats;
   /** 1 = real time. Tests run the clock faster. */
@@ -73,6 +77,8 @@ struct LiveMatchOptions {
   base::Opt<base::Ref<MatchClock>> clock = base::none;
   /** Path of the command log, or null for none. */
   base::Opt<base::Null<std::string>> logFile = base::none;
+  /** The limits the log is held to; none if absent. */
+  base::Opt<base::Ref<MatchLogStore>> logStore = base::none;
   /** A human seat's view at a window boundary (and once more at the end of the match). */
   base::Opt<base::Fn<void(double seat, protocol::Snapshot snapshot, base::Array<sim::ViewEvent> events)>> onView = base::none;
   base::Opt<base::Fn<void(base::Ref<LiveMatch> match)>> onEnd = base::none;
@@ -82,7 +88,7 @@ struct LiveMatchOptions {
   /** An exception inside the tick loop; the match is ended as aborted. */
   base::Opt<base::Fn<void(base::Json err)>> onError = base::none;
 };
-CL_FIELDS(LiveMatchOptions, content, seed, seats, speed, clock, logFile, onView, onEnd, onBoundary, onBotError, onError);
+CL_FIELDS(LiveMatchOptions, content, basis, seed, seats, speed, clock, logFile, logStore, onView, onEnd, onBoundary, onBotError, onError);
 
 struct SubmitResultTrue {
   bool ok = true;
@@ -113,8 +119,10 @@ struct MatchStats {
   double boundaryMsTotal;
   /** Times the loop fell so far behind that it dropped the backlog instead of fast-forwarding. */
   double lateResets;
+  /** Ticks that ran more than a tick late, and those of a dropped backlog: the sign of a machine that is too slow. */
+  double lateTicks;
 };
-CL_FIELDS(MatchStats, windows, commands, refused, boundaryMsMax, boundaryMsTotal, lateResets);
+CL_FIELDS(MatchStats, windows, commands, refused, boundaryMsMax, boundaryMsTotal, lateResets, lateTicks);
 
 CL_ENUM(LiveMatchWinnerName, A, B, draw);
 
@@ -126,7 +134,7 @@ class LiveMatch : public base::Self {
   double seed;
   base::Array<SeatPlan> seats;
   base::Ref<MatchStats> stats =
-      base::make<MatchStats>({.windows = 0, .commands = 0, .refused = 0, .boundaryMsMax = 0, .boundaryMsTotal = 0, .lateResets = 0});
+      base::make<MatchStats>({.windows = 0, .commands = 0, .refused = 0, .boundaryMsMax = 0, .boundaryMsTotal = 0, .lateResets = 0, .lateTicks = 0});
   /** True between start() and the end of the match (or stop()). */
   bool running = false;
   bool ended = false;
@@ -138,7 +146,8 @@ class LiveMatch : public base::Self {
 
   base::Array<base::Null<base::Ref<bots::Bot>>> bots;
   base::Array<double> perWindow;
-  base::Null<base::Ref<MatchLogWriter>> log;
+  const base::Ref<protocol::ShownDefinitions> definitions = base::create<protocol::ShownDefinitions>();
+  base::Null<base::Ref<MatchLogWriter>> log = base::none;
   base::Ref<LiveMatchOptions> opts;
   double tickMs;
   double maxCatchUp;
@@ -149,7 +158,9 @@ class LiveMatch : public base::Self {
 
  public:
   explicit LiveMatch(base::Ref<LiveMatchOptions> opts);
+  /** The command log, once the clock runs: a match that never started leaves no file. */
   base::Null<std::string> logFile();
+  /** Why the log is missing or incomplete, or null. */
   base::Null<std::string> logError();
   double window();
   base::Null<LiveMatchWinnerName> winnerName();
@@ -171,6 +182,7 @@ class LiveMatch : public base::Self {
   void advance(double ticks);
 
  private:
+  void openLog();
   void schedule();
   void clearTimer();
   void loop();
@@ -178,8 +190,11 @@ class LiveMatch : public base::Self {
   /** `toHumans` false: the humans have this window's view already (the start, see showStart). */
   void boundary(bool toHumans = true);
   /** A bot gets exactly what a remote client reconstructs from its messages, and its commands take the same path. */
-  void runBot(double seat, base::Ref<bots::Bot> bot, protocol::Snapshot snapshot, base::Array<sim::ViewEvent> events);
+  void runBot(double seat, base::Ref<bots::Bot> bot, base::Ref<sim::PlayerView> view);
   void finish(bool aborted, bool sendFinalViews);
+  /** The views of this moment. */
+  protocol::WindowViews views();
+  void sendView(double seat, protocol::WindowViews& views);
 };
 
 }  // namespace cl::server

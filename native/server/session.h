@@ -31,6 +31,15 @@ struct SessionAccount {
 };
 CL_FIELDS(SessionAccount, id, sessionRef);
 
+/**
+ * A connection with more than this unsent is dropped: whoever reads nothing at all would otherwise make the server keep
+ * every answer for it. Far above what a slow line needs, whose views are skipped long before (session.cpp).
+ */
+inline constexpr double MAX_UNSENT_BYTES = 2 * 1024 * 1024;
+
+/** Sends one message's text; drops the connection instead if it has stopped taking what it is sent. */
+void deliver(base::Ref<net::WebSocket> ws, const std::string& text);
+
 class Session {
  public:
   base::Null<base::Ref<net::WebSocket>> socket = base::none;
@@ -42,8 +51,12 @@ class Session {
       base::make<TrafficStats>({.viewMessages = 0, .viewBytes = 0, .keyMessages = 0, .keyBytes = 0, .maxViewBytes = 0, .skippedViews = 0});
 
   const std::string token;
+  /** What the player's address counts as (callers.h), of the connection it has or had last. */
+  std::string address;
   /** For a guest: what the client typed (sanitised). For an account: the account's name as the server holds it. */
   std::string name;
+  /** `name` as the room shows it (Room::nameMember); meaningless outside a room. */
+  std::string roomName;
   /** The Operative this player chose in a room's lobby, or null (the seat then takes one from the rotation). */
   base::Null<protocol::FigureId> figure = base::none;
   /**
@@ -63,8 +76,8 @@ class Session {
 
   void send(protocol::ServerMessage msg);
 
-  /** Sends a window's view, delta-encoded against the last one this connection received. */
-  void sendView(protocol::Snapshot snapshot, base::Array<sim::ViewEvent> events);
+  /** Sends a window's view, delta-encoded against the last one this connection received. `shared`: the match's. */
+  void sendView(protocol::Snapshot snapshot, base::Array<sim::ViewEvent> events, base::Ref<protocol::SharedDeltas> shared);
 };
 
 }  // namespace cl::server

@@ -18,7 +18,7 @@ class CreateHasherObject : public Hasher {
   }
   void int_(double v) override { hash.int32(v); }
   void bool_(bool v) override { hash.boolean(v); }
-  void str(std::string v) override { hash.str(v); }
+  void str(std::string_view v) override { hash.str(v); }
   std::string digest() override { return hash.digest(); }
 
  private:

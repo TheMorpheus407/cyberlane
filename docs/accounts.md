@@ -299,7 +299,8 @@ names and bounds, the matchmaking numbers, the standard characters, the largest 
 **Behind a reverse proxy.** Terminate TLS in front, forward `/ws` (WebSocket) and `/api/` to the server, and set
 `--trust-proxy` only if that proxy is yours and overwrites `X-Forwarded-For`; otherwise every player counts as one
 caller (the proxy's address), or a client could forge its own. Configure the proxy's own access log to your stated
-retention: this software logs no address, but a proxy usually does.
+retention: this software logs no address, but a proxy usually does. The exception is the C++ match server, which names
+the address of a connection it refuses or closes for abuse (`native/server/README.md`, "What is logged").
 
 **Backup and restore.**
 
@@ -464,8 +465,9 @@ writes them:
 13. Bots start unrated like everybody and find their rating by playing. Every bot type has one rating per mode.
 14. An account has one live connection; a newer one takes the older one's seat.
 15. Match history is kept 180 days; inactive accounts are not deleted unless the operator sets it.
-16. The server log names no player and no address. The existing line "room created by <name>" now says "by an
-    account" or "by a guest".
+16. The server log names no player and no address, except that the C++ match server names the address of a connection
+    it refuses or closes for abuse (section 7, "Behind a reverse proxy"). The existing line "room created by <name>"
+    now says "by an account" or "by a guest".
 17. The protocol version is 2 (`hello.ticket`, `queue`, `unqueue`, `party`; `party`, `queue`, `result` from the
     server; room info carries the kind of room and whether a seat's player is an account).
 18. The standard characters are written as rows per account, not implied.

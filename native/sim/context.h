@@ -1,4 +1,6 @@
-// The immutable side of a match: map, compiled rules, navigation grid and Drone routes. Built once per match.
+// The immutable side of a match: map, compiled rules, navigation grid and Drone routes. One context can serve many
+// matches, also side by side: the server builds it once per mode and map (server/basis.h). Nothing may write to it
+// after createContext, and what belongs to one match goes into its World.
 #pragma once
 
 #include "base/base.h"

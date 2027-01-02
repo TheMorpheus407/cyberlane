@@ -6,6 +6,7 @@
 #include "base/base.h"
 #include "league/content.h"
 #include "protocol/messages.h"
+#include "server/basis.h"
 #include "sim/content/data.h"
 
 namespace cl::server {
@@ -14,6 +15,7 @@ class ContentCatalog {
  private:
   const base::Map<std::string, base::Ref<sim::ModeData>> modes;
   const base::Map<std::string, base::Ref<league::MatchContent>> cache;
+  const base::Map<std::string, base::Ref<MatchBasis>> bases;
 
   const std::string dir;
 
@@ -28,6 +30,9 @@ class ContentCatalog {
 
   /** Map, balance and mode for a match; loaded once per pair and shared (the match never changes content). */
   base::Ref<league::MatchContent> load(std::string modeId, std::string mapId);
+
+  /** What the matches of a pair have in common (basis.h); built once per pair and shared. */
+  base::Ref<MatchBasis> basis(std::string modeId, std::string mapId);
 };
 
 }  // namespace cl::server

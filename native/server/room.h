@@ -8,6 +8,7 @@
 #include "protocol/account.h"
 #include "protocol/messages.h"
 #include "server/catalog.h"
+#include "server/hands.h"
 #include "server/loading.h"
 #include "server/match.h"
 #include "sim/content/data.h"
@@ -28,13 +29,21 @@ struct RoomServices {
   base::Fn<double()> nextSeed;
   base::Fn<void(std::string line)> log;
   double maxMembers;
+  /** Limits::startDelayMs and Limits::addressOneTeam. */
+  double startDelayMs = 0;
+  bool addressOneTeam = false;
+  /** The limits of the logs in `logDir`; none if absent. */
+  base::Opt<base::Ref<MatchLogStore>> logStore = base::none;
+  /** Whether the server can take on this room's match now (its capacity); absent: always. */
+  base::Opt<base::Fn<bool(base::Ref<Room> room)>> admits = base::none;
   base::Opt<base::Fn<void(base::Ref<Room> room, base::Ref<LiveMatch> match)>> onMatchStart = base::none;
   base::Opt<base::Fn<void(base::Ref<Room> room, base::Ref<LiveMatch> match)>> onBoundary = base::none;
   base::Opt<base::Fn<void(base::Ref<Room> room, base::Ref<LiveMatch> match)>> onMatchEnd = base::none;
   /** A match of a queue room ended or was aborted; called before the room forgets who sat where. */
   base::Opt<base::Fn<void(base::Ref<Room> room, base::Ref<LiveMatch> match)>> onQueueMatchEnd = base::none;
 };
-CL_FIELDS(RoomServices, catalog, speed, clock, loading, logDir, nextSeed, log, maxMembers, onMatchStart, onBoundary, onMatchEnd, onQueueMatchEnd);
+CL_FIELDS(RoomServices, catalog, speed, clock, loading, logDir, nextSeed, log, maxMembers, startDelayMs, addressOneTeam, logStore, admits,
+          onMatchStart, onBoundary, onMatchEnd, onQueueMatchEnd);
 
 /** The Program builds of packages/botclient/src/builds.ts that free seats get with the bot style "programs". */
 base::Array<std::string> PROGRAM_BOT_ROTATION();
@@ -79,7 +88,8 @@ class Room : public base::Self {
    * The automation level: what scripts may do in this room (spec v3, section 5). A queue room has the level of its
    * mode (content/modes.json, the server's configuration). A free room starts with the level of its mode, which is
    * "full" in every scripted mode, so scripts are allowed unless the host says otherwise; the host may set any
-   * level. The official client keeps to it; the server cannot check it (it cannot tell a hand from a script).
+   * level. The official client keeps to it; the server cannot check it (it cannot tell a hand from a script), it only
+   * notes input that no hand produces (hands.h).
    */
   protocol::AutomationLevelName automation;
 
@@ -87,6 +97,12 @@ class Room : public base::Self {
   /** The level and the script claims of the running match, fixed at its start. */
   protocol::AutomationLevelName matchAutomation = protocol::AutomationLevelName::full;
   base::Array<base::Null<base::Ref<protocol::ScriptClaim>>> matchScripts = {};
+  /** By seat, what the input of its human looks like (hands.h); empty where the level leaves orders to scripts. */
+  base::Array<base::Null<base::Ref<HandWatch>>> hands = {};
+  /** When the host last changed what is played, with others in the room (base::nowMs); 0: never. */
+  double changedAt = 0;
+  /** The log has the line about players of one address in opposite teams (saySharedAddress) for this match. */
+  bool sharedAddressSaid = false;
 
  public:
   /**
@@ -107,6 +123,10 @@ class Room : public base::Self {
   /** The session that held each seat last during the match, also after it left (it is told the result). */
   base::Array<base::Null<base::Ref<Session>>> lastOnSeat = {};
   const std::string code;
+  /** The address (callers.h) the room was opened from: its rooms and matches count there. */
+  std::string openedFrom;
+  /** When a member last sent anything but a ping, or the match started or ended (base::nowMs). */
+  double activeAt = base::nowMs();
 
  private:
   const base::Ref<RoomServices> services;
@@ -142,6 +162,8 @@ class Room : public base::Self {
   base::Ref<protocol::RoomInfo> info(base::Ref<Session> viewer);
 
  private:
+  /** Gives a member the name the room shows: its own, with a number behind it if another member has that already. */
+  void nameMember(base::Ref<Session> s);
   base::Ref<protocol::SeatInfoHuman> humanInfo(base::Ref<Session> s, double seat);
 
  public:
@@ -156,20 +178,37 @@ class Room : public base::Self {
   void place(base::Ref<Session> s, double seat);
 
  private:
-  /** First free seat on the team with fewer humans. */
+  /**
+   * First free seat on the team with fewer humans; where Limits::addressOneTeam holds, on the team the player's address
+   * plays in already, and none if that has no free seat.
+   */
   void autoSeat(base::Ref<Session> s);
+  /**
+   * Whether two seated players of one address face each other while somebody of another address plays too; if `s` is
+   * given, whether its address would with `s` on `seat`. One person with two clients would see both teams' sight.
+   * Players of one address among themselves deceive nobody: a family plays against each other as it likes.
+   */
+  bool sharedAddress(base::Null<base::Ref<Session>> s = base::none, double seat = -1);
 
  public:
   void remove(base::Ref<Session> s);
+  /** A guest changed its name. */
+  void rename(base::Ref<Session> s, std::string name);
   base::Null<protocol::ErrorCode> configure(base::Ref<Session> by, std::string modeId, std::string mapId,
                                             base::Opt<protocol::BotStyle> bots = base::none,
                                             base::Opt<protocol::AutomationLevelName> automation = base::none);
   base::Null<protocol::ErrorCode> takeSeat(base::Ref<Session> s, base::Null<double> seat);
   base::Null<protocol::ErrorCode> start(base::Ref<Session> by);
+  /** Milliseconds until the host may start, after a change the others are to see first; 0: now. */
+  double startsIn();
+  /** The match accepted an order of this seat's human (hands.h). */
+  void ordered(double seat, const sim::Command& cmd);
   /** Starts the match with the seats as they are. Queue rooms are started by the matchmaker, others by their host. */
   void begin();
 
  private:
+  /** One line per match if sharedAddress() holds: at the start, and when a player comes back, maybe over another line. */
+  void saySharedAddress();
   void sendLoading();
 
  public:

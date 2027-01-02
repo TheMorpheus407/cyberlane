@@ -44,7 +44,7 @@ class TappedHasher : public Hasher {
   }
   void int_(double v) override { word(base::toUint32(v)); }
   void bool_(bool v) override { word(v ? 1U : 0U); }
-  void str(std::string v) override {
+  void str(std::string_view v) override {
     const std::u16string units = base::toUtf16(v);
     word(static_cast<std::uint32_t>(units.size()));
     for (const char16_t unit : units) word(unit);

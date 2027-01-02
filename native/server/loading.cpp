@@ -3,7 +3,8 @@
 // at once. When all are, a short countdown runs and then the clock starts, the same moment for everybody. A player
 // whose loading moves on is waited for however large the download (with a loading screen its size does not
 // matter); one that makes no progress for a while, or takes longer than the cap, is not, and joins
-// when done, as after a reconnect.
+// when done, as after a reconnect. The progress is the client's own word: what counts is only more than it ever said
+// before, so that nobody holds the others with a bar that goes up and down.
 #include "server/loading.h"
 
 namespace cl::server {
@@ -33,6 +34,8 @@ LoadingGate::LoadingGate(base::Array<bool> humans, base::Ref<LoadingTimes> times
   this->awaited = humans.slice();
   this->startedAt = clock->now();
   this->movedAt = humans.map([this](bool) { return this->startedAt; });
+  this->movedTo = humans.map([](bool) { return 0.0; });
+  this->reloaded = humans.map([](bool) { return false; });
   this->schedule();
 }
 
@@ -49,11 +52,16 @@ base::Ref<protocol::MatchLoading> LoadingGate::status() {
       {.phase = this->phase, .ms = base::max(0, base::round(until - now)), .progress = this->progress.slice(), .ready = this->ready.slice()});
 }
 
-/** A player's own report of how far it has loaded; more than before keeps the match waiting for it. */
+/** A player's own report of how far it has loaded; more than ever before keeps the match waiting for it. */
 void LoadingGate::report(double seat, double progress) {
   const double p = base::round(base::min(1, base::max(0, progress)) * 100) / 100;
-  if (this->ready[seat] || this->progress[seat] == p) return;
-  if (p > this->progress[seat]) this->movedAt.set(seat, this->clock->now());
+  // Loading never goes backwards.
+  if (this->ready[seat] || p <= this->progress[seat]) return;
+  // Both are whole percents; a step of 5 % is not lost to 0.15 - 0.1.
+  if (p > this->movedTo[seat] && base::round((p - this->movedTo[seat]) * 100) >= base::round(this->times->step * 100)) {
+    this->movedAt.set(seat, this->clock->now());
+    this->movedTo.set(seat, p);
+  }
   this->progress.set(seat, p);
   if (this->phase == protocol::MatchLoadingPhase::loading) this->schedule();
   this->changed();
@@ -68,15 +76,24 @@ void LoadingGate::markReady(double seat) {
   this->checkAll();
 }
 
-/** The player reconnected while the others still load: its new page loads again and is waited for. */
+/**
+ * The player reconnected while the others still load: its new page loads again and is waited for, once. Later
+ * reconnects start no new wait: a client that reconnects all the time would hold everybody.
+ */
 void LoadingGate::reload(double seat) {
   if (this->phase != protocol::MatchLoadingPhase::loading) return;
   this->ready.set(seat, false);
   this->progress.set(seat, 0);
-  this->awaited.set(seat, true);
-  this->movedAt.set(seat, this->clock->now());
+  if (!this->reloaded[seat]) {
+    this->reloaded.set(seat, true);
+    this->movedAt.set(seat, this->clock->now());
+    this->movedTo.set(seat, 0);
+  }
+  // Ready before, or not waited for any more: what is left of the last wait decides.
+  this->awaited.set(seat, this->deadline(seat) > this->clock->now());
   this->schedule();
   this->changed();
+  this->checkAll();
 }
 
 /** The player left the room: nobody waits for it any more. */

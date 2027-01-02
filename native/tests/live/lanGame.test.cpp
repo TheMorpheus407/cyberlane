@@ -226,6 +226,33 @@ CL_TEST("lan: a connection that was not made says what the network did") {
   net::runFor(50);
 }
 
+CL_TEST("lan: a host who closes his game does not wait for his own connection") {
+  const std::string program = serverProgram();
+  if (program.empty()) {
+    test::ok(true, "the server's program is not built beside the tests; the hosted game is not played here");
+    return;
+  }
+  const double port = runPort() + 1;
+  const auto home = quietServer(false);
+  Player host = player(home->wsUrl, "Hosting", port, program);
+  until({&host}, 240, [&] { return screen(host) == "Home"; });
+  // The server gives its clients 300 ms for an answer. The shortest of three, as another program may hold this one up.
+  double shortest = base::Infinity;
+  for (int round = 0; round < 3 && shortest >= 250; round++) {
+    host.client->send(Frame{{"type", "LanHost"}});
+    test::ok(until({&host}, 60 * 20, [&] { return screen(host) == "Room" && lanText(host, "state") == "Hosting"; }), lanText(host, "error"));
+    host.client->send(Frame{{"type", "LanLeave"}});
+    const auto before = std::chrono::steady_clock::now();
+    host.frame = host.client->advance(1.0 / 60);
+    shortest = base::min(shortest, std::chrono::duration<double, std::milli>(std::chrono::steady_clock::now() - before).count());
+    test::equal(lanText(host, "state"), "Off");
+    test::ok(until({&host}, 240, [&] { return screen(host) == "Home" && host.frame["connected"] == true; }), "back at the own server");
+  }
+  test::ok(shortest < 250, base::cat("the frame in which the game ends took ", shortest, " ms"));
+  home->close();
+  net::runFor(50);
+}
+
 CL_TEST("lan: a host, a guest, one room, one match; the host leaves") {
   const std::string program = serverProgram();
   if (program.empty()) {

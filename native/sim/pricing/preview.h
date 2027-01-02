@@ -63,4 +63,11 @@ class Preview {
  */
 base::Ref<Preview> createPreview(base::Ref<BalanceData> balance, base::Ref<PricingData> pricing, double windowTicks, double teamSize = 1);
 
+/**
+ * The same preview for several who ask the same questions, as the bots of a match do when they plan their first purchase
+ * together: it remembers its latest answers to `price` and to `findStep` in the default catalogue. An answer depends on
+ * the question alone, so nobody can tell; but the steps it hands out are shared and must be treated as immutable.
+ */
+base::Ref<Preview> createSharedPreview(base::Ref<BalanceData> balance, base::Ref<PricingData> pricing, double windowTicks, double teamSize = 1);
+
 }  // namespace cl::sim

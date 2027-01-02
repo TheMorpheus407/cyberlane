@@ -38,8 +38,10 @@ class TestClient : public base::Self {
   bool autoReady = true;
   bool closed = false;
   double closeCode = 0;
+  std::string closeReason = "";
 
-  explicit TestClient(std::string url);
+  /** `address`: the player's address as a reverse proxy would pass it on (X-Forwarded-For); absent: no proxy. */
+  explicit TestClient(std::string url, base::Opt<std::string> address = base::none);
   ~TestClient();
   /** After base::create: the socket's handlers (they need a reference to this client). `connect` calls it. */
   void listen();
@@ -73,7 +75,8 @@ class TestClient : public base::Self {
 };
 
 /** `ready` false: the client does not say `ready` by itself when a match starts (the loading tests do). */
-base::Ref<TestClient> connect(std::string url, std::string name = "Tester", base::Opt<std::string> token = base::none, bool ready = true);
+base::Ref<TestClient> connect(std::string url, std::string name = "Tester", base::Opt<std::string> token = base::none, bool ready = true,
+                              base::Opt<std::string> address = base::none);
 
 /** `await sleep(ms)`: the loop runs for that long. */
 void sleep(double ms);

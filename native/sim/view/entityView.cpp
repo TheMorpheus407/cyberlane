@@ -17,6 +17,16 @@ static double programChargeOf(base::Array<base::Ref<ProgramState>> list, bool ow
 static double attackChargeOf(base::Ref<World> world, base::Ref<Entity> e, bool own);
 static base::Ref<BuffView> pickupBuff(base::Ref<MatchContext> ctx, base::Ref<World> world, base::Ref<Entity> p);
 
+/** The kind of the same name, looked up once for each. */
+static EntityViewKind kindInViews(EntityKind kind) {
+  static const std::vector<base::Opt<EntityViewKind>> kinds = [] {
+    std::vector<base::Opt<EntityViewKind>> out;
+    for (const auto& name : base::enumNames<EntityKind>()) out.push_back(base::enumFrom<EntityViewKind>(name));
+    return out;
+  }();
+  return *kinds[static_cast<std::size_t>(kind)];
+}
+
 static ViewTeam viewTeam(double team) {
   return team == 0 ? ViewTeam::A : team == 1 ? ViewTeam::B : ViewTeam::N;
 }
@@ -278,7 +288,7 @@ base::Ref<EntityView> entityView(base::Ref<MatchContext> ctx, base::Ref<World> w
   }
   return base::make<EntityView>({
       .id = e->alias[team],
-      .kind = *base::enumFrom<EntityViewKind>(base::str(e->kind)),
+      .kind = kindInViews(e->kind),
       .subtype = e->subtype,
       .team = viewTeam(e->team),
       .x = e->x,

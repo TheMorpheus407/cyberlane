@@ -1,6 +1,7 @@
 // The out-of-line parts of the header-only pieces of base: failure paths and the few functions with a body.
 #include "base/base.h"
 
+#include <algorithm>
 #include <cmath>
 
 namespace cl::base {
@@ -71,6 +72,21 @@ void jsonUnknownKey(const std::string& where, const std::string& key) {
   fail(cat(where, ": key \"", key, "\" is not a field of the record (a field missing in the header?)"));
 }
 
+std::vector<std::size_t> writingPlaces(const std::vector<std::string_view>& declared, std::string_view order) {
+  const std::size_t open = declared.size();
+  std::vector<std::size_t> places(declared.size(), open);
+  std::size_t next = 0;
+  for (const std::string& part : split(std::string(order), ",")) {
+    const std::string name(fieldName(trim(part)));
+    const auto at = static_cast<std::size_t>(std::find(declared.begin(), declared.end(), name) - declared.begin());
+    if (at < places.size() && places[at] == open) places[at] = next++;
+  }
+  for (std::size_t& place : places) {
+    if (place == open) place = next++;
+  }
+  return places;
+}
+
 std::vector<std::string> enumNamesFromList(std::string_view list) {
   std::vector<std::string> names;
   std::size_t pos = 0;
@@ -85,7 +101,7 @@ std::vector<std::string> enumNamesFromList(std::string_view list) {
   return names;
 }
 
-bool isIndexKey(std::string_view text, std::uint32_t& index) noexcept {
+bool readIndexKey(std::string_view text, std::uint32_t& index) noexcept {
   if (text.empty() || text.size() > 10) return false;
   if (text.size() > 1 && text[0] == '0') return false;
   std::uint64_t value = 0;

@@ -10,7 +10,6 @@
 #include <concepts>
 #include <cstddef>
 #include <cstdint>
-#include <functional>
 #include <initializer_list>
 #include <map>
 #include <string>
@@ -26,6 +25,7 @@
 #include "base/error.h"
 #include "base/number.h"
 #include "base/optional.h"
+#include "base/orderedTable.h"
 #include "base/ref.h"
 #include "base/string.h"
 
@@ -34,161 +34,6 @@ namespace cl::base {
 namespace detail {
 
 [[noreturn]] void missingKey(const std::string& key);
-
-/** A type whose values refer to a shared object and can tell its address. */
-template <class K>
-concept Identified = requires(const K& key) {
-  { key.identity() } -> std::convertible_to<const void*>;
-};
-
-template <class K>
-struct KeyHash {
-  std::size_t operator()(const K& key) const noexcept {
-    if constexpr (std::floating_point<K>) {
-      if (isNaN(key)) return 0x7ff8;
-      return std::hash<K>()(key == 0 ? K{0} : key);  // 0 and -0 are one key
-    } else if constexpr (Identified<K>) {
-      return std::hash<const void*>()(key.identity());
-    } else if constexpr (std::is_enum_v<K>) {
-      return std::hash<std::underlying_type_t<K>>()(static_cast<std::underlying_type_t<K>>(key));
-    } else {
-      return std::hash<K>()(key);
-    }
-  }
-};
-
-template <class K>
-struct KeyEqual {
-  bool operator()(const K& a, const K& b) const noexcept { return sameValueZero(a, b); }
-};
-
-/** Insertion-ordered hash table behind Map and Set. Deleted entries stay as gaps while a walk is under way. */
-template <class K, class V>
-struct OrderedTable {
-  struct Entry {
-    K key;
-    V value;
-    bool live;
-  };
-  std::vector<Entry> entries;
-  std::unordered_map<K, std::size_t, KeyHash<K>, KeyEqual<K>> index;
-  std::size_t gaps = 0;
-  std::size_t walks = 0;
-
-  [[nodiscard]] std::size_t size() const noexcept { return index.size(); }
-
-  Entry* find(const K& key) {
-    const auto found = index.find(key);
-    return found == index.end() ? nullptr : &entries[found->second];
-  }
-  void put(const K& key, const V& value) {
-    if (Entry* entry = find(key)) {
-      entry->value = value;
-      return;
-    }
-    index.emplace(key, entries.size());
-    entries.push_back(Entry{key, value, true});
-  }
-  bool erase(const K& key) {
-    const auto found = index.find(key);
-    if (found == index.end()) return false;
-    Entry& entry = entries[found->second];
-    entry.live = false;
-    entry.value = V{};
-    index.erase(found);
-    ++gaps;
-    compactIfIdle();
-    return true;
-  }
-  void clear() {
-    for (Entry& entry : entries) {
-      if (entry.live) ++gaps;
-      entry.live = false;
-      entry.value = V{};
-    }
-    index.clear();
-    compactIfIdle();
-  }
-  /** Closes the gaps, unless a walk holds positions into the entries. */
-  void compactIfIdle() {
-    if (walks != 0 || gaps < 16 || gaps < entries.size() / 2) return;
-    std::vector<Entry> kept;
-    kept.reserve(entries.size() - gaps);
-    for (Entry& entry : entries) {
-      if (!entry.live) continue;
-      index[entry.key] = kept.size();
-      kept.push_back(std::move(entry));
-    }
-    entries = std::move(kept);
-    gaps = 0;
-  }
-};
-
-/** A walk over a table that tolerates changes to it; `Project` picks what a step yields. */
-template <class K, class V, class Project>
-class TableWalk {
- public:
-  class Iterator {
-   public:
-    explicit Iterator(Ref<OrderedTable<K, V>> table) : table_(std::move(table)) {
-      ++table_->walks;
-      skipGaps();
-    }
-    Iterator(const Iterator& other) : table_(other.table_), position_(other.position_) { ++table_->walks; }
-    Iterator& operator=(const Iterator&) = delete;
-    ~Iterator() {
-      --table_->walks;
-      table_->compactIfIdle();
-    }
-    auto operator*() const { return Project()(table_->entries[position_]); }
-    Iterator& operator++() {
-      ++position_;
-      skipGaps();
-      return *this;
-    }
-    /** Only ever compared with the end. */
-    bool operator!=(const Iterator& /*end*/) const { return position_ < table_->entries.size(); }
-
-   private:
-    void skipGaps() {
-      while (position_ < table_->entries.size() && !table_->entries[position_].live) ++position_;
-    }
-    Ref<OrderedTable<K, V>> table_;
-    std::size_t position_ = 0;
-  };
-
-  explicit TableWalk(Ref<OrderedTable<K, V>> table) : table_(std::move(table)) {}
-  [[nodiscard]] Iterator begin() const { return Iterator(table_); }
-  [[nodiscard]] Iterator end() const { return Iterator(table_); }
-  /** `[...walk]` and `Array.from(walk)`. */
-  [[nodiscard]] auto toArray() const {
-    Array<decltype(*begin())> out;
-    for (const auto& element : *this) out.push(element);
-    return out;
-  }
-
- private:
-  Ref<OrderedTable<K, V>> table_;
-};
-
-struct ProjectKey {
-  template <class Entry>
-  auto operator()(const Entry& entry) const {
-    return entry.key;
-  }
-};
-struct ProjectValue {
-  template <class Entry>
-  auto operator()(const Entry& entry) const {
-    return entry.value;
-  }
-};
-struct ProjectPair {
-  template <class Entry>
-  auto operator()(const Entry& entry) const {
-    return std::pair(entry.key, entry.value);
-  }
-};
 
 }  // namespace detail
 
@@ -319,8 +164,11 @@ K keyFromText(const std::string& text) {
     return *value;
   }
 }
+bool readIndexKey(std::string_view text, std::uint32_t& index) noexcept;
 /** Whether a property name is an array index ("0", "17": no sign, no leading zero, below 2^32 - 1). */
-bool isIndexKey(std::string_view text, std::uint32_t& index) noexcept;
+inline bool isIndexKey(std::string_view text, std::uint32_t& index) noexcept {
+  return !text.empty() && text[0] >= '0' && text[0] <= '9' && readIndexKey(text, index);
+}
 
 }  // namespace detail
 
@@ -369,6 +217,8 @@ class Record {
       data_->named.put(text, value);
     }
   }
+  /** `o[key] = value` for a name the caller knows to be new to the object and no array index: a field of a record. */
+  void addField(std::string_view name, V value) const { data_->named.add(std::string(name), std::move(value)); }
   /** `key in o` and `Object.prototype.hasOwnProperty.call(o, key)`. */
   [[nodiscard]] bool has(const K& key) const { return find(detail::keyText(key)) != nullptr; }
   /** `delete o[key]`. */
@@ -389,10 +239,54 @@ class Record {
   }
   /** `Object.assign(o, other)`; `{ ...a, ...b }` is `a.clone()` followed by `assign(b)`. */
   void assign(const Record& other) const {
+    if (data_->indexed.empty() && data_->named.entries.empty() && other.data_->named.gaps == 0) {
+      // Into an empty object: the other one's entries as they are, in their order.
+      data_->indexed = other.data_->indexed;
+      data_->named.entries.reserve(other.data_->named.entries.size());
+      for (const auto& entry : other.data_->named.entries) data_->named.add(entry.key, entry.value);
+      return;
+    }
     for (const K& key : other.keys()) set(key, other[key]);
   }
   /** Number of keys: `Object.keys(o).length`. */
   [[nodiscard]] double size() const { return countOf(data_->indexed.size() + data_->named.size()); }
+
+  // Reading in place, for code that walks many objects (the JSON writer, the views' deltas): no copies, no list of
+  // keys. What these hand out is valid until the object changes, and it must not be changed during a walk.
+
+  /** Calls `f(name, value)` for the keys in the order of `keys()` until it answers false. */
+  template <class F>
+  void eachEntry(F&& f) const {
+    for (const auto& [index, value] : data_->indexed) {
+      if (!f(str(static_cast<double>(index)), value)) return;
+    }
+    for (const auto& entry : data_->named.entries) {
+      if (entry.live && !f(entry.key, entry.value)) return;
+    }
+  }
+  /** The value behind a property name, null if there is none. */
+  [[nodiscard]] const V* peek(const std::string& name) const { return find(name); }
+  /** Whether any key is an array index; the others are the named ones. */
+  [[nodiscard]] bool hasIndexed() const noexcept { return !data_->indexed.empty(); }
+  struct NamedEntry {
+    /** Null behind the last entry. */
+    const std::string* name = nullptr;
+    const V* value = nullptr;
+  };
+  /** The named entry at `position` (0 at the start), which moves on to the next: walks two objects side by side. */
+  [[nodiscard]] NamedEntry nextNamed(std::size_t& position) const {
+    const auto& entries = data_->named.entries;
+    while (position < entries.size() && !entries[position].live) ++position;
+    if (position == entries.size()) return {};
+    const auto& entry = entries[position++];
+    return {&entry.key, &entry.value};
+  }
+  /** The named entry that was added as number `position` (from 0), as long as nothing was removed; else nobody's. */
+  [[nodiscard]] NamedEntry namedAt(std::size_t position) const {
+    const auto& entries = data_->named.entries;
+    if (position >= entries.size() || !entries[position].live) return {};
+    return {&entries[position].key, &entries[position].value};
+  }
 
   /** `Object.keys(o)`: a new list. */
   [[nodiscard]] Array<K> keys() const {

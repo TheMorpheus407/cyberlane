@@ -18,7 +18,7 @@ struct CollectVisionZonesResult;
 
 static bool hidesInCover(base::Ref<Entity> e);
 static double hidingCover(base::Ref<World> world, base::Ref<Entity> e);
-static bool readsCover(std::string kind);
+static bool readsCover(EntityKind kind);
 static double maxVision(base::Ref<MatchContext> ctx);
 static bool blockedBySmoke(base::Array<base::Ref<Entity>> smokes, double sx, double sy, double tx, double ty);
 static bool inAnySmoke(base::Array<base::Ref<Entity>> smokes, double x, double y);
@@ -67,8 +67,8 @@ bool hiddenFromEnemies(base::Ref<World> world, base::Ref<Entity> e) {
   return false;
 }
 
-static bool readsCover(std::string kind) {
-  return kind == "operative" || kind == "drone" || kind == "neutral" || kind == "sensor";
+static bool readsCover(EntityKind kind) {
+  return kind == EntityKind::operative || kind == EntityKind::drone || kind == EntityKind::neutral || kind == EntityKind::sensor;
 }
 
 /**
@@ -86,7 +86,8 @@ bool sourceSees(base::Ref<Grid> grid, double sx, double sy, double radius, doubl
 
 /** Cover patch an entity counts as standing in for vision: living units and remote eyes (`sensor`) read cover. */
 double visionCover(base::Ref<Grid> grid, std::string kind, bool alive, double x, double y) {
-  return readsCover(kind) && alive ? coverAt(grid, x, y) : -1;
+  const auto known = base::enumFrom<EntityKind>(kind);
+  return known.has() && readsCover(*known) && alive ? coverAt(grid, x, y) : -1;
 }
 
 static double maxVision(base::Ref<MatchContext> ctx) {
@@ -140,16 +141,20 @@ bool teamSees(base::Ref<MatchContext> ctx, base::Ref<World> world, double team, 
   const double c1 = bucketCol(index, e->x + reach);
   const double r0 = bucketRow(index, e->y - reach);
   const double r1 = bucketRow(index, e->y + reach);
+  // Nothing in this walk changes the index: its lists are read in place.
+  const auto& buckets = index->buckets.peek();
   for (double r = r0; r <= r1; r++) {
     for (double c = c0; c <= c1; c++) {
-      const auto bucket = index->buckets[r * index->cols + c];
-      const double count = index->counts[r * index->cols + c];
-      for (double i = 0; i < count; i++) {
-        const auto s = bucket[i];
+      const auto at = static_cast<std::size_t>(r * index->cols + c);
+      const auto& bucket = buckets.at(at).peek();
+      const auto count = static_cast<std::size_t>(index->counts[static_cast<double>(at)]);
+      for (std::size_t i = 0; i < count; i++) {
+        const auto& s = bucket[i];
         if (s->team != team || s->vision <= 0 || !s->alive || s->removed) continue;
         const double dx = s->x - e->x;
         const double dy = s->y - e->y;
         const double d2 = dx * dx + dy * dy;
+        if (d2 > s->vision * s->vision) continue;
         // Sensors (s.detects) and vis.true_sight see stealth, camouflage, cover, smoke and hidden traps; structures reveal stealth/camouflage.
         const bool detectsAll = s->detects || (s->trueSight > 0 && d2 <= s->trueSight * s->trueSight);
         const bool seesStealth = detectsAll || s->kind == EntityKind::structure;
@@ -191,8 +196,8 @@ static base::Ref<CollectVisionZonesResult> collectVisionZones(base::Ref<World> w
 }
 
 static void updateEntityCover(base::Ref<Grid> grid, double tick, base::Ref<Entity> e, base::Array<base::Ref<Entity>> brushes) {
-  double cover = visionCover(grid, base::str(e->kind), e->alive, e->x, e->y);
-  if (cover == -1 && e->alive && readsCover(base::str(e->kind)) && brushes.length() > 0) {
+  double cover = e->alive && readsCover(e->kind) ? coverAt(grid, e->x, e->y) : -1;
+  if (cover == -1 && e->alive && readsCover(e->kind) && brushes.length() > 0) {
     for (double b = 0; b < brushes.length(); b++) {
       const auto br = brushes[b];
       const double dx = e->x - br->x;

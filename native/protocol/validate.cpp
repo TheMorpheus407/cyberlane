@@ -17,7 +17,6 @@ static base::RegExp TOKEN_PATTERN();
 static base::RegExp AUGMENT_KEY_PATTERN();
 static base::Array<std::tuple<double, double>> UNPRINTABLE_RANGES();
 static bool hasUnprintable(std::string text);
-static std::string withoutUnprintable(std::string text);
 
 template <class T>
 static Checked<T> fail(ErrorCode code, std::string detail);
@@ -535,32 +534,47 @@ static bool hasUnprintable(std::string text) {
   return false;
 }
 
-static std::string withoutUnprintable(std::string text) {
-  std::u16string kept;
-  for (const char16_t unit : base::toUtf16(text)) {
-    if (!isUnprintable(unit)) kept.push_back(unit);
-  }
-  return base::fromUtf16(kept);
+// Characters a name loses besides those: they show nothing, or a blank that is no white space, so that a name made of
+// them is empty to everybody else and one that contains them looks like another player's. Soft hyphen, joiners and
+// marks without a glyph, the Hangul fillers, the empty Braille pattern, variation selectors and the tags beyond the
+// basic plane. Only names: texts inside a build keep the rule above, which recorded matches were checked by.
+static base::Array<std::tuple<double, double>> BLANK_RANGES() {
+  static thread_local const base::Array<std::tuple<double, double>> value = {
+      {0xad, 0xad},     {0x34f, 0x34f},   {0x61c, 0x61c},   {0x115f, 0x1160}, {0x17b4, 0x17b5},   {0x180b, 0x180f},   {0x2800, 0x2800},
+      {0x3164, 0x3164}, {0xfe00, 0xfe0f}, {0xffa0, 0xffa0}, {0xfff0, 0xfffb}, {0x1d173, 0x1d17a}, {0xe0000, 0xe0fff},
+  };
+  return value;
+}
+
+static bool isBlank(double codePoint) {
+  return isUnprintable(codePoint) || BLANK_RANGES().some([&](const std::tuple<double, double>& range) {
+    return codePoint >= std::get<0>(range) && codePoint <= std::get<1>(range);
+  });
 }
 
 /**
- * Display names: control and formatting characters removed, whitespace collapsed, at most `max` characters
+ * Display names: control, formatting and blank characters removed, whitespace collapsed, at most `max` characters
  * (code points). Empty names become `fallback`.
  */
 std::string sanitizeName(std::string raw, double max, std::string fallback) {
   // One walk by code point: a run of white space (base::isSpace) becomes one space, kept only between two other
   // characters, and the walk stops at `max` code points.
-  const auto units = base::toUtf16(withoutUnprintable(raw));
+  const auto units = base::toUtf16(raw);
   std::u16string kept;
   double count = 0;
   bool spaceBefore = false;
   for (auto next = units.begin(); next != units.end() && count < max;) {
     const auto first = next++;
+    double codePoint = *first;
+    if (*first >= 0xd800 && *first <= 0xdbff && next != units.end() && *next >= 0xdc00 && *next <= 0xdfff) {
+      codePoint = 0x10000 + (*first - 0xd800) * 0x400 + (*next - 0xdc00);
+      ++next;
+    }
+    if (isBlank(codePoint)) continue;
     if (base::isSpace(*first)) {
       spaceBefore = count > 0;
       continue;
     }
-    if (*first >= 0xd800 && *first <= 0xdbff && next != units.end() && *next >= 0xdc00 && *next <= 0xdfff) ++next;
     if (spaceBefore) {
       if (count + 1 >= max) break;
       kept.push_back(u' ');

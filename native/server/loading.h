@@ -3,7 +3,8 @@
 // at once. When all are, a short countdown runs and then the clock starts, the same moment for everybody. A player
 // whose loading moves on is waited for however large the download (with a loading screen its size does not
 // matter); one that makes no progress for a while, or takes longer than the cap, is not, and joins
-// when done, as after a reconnect.
+// when done, as after a reconnect. The progress is the client's own word: what counts is only more than it ever said
+// before, so that nobody holds the others with a bar that goes up and down.
 #pragma once
 
 #include "base/base.h"
@@ -20,14 +21,16 @@ struct LoadingTimes {
   double capMs;
   /** From "everybody is in" to the clock, in match time (a faster match clock shortens it). */
   double countdownMs;
+  /** How much more of its loading (0 to 1) a player must report before it is waited for anew; 0: any. */
+  double step = 0;
 };
-CL_FIELDS(LoadingTimes, stallMs, capMs, countdownMs);
+CL_FIELDS(LoadingTimes, stallMs, capMs, countdownMs, step);
 
 /**
  * Why these values: a client reports every percent it loads, and at the quality Meshy delivers a
  * percent is a few megabytes, so a minute without one means a client that hangs, not a slow line; ten minutes bound
  * the wait even for a large map on a slow line; three seconds of countdown are read at a glance and short enough not
- * to feel like more waiting.
+ * to feel like more waiting. A server for strangers waits less and wants steps (main.cpp, loadingOf).
  */
 base::Ref<LoadingTimes> DEFAULT_LOADING();
 
@@ -41,8 +44,11 @@ class LoadingGate {
   base::Array<bool> ready;
   /** Seats the gate still waits for: humans that have not said ready, stalled or left. */
   base::Array<bool> awaited;
-  /** When each seat's loading last moved on (match clock). */
+  /** When each seat was last waited for anew (match clock), and the progress it had then. */
   base::Array<double> movedAt;
+  base::Array<double> movedTo;
+  /** Seats whose reconnect was waited for: only the first is, see reload. */
+  base::Array<bool> reloaded;
   double startedAt;
   /** The end of the countdown. */
   double endsAt = 0;
@@ -61,10 +67,13 @@ class LoadingGate {
   ~LoadingGate();
   bool running();
   base::Ref<protocol::MatchLoading> status();
-  /** A player's own report of how far it has loaded; more than before keeps the match waiting for it. */
+  /** A player's own report of how far it has loaded; more than ever before keeps the match waiting for it. */
   void report(double seat, double progress);
   void markReady(double seat);
-  /** The player reconnected while the others still load: its new page loads again and is waited for. */
+  /**
+   * The player reconnected while the others still load: its new page loads again and is waited for, once. Later
+   * reconnects start no new wait: a client that reconnects all the time would hold everybody.
+   */
   void reload(double seat);
   /** The player left the room: nobody waits for it any more. */
   void drop(double seat);

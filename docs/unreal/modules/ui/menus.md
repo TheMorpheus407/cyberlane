@@ -201,7 +201,7 @@ Shown by MenuShell as one alert under the top bar. By the server's error code:
 |---|---|
 | unknownRoom | "There is no room with this code." |
 | roomFull | "This room is full." |
-| serverFull | "The server is full." |
+| serverFull | the server's reason if the game knows it (`native/client/session/session.cpp`), for example "too many rooms from your address are open"; otherwise "The server is full." |
 | seatTaken | "That seat is taken." |
 | notHost | "Only the host can do that." |
 | noHumans | "Take a seat before you start." |

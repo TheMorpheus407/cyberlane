@@ -66,7 +66,7 @@ Checked<base::Json> validateBuild(base::Json raw);
 Checked<ClientMessage> parseClientMessage(std::string text);
 
 /**
- * Display names: control and formatting characters removed, whitespace collapsed, at most `max` characters
+ * Display names: control, formatting and blank characters removed, whitespace collapsed, at most `max` characters
  * (code points). Empty names become `fallback`.
  */
 std::string sanitizeName(std::string raw, double max, std::string fallback);

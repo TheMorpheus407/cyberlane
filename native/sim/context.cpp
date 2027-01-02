@@ -1,4 +1,4 @@
-// The immutable side of a match: map, compiled rules, navigation grid and Drone routes. Built once per match.
+// The immutable side of a match, as context.h describes it: built once, then shared and never written to.
 #include "sim/context.h"
 
 #include "sim/content/data.h"

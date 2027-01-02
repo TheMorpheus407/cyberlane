@@ -70,6 +70,17 @@ std::string intentType(PlayerIntent i) {
   return base::str(i.get("type").orElse(base::Json{}));
 }
 
+/** What the server says with `serverFull` where it knows more than that (native/server/server.cpp), word for word. */
+static base::Array<std::string> FULL_REASONS() {
+  static thread_local const base::Array<std::string> value = {
+      "the server is about to restart",
+      "the server is playing as many matches as it can; try again when one has ended",
+      "too many matches from your address are running; try again when one has ended",
+      "too many rooms from your address are open",
+  };
+  return value;
+}
+
 /** Frames behind the screen before it may end (matchLoader.ts WARM_FRAMES). */
 constexpr double WARM_FRAMES = 12;
 /** The own progress goes to the server at most this often (matchLoader.ts REPORT_MS). */
@@ -217,7 +228,9 @@ void Session::lobby(protocol::ServerMessage msg) {
         if (error->code == protocol::ErrorCode::version) this->lanRefused = "version";
       }
       const auto specific = ERRORS().get(base::str(error->code));
-      this->status = specific.has() ? *specific : error->detail.orElse(base::str(error->code));
+      // "Full" has several reasons, and each asks for something else of the player: to wait, or to close a match of his own.
+      const bool known = error->code == protocol::ErrorCode::serverFull && error->detail.has() && FULL_REASONS().includes(*error->detail);
+      this->status = specific.has() && !known ? *specific : error->detail.orElse(base::str(error->code));
       break;
     }
     default:
@@ -345,6 +358,9 @@ void Session::lanSwitch(std::string url, std::string tokenKey, double now) {
 }
 
 void Session::lanHome(double now, std::string notice, std::string error) {
+  // The own connection first: the match server waits a moment for every client to answer its farewell, and this one could
+  // not while stopHost waits for the server's end. The picture would stand still for that long.
+  this->net->close();
   this->lan->stopHost(now);
   this->lan->state = LanState::Off;
   this->lan->target = base::none;

@@ -196,6 +196,24 @@ class Parser {
   std::size_t pos_ = 0;
 };
 
+/** As `str(x)`, or null for what JSON has no number for. Whole numbers need no search for the shortest digits. */
+void writeNumber(std::string& out, double x) {
+  if (!isFinite(x)) {
+    out += "null";
+    return;
+  }
+  if (x >= -999999999 && x <= 999999999) {
+    const auto whole = static_cast<std::int64_t>(x);
+    if (static_cast<double>(whole) == x) {
+      std::array<char, 24> digits{};
+      const auto end = std::to_chars(digits.data(), digits.data() + digits.size(), whole);
+      out.append(digits.data(), static_cast<std::size_t>(end.ptr - digits.data()));
+      return;
+    }
+  }
+  out += str(x);
+}
+
 void writeString(std::string& out, std::string_view text) {
   out += '"';
   // JSON.stringify escapes the quote, the backslash, control characters and lone surrogates; the rest stays.
@@ -251,20 +269,20 @@ void write(std::string& out, const Json& value, const std::string& indent, const
     out += "null";
   } else if (value.isBool()) {
     out += value.asBool() ? "true" : "false";
-  } else if (value.isNumber()) {
-    out += isFinite(value.asNumber()) ? str(value.asNumber()) : "null";
-  } else if (value.isString()) {
-    writeString(out, value.asString());
-  } else if (value.isArray()) {
-    const JsonArray array = value.asArray();
-    if (array.length() == 0) {
+  } else if (const double* number = value.ifNumber()) {
+    writeNumber(out, *number);
+  } else if (const std::string* text = value.ifString()) {
+    writeString(out, *text);
+  } else if (const JsonArray* list = value.ifArray()) {
+    const std::vector<Json>& elements = list->peek();
+    if (elements.empty()) {
       out += "[]";
       return;
     }
-    const std::string inner = current + indent;
+    const std::string inner = indent.empty() ? std::string() : current + indent;
     out += '[';
     bool first = true;
-    for (const Json& element : array) {
+    for (const Json& element : elements) {
       if (!first) out += ',';
       first = false;
       if (!indent.empty()) out += "\n" + inner;
@@ -273,20 +291,19 @@ void write(std::string& out, const Json& value, const std::string& indent, const
     if (!indent.empty()) out += "\n" + current;
     out += ']';
   } else {
-    const JsonObject object = value.asObject();
-    const std::string inner = current + indent;
+    const std::string inner = indent.empty() ? std::string() : current + indent;
     out += '{';
     bool first = true;
-    for (const std::string& key : object.keys()) {
-      const Json member = object[key];
-      if (member.isUndefined()) continue;  // properties that are undefined are left out
+    value.ifObject()->eachEntry([&](const std::string& key, const Json& member) {
+      if (member.isUndefined()) return true;  // properties that are undefined are left out
       if (!first) out += ',';
       first = false;
       if (!indent.empty()) out += "\n" + inner;
       writeString(out, key);
       out += indent.empty() ? ":" : ": ";
       write(out, member, indent, inner);
-    }
+      return true;
+    });
     if (!first && !indent.empty()) out += "\n" + current;
     out += '}';
   }
@@ -346,6 +363,10 @@ Json Json::operator[](double index) const {
 
 Json Json::parse(std::string_view text, int maxDepth) {
   return Parser(text).parseDocument(std::min(maxDepth, kMaxDepth));
+}
+
+void Json::appendTo(std::string& out) const {
+  write(out, *this, "", "");
 }
 
 std::string Json::stringify(double indent) const {

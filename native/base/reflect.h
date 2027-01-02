@@ -28,6 +28,7 @@
 #include <type_traits>
 #include <utility>
 #include <variant>
+#include <vector>
 
 #include "base/array.h"
 #include "base/enum.h"
@@ -56,6 +57,8 @@ constexpr std::string_view fieldName(std::string_view name) noexcept {
 [[noreturn]] void jsonMismatch(const std::string& where, std::string_view wanted, const Json& got);
 [[noreturn]] void jsonMissing(const std::string& where);
 [[noreturn]] void jsonUnknownKey(const std::string& where, const std::string& key);
+/** For each declared field its place in the JSON: those `order` names (a list with commas) first, then the others. */
+std::vector<std::size_t> writingPlaces(const std::vector<std::string_view>& declared, std::string_view order);
 
 template <class T>
 struct IsRef : std::false_type {};
@@ -129,6 +132,7 @@ namespace detail {
 template <class T>
 concept OpenRecord = std::derived_from<T, Record<Json>>;
 
+/** Writes the fields of a record into `out`, a new object. */
 template <class T>
 void writeFields(const JsonObject& out, const T& object) {
   if constexpr (OpenRecord<T>) {
@@ -152,26 +156,23 @@ void writeFields(const JsonObject& out, const T& object) {
     return;
   }
   if constexpr (requires { clJsonOrder(static_cast<const T*>(nullptr)); }) {
-    // The record says in which order the source makes its keys (CL_JSON_ORDER): first those, as far as they have
-    // a value, then every other field in declaration order.
-    const JsonObject all;
-    clEachField(object, [&](std::string_view name, const auto& field) {
-      Json member = toJson(field);
-      if (!member.isUndefined()) all.set(std::string(fieldName(name)), member);
-    });
-    for (const std::string& key : split(clJsonOrder(static_cast<const T*>(nullptr)), ",")) {
-      const std::string name(fieldName(trim(key)));
-      if (all.has(name)) out.set(name, all[name]);
-    }
-    for (const std::string& key : all.keys()) {
-      if (!out.has(key)) out.set(key, all[key]);
-    }
+    // First the keys CL_JSON_ORDER names, then the other fields in declaration order; those without a value are left out.
+    static const std::vector<std::size_t> places = [&] {
+      std::vector<std::string_view> declared;
+      clEachField(object, [&](std::string_view name, const auto&) { declared.push_back(fieldName(name)); });
+      return writingPlaces(declared, clJsonOrder(static_cast<const T*>(nullptr)));
+    }();
+    std::vector<std::pair<std::string_view, Json>> fields(places.size());
+    std::size_t field = 0;
+    clEachField(object, [&](std::string_view name, const auto& value) { fields[places[field++]] = {fieldName(name), toJson(value)}; });
+    for (auto& [name, member] : fields)
+      if (!member.isUndefined()) out.addField(name, std::move(member));
     return;
   }
   clEachField(object, [&](std::string_view name, const auto& field) {
     Json member = toJson(field);
     // An empty optional field is left out, as a property that is undefined.
-    if (!member.isUndefined()) out.set(std::string(fieldName(name)), member);
+    if (!member.isUndefined()) out.addField(fieldName(name), std::move(member));
   });
 }
 }  // namespace detail

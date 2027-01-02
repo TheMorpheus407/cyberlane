@@ -9,6 +9,7 @@
 
 #include "base/base.h"
 #include "sim/content/data.h"
+#include "sim/pricing/preview.h"
 #include "sim/systems/commands.h"
 #include "sim/view/types.h"
 
@@ -35,6 +36,8 @@ struct BotInit {
   base::Opt<base::Ref<sim::PricingData>> pricing = base::none;
   /** Role parameters from the roster, e.g. the lane to play. */
   std::string lane;
+  /** The preview of these numbers, if the bots of a match share one; else the bot makes its own. Not part of the data. */
+  base::Opt<base::Ref<sim::Preview>> preview = base::none;
 };
 CL_FIELDS(BotInit, seat, team, slot, teamSize, seed, tickRate, windowTicks, map, balance, mode, pricing, lane);
 

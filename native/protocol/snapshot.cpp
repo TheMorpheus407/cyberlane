@@ -3,6 +3,7 @@
 // After the first full snapshot on a connection the server sends deltas: changed fields, new and vanished entities.
 #include "protocol/snapshot.h"
 
+#include <algorithm>
 #include <tuple>
 
 #include "protocol/messages.h"
@@ -16,7 +17,7 @@ using Fields = T;
 }
 
 static base::Set<std::string> KEYED();
-static bool sameValue(base::Json a, base::Json b);
+static bool sameValue(const base::Json& a, const base::Json& b);
 static bool isRecord(base::Json v);
 static bool isPatch(base::Json v);
 static base::Null<base::JsonObject> shallowDiff(base::Json p, base::Json n);
@@ -85,10 +86,48 @@ base::Ref<sim::PlayerView> toPlayerView(Snapshot snapshot, base::Array<sim::View
   return base::castJson<base::Ref<sim::PlayerView>>(view);
 }
 
-static bool sameValue(base::Json a, base::Json b) {
+/** The next member that JSON.stringify writes: a member that is undefined is left out. */
+static base::JsonObject::NamedEntry nextWritten(const base::JsonObject& object, std::size_t& position) {
+  auto entry = object.nextNamed(position);
+  while (entry.name != nullptr && entry.value->isUndefined()) entry = object.nextNamed(position);
+  return entry;
+}
+
+/** What JSON.stringify writes as `null` in a list: null, undefined and the numbers JSON has no text for. */
+static bool writtenAsNull(const base::Json& v) {
+  const double* number = v.ifNumber();
+  return v.isNullish() || (number != nullptr && !base::isFinite(*number));
+}
+
+/** Whether `JSON.stringify(a) === JSON.stringify(b)`, found out without writing the texts. */
+static bool sameText(const base::Json& a, const base::Json& b) {
   if (a == b) return true;
-  if (a.typeOf() != "object" || b.typeOf() != "object" || a.isNull() || b.isNull()) return false;
-  return base::stringify(a) == base::stringify(b);
+  if (writtenAsNull(a)) return writtenAsNull(b);
+  if (const auto* x = a.ifArray()) {
+    const auto* y = b.ifArray();
+    return y != nullptr && std::equal(x->peek().begin(), x->peek().end(), y->peek().begin(), y->peek().end(), sameText);
+  }
+  const auto* x = a.ifObject();
+  const auto* y = b.ifObject();
+  if (x == nullptr || y == nullptr) return false;
+  if (x->hasIndexed() || y->hasIndexed()) return base::stringify(a) == base::stringify(b);
+  // The texts are the same only if the members stand in the same order.
+  std::size_t atX = 0;
+  std::size_t atY = 0;
+  for (;;) {
+    const auto p = nextWritten(*x, atX);
+    const auto q = nextWritten(*y, atY);
+    if (p.name == nullptr || q.name == nullptr) return p.name == q.name;
+    if (*p.name != *q.name || !sameText(*p.value, *q.value)) return false;
+  }
+}
+
+static bool sameValue(const base::Json& a, const base::Json& b) {
+  if (a == b) return true;
+  const auto deep = [](const base::Json& v) {
+    return v.isArray() || v.isObject();
+  };
+  return deep(a) && deep(b) && sameText(a, b);
 }
 
 namespace {
@@ -100,7 +139,7 @@ using ListPatch = base::JsonObject;
 }  // namespace
 
 static bool isRecord(base::Json v) {
-  return v.typeOf() == "object" && !v.isNull() && !v.isArray();
+  return v.isObject();
 }
 
 static bool isPatch(base::Json v) {
@@ -109,11 +148,14 @@ static bool isPatch(base::Json v) {
 
 static base::Null<base::JsonObject> shallowDiff(base::Json p, base::Json n) {
   base::Null<base::JsonObject> out = base::none;
-  for (const auto& k : n.asObject().keys()) {
-    if (sameValue(p[k], n[k])) continue;
+  const auto old = p.asObject();
+  n.asObject().eachEntry([&](const std::string& k, const base::Json& now) {
+    const base::Json* before = old.peek(k);
+    if (sameValue(before != nullptr ? *before : base::Json(), now)) return true;
     if (!out.has()) out = base::JsonObject{};
-    out->set(k, n[k]);
-  }
+    out->set(k, now);
+    return true;
+  });
   return out;
 }
 
@@ -134,14 +176,23 @@ static base::Null<ListPatch> listPatch(base::Json a, base::Json b) {
 /** Fields of `next` that differ from `prev`, or null if none does. Both have the same shape. */
 static base::Null<Fields<base::JsonObject>> diffFlat(base::JsonObject prev, base::JsonObject next) {
   base::Null<base::JsonObject> out = base::none;
-  const base::Json p = prev;
-  const base::Json n = next;
-  for (const auto& k : next.keys()) {
-    if (sameValue(p[k], n[k])) continue;
+  if (prev == next) return out;
+  // Both have the same shape: a key usually stands at the same place in the other object, and nothing has to be searched.
+  std::size_t position = 0;
+  next.eachEntry([&](const std::string& k, const base::Json& now) {
+    std::size_t after = position;
+    const auto beside = prev.nextNamed(after);
+    const bool same = beside.name != nullptr && *beside.name == k;
+    if (same) position = after;
+    const base::Json* old = same ? beside.value : prev.peek(k);
+    if (old != nullptr && sameValue(*old, now)) return true;
+    const base::Json before = old != nullptr ? *old : base::Json();
+    if (old == nullptr && sameValue(before, now)) return true;
     if (!out.has()) out = base::JsonObject{};
-    const auto patch = listPatch(p[k], n[k]);
-    out->set(k, patch ? base::Json(*patch) : n[k]);
-  }
+    const auto patch = listPatch(before, now);
+    out->set(k, patch ? base::Json(*patch) : now);
+    return true;
+  });
   return out;
 }
 
@@ -171,11 +222,9 @@ bool needsKeyframe(Snapshot prev, Snapshot next) {
          prev["structures"].asArray().length() != next["structures"].asArray().length();
 }
 
-SnapshotDelta diffSnapshot(Snapshot prev, Snapshot next) {
-  const SnapshotDelta d{{"tick", next["tick"]}, {"window", next["window"]}, {"timeSeconds", next["timeSeconds"]}};
-  if (next["winner"] != prev["winner"]) d.set("winner", next["winner"]);
-  const auto self = diffFlat(prev["self"].asObject(), next["self"].asObject());
-  if (self.has()) d.set("self", *self);
+/** The part of a delta that is about the team's lists: `players`, `structures`, `add`, `upd` and `del`, as far as needed. */
+static base::JsonObject diffLists(Snapshot prev, Snapshot next) {
+  const base::JsonObject d;
   for (double i = 0; i < next["players"].asArray().length(); i++) {
     const auto f = diffFlat(prev["players"][i].asObject(), next["players"][i].asObject());
     if (f.has()) {
@@ -212,6 +261,66 @@ SnapshotDelta diffSnapshot(Snapshot prev, Snapshot next) {
     if (!d.has("del")) d.set("del", base::JsonArray{});
     d["del"].asArray().push(id);
   }
+  return d;
+}
+
+base::JsonObject SharedDeltas::lists(Snapshot prev, Snapshot next) {
+  const base::Array<base::Json> from{prev["players"], prev["structures"], prev["entities"]};
+  const base::Array<base::Json> to{next["players"], next["structures"], next["entities"]};
+  const auto same = [](base::Array<base::Json> a, base::Array<base::Json> b) {
+    return a.every([&](base::Json list, double i) { return list == b[i]; });
+  };
+  // By identity, and the lists of the last answer are held here: no other list can have come to stand at their address.
+  if (!last.has() || !same(from, lastFrom) || !same(to, lastTo)) {
+    last = diffLists(prev, next);
+    lastFrom = from;
+    lastTo = to;
+  }
+  return *last;
+}
+
+std::string SharedDeltas::encode(const ViewMessage& msg) {
+  // The values stay held until the next tick, so that no other can have come to stand at the address of one of them.
+  const double tick = msg.s["tick"].asNumber();
+  if (tick != writtenAt) written.clear();
+  writtenAt = tick;
+  std::string out;
+  out.reserve(msg.key ? 16384 : 4096);
+  out += msg.key ? R"({"t":"view","key":true,"s":{)" : R"({"t":"view","key":false,"s":{)";
+  const std::size_t start = out.size();
+  msg.s.eachEntry([&](const std::string& key, const base::Json& value) {
+    if (value.isUndefined()) return true;
+    if (out.size() > start) out += ',';
+    base::Json(key).appendTo(out);
+    out += ':';
+    // Of what several seats get only lists are worth the search. `self` is one seat's own.
+    if (!value.isArray()) {
+      value.appendTo(out);
+      return true;
+    }
+    for (const auto& [list, text] : written) {
+      if (list == value) {
+        out += text;
+        return true;
+      }
+    }
+    const std::size_t from = out.size();
+    value.appendTo(out);
+    written.emplace_back(value, out.substr(from));
+    return true;
+  });
+  out += R"(},"e":)";
+  base::toJson(msg.e).appendTo(out);
+  out += '}';
+  return out;
+}
+
+SnapshotDelta diffSnapshot(Snapshot prev, Snapshot next, base::Null<base::Ref<SharedDeltas>> shared) {
+  const SnapshotDelta d{{"tick", next["tick"]}, {"window", next["window"]}, {"timeSeconds", next["timeSeconds"]}};
+  if (next["winner"] != prev["winner"]) d.set("winner", next["winner"]);
+  const auto self = diffFlat(prev["self"].asObject(), next["self"].asObject());
+  if (self.has()) d.set("self", *self);
+  d.assign(shared ? shared->lists(prev, next) : diffLists(prev, next));
   // Whole-value fields (zones, and whatever a later milestone adds to the view): sent when they changed, so that
   // a field the delta does not know is never silently frozen at its keyframe value.
   const base::Json p = prev;
@@ -269,11 +378,11 @@ void ViewEncoder::reset() {
   this->prev = base::none;
 }
 
-base::Ref<ViewMessage> ViewEncoder::message(Snapshot snapshot, base::Array<sim::ViewEvent> events) {
+base::Ref<ViewMessage> ViewEncoder::message(Snapshot snapshot, base::Array<sim::ViewEvent> events, base::Null<base::Ref<SharedDeltas>> shared) {
   const auto prev = this->prev;
   this->prev = snapshot;
   if (!prev || needsKeyframe(*prev, snapshot)) return base::make<ViewMessage>({.t = ServerMessageTag::view, .key = true, .s = snapshot, .e = events});
-  return base::make<ViewMessage>({.t = ServerMessageTag::view, .key = false, .s = diffSnapshot(*prev, snapshot), .e = events});
+  return base::make<ViewMessage>({.t = ServerMessageTag::view, .key = false, .s = diffSnapshot(*prev, snapshot, shared), .e = events});
 }
 
 void ViewDecoder::reset() {

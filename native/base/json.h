@@ -63,6 +63,12 @@ class Json {
   /** What `if (x)` means. */
   [[nodiscard]] bool truthy() const;
 
+  /** The value in place, or null if it is of another kind (nothing is copied). */
+  [[nodiscard]] const double* ifNumber() const noexcept { return std::get_if<double>(&value_); }
+  [[nodiscard]] const std::string* ifString() const noexcept { return std::get_if<std::string>(&value_); }
+  [[nodiscard]] const JsonArray* ifArray() const noexcept { return std::get_if<JsonArray>(&value_); }
+  [[nodiscard]] const JsonObject* ifObject() const noexcept { return std::get_if<JsonObject>(&value_); }
+
   /** The value as its type (`x as number`); fails if it is something else. */
   [[nodiscard]] bool asBool() const;
   [[nodiscard]] double asNumber() const;
@@ -87,6 +93,8 @@ class Json {
   static Json parse(std::string_view text, int maxDepth = kMaxDepth);
   /** `JSON.stringify(value)` and, with an indent, `JSON.stringify(value, null, indent)`. */
   [[nodiscard]] std::string stringify(double indent = 0) const;
+  /** Appends `JSON.stringify(value)` to `out`. */
+  void appendTo(std::string& out) const;
   /** Equal contents, as `assert.deepStrictEqual` sees it: lists and objects by what they contain, NaN equal to NaN. */
   [[nodiscard]] bool deepEquals(const Json& other) const;
   /** A copy that shares nothing with this value (`structuredClone`, `JSON.parse(JSON.stringify(x))`). */

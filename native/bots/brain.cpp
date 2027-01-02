@@ -66,7 +66,9 @@ base::Ref<Brain> createBrain(base::Ref<BotInit> init, bool deny, base::Array<Ste
       .attackerId = 0,
       .attackedTick = -1000,
       .downUntil = base::Array<double>::filled(init->teamSize * 2, 0),
-      .preview = sim::createPreview(init->balance, init->pricing.has() ? *init->pricing : sim::DEFAULT_PRICING(), init->windowTicks, init->teamSize),
+      .preview = init->preview.has() ? *init->preview
+                                     : sim::createPreview(init->balance, init->pricing.has() ? *init->pricing : sim::DEFAULT_PRICING(),
+                                                          init->windowTicks, init->teamSize),
       // Where every Operative holds an Uplink from the start, nobody buys one: the step is taken out of the order.
       .opening = opening.filter([&](Step s) { return !(s.is<StepProgram>() && s.as<StepProgram>()->program->id == innateUplink(init)); }),
       .shop = base::make<BrainShop>({.revision = -1, .next = base::Infinity, .unbound = false, .sentWindow = -10}),
