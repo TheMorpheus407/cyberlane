@@ -183,7 +183,7 @@ void updatePickups(base::Ref<Rt> rt) {
         world->teamEvents[team].push(base::make<ViewEventPickup>({
             .type = ViewEventTag::pickup,
             .tick = world->tick,
-            .entity = takerEntity->alias[team],
+            .entity = displayAlias(*takerEntity, team),
             .buff = p->subtype,
             .implemented = implemented,
             .ticks = implemented ? until - world->tick : 0,

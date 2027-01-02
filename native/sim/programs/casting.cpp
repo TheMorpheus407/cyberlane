@@ -136,6 +136,13 @@ static base::Ref<CastAim> aimOf(base::Ref<CompiledProgram> prog, double stage) {
   return prog->aims[base::min(stage, prog->aims.length() - 1)];
 }
 
+/** The radius `team` is shown: a disguised Operative has that of its Drone (view/entityView.cpp). */
+static double shownRadius(base::Ref<MatchContext> ctx, base::Ref<Entity> e, double team) {
+  if (!isDisguisedFrom(e, team)) return e->radius;
+  const auto type = ctx->rules->drones->types.get(base::enumFrom<DroneType>(e->disguise).orElse(DroneType::melee));
+  return type ? type->radius : e->radius;
+}
+
 /**
  * Checks a cast command against the rules and, if it is legal, spends the charge and the cost and starts the
  * cast. Returns null if the cast was accepted, otherwise the reason for the refusal.
@@ -192,12 +199,12 @@ base::Null<std::string> castProgram(base::Ref<Rt> rt, double seat, base::Ref<Cas
       if (!target || (target->team != player->team && !seenByTeam(*target, player->team))) return "notVisible";
     }
     if (!target->alive || target->inert || !isUnit(*target)) return "invalidTarget";
-    if (base::bitAnd(target->prot, base::bitOr(PROT_UNTARGETABLE, PROT_STASIS)) != 0) return "untargetable";
+    // A refusal is free, so it may only say what the caster's team is shown: range comes before the target's class, and
+    // the class is that of an illusion's or a disguise's looks. A cast that finds something else inside has no effect.
+    if (base::bitAnd(target->prot, base::bitOr(PROT_UNTARGETABLE, PROT_STASIS)) != 0 && !isDisguisedFrom(*target, player->team))
+      return "untargetable";
     const auto enemy = target->team != player->team;
     if (enemy != (aim->kind == AimKind::enemy)) return "wrongSide";
-    if (aim->classes.indexOf(base::str(target->kind)) < 0) return "wrongClass";
-    if (target->kind == EntityKind::structure && !target->vulnerable) return "invulnerable";
-    if (target->id == e->id && !aim->includeSelf) return "notSelf";
     const auto dx = target->x - e->x;
     const auto dy = target->y - e->y;
     double aimRange = aim->range;
@@ -209,8 +216,11 @@ base::Null<std::string> castProgram(base::Ref<Rt> rt, double seat, base::Ref<Cas
       }
       if (scaledMin < base::Infinity) aimRange = scaledMin;
     }
-    const auto reach = aimRange + target->radius;
+    const auto reach = aimRange + shownRadius(rt->ctx, *target, player->team);
     if (dx * dx + dy * dy > reach * reach) return "outOfRange";
+    if (aim->classes.indexOf(base::str(shownKind(*target, player->team))) < 0) return "wrongClass";
+    if (target->kind == EntityKind::structure && !target->vulnerable) return "invulnerable";
+    if (target->id == e->id && !aim->includeSelf) return "notSelf";
     c->aimId = target->id;
     c->ax = target->x;
     c->ay = target->y;

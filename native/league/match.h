@@ -166,6 +166,13 @@ CL_FIELDS(MatchResult, log, summary);
 
 std::string formatTime(double ticks, double tickRate);
 base::Null<std::string> winnerName(base::Ref<sim::World> world);
+/**
+ * What a bot or a script of the league is handed: a seat's view with its entities by handle, as protocol::wireView sends
+ * them. In the order of creation an Operative always stands before its illusions, which a script here could read and a
+ * script on a server cannot.
+ */
+base::Ref<sim::PlayerView> botView(base::Ref<sim::MatchContext> ctx, base::Ref<sim::World> world, double seat);
+
 base::Ref<MatchResult> runMatch(base::Ref<MatchContent> content, base::Ref<MatchOptions> options);
 std::string formatSummary(base::Ref<MatchSummary> s);
 

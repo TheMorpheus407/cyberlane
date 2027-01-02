@@ -422,7 +422,10 @@ struct Player {
   /** Last eligible Program release of this player actually seen by each opposing team (fog-safe for frm.copy). */
   base::Array<base::Opt<base::Ref<CompiledProgram>>> lastSeenCast;
   base::Opt<base::Ref<PlayerCopy>> copy = base::none;
-  /** Per-team roster alias exposed in PlayerInfo.entityId (held steady across decoy/clone alias swaps so illusions cannot be trivially filtered). */
+  /**
+   * Per-team handle exposed in PlayerInfo.entityId. It never changes: an illusion may carry it for a while (entity.h,
+   * revealIllusion), and an illusion that begins or ends unseen must not show here.
+   */
   base::Array<double> rosterAlias;
   /** Rolling 60 s window of [tick, actualHpLost, ...] credited toward rch.damage_taken (Structural Rule 1: Feedback). */
   base::Array<double> dmgRchHist;

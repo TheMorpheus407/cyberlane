@@ -11,11 +11,11 @@
 #include "bots/shop.h"
 #include "league/content.h"
 #include "league/host.h"
+#include "league/match.h"
 #include "script/host.h"
 #include "script/node.h"
 #include "sim/context.h"
 #include "sim/programs/types.h"
-#include "sim/view/view.h"
 #include "sim/world/world.h"
 
 namespace cl::league {
@@ -134,7 +134,7 @@ static base::Record<base::Ref<sim::ProgramDef>> dumpKit(std::string name) {
     return h == base::none ? base::Null<std::string>(base::none) : base::cat(h->message, " ", h->detail);
   };
   if (halted() != base::none) throw base::Error(base::cat("kit of ", name, ": ", *halted()));
-  const auto result = host->onWindow(sim::buildPlayerView(ctx, world, 0));
+  const auto result = host->onWindow(botView(ctx, world, 0));
   if (halted() != base::none) throw base::Error(base::cat("kit of ", name, ": ", *halted()));
   const base::Record<base::Ref<sim::ProgramDef>> out{};
   for (const auto& cmd : result->commands) {

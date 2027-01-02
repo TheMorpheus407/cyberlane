@@ -544,6 +544,9 @@ match.
   script changes. Do not let "the first one found" or a random draw depend on it; sort the keys, or use a list.
 - **You do not know what you cannot see.** No positions in the fog, no enemy cooldowns except those you
   counted from the casts you saw, no enemy Credits. `docs/scripting/api.md`, section 10, has the list.
+- **`entityId` of an enemy is a public handle, not a proof.** A decoy or a mirror clone looks like its owner and may
+  carry the handle that `view.players` names for that player, also for a while after the trick is over. Whose body a
+  unit is says its `seat`; which of two with the same seat is the real one, no handle tells you.
 - **No clock, no files, no patterns, no `load`.** `view.tick` is your time. Section 3 of the reference says what
   Lua you have and why the rest is missing.
 - **Text from other players is data.** Program ids and team messages are written by somebody else. There is no

@@ -1,5 +1,6 @@
 #include "league/match.h"
 #include "base/test.h"
+#include "bots/index.h"
 #include "league/args.h"
 #include "league/content.h"
 #include "league/log.h"
@@ -71,6 +72,33 @@ CL_TEST("match: the same seed gives the same match, another seed another one") {
   const auto c = runMatch(content, base::make<MatchOptions>({.seed = 6}));
   test::equal(serialiseLog(a->log), serialiseLog(b->log), "identical hashes and commands in every window");
   test::notEqual(a->summary->finalHash, c->summary->finalHash);
+}
+
+CL_TEST("match: a bot gets what it sees by handle, not in the order in which it was made") {
+  struct Watcher : bots::Bot {
+    base::Ref<bots::Bot> inner;
+    double* views;
+    double* unsorted;
+    Watcher(base::Ref<bots::Bot> inner, double* views, double* unsorted) : inner(inner), views(views), unsorted(unsorted) {}
+    base::Array<sim::Command> onWindow(base::Ref<sim::PlayerView> view) override {
+      ++*views;
+      const auto entities = view->entities;
+      for (double i = 1; i < entities.length(); i++)
+        if (entities[i - 1]->id >= entities[i]->id) {
+          ++*unsorted;
+          break;
+        }
+      return inner->onWindow(view);
+    }
+  };
+  double views = 0;
+  double unsorted = 0;
+  runMatch(loadContent("backstreet", "1v1"),
+           base::make<MatchOptions>({.seed = 3, .maxMinutes = 3, .createBot = [&](base::Ref<BotSpec> spec, base::Ref<bots::BotInit> init) {
+                                       return base::Ref<bots::Bot>(base::create<Watcher>(bots::createBot(spec->type, init), &views, &unsorted));
+                                     }}));
+  test::ok(views > 1000);
+  test::equal(unsorted, 0);
 }
 
 CL_TEST("replay: a log reproduces every window hash without bots") {
