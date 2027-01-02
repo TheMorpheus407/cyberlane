@@ -83,7 +83,8 @@ std::string dirname(std::string path) {
 }
 
 std::string resolvePath(std::string path) {
-  if (base::startsWith(path, "/")) return joinPath(path);
+  // On Windows an absolute path begins with a drive (C:/...).
+  if (base::startsWith(path, "/") || base::fsPath(path).is_absolute()) return joinPath(path);
   return joinPath(std::filesystem::current_path().generic_string(), path);
 }
 

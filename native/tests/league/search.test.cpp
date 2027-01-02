@@ -2,6 +2,7 @@
 // legal, the statistics are right, the pool remembers matches in its journal, an evaluation stops early for
 // clear cases, and the report names the price terms of a build.
 #include "league/search/search.h"
+#include "base/fspath.h"
 #include "base/inexact.h"
 #include "base/test.h"
 #include "bots/builds.h"
@@ -16,6 +17,8 @@
 #include "league/search/stats.h"
 #include "sim/math/prng.h"
 
+#include <filesystem>
+
 namespace cl::league {
 
 static base::Ref<sim::Preview> preview() {
@@ -23,8 +26,10 @@ static base::Ref<sim::Preview> preview() {
   return value;
 }
 
+/** A folder of this run alone: the suites of two compilers may run at the same time. */
 static std::string TMP() {
-  static thread_local const auto value = joinPath(CONTENT_DIR(), "..", "tmp", "league-test");
+  static thread_local const auto value =
+      base::fsGenericString(std::filesystem::temp_directory_path() / base::cat("cl-league-", base::floor(base::nowMs() * 1000)));
   return value;
 }
 
@@ -169,6 +174,7 @@ CL_TEST("search: the pool never uses more than twelve workers, eight unless aske
   test::deepEqual(b.map([&](base::Ref<MatchOutcome> o) { return o->minutes; }),
                   a.map([&](base::Ref<MatchOutcome> o) { return o->minutes; }).reverse(), "results follow the order of the jobs");
   test::ok(base::fileExists(journal));
+  std::filesystem::remove_all(base::fsPath(TMP()));
 }
 
 CL_TEST("search: an evaluation plays swapped sides against the reference group and stops early when the case is clear") {
