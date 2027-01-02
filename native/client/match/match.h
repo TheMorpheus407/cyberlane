@@ -411,6 +411,11 @@ class Match {
   bool shiftHeld = false;
   /** Where the last move or attack-move of the hand points, and when it was given (ms). */
   base::Null<base::Ref<MatchOrderPoint>> orderPoint = base::none;
+  /**
+   * The marker of a move order stands where the walk ends (nav.h moveEnd). False as the reference, which marked the
+   * click; the session sets it (Session::marksRouteEnd).
+   */
+  bool marksRouteEnd = false;
   /** The unit or structure the hand's last order attacks, and when it was given (ms): game.ts effects.attackMarker. The last order's marker is the one shown. */
   base::Null<base::Ref<MatchOrderTarget>> orderTarget = base::none;
   /** Slot whose cast went out last, and when (ms): the bar flashes. */

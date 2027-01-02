@@ -18,7 +18,34 @@ endif()
 
 option(CL_TIDY "Run clang-tidy on every file while building" OFF)
 option(CL_SANITIZE "Build with the address and undefined-behaviour sanitizers" OFF)
+option(CL_LINE_DEBUG_INFO "Debug information of RelWithDebInfo holds functions, files and lines only (-g1), no variables" OFF)
+set(CL_LINKER "" CACHE STRING "The linker of the programs, as -fuse-ld takes it (lld, mold); empty: the compiler's own")
+# How much more time a test may take than in an ordinary build: its limit in CTest and every budget it checks on the
+# machine's clock (test::timeLimit in base/test.h) are multiplied by it. Ordinary builds keep their limits.
+set(CL_TEST_TIME_FACTOR 1)
+if(CL_SANITIZE)
+  set(CL_TEST_TIME_FACTOR 10)
+endif()
+math(EXPR CL_TEST_TIMEOUT "600 * ${CL_TEST_TIME_FACTOR}")
 set(CL_CONTENT_DIR "${CMAKE_CURRENT_SOURCE_DIR}/../content" CACHE PATH "The content/ directory the tests read")
+
+# ---- a compiler cache ----------------------------------------------------------------------------------------------
+# With ccache in front of the compiler (build.sh, or CMAKE_CXX_COMPILER_LAUNCHER) the debug information names the files
+# from the root of the repository: the same object then serves every checkout, and none names the files of another one.
+if(CMAKE_CXX_COMPILER_LAUNCHER MATCHES "ccache" AND NOT MSVC)
+  get_filename_component(CL_REPO_DIR "${CMAKE_CURRENT_SOURCE_DIR}/.." ABSOLUTE)
+  add_compile_options("-ffile-prefix-map=${CL_REPO_DIR}=.")
+endif()
+
+# ---- debug information and linker ------------------------------------------------------------------------------------
+# What build.sh asks for; whoever configures this directory himself (the package builds) gets neither. 270 programs hold
+# the whole game each, and nearly all of their bytes, and of the linker's time, are debug information.
+if(CL_LINE_DEBUG_INFO AND NOT MSVC)
+  add_compile_options("$<$<CONFIG:RelWithDebInfo>:-g1>")
+endif()
+if(CL_LINKER AND NOT MSVC)
+  add_link_options("-fuse-ld=${CL_LINKER}")
+endif()
 
 # ---- flags ---------------------------------------------------------------------------------------------------------
 file(STRINGS cmake/flags.txt CL_FLAG_LINES)
@@ -56,7 +83,9 @@ if(CMAKE_CXX_COMPILER_ID STREQUAL "GNU")
   target_compile_options(cl_flags INTERFACE -Wno-return-type)
 endif()
 target_include_directories(cl_flags INTERFACE "${CMAKE_CURRENT_SOURCE_DIR}")
-target_compile_definitions(cl_flags INTERFACE "CL_CONTENT_DIR=\"${CL_CONTENT_DIR}\"")
+# Only base/host.cpp reads it. As a flag of every file it would differ between two checkouts, and a compiler cache
+# could share nothing between them.
+set_source_files_properties(base/host.cpp PROPERTIES COMPILE_DEFINITIONS "CL_CONTENT_DIR=\"${CL_CONTENT_DIR}\"")
 if(CL_SANITIZE)
   target_compile_options(cl_flags INTERFACE -fsanitize=address,undefined -fno-omit-frame-pointer)
   target_link_options(cl_flags INTERFACE -fsanitize=address,undefined)
@@ -79,6 +108,19 @@ if(EXISTS "${CMAKE_CURRENT_SOURCE_DIR}/third_party/CMakeLists.txt")
 endif()
 
 # ---- modules -------------------------------------------------------------------------------------------------------
+# The rules core is built with and without its state hasher: the oracle's replayer links a hasher of its own that also
+# records the words it is fed (native/oracle/README.md, "The words of the state hash"). Everything else of the core is
+# compiled once, for both libraries.
+file(GLOB_RECURSE sim_sources CONFIGURE_DEPENDS "sim/*.cpp")
+set(sim_sources_without_hash ${sim_sources})
+list(FILTER sim_sources_without_hash EXCLUDE REGEX "/sim/math/hash\\.cpp$")
+if(sim_sources_without_hash)
+  add_library(cl_sim_objects OBJECT ${sim_sources_without_hash})
+  target_link_libraries(cl_sim_objects PRIVATE cl_flags)
+  add_library(cl_sim_without_hash STATIC $<TARGET_OBJECTS:cl_sim_objects>)
+  target_link_libraries(cl_sim_without_hash PUBLIC cl_flags cl_base)
+endif()
+
 # A module without a source file yet is an interface library, so that the tree always configures.
 file(STRINGS cmake/modules.txt CL_MODULE_LINES)
 set(CL_MODULES "")
@@ -93,6 +135,10 @@ foreach(line IN LISTS CL_MODULE_LINES)
     # A file that holds a program's `main` is no part of a library (the league's command line).
     list(FILTER sources EXCLUDE REGEX "/league/cli/main\\.cpp$")
     list(TRANSFORM dependencies PREPEND cl_ OUTPUT_VARIABLE dependency_targets)
+    if(module STREQUAL "sim" AND TARGET cl_sim_objects)
+      list(REMOVE_ITEM sources ${sim_sources_without_hash})
+      list(APPEND sources $<TARGET_OBJECTS:cl_sim_objects>)
+    endif()
     if(sources)
       add_library(cl_${module} STATIC ${sources})
       target_link_libraries(cl_${module} PUBLIC cl_flags ${dependency_targets})
@@ -120,16 +166,6 @@ if(TARGET cl_lua AND TARGET cl_script)
   else()
     target_link_libraries(cl_script PUBLIC cl_lua)
   endif()
-endif()
-
-# The rules core without its state hasher: the oracle's replayer links a hasher of its own that also records the words
-# it is fed (native/oracle/README.md, "The words of the state hash").
-file(GLOB_RECURSE sim_sources CONFIGURE_DEPENDS "sim/*.cpp")
-set(sim_sources_without_hash ${sim_sources})
-list(FILTER sim_sources_without_hash EXCLUDE REGEX "/sim/math/hash\\.cpp$")
-if(sim_sources_without_hash)
-  add_library(cl_sim_without_hash STATIC ${sim_sources_without_hash})
-  target_link_libraries(cl_sim_without_hash PUBLIC cl_flags cl_base)
 endif()
 
 # The seam to the Unreal client (native/client/view): headers only until native/client is written. Each header must
@@ -162,6 +198,7 @@ endif()
 # The `main` of the test programs.
 add_library(cl_test_main STATIC base/testMain.cpp)
 target_link_libraries(cl_test_main PUBLIC cl_base)
+target_compile_definitions(cl_test_main PUBLIC CL_TEST_TIME_FACTOR=${CL_TEST_TIME_FACTOR})
 
 # ---- tests ---------------------------------------------------------------------------------------------------------
 add_executable(cl-desk-fixture tests/client/deskFixture.cc)
@@ -230,7 +267,7 @@ foreach(module IN LISTS CL_MODULES)
     set_target_properties(t.${name} PROPERTIES RUNTIME_OUTPUT_DIRECTORY "${CMAKE_BINARY_DIR}/tests")
     # Tests run from the repository root: paths in them are relative to it.
     add_test(NAME ${name} COMMAND t.${name} WORKING_DIRECTORY "${CMAKE_CURRENT_SOURCE_DIR}/..")
-    set_tests_properties(${name} PROPERTIES ENVIRONMENT "CL_CONTENT=${CL_CONTENT_DIR}" TIMEOUT 600)
+    set_tests_properties(${name} PROPERTIES ENVIRONMENT "CL_CONTENT=${CL_CONTENT_DIR}" TIMEOUT ${CL_TEST_TIMEOUT})
   endforeach()
 endforeach()
 
@@ -246,8 +283,28 @@ if(CL_CLANG_FORMAT)
   list(FILTER format_files EXCLUDE REGEX "(^|/)(out|third_party|vendor|external)/")
   # The embedded Lua source is generated byte for byte by script/embed.py (see script/platform.txt).
   list(REMOVE_ITEM format_files "script/stdlib.generated.cpp")
-  add_custom_target(format COMMAND "${CL_CLANG_FORMAT}" -i ${format_files}
-    WORKING_DIRECTORY "${CMAKE_CURRENT_SOURCE_DIR}" COMMENT "Formatting native/" VERBATIM)
-  add_custom_target(format-check COMMAND "${CL_CLANG_FORMAT}" --dry-run -Werror ${format_files}
-    WORKING_DIRECTORY "${CMAKE_CURRENT_SOURCE_DIR}" COMMENT "Checking the format of native/" VERBATIM)
+  # In parts of 24 files, which run side by side. A part that was in order is checked again when one of its files, the
+  # rules or the formatter changed.
+  set(format_parts "")
+  set(format_stamps "")
+  set(format_number 0)
+  while(format_files)
+    list(SUBLIST format_files 0 24 part_files)
+    list(REMOVE_ITEM format_files ${part_files})
+    math(EXPR format_number "${format_number} + 1")
+    list(APPEND format_parts "format-part-${format_number}")
+    add_custom_command(OUTPUT "format-part-${format_number}" COMMAND "${CL_CLANG_FORMAT}" -i ${part_files}
+      WORKING_DIRECTORY "${CMAKE_CURRENT_SOURCE_DIR}" COMMENT "Formatting native/, part ${format_number}" VERBATIM)
+    set(stamp "${CMAKE_BINARY_DIR}/format/${format_number}.stamp")
+    list(APPEND format_stamps "${stamp}")
+    list(TRANSFORM part_files PREPEND "${CMAKE_CURRENT_SOURCE_DIR}/")
+    add_custom_command(OUTPUT "${stamp}" COMMAND "${CL_CLANG_FORMAT}" --dry-run -Werror ${part_files}
+      COMMAND "${CMAKE_COMMAND}" -E touch "${stamp}"
+      DEPENDS ${part_files} "${CMAKE_CURRENT_SOURCE_DIR}/.clang-format" "${CL_CLANG_FORMAT}"
+      WORKING_DIRECTORY "${CMAKE_CURRENT_SOURCE_DIR}" COMMENT "Checking the format of native/, part ${format_number}" VERBATIM)
+  endwhile()
+  file(MAKE_DIRECTORY "${CMAKE_BINARY_DIR}/format")
+  set_source_files_properties(${format_parts} PROPERTIES SYMBOLIC TRUE)
+  add_custom_target(format DEPENDS ${format_parts})
+  add_custom_target(format-check DEPENDS ${format_stamps})
 endif()

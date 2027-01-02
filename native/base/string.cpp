@@ -237,6 +237,15 @@ CollationKey collationKey(char c) noexcept {
 
 // ---- numbers to text and back ------------------------------------------------------------------------------------
 
+std::string detail::joined(std::initializer_list<std::string_view> texts) {
+  std::size_t length = 0;
+  for (const std::string_view text : texts) length += text.size();
+  std::string out;
+  out.reserve(length);
+  for (const std::string_view text : texts) out += text;
+  return out;
+}
+
 std::string str(double x) {
   if (x != x) return "NaN";
   if (x == 0) return "0";

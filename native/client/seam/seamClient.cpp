@@ -86,6 +86,7 @@ class SeamClient : public view::Client {
           base::make<ClientOptions>({.serverUrl = config.serverUrl, .transport = transport, .store = store, .lan = lan}));
       // The engine's loading screen stands for seconds after the match's first view: the start is heard with the match.
       (*client_)->session->startWaitsForScreen = true;
+      (*client_)->session->marksRouteEnd = true;
       // And the engine's match gives every event its own sound (AudioDirector::everyEvent).
       (*client_)->session->everyEventSounds = true;
     } catch (const std::exception& e) {

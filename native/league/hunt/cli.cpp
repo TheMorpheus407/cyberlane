@@ -1,4 +1,4 @@
-// Standing adversarial exploit hunt CLI: `npm run hunt -- --minutes 125 --workers 24 --out <report>.md`
+// Standing adversarial exploit hunt CLI: `cl-league hunt --minutes 125 --workers 24 --out <report>.md`
 //
 // Written for the port from packages/league/src/hunt/cli.ts (port/design/port-league.md): the same
 // statements, with the program's arguments handed in (`cl-league hunt ...`) and the commit read from `.git` instead
@@ -52,9 +52,9 @@ static base::Json candidateLine(base::Ref<HuntCandidateRecord> x, bool withInter
 }
 
 double huntMain(base::Array<std::string> argv) {
-  if (argv.includes("--help")) {
+  if (argv.includes("--help") || argv.includes("-h")) {
     base::consoleLog(
-        "Usage: npm run hunt -- [--hours N | --minutes N | --seconds N] [--workers N] [--seed N] [--pop N] [--gens N] [--ceiling 0.65] "
+        "Usage: cl-league hunt [--hours N | --minutes N | --seconds N] [--workers N] [--seed N] [--pop N] [--gens N] [--ceiling 0.65] "
         "[--confirm-rounds 5] [--blocks a,b,c] "
         "[--out path.md]");
     return 0;

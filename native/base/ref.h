@@ -228,6 +228,13 @@ class WeakRef {
 namespace detail {
 
 struct RefAccess {
+  /** The same object behind another type: to keep it without its type, and back to the type it is known to have. */
+  template <class To, class From>
+  static Ref<To> recast(const Ref<From>& object) noexcept {
+    retainStrong(object.block_);
+    return Ref<To>(reinterpret_cast<To*>(object.object_), object.block_);  // NOLINT(cppcoreguidelines-pro-type-reinterpret-cast)
+  }
+
   template <class T, class... Args>
   static Ref<T> construct(Args&&... args) {
     // The one place that owns raw memory: the block lives until its last strong and weak holder are gone.

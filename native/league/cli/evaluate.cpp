@@ -1,4 +1,4 @@
-// node packages/league/src/cli/evaluate.ts --in runs/search-1/top.json [--which strong|weak] [--map district]
+// cl-league evaluate --in runs/search-1/top.json [--which strong|weak] [--map district]
 //      [--rounds 2] [--jobs 8] [--journal file.jsonl] [--set name=value,...] [--markdown] [--out file.json]
 // Measures the builds of a search's top.json again against the reference group: on another map, with more
 // rounds, or (run from a later commit) under a changed price function. Prints one row per build: win rate with

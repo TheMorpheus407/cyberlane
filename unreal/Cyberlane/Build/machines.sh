@@ -17,7 +17,7 @@
 #   ROOT_THERE, ENGINE_THERE   the two folders as the build machine's shell writes them (\$HOME/... when relative)
 #   AT                         what rsync puts in front of a path below BUILD_ROOT: "<host>:" or this machine's home
 #   on_host <command>          run one command line there (ssh, or here), from the home folder
-#   on_host_script <script>    run a bash script there, given as one string
+#   on_host_script <script>    run a bash script there, given as one string; its commands read an empty standard input
 _cyberlane_machines_file() {
   local f
   for f in "${CYBERLANE_MACHINES:-}" "$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)/machines.env" "${XDG_CONFIG_HOME:-$HOME/.config}/cyberlane/machines.env"; do
@@ -43,12 +43,16 @@ ENGINE_ROOT=${CYBERLANE_ENGINE_ROOT:-$BUILD_ROOT/UnrealEngine/5.8.3}
 BUILD_PYTHON=${CYBERLANE_BUILD_PYTHON:-python3}
 case "$BUILD_ROOT" in /*) ROOT_THERE=$BUILD_ROOT;; *) ROOT_THERE="\$HOME/$BUILD_ROOT";; esac
 case "$ENGINE_ROOT" in /*) ENGINE_THERE=$ENGINE_ROOT;; *) ENGINE_THERE="\$HOME/$ENGINE_ROOT";; esac
+# The script travels through standard input (a command line has a length limit) and is read to its end before its first
+# line runs: with `bash -s` a command of the script that reads standard input would take the lines after it. The text
+# has no single quote, so every login shell hands it to bash as it stands.
+_cyberlane_run_stdin='script=$(cat); eval "$script" </dev/null'
 if [ "$BUILD_HOST" = local ]; then
   case "$BUILD_ROOT" in /*) AT="";; *) AT="$HOME/";; esac
   on_host() { ( cd "$HOME" && bash -c "$1" ); }
-  on_host_script() { ( cd "$HOME" && bash -s <<<"$1" ); }
+  on_host_script() { ( cd "$HOME" && bash -c "$_cyberlane_run_stdin" <<<"$1" ); }
 else
   AT="$BUILD_HOST:"
   on_host() { ssh -o BatchMode=yes "$BUILD_HOST" "$1"; }
-  on_host_script() { ssh -o BatchMode=yes "$BUILD_HOST" bash -s <<<"$1"; }
+  on_host_script() { ssh -o BatchMode=yes "$BUILD_HOST" "bash -c '$_cyberlane_run_stdin'" <<<"$1"; }
 fi

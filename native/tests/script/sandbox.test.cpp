@@ -212,7 +212,7 @@ CL_TESTS() {
       test::ok(reason->kind == HaltReasonKind::budget || name == "in __tostring of an error",
                base::cat("kind ", base::str(reason->kind), ": ", reason->detail));
       test::match(reason->message, "instructions|error");
-      test::ok(ms < 2000, base::cat("stopped in ", base::toFixed(ms, 0), " ms"));
+      test::ok(ms < test::timeLimit(2000), base::cat("stopped in ", base::toFixed(ms, 0), " ms"));
     });
   }
 }
@@ -263,7 +263,7 @@ CL_TEST("time: few instructions can take long, and only the optional time limit 
   test::equal(reason->kind, HaltReasonKind::budget);
   test::match(reason ? reason->message : "", "longer than 300 ms in one command window");
   test::ok(limited.host->stats->instructionsLast < 2'000'000, "the instruction budget was not what stopped it");
-  test::ok(limited.ms >= 300 && limited.ms < 5000, base::cat("stopped after ", base::toFixed(limited.ms, 0), " ms"));
+  test::ok(limited.ms >= 300 && limited.ms < test::timeLimit(5000), base::cat("stopped after ", base::toFixed(limited.ms, 0), " ms"));
   // The same limit leaves a script alone that is merely busy.
   const auto busy = windowOnce("local n = 0 for i = 1, 400000 do n = n + i end", base::make<HostLimitsPatch>({.millisecondsPerWindow = 5000}));
   test::equal(busy.host->haltReason(), base::none);
@@ -298,7 +298,7 @@ CL_TESTS() {
       test::ok(reason, "halted");
       test::ok(reason->kind == HaltReasonKind::memory || reason->kind == HaltReasonKind::budget, base::cat("kind ", base::str(reason->kind)));
       test::ok(host->stats->memoryPeakBytes <= limit, base::cat("peak ", host->stats->memoryPeakBytes));
-      test::ok(ms < 5000, base::cat("stopped in ", base::toFixed(ms, 0), " ms"));
+      test::ok(ms < test::timeLimit(5000), base::cat("stopped in ", base::toFixed(ms, 0), " ms"));
     });
   }
 }

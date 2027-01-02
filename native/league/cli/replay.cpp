@@ -1,4 +1,4 @@
-// npm run replay -- packages/league/out/matches/district-4v4-seed1.log.jsonl
+// cl-league replay native/out/league/matches/district-4v4-seed1.log.jsonl
 // Plays the log again without bots and compares the state hash at every window boundary.
 // Exit code: 0 identical, 3 the replay diverged, 1 error.
 #include "league/cli/replay.h"
@@ -14,7 +14,7 @@ double replayMain(base::Array<std::string> argv) {
   const auto args = parseArgs(argv);
   const auto file = args->positional.get(0);
   if (!file.has() || file->empty()) {
-    base::consoleError("usage: npm run replay -- <file.log.jsonl>");
+    base::consoleError("usage: cl-league replay <file.log.jsonl>");
     return 1;
   }
   const auto log = parseLog(base::readTextFile(*file));

@@ -8,8 +8,16 @@
 #              tidy: build with clang-tidy on every file (slow; the per-file check does this for one file)
 #   options    --compiler clang|gcc   (default clang)
 #              --type <CMake build type>   (default RelWithDebInfo)
-#              --sanitize             address and undefined-behaviour sanitizers, in a build directory of its own
-#              --jobs <n>             (default: all processors)
+#              --sanitize             address and undefined-behaviour sanitizers, in a build directory of its own; the
+#                                     tests' time limits are ten times the ordinary ones (CL_TEST_TIME_FACTOR)
+#              --jobs <n>             (default: all processors, fewer when memory is short)
+#              --debug-info line|full (default line) what RelWithDebInfo says about the code: functions, files and lines,
+#                                     enough for stack traces and the sanitizers' reports, or for a debugger the
+#                                     variables too (28 GB of programs instead of 8)
+#              --linker <name>        as the compiler's -fuse-ld takes it; default: lld when it is installed, else the
+#                                     compiler's own, which "" asks for too
+#              --no-cache             compile everything anew; else ccache, when it is installed, gives back what this or
+#                                     another checkout on this machine has compiled before (its own settings hold)
 #              --remote <host>        copy native/ and content/ to the host (an ssh name) and run there, when this
 #                                     machine should build nothing heavy
 #              --ephemeral            use a fresh remote directory and remove it on exit
@@ -17,13 +25,20 @@
 # Exit code: 0 if everything asked for succeeded.
 set -euo pipefail
 ROOT=$(cd "$(dirname "$0")/.." && pwd)
-COMPILER=clang; TYPE=RelWithDebInfo; SANITIZE=OFF; JOBS=$(nproc); REMOTE=""; EPHEMERAL=0; FORWARD=()
+COMPILER=clang; TYPE=RelWithDebInfo; SANITIZE=OFF; REMOTE=""; EPHEMERAL=0; CACHE=1; DEBUG_INFO=line; LINKER=auto; FORWARD=()
+# The largest file takes GCC 1.3 GB and Clang 0.6 GB, most take either a third of a GB: with a GB for each job the free
+# memory is enough.
+JOBS=$(nproc); FREE_GB=$(awk '/MemAvailable/ { print int($2 / 1048576) }' /proc/meminfo 2>/dev/null || true)
+if [ -n "$FREE_GB" ]; then FIT=$FREE_GB; [ "$FIT" -ge 2 ] || FIT=2; [ "$JOBS" -le "$FIT" ] || JOBS=$FIT; fi
 while [ $# -gt 0 ]; do
   case "$1" in
     --compiler) COMPILER=$2; FORWARD+=("$1" "$2"); shift 2;;
     --type) TYPE=$2; FORWARD+=("$1" "$2"); shift 2;;
     --sanitize) SANITIZE=ON; FORWARD+=("$1"); shift;;
     --jobs) JOBS=$2; FORWARD+=("$1" "$2"); shift 2;;
+    --debug-info) DEBUG_INFO=$2; FORWARD+=("$1" "$2"); shift 2;;
+    --linker) LINKER=$2; FORWARD+=("$1" "$2"); shift 2;;
+    --no-cache) CACHE=0; FORWARD+=("$1"); shift;;
     --remote) REMOTE=${2:?missing remote host}; shift 2;;
     --ephemeral) EPHEMERAL=1; shift;;
     *) break;;
@@ -88,15 +103,33 @@ case "$COMPILER" in
   gcc) CXX=g++;;
   *) echo "unknown compiler $COMPILER" >&2; exit 2;;
 esac
+case "$DEBUG_INFO" in
+  line) LINE_INFO=ON;;
+  full) LINE_INFO=OFF;;
+  *) echo "unknown debug information $DEBUG_INFO" >&2; exit 2;;
+esac
+if [ "$LINKER" = auto ]; then LINKER=""; if command -v ld.lld >/dev/null; then LINKER=lld; fi; fi
 OUT="$ROOT/native/out/$COMPILER-$TYPE"; [ $SANITIZE = ON ] && OUT="$OUT-san"
 TIDY=OFF; [ "$COMMAND" = tidy ] && { TIDY=ON; OUT="$OUT-tidy"; }
+LAUNCHER=""
+if (( CACHE )); then
+  # A launcher the environment names goes before ccache: an empty one handed to CMake would switch it off.
+  LAUNCHER="${CMAKE_CXX_COMPILER_LAUNCHER:-}"
+  if [ -z "$LAUNCHER" ] && command -v ccache >/dev/null; then LAUNCHER=ccache; fi
+  # Paths below the checkout do not count, so that every checkout shares the cache. In depend mode a file that is not in
+  # it costs no second run of the preprocessor: what it includes is read from the list the compiler writes for Ninja.
+  export CCACHE_BASEDIR="${CCACHE_BASEDIR:-$ROOT}" CCACHE_DEPEND="${CCACHE_DEPEND:-1}"
+fi
 mkdir -p "$ROOT/native/out"
 cmake -S "$ROOT/native" -B "$OUT" -G Ninja -DCMAKE_CXX_COMPILER="$CXX" -DCMAKE_BUILD_TYPE="$TYPE" \
+  -DCMAKE_C_COMPILER_LAUNCHER="$LAUNCHER" -DCMAKE_CXX_COMPILER_LAUNCHER="$LAUNCHER" \
+  -DCL_LINE_DEBUG_INFO=$LINE_INFO -DCL_LINKER="$LINKER" \
   -DCL_SANITIZE=$SANITIZE -DCL_TIDY=$TIDY -DCL_CONTENT_DIR="$ROOT/content" >"$OUT.configure.log" 2>&1 \
   || { cat "$OUT.configure.log"; exit 1; }
 
 case "$COMMAND" in
-  format|format-check) cmake --build "$OUT" --target "$COMMAND";;
+  # Every part, also behind one that is not in order (-k 0).
+  format|format-check) cmake --build "$OUT" -j "$(nproc)" --target "$COMMAND" -- -k 0;;
   build|tidy) cmake --build "$OUT" -j "$JOBS";;
   test) cmake --build "$OUT" -j "$JOBS" && ctest --test-dir "$OUT" --output-on-failure -j "$JOBS" ${FILTER:+-R "$FILTER"};;
   # Everything that builds is built and tested, also when one file does not compile; the exit code says it did not.

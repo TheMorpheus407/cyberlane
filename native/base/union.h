@@ -12,10 +12,11 @@
 
 #include <concepts>
 #include <cstddef>
+#include <cstdint>
 #include <string>
+#include <tuple>
 #include <type_traits>
 #include <utility>
-#include <variant>
 
 #include "base/error.h"
 #include "base/json.h"
@@ -33,54 +34,63 @@ namespace detail {
 [[noreturn]] void wrongAlternative();
 [[noreturn]] void noAlternative(const std::string& where, const Json& got);
 
+/** What a union keeps its object as; never defined. */
+struct AnyObject;
+
 template <class T>
 concept Tagged = requires(const T* alternative) { clTagName(alternative); };
 }  // namespace detail
 
+/**
+ * The object without its type and the position of its type among the alternatives. Every alternative is the same kind
+ * of reference, so copying and destroying a union is one function for all of them; a `std::variant` of the references
+ * makes a table of functions for each of its operations, in every file that reads the header of a union.
+ */
 template <class... Ts>
 class Union {
+  template <class T>
+  static constexpr bool kHolds = (std::same_as<T, Ts> || ...);
+
  public:
   Union() noexcept = default;
   explicit Union(detail::NullHandle /*unused*/) noexcept {}
   template <class T>
-    requires(std::same_as<T, Ts> || ...)
-  Union(const Ref<T>& alternative) : value_(alternative) {}  // NOLINT(google-explicit-constructor)
+    requires(kHolds<T>)
+  Union(const Ref<T>& alternative)  // NOLINT(google-explicit-constructor)
+      : object_(detail::RefAccess::recast<detail::AnyObject>(alternative)), index_(indexOf<T>()) {}
 
   /** Whether the object is a `T`. */
   template <class T>
+    requires(kHolds<T>)
   [[nodiscard]] bool is() const noexcept {
-    return std::holds_alternative<Ref<T>>(value_);
+    return index_ == indexOf<T>();
   }
   /** The object as a `T`; fails if it is another alternative. */
   template <class T>
+    requires(kHolds<T>)
   [[nodiscard]] Ref<T> as() const {
-    const Ref<T>* alternative = std::get_if<Ref<T>>(&value_);
-    if (alternative == nullptr) detail::wrongAlternative();
-    return *alternative;
+    if (!is<T>()) detail::wrongAlternative();
+    return detail::RefAccess::recast<T>(object_);
   }
   /** The object as a `T`, or empty if it is another alternative. */
   template <class T>
+    requires(kHolds<T>)
   [[nodiscard]] Opt<Ref<T>> tryAs() const noexcept {
-    const Ref<T>* alternative = std::get_if<Ref<T>>(&value_);
-    if (alternative == nullptr) return none;
-    return *alternative;
+    if (!is<T>()) return none;
+    return detail::RefAccess::recast<T>(object_);
   }
   /** Calls `f` with the reference to whichever alternative the object is. */
   template <class F>
   decltype(auto) visit(F&& f) const {
-    return std::visit(std::forward<F>(f), value_);
+    return visitFrom<0, Ts...>(f);
   }
 
-  [[nodiscard]] const void* identity() const noexcept {
-    return std::visit([](const auto& alternative) { return alternative.identity(); }, value_);
-  }
-  [[nodiscard]] WeakToken weakToken() const noexcept {
-    return std::visit([](const auto& alternative) { return WeakToken(alternative); }, value_);
-  }
+  [[nodiscard]] const void* identity() const noexcept { return object_.identity(); }
+  [[nodiscard]] WeakToken weakToken() const noexcept { return WeakToken(object_); }
   [[nodiscard]] bool isNullHandle() const noexcept { return identity() == nullptr; }
   friend bool operator==(const Union& a, const Union& b) noexcept { return a.identity() == b.identity(); }
   template <class T>
-    requires(std::same_as<T, Ts> || ...)
+    requires(kHolds<T>)
   friend bool operator==(const Union& a, const Ref<T>& b) noexcept {
     return a.identity() == b.identity();
   }
@@ -116,7 +126,28 @@ class Union {
     }
   }
 
-  std::variant<Ref<Ts>...> value_;
+  template <class T>
+  static constexpr std::uint8_t indexOf() noexcept {
+    std::uint8_t index = 0;
+    static_cast<void>(((std::same_as<T, Ts> || (++index, false)) || ...));
+    return index;
+  }
+
+  /** Calls `f` if the object is the alternative at `I`, the first of `T, Rest...`, else tries those behind it. */
+  template <std::size_t I, class T, class... Rest, class F>
+  decltype(auto) visitFrom(F& f) const {
+    if constexpr (sizeof...(Rest) > 0) {
+      using Next = std::tuple_element_t<0, std::tuple<Rest...>>;
+      static_assert(std::same_as<std::invoke_result_t<F&, const Ref<T>&>, std::invoke_result_t<F&, const Ref<Next>&>>,
+                    "a visitor gives the same type for every alternative");
+      if (index_ != I) return visitFrom<I + 1, Rest...>(f);
+    }
+    const Ref<T> alternative = detail::RefAccess::recast<T>(object_);
+    return f(alternative);
+  }
+
+  Ref<detail::AnyObject> object_;
+  std::uint8_t index_ = 0;
 };
 
 template <class... Ts>

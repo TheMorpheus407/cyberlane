@@ -1,4 +1,4 @@
-// npm run batch -- --map district --mode 4v4 --seeds 1-10 [--min 15 --max 35] [--verify]
+// cl-league batch --map district --mode 4v4 --seeds 1-10 [--min 15 --max 35] [--verify]
 // Plays one match per seed and prints a table. --verify plays every log again and compares all hashes.
 // Exit code: 0 every match ended inside the target range, 2 otherwise, 1 error.
 #include "league/cli/batch.h"

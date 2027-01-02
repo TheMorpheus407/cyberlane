@@ -6,6 +6,7 @@
 #include <cstdint>
 #include <string>
 
+#include "base/host.h"
 #include "base/test.h"
 
 namespace cl::basetest {
@@ -14,9 +15,7 @@ namespace base = cl::base;
 
 /** A file of the vectors folder, by its path inside that folder. */
 inline std::string vectorsPath(const std::string& path) {
-  std::string here = __FILE__;
-  here.resize(here.rfind('/'));
-  return here + "/vectors/" + path;
+  return base::repoPath("native/tests/base/vectors/" + path);
 }
 
 /** The whole vector file, read once per test program. */

@@ -5,6 +5,7 @@
 
 #include <concepts>
 #include <cstdint>
+#include <initializer_list>
 #include <string>
 #include <string_view>
 #include <type_traits>
@@ -36,12 +37,25 @@ std::string str(T x) {
   return str(static_cast<double>(x));
 }
 
+namespace detail {
+/** The texts one after another. */
+std::string joined(std::initializer_list<std::string_view> texts);
+
+/** A part of a template literal as text: in place when it is text already. */
+template <class T>
+auto textOf(const T& part) {
+  if constexpr (std::convertible_to<const T&, std::string_view>) {
+    return std::string_view(part);
+  } else {
+    return str(part);
+  }
+}
+}  // namespace detail
+
 /** A template literal: `` `leg ${i} of ${n}` `` is `base::cat("leg ", i, " of ", n)`. */
 template <class... Parts>
 std::string cat(const Parts&... parts) {
-  std::string out;
-  ((out += str(parts)), ...);
-  return out;
+  return detail::joined({detail::textOf(parts)...});
 }
 
 /** `x.toString(radix)` for radix 2 to 36; whole numbers only, which is all the game formats this way. */

@@ -1,4 +1,4 @@
-// node packages/league/src/cli/search.ts --out runs/search-1 [--seed 1] [--generations 6] [--population 40]
+// cl-league search --out runs/search-1 [--seed 1] [--generations 6] [--population 40]
 //      [--map backstreet --mode 1v1] [--jobs 8] [--rounds 2-5] [--elites 12] [--fresh 0.25] [--top 20]
 //      [--budget 4500] [--set name=value,...] [--confirm-seeds 1-3] [--no-confirm]
 // Searches the space of builds for configurations whose win rate does not fit their price, and writes into the
@@ -7,7 +7,7 @@
 //   entries.json    every build measured, with its matches
 //   report.txt      ranking, price terms, blocks (also printed)
 //   report.json     the same as data
-//   top.json        the --top builds of each end as teams, for `evaluate.ts` and for `compare.ts --field`
+//   top.json        the --top builds of each end as teams, for `cl-league evaluate` and for `cl-league compare --field`
 //   confirm.txt     the --top strongest builds played by the generic script against the ten example scripts
 //   confirm.json    the records of those matches (journal: confirm.journal.jsonl)
 //

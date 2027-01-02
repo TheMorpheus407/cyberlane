@@ -34,7 +34,7 @@ CL_TEST("hunt objectives (c, d, e): uptime ceilings, refund/lock fuzz, and 8-Ope
   test::equal(refund->maxCreditExcess, 0);
   test::ok(refund->maxRefundToCostRatio <= 1.00001);
 
-  const auto tickCost = huntTickCost(42, 3, 25);
+  const auto tickCost = huntTickCost(42, 3, test::timeLimit(25));
   test::equal(tickCost->breached, false, base::cat("tick cost breach: max=", base::toFixed(tickCost->maxTickMs, 2), "ms"));
   test::ok(tickCost->peakEntities < 400);
 }

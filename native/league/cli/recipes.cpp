@@ -1,4 +1,4 @@
-// node packages/league/src/cli/recipes.ts [--verbose]
+// cl-league recipes [--verbose]
 // Checks the example Programs in content/programs/examples and prints their prices; with --verbose every line
 // of every breakdown. Exit code: 0 all valid, 2 an example is not valid, 1 error.
 #include "league/cli/recipes.h"

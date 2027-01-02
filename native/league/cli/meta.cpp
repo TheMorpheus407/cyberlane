@@ -1,4 +1,4 @@
-// node packages/league/src/cli/meta.ts --out <directory> [--map backstreet --mode 1v1] [--passes 5] [--jobs 8]
+// cl-league meta --out <directory> [--map backstreet --mode 1v1] [--passes 5] [--jobs 8]
 //      [--seeds 1-20] [--confirm-seeds 1-5] [--join 0.55] [--candidates 5] [--add <builds.json>]
 //      [--generations 6] [--population 40] [--search-seed 1] [--budget 4500] [--variant <words>] [--table-only]
 //
@@ -8,7 +8,7 @@
 // and the mixture is computed again, until nothing beats it clearly or --passes is reached (meta/loop.ts).
 //
 // The population starts with the ten example scripts, each with its purchase order for the prices in force
-// (`npm run orders`), and with the builds of --add (a search's top.json, a list of { name, build } or
+// (`cl-league orders`), and with the builds of --add (a search's top.json, a list of { name, build } or
 // { name: build }), played by the generic script. --variant gives every example script that variant
 // (handorder: the orders as written; olddodge: the dodger before it read classes).
 //

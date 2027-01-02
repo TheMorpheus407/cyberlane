@@ -1,4 +1,4 @@
-// node packages/league/src/cli/yardstick.ts --out <directory> [--jobs 8] [--seeds-backstreet 1-20] [--seeds-district 1-4]
+// cl-league yardstick --out <directory> [--jobs 8] [--seeds-backstreet 1-20] [--seeds-district 1-4]
 //      [--in <builds.json> [--top 20] [--confirm-backstreet 1-3] [--confirm-district 1]]
 //
 // The yardstick of a balance round, as one command: the table of the ten example scripts on both maps, every

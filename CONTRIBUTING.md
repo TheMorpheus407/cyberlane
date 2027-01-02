@@ -41,7 +41,8 @@ Each of these must exit 0:
 - The two checks need Python 3 and git.
 - `native/build.sh` needs CMake 3.25 or newer, Ninja, Clang 18 or newer or GCC 14 or newer, and `xz` (the tests
   unpack their recorded tapes with it). With `--remote <host>` it copies the tree to another machine over ssh (needs
-  `rsync`) and runs there; that machine needs the same tools.
+  `rsync`) and runs there; that machine needs the same tools. With `ccache` installed it compiles again only what
+  changed, also in a second checkout; with `lld` the test programs link faster. Neither is needed.
 
 `tools/public-check/install.sh` installs a pre-commit and a pre-push hook that run both checks. A change to
 `unreal/` also runs the automation tests (`unreal/Cyberlane/Build/remote.sh test`).

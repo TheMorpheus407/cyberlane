@@ -160,12 +160,13 @@ void playOpening(protocol::BotStyle style, double seed, double humanSeat) {
       }
     }
   } catch (...) {
-    match->stop();
+    room->close();
     throw;
   }
-  // Stopping completes the current window: the ticks played are read before.
+  // Closing the room stops the match, which completes the current window: the ticks played are read before. It also
+  // parts the room from its session; the two hold each other until then.
   const double played = world->tick;
-  match->stop();
+  room->close();
 
   test::equal(humanLeft, false, "the idle human stayed in base");
   for (const auto& b : lineup) {

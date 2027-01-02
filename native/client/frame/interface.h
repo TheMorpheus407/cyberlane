@@ -218,10 +218,25 @@ class Interface {
  public:
   // ---- sound, auto-buy, the advanced editor
   const base::Ref<AudioDirector> audio;
+  /**
+   * What the build order says at the start waits for the match's screen, and each message has its time there. False
+   * as the reference, which showed them in the first frame; the session sets it with `startWaitsForScreen`.
+   */
+  bool startNoticesInTurn = false;
+  /** The match (or its result) is on the screen, not the loading screen; the session says so before every frame. */
+  bool onScreen = true;
 
  private:
   // Before `autoBuy`: what the build order says while it starts is written here by the constructor's callback.
+  const base::Array<std::string> startNotices{};
+  /** What auto-buy says later in the match (a purchase): shown at once, the last one of a frame stays. */
   const base::Array<std::string> notices{};
+  /** False while the constructor runs. */
+  bool constructed = false;
+  /** Client clock: until then the start's message on the screen has its time. */
+  double startNoticeUntil = -base::Infinity;
+  /** That message: a script's halt that takes its place puts it back in the row. */
+  std::string startNotice;
   const base::Null<base::Ref<AutoBuy>> autoBuy;
   const base::Ref<ProgramEditor> editor;
   double clock = 0;
@@ -254,6 +269,9 @@ class Interface {
  private:
   /** hud.ts toast. */
   void toast(std::string text, double now);
+
+  /** What the build order said since the last frame. */
+  void showNotices(double now);
 
   void enqueue(base::Ref<Banner> banner, double now);
 

@@ -1,4 +1,4 @@
-// node packages/league/src/cli/compare.ts --map backstreet --mode 1v1 --seeds 1-10 [--builds poke,burst]
+// cl-league compare --map backstreet --mode 1v1 --seeds 1-10 [--builds poke,burst]
 //      [--samples 3,6,9,12] [--jobs 8] [--journal file.jsonl] [--out file.json] [--markdown]
 //      [--set stunPerSecond=140,droneValue=0.1] [--field file.json]
 // Plays every build against every other over the seeds, with the sides swapped, and prints the table of win

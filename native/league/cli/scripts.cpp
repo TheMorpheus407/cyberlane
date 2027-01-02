@@ -1,4 +1,4 @@
-// node packages/league/src/cli/scripts.ts <task> [options]      (--help prints the usage below)
+// cl-league scripts <task> [options]      (--help prints the usage below)
 //
 // The league of the script packages in content/scripts: the ten example bots, and the generic bot that plays
 // any build it is handed. Matches are spread over up to eight processes; with --journal every finished match is
@@ -58,7 +58,7 @@ static std::string format(std::string task, base::Array<base::Ref<MatchRecord>> 
                           base::Record<std::string> options);
 static std::string playScriptsJob(std::string text);
 
-static const std::string USAGE = R"(node packages/league/src/cli/scripts.ts <task> [options]
+static const std::string USAGE = R"(cl-league scripts <task> [options]
 
 Tasks
   finish    every example script plays in every seed; fails unless every match ends with a destroyed Core, no
@@ -69,7 +69,7 @@ Tasks
   confirm   --in <file>: the builds of a search (top.json) or of a family file, each played by the generic
             script against the ten example scripts, sides swapped: what a search found counts only if it
             holds here
-  probes    one purchase at a time against the Augments it displaces: every probe of probes.ts (a build of
+  probes    one purchase at a time against the Augments it displaces: every probe of native/league/probes.cpp (a build of
             Augments with one Program bought first) against its twin without it; --probes a,b narrows them
   duel      --a <type> --b <type>: two bot types against each other, sides swapped
   speed     the same bot on every seat: Lua scripts and their TypeScript models
@@ -99,7 +99,7 @@ Options
   --max-minutes 60            safety limit per match
 
 Rule variants and coefficients without editing content/: CYBERLANE_BALANCE='{"programs":{"droneDamageFactor":0.5}}'
-and CYBERLANE_PRICING='{"droneValue":0.6}' in the environment (see packages/league/src/content.ts).)";
+and CYBERLANE_PRICING='{"droneValue":0.6}' in the environment (see native/league/content.h).)";
 
 /** Builds of a file: a search's top.json, a list of teams, or a record of builds by name. */
 static base::Ref<ReadBookResult> readBook(base::Opt<std::string> file, std::string which, double top) {

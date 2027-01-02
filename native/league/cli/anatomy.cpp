@@ -1,9 +1,9 @@
-// node packages/league/src/cli/anatomy.ts --a <type> --b <type> [--map backstreet] [--seeds 1-10] [--in builds.json]
+// cl-league anatomy --a <type> --b <type> [--map backstreet] [--seeds 1-5] [--in builds.json]
 //
 // Where a lead comes from: plays two bot types against each other (sides swapped) with telemetry and prints, per
 // side and match, who dealt the damage to structures (basic attacks of Operatives, Programs, Drones), who killed
 // the Drones, how long Drones and Operatives stood at enemy structures, last hits, Credits and deaths. Bot types
-// are those of scripts.ts (--help there). Matches run one after the other in this process.
+// are those of `cl-league scripts --help`. Matches run one after the other in this process.
 // Rule variants: CYBERLANE_BALANCE in the environment (see content.ts). Exit code: 0 done, 1 error.
 #include "league/cli/anatomy.h"
 
@@ -73,7 +73,7 @@ double anatomyMain(base::Array<std::string> argv) {
   const auto args = parseArgs(argv);
   const auto a = args->options.get("a").orElse("");
   const auto b = args->options.get("b").orElse("");
-  if (a.empty() || b.empty()) throw base::Error("anatomy needs --a and --b (bot types as in scripts.ts --help)");
+  if (a.empty() || b.empty()) throw base::Error("anatomy needs --a and --b (bot types as in cl-league scripts --help)");
   const auto mapId = args->options.get("map").orElse("backstreet");
   const auto modeId = args->options.get("mode").orElse(mapId == "district" ? "4v4" : "1v1");
   const auto seeds = seedList(args->options.get("seeds").orElse("1-5"));
