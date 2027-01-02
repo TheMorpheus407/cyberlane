@@ -107,6 +107,8 @@ class Session {
   bool readySent = false;
   bool clockSet = false;
   bool sawLoading = false;
+  /** The first frame that had a view of the match but no word of its loading. */
+  base::Null<double> viewAloneAt = base::none;
 
  public:
   /** Scripts: the library, what the room is told, the script of the running match (scripts/center.ts). */

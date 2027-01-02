@@ -6,7 +6,12 @@
 
 #include <cmath>
 #include <cstdio>
+#include <filesystem>
+#include <fstream>
+#include <memory>
+#include <string>
 
+#include "base/host.h"
 #include "base/test.h"
 #include "tests/client/seamTapeFile.h"
 
@@ -123,6 +128,48 @@ CL_TEST("seam door: the skirmish tape played through Client::create fills the ty
   test::ok(shopOpen > 0, base::cat("the shop was open (", shopOpen, " frames)"));
   test::ok(dead > 0, base::cat("the own Operative died (", dead, " frames dead)"));
   test::ok(aliveAfterDeath > 0, base::cat("and came back (", aliveAfterDeath, " frames after)"));
+}
+
+CL_TEST("seam door: a frame between the first view and the word of the loading does not skip the loading screen") {
+  // The tape's clock of the case before gives the same name in every run; two at a time need the machine's.
+  base::setClock({});
+  // The skirmish tape until the clock runs, as recorded and with the first `loading` a few frames after the view.
+  const auto matchFrom = [](double late) {
+    std::ifstream in(tapeFile("skirmish.tape.jsonl"));
+    const std::string path =
+        (std::filesystem::temp_directory_path() / base::cat("cl-late-loading-", base::floor(base::nowMs() * 1000), "-", late, ".jsonl")).string();
+    {
+      std::ofstream out(path);
+      std::string text;
+      base::JsonArray held;
+      double heldFor = late;
+      for (double i = 0; i < 400 && std::getline(in, text); i++) {
+        base::JsonObject line = base::Json::parse(text).asObject();
+        if (held.length() == 0 && heldFor > 0 && text.find("{\\\"t\\\":\\\"start\\\"") != std::string::npos) {
+          const base::JsonArray rx = line["rx"].asArray();
+          const double last = rx.length() - 1;
+          held.push(rx[last]);
+          line.set("rx", base::Json(rx.slice(0, last)));
+        } else if (held.length() > 0 && heldFor > 0 && --heldFor == 0) {
+          line.set("rx", base::Json(held.concat(line["rx"].asArray())));
+        }
+        out << base::Json(line).stringify() << "\n";
+      }
+    }
+    view::ClientConfig config;
+    config.contentDir = base::repoPath("content");
+    config.replayFile = path;
+    const std::unique_ptr<view::Client> client = view::Client::create(config);
+    double first = -1;
+    for (double i = 0; i < 390 && first < 0; i++)
+      if (client->advance(1.0 / 60).screen == view::Screen::Match) first = i;
+    std::filesystem::remove(path);
+    return first;
+  };
+  const double recorded = matchFrom(0);
+  test::ok(recorded > 200, base::cat("the match begins after the loading and the countdown, at frame ", recorded));
+  test::equal(matchFrom(1), recorded, "the loading one frame later");
+  test::equal(matchFrom(5), recorded, "the loading five frames later");
 }
 
 CL_TEST("seam door: the menu's music, the match's music under the loading screen, the horn and the start's call with the match") {

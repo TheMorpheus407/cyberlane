@@ -74,6 +74,8 @@ std::string intentType(PlayerIntent i) {
 constexpr double WARM_FRAMES = 12;
 /** The own progress goes to the server at most this often (matchLoader.ts REPORT_MS). */
 constexpr double REPORT_MS = 250;
+/** So long after the first view the match starts without a word of the loading. */
+constexpr double NO_LOADING_MS = 2000;
 
 static base::Record<std::string> ERRORS() {
   static thread_local const base::Record<std::string> value = {
@@ -248,6 +250,7 @@ void Session::startMatch(base::Ref<protocol::MatchStart> start) {
   this->readySent = false;
   this->clockSet = false;
   this->sawLoading = false;
+  this->viewAloneAt = base::none;
 }
 
 void Session::syncScriptKeys() {
@@ -780,11 +783,15 @@ base::Record<base::Json> Session::frame(double now, double seconds) {
     if (this->lanGiven) result.set("lan", base::Json(this->lan->frame(now)));
     return result;
   }
-  // A server that speaks no loading (protocol 8) starts the clock with the first view.
+  // The word of the loading comes right after the first view, but a frame can fall between the two: without the wait it
+  // would skip the loading screen. A word that does not come at all holds nobody up for longer than NO_LOADING_MS.
   if (!this->sawLoading && m->latest && !this->clockSet) {
-    this->clockSet = true;
-    this->own->ready = true;
-    m->startClock(now, false);
+    if (this->viewAloneAt == base::none) this->viewAloneAt = now;
+    if (now - *this->viewAloneAt >= NO_LOADING_MS) {
+      this->clockSet = true;
+      this->own->ready = true;
+      m->startClock(now, false);
+    }
   }
   this->tell(now);
   const auto shown = loadingScreen(*start, this->loading, this->loadingAt, this->own, now);
