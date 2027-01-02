@@ -101,10 +101,9 @@ TSharedRef<SWidget> SEditorCard::MakeHead(const cl::view::EditorCard& Card) {
     if (Card.dearest) {
       Parts->AddSlot().AutoWidth().VAlign(VAlign_Center).Padding(6.f, 0.f, 0.f, 0.f)[
           SNew(STextBlock)
-              .Text(FText::FromString(TEXT("most expensive part")))
+              .Text(CyberlaneUiText::Upper(INVTEXT("most expensive part")))
               .Font(Style.Text(TagPx, 600, TagTracking))
-              .ColorAndOpacity(Style.CGold)
-              .TransformPolicy(ETextTransformPolicy::ToUpper)];
+              .ColorAndOpacity(Style.CGold)];
     }
     Titles->AddSlot().VAlign(VAlign_Bottom)[
         SAssignNew(CostBox, SShopBox).Look(Chip).Padding(Card.dearest ? FMargin(6.f, 0.f) : FMargin(0.f)).VAlign(VAlign_Center)[
@@ -176,10 +175,9 @@ TSharedRef<SWidget> SEditorCard::MakeSlot(const cl::view::EditorSlot& Slot, int3
             SAssignNew(Parts->Doc, SShopLabel).Font(Style.Text(EditorCard::SmallPx)).ColorAndOpacity(Style.CInk3).OverflowPolicy(ETextOverflowPolicy::Ellipsis)] +
         SHorizontalBox::Slot().AutoWidth().VAlign(VAlign_Bottom).Padding(8.f, 0.f, 0.f, 0.f)[
             SAssignNew(Parts->Required, STextBlock)
-                .Text(FText::FromString(TEXT("required")))
+                .Text(CyberlaneUiText::Upper(INVTEXT("required")))
                 .Font(Style.Text(TagPx, 400, TagTracking))
-                .ColorAndOpacity(Style.CWarn)
-                .TransformPolicy(ETextTransformPolicy::ToUpper)]];
+                .ColorAndOpacity(Style.CWarn)]];
   }
 
   const TSharedRef<SVerticalBox> Inside = SNew(SVerticalBox);
@@ -362,7 +360,7 @@ void SEditorCard::Update(const cl::view::EditorCard& Card, const cl::view::Edito
   Depth = Card.depth;
   bErrors = !Card.errors.empty();
   bUnknown = !Card.unknown.empty();
-  Edge = EditorParts::EdgeColour(Style, Card.category, bRoot);
+  Edge = EditorParts::EdgeColour(Style, Card.kind, bRoot);
   const uint32 Now = EditorCard::StructureOf(Card, Host->bReadOnly);
   if (!bBuilt || Now != Structure) {
     Rebuild(Card);

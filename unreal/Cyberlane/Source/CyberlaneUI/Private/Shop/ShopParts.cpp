@@ -185,8 +185,11 @@ TSharedRef<SShopLabel> SShopLabel::Wrapped(const FSlateFontInfo& Font, const FLi
 }
 
 void SShopLabel::Show(cl::view::Text Value) {
-  if (!Kept.Set(Value)) return;
-  SetText(ShopParts::Legible(Kept.Get()));
+  const bool bUpper = GetTransformPolicyImpl() == ETextTransformPolicy::ToUpper;
+  if (!Kept.Set(Value) && bUpper == bShownUpper) return;
+  bShownUpper = bUpper;
+  const FText Words = ShopParts::Legible(Kept.Get());
+  SetText(bUpper ? CyberlaneUiText::Upper(Words) : Words);
   if (bCollapseWhenEmpty) SetVisibility(Value.empty() ? EVisibility::Collapsed : EVisibility::Visible);
 }
 

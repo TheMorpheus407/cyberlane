@@ -3,6 +3,7 @@
 #include "SButton.h"
 
 #include "UiBrushes.h"
+#include "UiText.h"
 #include "Widgets/Layout/SBox.h"
 #include "Widgets/Text/STextBlock.h"
 
@@ -41,7 +42,7 @@ void SCyberlaneButton::Relayout() {
     const float Px = bSmall ? CyberlaneButton::SmallTextPx : Tokens.TSmall;
     Label->SetFont(bPrimary ? Tokens.Text(Px, CyberlaneButton::PrimaryWeight, CyberlaneButton::PrimaryTrackingEm)
                             : Tokens.Text(Px, CyberlaneButton::Weight, CyberlaneButton::TrackingEm));
-    Label->SetText(bPrimary ? Text.ToUpper() : Text);
+    Label->SetText(bPrimary ? CyberlaneUiText::Upper(Text) : Text);
   }
 }
 

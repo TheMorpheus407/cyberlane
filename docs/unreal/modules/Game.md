@@ -338,7 +338,9 @@ Checks: `native/tests/live/lanGame.test.cpp` (both sides over sockets with the s
 - **Switches of the game:** `-CyberlaneScene=`, `-CyberlaneServer=<ws url>`, `-CyberlaneReplay=<file.replay.jsonl>`,
   `-CyberlaneReplayAt=<seconds>` or `-CyberlaneInMatch` (no menu, no loading), `-CyberlaneMoments=<s1,s2,...>` with
   `-CyberlaneShot=<file.png>` (one still per moment, `<file>-<seconds>.png`, then exit), `-CyberlaneInput=<script>`
-  (section 9), `-CyberlaneLogIntents`, `-CyberlaneStill`, `-CyberlanePointerLog` (every button press with the desktop
+  (section 9; the texts are English then, whatever language is chosen, because a script presses buttons by their words),
+  `-CyberlaneLanguage=<code>` (this language for this start; `pseudo` marks and lengthens every text, so that one
+  that is not translated or has no room shows), `-CyberlaneLogIntents`, `-CyberlaneStill`, `-CyberlanePointerLog` (every button press with the desktop
   pixel, the window, the scales and the control under it; every order with the pixel its marker is drawn at).
 - **Commands:** `Build/remote.sh live <scene> <replay> <out dir> <s1,s2,...>` (stills of moments) and
   `Build/remote.sh play <scene> <replay> <out dir> <script.input> [-- arguments]` (the game from its menu on,

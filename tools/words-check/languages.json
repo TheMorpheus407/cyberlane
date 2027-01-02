@@ -1,0 +1,29 @@
+{
+  "": "What check.py --new writes into the language.json of a new language. Rules, signs and names are those of the Unicode project's tables (CLDR), short of its forms for whole millions. The game never reads this file. A language that is not in here needs its language.json written by hand, and the check asks about what stays empty there. withoutFont: languages usually written in letters the game's fonts do not have; --new warns of them, the check itself goes by the fonts.",
+  "withoutFont": ["am", "ar", "as", "bn", "bo", "ckb", "dv", "dz", "fa", "gu", "he", "hi", "hy", "ja", "ka", "km", "kn", "ko", "lo", "ml", "mr", "my", "ne", "or", "pa", "ps", "sa", "sd", "si", "ta", "te", "th", "ti", "ug", "ur", "yi", "yue", "zh"],
+  "languages": {
+    "bg": {"name": "Български", "plurals": {"one": "n = 1"}, "numbers": {"decimal": ",", "group": "\u00a0", "groupFrom": 10000, "minus": "-"}},
+    "cs": {"name": "Čeština", "plurals": {"one": "i = 1 and v = 0", "few": "i = 2..4 and v = 0", "many": "v != 0"}, "numbers": {"decimal": ",", "group": "\u00a0", "groupFrom": 1000, "minus": "-"}},
+    "da": {"name": "Dansk", "plurals": {"one": "n = 1 or t != 0 and i = 0,1"}, "numbers": {"decimal": ",", "group": ".", "groupFrom": 1000, "minus": "-"}},
+    "de": {"name": "Deutsch", "plurals": {"one": "i = 1 and v = 0"}, "numbers": {"decimal": ",", "group": ".", "groupFrom": 1000, "minus": "-"}, "capitals": {"ß": "ẞ"}},
+    "el": {"name": "Ελληνικά", "plurals": {"one": "n = 1"}, "numbers": {"decimal": ",", "group": ".", "groupFrom": 1000, "minus": "-"}},
+    "es": {"name": "Español", "plurals": {"one": "n = 1"}, "numbers": {"decimal": ",", "group": ".", "groupFrom": 10000, "minus": "-"}},
+    "fi": {"name": "Suomi", "plurals": {"one": "i = 1 and v = 0"}, "numbers": {"decimal": ",", "group": "\u00a0", "groupFrom": 1000, "minus": "-"}},
+    "fr": {"name": "Français", "plurals": {"one": "i = 0,1"}, "numbers": {"decimal": ",", "group": "\u00a0", "groupFrom": 1000, "minus": "-"}},
+    "hu": {"name": "Magyar", "plurals": {"one": "n = 1"}, "numbers": {"decimal": ",", "group": "\u00a0", "groupFrom": 10000, "minus": "-"}},
+    "id": {"name": "Indonesia", "plurals": {}, "numbers": {"decimal": ",", "group": ".", "groupFrom": 1000, "minus": "-"}},
+    "it": {"name": "Italiano", "plurals": {"one": "i = 1 and v = 0"}, "numbers": {"decimal": ",", "group": ".", "groupFrom": 1000, "minus": "-"}},
+    "nb": {"name": "Norsk bokmål", "for": ["no"], "plurals": {"one": "n = 1"}, "numbers": {"decimal": ",", "group": "\u00a0", "groupFrom": 1000, "minus": "-"}},
+    "nl": {"name": "Nederlands", "plurals": {"one": "i = 1 and v = 0"}, "numbers": {"decimal": ",", "group": ".", "groupFrom": 1000, "minus": "-"}},
+    "pl": {"name": "Polski", "plurals": {"one": "i = 1 and v = 0", "few": "v = 0 and i % 10 = 2..4 and i % 100 != 12..14", "many": "v = 0 and i != 1 and i % 10 = 0..1 or v = 0 and i % 10 = 5..9 or v = 0 and i % 100 = 12..14"}, "numbers": {"decimal": ",", "group": "\u00a0", "groupFrom": 10000, "minus": "-"}},
+    "pt": {"name": "Português", "plurals": {"one": "i = 0..1"}, "numbers": {"decimal": ",", "group": ".", "groupFrom": 1000, "minus": "-"}},
+    "pt-BR": {"name": "Português (Brasil)", "plurals": {"one": "i = 0..1"}, "numbers": {"decimal": ",", "group": ".", "groupFrom": 1000, "minus": "-"}},
+    "pt-PT": {"name": "Português (Portugal)", "plurals": {"one": "i = 1 and v = 0"}, "numbers": {"decimal": ",", "group": "\u00a0", "groupFrom": 10000, "minus": "-"}},
+    "ro": {"name": "Română", "plurals": {"one": "i = 1 and v = 0", "few": "v != 0 or n = 0 or n != 1 and n % 100 = 1..19"}, "numbers": {"decimal": ",", "group": ".", "groupFrom": 1000, "minus": "-"}},
+    "ru": {"name": "Русский", "plurals": {"one": "v = 0 and i % 10 = 1 and i % 100 != 11", "few": "v = 0 and i % 10 = 2..4 and i % 100 != 12..14", "many": "v = 0 and i % 10 = 0 or v = 0 and i % 10 = 5..9 or v = 0 and i % 100 = 11..14"}, "numbers": {"decimal": ",", "group": "\u00a0", "groupFrom": 1000, "minus": "-"}},
+    "sv": {"name": "Svenska", "plurals": {"one": "i = 1 and v = 0"}, "numbers": {"decimal": ",", "group": "\u00a0", "groupFrom": 1000, "minus": "-"}},
+    "tr": {"name": "Türkçe", "plurals": {"one": "n = 1"}, "numbers": {"decimal": ",", "group": ".", "groupFrom": 1000, "minus": "-"}, "capitals": {"i": "İ"}},
+    "uk": {"name": "Українська", "plurals": {"one": "v = 0 and i % 10 = 1 and i % 100 != 11", "few": "v = 0 and i % 10 = 2..4 and i % 100 != 12..14", "many": "v = 0 and i % 10 = 0 or v = 0 and i % 10 = 5..9 or v = 0 and i % 100 = 11..14"}, "numbers": {"decimal": ",", "group": "\u00a0", "groupFrom": 1000, "minus": "-"}},
+    "vi": {"name": "Tiếng Việt", "plurals": {}, "numbers": {"decimal": ",", "group": ".", "groupFrom": 1000, "minus": "-"}}
+  }
+}

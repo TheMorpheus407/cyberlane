@@ -21,7 +21,7 @@ enum class ECyberlaneIconFamily : uint8 {
   Line,
   /** The status glyphs by the kind's name in lower case ("slow", "spell_shield"); an unknown kind shows its initial. */
   Status,
-  /** The camp buffs by name ("ESCORT", "BITE", "OVERCLOCK"); an unknown name shows its initial. */
+  /** The camp buffs by id ("ESCORT", "BITE", "OVERCLOCK"); an unknown name shows its initial. */
   Buff
 };
 

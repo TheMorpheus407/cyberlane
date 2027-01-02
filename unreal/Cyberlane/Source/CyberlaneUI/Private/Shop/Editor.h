@@ -46,8 +46,8 @@ float EaseOut(float T);
 double AppSeconds();
 /** A number as the form shows it: at most 6 decimals, no trailing zeros. */
 FString NumberText(double Value);
-/** The edge colour of a block's category (the root: accent). */
-FLinearColor EdgeColour(const FCyberlaneUiStyle& Style, cl::view::Text Category, bool bRoot);
+/** The edge colour of a kind of block (the root: accent). */
+FLinearColor EdgeColour(const FCyberlaneUiStyle& Style, cl::view::BlockKind Kind, bool bRoot);
 /** The badge `partial` of a block that is not finished: warn text and border, upper case. */
 TSharedRef<SWidget> PartialBadge(const FCyberlaneUiStyle& Style);
 }  // namespace EditorParts

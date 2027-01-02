@@ -87,7 +87,7 @@ public:
       if (bOperative) {
         for (const cl::view::CampBuff& Buff : Entity.buffs) {
           if (Marks.Num() - First >= MostMarks) break;
-          Marks.Add({CyberlaneIcon::Find(ECyberlaneIconFamily::Buff, Buff.name), FMath::Clamp(Buff.left, 0.f, 1.f), false, false});
+          Marks.Add({CyberlaneIcon::Find(ECyberlaneIconFamily::Buff, Buff.id), FMath::Clamp(Buff.left, 0.f, 1.f), false, false});
         }
       }
       const bool bConcealed = bOperative && Entity.hidden;

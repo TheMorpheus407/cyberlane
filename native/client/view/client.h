@@ -16,6 +16,7 @@
 
 #include "client/view/frame.h"
 #include "client/view/intents.h"
+#include "client/view/words.h"
 
 namespace cl::view {
 
@@ -37,6 +38,11 @@ struct ClientConfig {
   std::string lanServer;
   std::string lanLogDir;
   int lanPort = 0;
+  /**
+   * The words in the player's language (words.h), the same object the widgets use; null for plain English. A client that
+   * has them keeps the player's choice of the language in `userDir` and lists it among the settings (id "language").
+   */
+  std::shared_ptr<Words> words;
 };
 
 class Client {

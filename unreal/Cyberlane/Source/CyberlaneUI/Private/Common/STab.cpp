@@ -3,6 +3,7 @@
 #include "STab.h"
 
 #include "UiBrushes.h"
+#include "UiText.h"
 #include "Widgets/Layout/SBox.h"
 #include "Widgets/Text/STextBlock.h"
 
@@ -24,11 +25,11 @@ void SCyberlaneTab::Construct(const FArguments& InArgs) {
                 .VAlign(VAlign_Center)[SAssignNew(Label, STextBlock)
                                            .Font(Tokens.Text(Tokens.TSmall, CyberlaneTab::Weight, CyberlaneTab::TrackingEm))
                                            .ColorAndOpacity(FSlateColor::UseForeground())
-                                           .Text(InArgs._Text.ToUpper())]];
+                                           .Text(CyberlaneUiText::Upper(InArgs._Text))]];
 }
 
 void SCyberlaneTab::SetText(const FText& InText) {
-  const FText Upper = InText.ToUpper();
+  const FText Upper = CyberlaneUiText::Upper(InText);
   if (!Label->GetText().EqualTo(Upper)) {
     Label->SetText(Upper);
   }

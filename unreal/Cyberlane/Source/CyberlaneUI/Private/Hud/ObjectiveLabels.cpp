@@ -174,16 +174,16 @@ public:
     }
     for (const cl::view::Entity& Entity : Frame.entities) {
       if (Entity.kind != cl::view::EntityKind::Pickup || Entity.buffs.empty()) continue;
-      const cl::view::Text Buff = Entity.buffs[0].name;
+      const cl::view::CampBuff& Buff = Entity.buffs[0];
       FLabel& Label = Next();
       Label.bPickup = true;
       Label.bDropped = Entity.dropped;
       Label.bRelayWorded = false;
       Label.Size = PickupSize;
-      if (Label.Name.Set(Buff)) Label.Glyph = CyberlaneIcon::Find(ECyberlaneIconFamily::Buff, Buff);
+      if (Label.Name.Set(Buff.name)) Label.Glyph = CyberlaneIcon::Find(ECyberlaneIconFamily::Buff, Buff.id);
       // "DROPPED" stands in the browser's drawing code (objectiveLayer.ts), not in a model.
       Label.Tag.Set(Entity.dropped ? cl::view::Text("DROPPED") : cl::view::Text());
-      Label.Colour = Buff == "BITE" ? Bite : Buff == "ESCORT" ? Escort : Buff == "OVERCLOCK" ? Overclock : Style.NeutralHologram;
+      Label.Colour = Buff.id == "BITE" ? Bite : Buff.id == "ESCORT" ? Escort : Buff.id == "OVERCLOCK" ? Overclock : Style.NeutralHologram;
       // "m:ss" and "<n>s" count whole seconds rounded up.
       const int32 Lasts = FMath::CeilToInt32(Entity.buffLasts);
       if (Lasts != Label.TimeSeconds) {
@@ -365,7 +365,8 @@ bool FCyberlaneObjectiveLabelsTest::RunTest(const FString&) {
   Objectives[0].ownerRelation = Relation::Enemy;
   Objectives[0].lockedUntil = 300.0;
   cl::view::CampBuff Buffs[1];
-  Buffs[0].name = "BITE";
+  Buffs[0].id = "BITE";
+  Buffs[0].name = "BISS";  // another word: the colour goes by the id
   cl::view::Entity Pickup;
   Pickup.kind = cl::view::EntityKind::Pickup;
   Pickup.pos = {121.f, 48.f};
@@ -377,7 +378,8 @@ bool FCyberlaneObjectiveLabelsTest::RunTest(const FString&) {
   if (!TestEqual(TEXT("the Relay and the pickup"), Element->Taken().Num(), 2)) return false;
   TestEqual(TEXT("locked for 88.5 s"), Element->Taken()[0].Time, FString(TEXT("locked 1:29")));
   TestTrue(TEXT("no sub while locked"), Element->Taken()[0].Sub.IsEmpty());
-  TestEqual(TEXT("the pickup's buff"), *Element->Taken()[1].Name, FString(TEXT("BITE")));
+  TestEqual(TEXT("the pickup's buff"), *Element->Taken()[1].Name, FString(TEXT("BISS")));
+  TestEqual(TEXT("the pickup's colour"), Element->Taken()[1].Colour, Bite);
   TestEqual(TEXT("the pickup's time"), Element->Taken()[1].Time, FString(TEXT("1:05")));
   TestTrue(TEXT("the pickup has no sub before its last 15 s"), Element->Taken()[1].Sub.IsEmpty());
   return true;

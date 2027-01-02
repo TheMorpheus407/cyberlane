@@ -100,12 +100,16 @@ struct EditorSlot {
   Text broken;
 };
 
+/** The kinds of blocks that have a colour of their own. */
+enum class BlockKind : std::uint8_t { Other, Delivery, Effect, Action, Condition };
+
 /** One block of the tree as a card. */
 struct EditorCard {
   Text path;  // "root", "root.do[0]", "root.do[0].onHit[1]"
   int depth = 0;
-  Text title;     // the block's label; the root reads "Activation: <label>"
-  Text category;  // Delivery, Effect, Action, Condition, ...: decides the card's edge colour
+  Text title;                         // the block's label; the root reads "Activation: <label>"
+  Text category;                      // what is shown: "Delivery", "Effect", "Action", "Condition", ...
+  BlockKind kind = BlockKind::Other;  // the card's edge colour
   bool partial = false;
   Text partialTip;
   Text summary;

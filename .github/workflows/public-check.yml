@@ -16,3 +16,6 @@ jobs:
           python-version: "3.12"
       - run: python3 tools/public-check/check.py --no-local-warning
       - run: python3 tools/legacy-check/check.py
+      # The game's other languages: only what could not be shown is an error, a missing text is not.
+      - run: python3 tools/words-check/test_check.py
+      - run: python3 tools/words-check/check.py

@@ -6,6 +6,7 @@
 #include "Engine/GameViewportClient.h"
 #include "Engine/World.h"
 #include "CyberlaneUILog.h"
+#include "CyberlaneWords.h"
 #include "UiBrushes.h"
 #include "Widgets/Layout/SBox.h"
 #include "Widgets/SOverlay.h"
@@ -25,7 +26,8 @@ static void SetFrame(FCyberlaneUiContext& Context, const cl::view::Frame& Frame,
 
 void FCyberlaneScreenHost::Start(UWorld& World) {
   UGameViewportClient* Client = World.GetGameViewport();
-  if (Root && Client && Client == Viewport.Get()) {
+  const uint32 Revision = CyberlaneWords::Revision();
+  if (Root && Client && Client == Viewport.Get() && WordsRevision == Revision) {
     return;
   }
   Stop();
@@ -34,6 +36,7 @@ void FCyberlaneScreenHost::Start(UWorld& World) {
   }
 
   Viewport = Client;
+  WordsRevision = Revision;
   Ctx.Style = &FCyberlaneUiStyle::Get();
   // Nothing loads inside a paint: the brushes' pictures now.
   CyberlaneUiBrushes::Load();
@@ -93,6 +96,9 @@ void FCyberlaneScreenHost::Apply(const cl::view::Frame& Frame) {
       SaidScale = Scale;
       UE_LOG(LogCyberlaneUI, Display, TEXT("CYBERLANE interface: %d screens on %.0f x %.0f Slate units, %.3f device pixels per unit"), Screens.Num(), Size.X, Size.Y, Scale);
     }
+  }
+  if (Frame.screen != cl::view::Screen::Home && Frame.screen != cl::view::Screen::Room) {
+    Ctx.MenuEntry = NAME_None;
   }
   if (Frame.screen != cl::view::Screen::Match) {
     Ctx.Open = {};

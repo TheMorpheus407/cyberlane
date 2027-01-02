@@ -787,6 +787,12 @@ void SCyberlaneMenuDrawer::Close() {
   FocusBefore.Reset();
 }
 
+void SCyberlaneMenuDrawer::SkipSlide() {
+  Slid = MenuPieces::SlideSeconds;
+  In = 1.f;
+  Place(Context->Viewport);
+}
+
 void SCyberlaneMenuDrawer::Update(const FCyberlaneUiContext& Now) {
   if (!Shown) return;
   if (Slid < MenuPieces::SlideSeconds) {

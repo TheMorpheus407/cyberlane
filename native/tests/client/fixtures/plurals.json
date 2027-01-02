@@ -1,0 +1,62 @@
+{
+  "": "Plural rules and the numbers they must sort: [form, how it is shown, ...]. Read by native/tests/client/plurals.test.cpp and by tools/words-check/test_check.py, which hold the two readers of the notation to the same answers. The rules and the numbers are those of the Unicode project's plural tables (CLDR); a rule marked short leaves out the form for whole millions.",
+  "languages": {
+    "de": {
+      "rules": {"one": "i = 1 and v = 0"},
+      "samples": [["one", "1"], ["other", "0", "2", "11", "21", "101", "1.0", "1.5", "0.1", "1000000"]],
+      "single": ["one"]
+    },
+    "fr (short)": {
+      "rules": {"one": "i = 0,1"},
+      "samples": [["one", "0", "1", "0.0", "1.5"], ["other", "2", "17", "100", "2.0", "10.5"]],
+      "single": []
+    },
+    "fr": {
+      "rules": {"one": "i = 0,1", "many": "e = 0 and i != 0 and i % 1000000 = 0 and v = 0 or e != 0..5"},
+      "samples": [["one", "0", "1", "1.5"], ["many", "1000000", "3000000"], ["other", "2", "1000001", "1000000.0"]],
+      "single": []
+    },
+    "pl": {
+      "rules": {
+        "one": "i = 1 and v = 0",
+        "few": "v = 0 and i % 10 = 2..4 and i % 100 != 12..14",
+        "many": "v = 0 and i != 1 and i % 10 = 0..1 or v = 0 and i % 10 = 5..9 or v = 0 and i % 100 = 12..14"
+      },
+      "samples": [["one", "1"], ["few", "2", "4", "22", "104"], ["many", "0", "5", "11", "12", "14", "21", "100", "1000"], ["other", "0.5", "1.0", "1.5", "2.5"]],
+      "single": ["one"]
+    },
+    "ru": {
+      "rules": {
+        "one": "v = 0 and i % 10 = 1 and i % 100 != 11",
+        "few": "v = 0 and i % 10 = 2..4 and i % 100 != 12..14",
+        "many": "v = 0 and i % 10 = 0 or v = 0 and i % 10 = 5..9 or v = 0 and i % 100 = 11..14"
+      },
+      "samples": [["one", "1", "21", "101"], ["few", "2", "3", "24", "1002"], ["many", "0", "5", "11", "14", "25", "100"], ["other", "0.1", "1.5", "10.0"]],
+      "single": []
+    },
+    "cs": {
+      "rules": {"one": "i = 1 and v = 0", "few": "i = 2..4 and v = 0", "many": "v != 0"},
+      "samples": [["one", "1"], ["few", "2", "3", "4"], ["many", "0.0", "1.5", "2.5"], ["other", "0", "5", "22"]],
+      "single": ["one"]
+    },
+    "lv": {
+      "rules": {
+        "zero": "n % 10 = 0 or n % 100 = 11..19 or v = 2 and f % 100 = 11..19",
+        "one": "n % 10 = 1 and n % 100 != 11 or v = 2 and f % 10 = 1 and f % 100 != 11 or v != 2 and f % 10 = 1"
+      },
+      "samples": [["zero", "0", "10", "11", "19", "30", "0.0", "0.11"], ["one", "1", "21", "0.1", "1.0", "2.1", "0.21"], ["other", "2", "9", "22", "0.2", "1.2"]],
+      "single": []
+    },
+    "ar": {
+      "rules": {"zero": "n = 0", "one": "n = 1", "two": "n = 2", "few": "n % 100 = 3..10", "many": "n % 100 = 11..99"},
+      "samples": [["zero", "0"], ["one", "1", "1.0"], ["two", "2"], ["few", "3", "10", "103", "110"], ["many", "11", "26", "99", "111"], ["other", "100", "102", "0.1"]],
+      "single": ["zero", "one", "two"]
+    },
+    "ja": {
+      "rules": {},
+      "samples": [["other", "0", "1", "2", "1.5"]],
+      "single": []
+    }
+  },
+  "unreadable": ["", "one", "n", "n =", "n = 1,", "n = 1 and", "n = 1 1", "x = 1", "n % 0 = 1", "n = 4..2", "n == 1", "n = 1 andn = 2", "n is 1", "n = 1 or or n = 2", "n = 1234567890", "n = 1 @integer 1", "(n = 1)"]
+}

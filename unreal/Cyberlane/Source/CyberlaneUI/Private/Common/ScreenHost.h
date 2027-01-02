@@ -26,7 +26,8 @@ struct Frame;
 /** Hosts registered screens in layer order and owns their shared interface state. */
 class FCyberlaneScreenHost {
 public:
-  /** Makes each registered screen once with the context. Adds their root overlay to the world's
+  /** Makes each registered screen once with the context, and all of them anew when the language changed since: a
+   * screen says its own texts when it is built. Adds their root overlay to the world's
    * game viewport at z-order 0, with slots sorted by layer then alphabetically by id.
    * A world without a game viewport gets no root.
    */
@@ -57,6 +58,8 @@ private:
   TArray<TPair<FName, TSharedRef<SWidget>>> Screens;
   /** World's game viewport that holds the root overlay. */
   TWeakObjectPtr<UGameViewportClient> Viewport;
+  /** CyberlaneWords::Revision() when the screens were made. */
+  uint32 WordsRevision = 0;
   /** The start's one log line (screens, size, scale) is written. */
   bool bSaidGround = false;
 };

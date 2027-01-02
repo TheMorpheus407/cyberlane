@@ -358,6 +358,8 @@ public:
   void Open(const FText& InTitle, const TSharedRef<SCyberlaneMenuPart>& InBody);
   /** Closes the drawer; the keyboard goes back to where it was before it opened. */
   void Close();
+  /** A drawer just opened stands at its place at once (a menu that was built anew with its panel open). */
+  void SkipSlide();
   bool IsOpen() const { return Shown.IsValid(); }
   /** Sizes the drawer for the viewport, moves it on its way in and updates the open body. */
   void Update(const FCyberlaneUiContext& Now);

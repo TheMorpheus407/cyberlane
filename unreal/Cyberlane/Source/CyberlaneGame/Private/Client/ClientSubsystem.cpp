@@ -2,12 +2,43 @@
 #include "Client/LocalServer.h"
 #include "HAL/FileManager.h"
 #include "CyberlaneClientSubsystem.h"
+#include "CyberlaneWords.h"
 #include "Misc/CommandLine.h"
 #include "Misc/Parse.h"
 #include "Misc/Paths.h"
 #include "Replay/CyberlaneFlowClient.h"
 
 DEFINE_LOG_CATEGORY_STATIC(LogCyberlaneClient, Log, All);
+
+namespace CyberlaneClientStart {
+/** Where the game's content lies as plain files (the package stages the folder beside the pak). */
+static FString ContentDir() {
+  return FPaths::ConvertRelativePathToFull(FPaths::ProjectContentDir() / TEXT("Data/content"));
+}
+
+/**
+ * The words of the interface, read once before the first screen is built, for a recorded match as well. The language is
+ * the player's choice (kept by the client), else the system's; -CyberlaneLanguage=<code> asks for one ("pseudo" marks
+ * every text that goes through the lookup). An input script presses the controls by their English words and a check
+ * compares pictures: with one the game speaks English whatever the computer does, unless a language is asked for.
+ */
+static std::shared_ptr<cl::view::Words> MakeWords(const TCHAR* Args) {
+#if CYBERLANE_NATIVE_CLIENT
+  cl::view::WordsConfig Config;
+  Config.contentDir = TCHAR_TO_UTF8(*ContentDir());
+  FString Asked, Script;
+  if (FParse::Value(Args, TEXT("CyberlaneLanguage="), Asked)) Config.forced = TCHAR_TO_UTF8(*Asked);
+  else if (FParse::Value(Args, TEXT("CyberlaneInput="), Script)) Config.forced = "en";
+  Config.system = TCHAR_TO_UTF8(*FPlatformMisc::GetDefaultLanguage());
+  std::shared_ptr<cl::view::Words> Words = cl::view::Words::create(Config);
+  UE_LOG(LogCyberlaneClient, Display, TEXT("CYBERLANE words: %s (system %s, %d languages)"), UTF8_TO_TCHAR(Words->active().c_str()), UTF8_TO_TCHAR(Config.system.c_str()),
+         static_cast<int32>(Words->languages().size()));
+  return Words;
+#else
+  return nullptr;
+#endif
+}
+}  // namespace CyberlaneClientStart
 
 void UCyberlaneClientSubsystem::Initialize(FSubsystemCollectionBase& Collection) {
   Super::Initialize(Collection);
@@ -20,11 +51,15 @@ void UCyberlaneClientSubsystem::Initialize(FSubsystemCollectionBase& Collection)
   FString Unused;
   if (!bReplay && FParse::Value(Args, TEXT("CyberlaneShot="), Unused) && !FParse::Value(Args, TEXT("CyberlaneInput="), Unused)) return;
 
+  const std::shared_ptr<cl::view::Words> Words = CyberlaneClientStart::MakeWords(Args);
+  CyberlaneWords::Use(Words);
+
 #if CYBERLANE_NATIVE_CLIENT
   if (!bReplay) {
     // The real client: rules, protocol, network, prediction and the interface's logic (native/client).
     cl::view::ClientConfig Config;
-    Config.contentDir = TCHAR_TO_UTF8(*FPaths::ConvertRelativePathToFull(FPaths::ProjectContentDir() / TEXT("Data/content")));
+    Config.contentDir = TCHAR_TO_UTF8(*CyberlaneClientStart::ContentDir());
+    Config.words = Words;
     Config.userDir = TCHAR_TO_UTF8(*FPaths::ConvertRelativePathToFull(FPaths::ProjectSavedDir() / TEXT("User")));
     if (FParse::Value(Args, TEXT("CyberlaneServer="), Server)) Config.serverUrl = TCHAR_TO_UTF8(*Server);
     // A Windows package starts its own server (Client/LocalServer.h); on Linux the launcher gave the address above.
@@ -84,6 +119,7 @@ void UCyberlaneClientSubsystem::Initialize(FSubsystemCollectionBase& Collection)
 void UCyberlaneClientSubsystem::Deinitialize() {
   RecordedMatch = nullptr;
   Client.reset();
+  CyberlaneWords::Use(nullptr);
   CyberlaneLocalServer::Stop();
   Super::Deinitialize();
 }

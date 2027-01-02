@@ -1,2 +1,5 @@
 # Tests of the seam's adapters.
 tests/client/seam*
+# Tests of the words, which write language folders of their own.
+tests/client/words*
+tests/client/plurals*

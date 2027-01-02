@@ -22,7 +22,8 @@ struct PanelStat {
 };
 
 struct BuffBadge {
-  Text name;
+  Text id;    // CampBuff::id: the icon
+  Text name;  // what is shown
   Text time;  // worded seconds left
   float fill = 0.f;
   bool low = false;  // about to end

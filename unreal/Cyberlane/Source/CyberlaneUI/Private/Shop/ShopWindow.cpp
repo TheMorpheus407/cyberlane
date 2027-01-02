@@ -273,10 +273,9 @@ public:
             SNew(SVerticalBox) +
             SVerticalBox::Slot().AutoHeight()[
                 SNew(STextBlock)
-                    .Text(FText::FromString(TEXT("Operative")))
+                    .Text(CyberlaneUiText::Upper(INVTEXT("Operative")))
                     .Font(Style.Text(Env->Vw(9.5f, 0.72f, 13.f), 750, LabelTracking))
                     .ColorAndOpacity(Style.CAccent)
-                    .TransformPolicy(ETextTransformPolicy::ToUpper)
                     .ShadowOffset(FVector2D(P.CaptionShadow.Offset))
                     .ShadowColorAndOpacity(P.CaptionShadow.Colour)] +
             // A line height of 0.94 is less than the face's own: the line keeps its height (a shorter one would cut

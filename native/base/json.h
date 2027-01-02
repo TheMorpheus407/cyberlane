@@ -63,6 +63,12 @@ class Json {
   /** What `if (x)` means. */
   [[nodiscard]] bool truthy() const;
 
+  /** The value in place, or null if it is of another kind (nothing is copied). */
+  [[nodiscard]] const double* ifNumber() const noexcept { return std::get_if<double>(&value_); }
+  [[nodiscard]] const std::string* ifString() const noexcept { return std::get_if<std::string>(&value_); }
+  [[nodiscard]] const JsonArray* ifArray() const noexcept { return std::get_if<JsonArray>(&value_); }
+  [[nodiscard]] const JsonObject* ifObject() const noexcept { return std::get_if<JsonObject>(&value_); }
+
   /** The value as its type (`x as number`); fails if it is something else. */
   [[nodiscard]] bool asBool() const;
   [[nodiscard]] double asNumber() const;

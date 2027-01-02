@@ -18,6 +18,7 @@ These files are the foundation of every Unreal module: a change here reaches all
 | `world.h` | `World`: the laid-out map (placed models, lamps, markings, brush, vents, the walkable grid and its outlines), computed once per map by `native/client/world` |
 | `frame.h` | `Frame`: all of the above for one frame, plus map, players, `ProgramLook`s, fog |
 | `intents.h` | `Intent`: everything the player can do |
+| `words.h` | `Words`: the interface's texts in the player's language and which languages there are; one object for the client and the widgets |
 | `client.h` | `Client`: `advance(seconds)` returns the frame, `send(intent)` takes an intent |
 
 ## The rules of the seam

@@ -67,7 +67,7 @@ public:
     ProcMark.Border = Style.CBad;
 
     const auto SmallLabel = [&Style](const TCHAR* Words) {
-      return SNew(STextBlock).Text(FText::FromString(Words)).Font(EditorParts::SmallLabelFont(Style)).ColorAndOpacity(Style.CInk3).TransformPolicy(ETextTransformPolicy::ToUpper);
+      return SNew(STextBlock).Text(CyberlaneUiText::Upper(FText::FromString(Words))).Font(EditorParts::SmallLabelFont(Style)).ColorAndOpacity(Style.CInk3);
     };
     // The label is wider than its 150 px column at this tracking: it wraps onto a second line, as in the browser.
     const TSharedRef<STextBlock> ProcLabel = SmallLabel(TEXT("On-hit strength (proc)"));

@@ -54,7 +54,7 @@ bool FCyberlaneHudText::Set(cl::view::Text From, bool bUpper) {
   if (bSet && Bytes == From) return false;
   Bytes.assign(From);
   Shown = CyberlaneUiText::String(From);
-  if (bUpper) Shown.ToUpperInline();
+  if (bUpper) Shown = CyberlaneUiText::Upper(Shown);
   bSet = true;
   return true;
 }

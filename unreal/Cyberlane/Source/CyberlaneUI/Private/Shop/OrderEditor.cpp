@@ -187,10 +187,9 @@ public:
         // 3. The list's title.
         SVerticalBox::Slot().AutoHeight().Padding(0.f, PartGap + 4.f, 0.f, 0.f)[
             SNew(STextBlock)
-                .Text(Own(TEXT("Purchase order")))
+                .Text(CyberlaneUiText::Upper(Own(TEXT("Purchase order"))))
                 .Font(Style.Text(SmallPx, 750, TitleTracking))
-                .ColorAndOpacity(Style.CAccent)
-                .TransformPolicy(ETextTransformPolicy::ToUpper)] +
+                .ColorAndOpacity(Style.CAccent)] +
         // 4. The purchase order: it takes the rest of the height and scrolls.
         SVerticalBox::Slot().FillHeight(1.f).Padding(0.f, PartGap, 0.f, 0.f)[
             SAssignNew(Scroll, SCyberlaneScroll).Context(Ui).IsContained(true)[

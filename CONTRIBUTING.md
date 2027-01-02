@@ -24,6 +24,7 @@ Behaviour that the designs in `docs/` do not spell out follows the C++ code in `
 | city layout | `native/client/world/` and nowhere else |
 | drawing, sound, input, menus | `unreal/Cyberlane/` |
 | numbers | `content/` |
+| the game's texts in another language | `content/locales/` (its `README.md` says how) |
 
 A layout change is not delivered yet. The packaged scene is still laid out by the frozen TypeScript code (step
 `dump` of `unreal/Cyberlane/Build/ship/package.sh`), so a change in `native/client/world/` builds and passes its
@@ -35,15 +36,16 @@ Each of these must exit 0:
 
     python3 tools/public-check/check.py     # nothing private in the tracked files
     python3 tools/legacy-check/check.py     # the frozen legacy unchanged, no new references to it
+    python3 tools/words-check/check.py      # the other languages can be shown (a missing text is no error)
     native/build.sh --compiler clang all    # configure, build and run every test of native/ with Clang
     native/build.sh --compiler gcc all      # the same with GCC
 
-- The two checks need Python 3 and git.
+- The three checks need Python 3, the first two also git.
 - `native/build.sh` needs CMake 3.25 or newer, Ninja, Clang 18 or newer or GCC 14 or newer, and `xz` (the tests
   unpack their recorded tapes with it). With `--remote <host>` it copies the tree to another machine over ssh (needs
   `rsync`) and runs there; that machine needs the same tools.
 
-`tools/public-check/install.sh` installs a pre-commit and a pre-push hook that run both checks. A change to
+`tools/public-check/install.sh` installs a pre-commit and a pre-push hook that run the first two. A change to
 `unreal/` also runs the automation tests (`unreal/Cyberlane/Build/remote.sh test`).
 
 ## What never goes into this repository

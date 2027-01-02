@@ -67,8 +67,8 @@ public:
             .Font(Style.Text(KickerPx, 700, Style.TrackLabel)).Shadows(TitleShadows)]
         + SVerticalBox::Slot().AutoHeight().HAlign(HAlign_Center).Padding(0.f, Style.S2, 0.f, 0.f)[SAssignNew(Row.Cards, SHorizontalBox)];
     }
-    Teams[0].Title->SetText(INVTEXT("Your team").ToUpper());
-    Teams[1].Title->SetText(INVTEXT("Enemy team").ToUpper());
+    Teams[0].Title->SetText(CyberlaneUiText::Upper(INVTEXT("Your team")));
+    Teams[1].Title->SetText(CyberlaneUiText::Upper(INVTEXT("Enemy team")));
     Status.Block = CyberlaneMenu::Text(InContext, Style.TLead, 400, Style.CInk);
     Status.Block->SetJustification(ETextJustify::Center);
     Status.bCollapseWhenEmpty = false;
@@ -85,7 +85,7 @@ public:
           + SVerticalBox::Slot().AutoHeight()[
             SNew(SVerticalBox)
             + SVerticalBox::Slot().AutoHeight()[SAssignNew(Kicker, CyberlaneMenu::SCyberlaneGlowText)
-                .Text(INVTEXT("Match found").ToUpper())
+                .Text(CyberlaneUiText::Upper(INVTEXT("Match found")))
                 .Font(Style.Text(KickerPx, 700, Style.TrackLabel)).Colour(Style.TerminalBlue).Shadows(TitleShadows)]
             + SVerticalBox::Slot().AutoHeight().Padding(0.f, Style.S1, 0.f, 0.f)[SAssignNew(MapName, CyberlaneMenu::SCyberlaneGlowText)
                 .Font(Style.Display(Style.TDisplay, Style.TrackDisplay)).Colour(Style.CInk).Shadows(TitleShadows)]
@@ -123,7 +123,7 @@ public:
     Art->SetOpacity(Now.Style->Ease(ArtSeconds / ArtFadeSeconds));
     if (Loading.mapName != ShownMapName) {
       ShownMapName.assign(Loading.mapName);
-      MapName->SetText(CyberlaneUiText::Text(Loading.mapName).ToUpper());
+      MapName->SetText(CyberlaneUiText::Upper(CyberlaneUiText::Text(Loading.mapName)));
     }
     if (Loading.mode != ShownMode) {
       ShownMode.assign(Loading.mode);

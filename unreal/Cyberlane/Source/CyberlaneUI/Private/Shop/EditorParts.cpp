@@ -118,13 +118,21 @@ FString NumberText(double Value) {
   return Text == TEXT("-0") ? FString(TEXT("0")) : Text;
 }
 
-FLinearColor EdgeColour(const FCyberlaneUiStyle& Style, cl::view::Text Category, bool bRoot) {
+FLinearColor EdgeColour(const FCyberlaneUiStyle& Style, cl::view::BlockKind Kind, bool bRoot) {
   const FShopPalette& P = FShopPalette::Get();
   if (bRoot) return Style.CAccent;
-  if (Category == "Delivery") return P.EdgeDelivery;
-  if (Category == "Effect") return P.EdgeEffect;
-  if (Category == "Action") return P.EdgeAction;
-  if (Category == "Condition") return P.EdgeCondition;
+  switch (Kind) {
+    case cl::view::BlockKind::Delivery:
+      return P.EdgeDelivery;
+    case cl::view::BlockKind::Effect:
+      return P.EdgeEffect;
+    case cl::view::BlockKind::Action:
+      return P.EdgeAction;
+    case cl::view::BlockKind::Condition:
+      return P.EdgeCondition;
+    case cl::view::BlockKind::Other:
+      break;
+  }
   return Style.CInk3;
 }
 
@@ -133,7 +141,7 @@ TSharedRef<SWidget> PartialBadge(const FCyberlaneUiStyle& Style) {
   FShopBoxLook Look;
   Look.Border = Style.CWarn;
   return SNew(SShopBox).Look(Look).Padding(FMargin(4.f, 0.f))[
-      SNew(STextBlock).Text(FText::FromString(TEXT("partial"))).Font(Style.Text(Px, 400, Tracking)).ColorAndOpacity(Style.CWarn).TransformPolicy(ETextTransformPolicy::ToUpper)];
+      SNew(STextBlock).Text(CyberlaneUiText::Upper(INVTEXT("partial"))).Font(Style.Text(Px, 400, Tracking)).ColorAndOpacity(Style.CWarn)];
 }
 
 }  // namespace EditorParts

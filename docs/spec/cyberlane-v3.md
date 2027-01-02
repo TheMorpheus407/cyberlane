@@ -23,7 +23,7 @@ blink, shield, or execute are fine). Enforced by automated scans in `packages/si
 | Topic | v2 | v3 |
 |---|---|---|
 | Platform | Unreal Engine 5.8, Linux and Windows clients | Browser. TypeScript throughout, three.js client, Node server |
-| Language | not fixed | English only, text and voice |
+| Language | not fixed | Voice in English. Texts written in English; further languages are folders of texts (`content/locales/README.md`), German first |
 | Teams | 5v5 | Team size is set by the mode. First modes: 4v4 on District, 1v1 and 2v2 on Backstreet |
 | Map | one lane, no jungle, no neutral objectives | District: two lanes, alley jungle with neutral camps and buffs, trench with two contested objectives. Backstreet: one lane |
 | Structures | three Defense Nodes per team, then the Core | Outer Node(s), then the Gate (tower and inhibitor in one, recharges), then an armed Core |

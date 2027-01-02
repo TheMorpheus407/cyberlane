@@ -62,6 +62,12 @@ struct CYBERLANEUI_API FCyberlaneUiContext {
   FCyberlaneUiOpen Open;
 
   /**
+   * The menu entry whose panel is open in the drawer (its tile's id), none outside the menu. When the language changes
+   * the screens are built anew, and the menu opens this one again: the player goes on where the language was chosen.
+   */
+  FName MenuEntry;
+
+  /**
    * The HUD's shared layouts of this interface, made at their first use (Private/Hud/TransientLayout.h and
    * PlateLayout.h: FCyberlaneTransientLayout::Of(Context), FCyberlanePlateLayout::Of(Context)). Mutable, because a
    * widget's update gets the context as const and the layouts are its working state, not its input.

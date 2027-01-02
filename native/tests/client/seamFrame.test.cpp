@@ -870,6 +870,7 @@ CL_TEST("seam frame: the advanced editor's list and a Program's cards") {
   test::equal(root.depth, 0);
   test::equal(root.title, "Activation: Active cast");
   test::equal(root.category, "Activation");
+  test::ok(root.kind == view::BlockKind::Other, "an Activation has no colour of its own");
   test::equal(root.cost, "+28 CR");
   test::equal(countOf(root.slots), 3.0);
   test::equal(root.slots[0].slot, "charges");
@@ -1128,6 +1129,27 @@ const char* const kStamped = R"({"screen":"Match","now":12.0,
   "loading":{"phase":"Countdown","countdownEndsAt":54000}})";
 
 }  // namespace
+
+CL_TEST("seam frame: what a widget decides by stands beside the word it shows") {
+  SeamFrame seam;
+  const view::Frame& f = seam.fill(base::Json::parse(R"({"screen":"Match",
+    "entities":[{"id":7,"kind":"Pickup","buffs":[{"name":"BITE","endsAt":30,"left":0.5}]}],
+    "hud":{"buffs":[{"name":"ESCORT","time":"12 s"}]},
+    "editor":{"view":"EditorProgram","programs":[],"draft":{"id":"p1","name":"Mine","cards":[
+      {"path":"root","category":"Activation"},{"path":"root.do[0]","category":"Delivery"},{"path":"root.do[0].onHit[0]","category":"Effect"},
+      {"path":"root.do[1]","category":"Action"},{"path":"root.do[2]","category":"Condition"}]}}})"),
+                                   base::none, 0.0);
+  test::equal(countOf(f.entities), 1.0);
+  test::equal(f.entities[0].buffs[0].id, "BITE");
+  test::equal(f.entities[0].buffs[0].name, "BITE");
+  test::equal(countOf(f.hud.panel.buffs), 1.0);
+  test::equal(f.hud.panel.buffs[0].id, "ESCORT");
+  const view::List<view::EditorCard>& cards = f.editor.draft.cards;
+  test::equal(countOf(cards), 5.0);
+  const view::BlockKind kinds[] = {view::BlockKind::Other, view::BlockKind::Delivery, view::BlockKind::Effect, view::BlockKind::Action,
+                                   view::BlockKind::Condition};
+  for (std::size_t k = 0; k < cards.size(); ++k) test::ok(cards[k].kind == kinds[k], std::string(cards[k].path));
+}
 
 CL_TEST("seam frame: every time the client stamped is on Frame::now, 40 s behind the client's clock") {
   SeamFrame seam;

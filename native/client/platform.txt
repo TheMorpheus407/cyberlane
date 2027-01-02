@@ -1,2 +1,5 @@
 # The seam's adapters: the socket on native/net, the file store, the door that catches every exception.
 client/seam/*
+# The words of the interface: files of other people, read with the standard library, and the choice among them.
+client/words/*
+client/session/language.*

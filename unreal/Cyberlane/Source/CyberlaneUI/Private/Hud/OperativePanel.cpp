@@ -111,7 +111,7 @@ public:
     for (int32 Index = 0; Index < Buffs.Num(); ++Index) {
       const cl::view::BuffBadge& Badge = Panel.buffs[Index];
       FBuff& Buff = Buffs[Index];
-      if (Buff.Name.Set(Badge.name)) Buff.Glyph = CyberlaneIcon::Find(ECyberlaneIconFamily::Buff, Badge.name);
+      if (Buff.Name.Set(Badge.name)) Buff.Glyph = CyberlaneIcon::Find(ECyberlaneIconFamily::Buff, Badge.id);
       Buff.Time.Set(Badge.time);
       Buff.Fill = FMath::Clamp(Badge.fill, 0.f, 1.f);
       Buff.bLow = Badge.low;

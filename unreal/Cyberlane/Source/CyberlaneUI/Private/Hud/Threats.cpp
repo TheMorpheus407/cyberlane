@@ -29,8 +29,6 @@ const FLinearColor CueDangerInk = FLinearColor(FColor(0xff, 0x80, 0x90)), CueDan
 const FLinearColor CueWarnInk = FLinearColor(FColor(0xff, 0xd0, 0x7a)), CueWarnLine = FLinearColor(FColor(255, 200, 97)).CopyWithNewOpacity(0.8f);
 const FLinearColor CueObjectiveInk = FLinearColor(FColor(0x8e, 0xe0, 0xff)), CueObjectiveLine = FLinearColor(FColor(105, 212, 255)).CopyWithNewOpacity(0.8f);
 const FCyberlaneUiShadow PillShadow = {FVector2D(0.0, 2.0), 10.f, FLinearColor(0.f, 0.f, 0.f, 0.45f)};
-/** The edge cue the pill "STRUCTURE LOCK" already says for the whole lock (transientLayoutView.ts:68-72). */
-constexpr cl::view::Text LockReceipt = "TOWER LOCK";
 
 struct FMark {
   FCyberlaneHudText Label;
@@ -62,7 +60,6 @@ public:
       Add(Rows[0], Badge.text, bWarn ? PillWarn : PillDanger, bWarn ? PillWarn : PillDanger, Style.Text(TextSize, 700, PillTracking));
     }
     for (const cl::view::EdgeCue& Cue : Hud.edgeCues) {
-      if (Cue.label == LockReceipt) continue;
       FRow& Row = Rows[1 + static_cast<int32>(Cue.side)];
       const bool bDanger = Cue.severity == cl::view::EdgeCue::Severity::Danger, bWarn = Cue.severity == cl::view::EdgeCue::Severity::Warn;
       Add(Row, Cue.label, bDanger ? CueDangerInk : bWarn ? CueWarnInk : CueObjectiveInk, bDanger ? CueDangerLine : bWarn ? CueWarnLine : CueObjectiveLine,

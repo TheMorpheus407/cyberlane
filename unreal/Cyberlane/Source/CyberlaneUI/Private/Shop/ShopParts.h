@@ -35,7 +35,8 @@ FText Legible(const FText& Words);
 }  // namespace ShopParts
 
 /** One text of the view on the screen. `Show` converts and lays out only when the bytes changed, so a row calls it
-    in every update. One line cut with an ellipsis unless made with Wrapped. */
+    in every update. One line cut with an ellipsis unless made with Wrapped. A label made with TransformPolicy ToUpper
+    gets its capitals in Show, by the language's rule (the engine's policy alone knows none). */
 class SShopLabel : public STextBlock {
 public:
   /** A label of one line. */
@@ -51,6 +52,7 @@ public:
 private:
   CyberlaneUiText::FKept Kept, KeptTip;
   bool bCollapseWhenEmpty = false;
+  bool bShownUpper = false;
 };
 
 /** How a box of the shop is painted, back to front: glows, the fill (a colour or a gradient), inner lines, border. */

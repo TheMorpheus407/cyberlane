@@ -202,8 +202,16 @@ the live figure from CyberlaneFigures when the setting is on), `AccountPanel.cpp
 - **Known faults of the browser shop are not copied** (`ui/shop.md` lists them): typing "p" into the editor's name
   field closed the shop; Escape closed the whole shop instead of the editor's add menu; removing a Program in the
   editor said "Buying…".
-- **Localisation.** All strings are English literals in the client's logic today; they stay there. Widgets hold
-  no text of their own except the labels their sheet marks `(own)` (section 1) and key names.
+- **Localisation.** The game is written in English: texts are literals in the client's logic, and in the widgets for
+  the labels their sheet marks `(own)` (section 1). Each is looked up where it is used, by its English wording: `say` and
+  its kin in `native/client/words/say.h`, `CyberlaneWords::Say` and its kin in the widgets. A language is a folder below
+  `content/locales/` and nothing else (`content/locales/README.md`); the client reads it (`native/client/view/words.h`) and
+  gives the widgets the same object. Whole sentences with named places, never glued parts; numbers of things by
+  `sayCount`. Capitals come from `CyberlaneUiText::Upper` alone. No widget decides by a word it shows: what an icon, a
+  colour or an effect goes by has a field of its own (`CampBuff::id`, `EditorCard::kind`). A choice of another
+  language builds the screens anew (`Common/ScreenHost.cpp`), so a widget says its texts when it is built. So far the
+  Settings panel goes this way; the other screens follow one by one. `tools/words-check` holds the languages against
+  the sources.
 
 ## 5. Texts that spoke of the browser
 The game is installed on the machine; these get new wording. The sheets quote

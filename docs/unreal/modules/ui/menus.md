@@ -844,7 +844,8 @@ menu. Reference: `Q/menu/settingsPanel.ts` (in `C/menu/settingsPanel.ts` the pan
 select and the status lines, which are now GraphicsPanel's), `C/ui/menu.css:137-140`,
 `C/game/hud/settingsMenu.ts`.
 
-**View fields.** `Settings::settings`, the entries with ids `mouseCapture`, `edgePan`, `quickCast`, `panSpeed`.
+**View fields.** `Settings::settings`, the entries with ids `mouseCapture`, `edgePan`, `quickCast`, `panSpeed`, and outside a match
+`language`.
 
 **Anchor and size.** A column with gap 8 px inside the drawer's body.
 
@@ -855,7 +856,10 @@ select and the status lines, which are now GraphicsPanel's), `C/ui/menu.css:137-
 4. Slider row: "Camera pan speed", a slider from 12 to 72 in steps of 1 (default 36), width min(220 px, 40 vw)
    (1080p: 220 px), then the value as a whole number in tabular figures.
 
-**Outside a match**, open Settings in the top bar, even as a guest. A Credits heading follows the slider.
+**Outside a match**, open Settings in the top bar, even as a guest. The first row is "Language" with a select 260 px
+wide: "System", "English", then every language the game has by its own name (a language that is not finished says so
+in the tooltip). A choice holds at once: the screens are built anew and the drawer stands open again on this
+panel. In a match the row is missing. A Credits heading follows the slider.
 Three paragraphs wrap to the drawer width. They name Higgsfield as the source of the assets and give the
 Unreal Engine trademark and copyright notices. They use text only and require no logo file.
 

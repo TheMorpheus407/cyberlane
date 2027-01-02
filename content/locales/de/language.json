@@ -1,0 +1,18 @@
+{
+  "format": 1,
+  "name": "Deutsch",
+  "for": [],
+  "complete": false,
+  "plurals": {
+    "one": "i = 1 and v = 0"
+  },
+  "numbers": {
+    "decimal": ",",
+    "group": ".",
+    "groupFrom": 1000,
+    "minus": "-"
+  },
+  "capitals": {
+    "ß": "ẞ"
+  }
+}

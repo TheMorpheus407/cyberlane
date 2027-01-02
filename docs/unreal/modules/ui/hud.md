@@ -716,8 +716,8 @@ min(24 vw, 256 px) wide (256).
   `#ffd07a`. Objective: border `rgba(105, 212, 255, 0.8)`, text `#8ee0ff`.
 - An edge cue lives 1.6 s (longer if the same cue comes again); at most six. Its side: by the larger axis of the
   source's offset from the listener (left, right, top, bottom); closer than 2.5 m, or unseen: "center". Top and
-  center go to `upperCues`, bottom to `lowerCues`. An edge cue reading "TOWER LOCK" is never shown (the pill
-  says it).
+  center go to `upperCues`, bottom to `lowerCues`. The client makes no edge cue for a
+  structure's lock (the pill says it).
 - Both show only with the setting "Visual threat & direction cues" on.
 
 **Transitions.** Instant.

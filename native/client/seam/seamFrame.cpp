@@ -346,7 +346,8 @@ struct Mapper {
     });
     e.buffs = each<view::CampBuff>(list(j, "buffs"), [&](const Json& b) {
       view::CampBuff out;
-      out.name = txt(b, "name");
+      out.id = txt(b, "name");
+      out.name = out.id;
       out.endsAt = num(b, "endsAt");
       out.left = real(b, "left", 1.f);
       return out;
@@ -974,7 +975,8 @@ struct Mapper {
     }
     h.panel.buffs = each<view::BuffBadge>(list(j, "buffs"), [&](const Json& b) {
       view::BuffBadge out;
-      out.name = txt(b, "name");
+      out.id = txt(b, "name");
+      out.name = out.id;
       out.time = txt(b, "time");
       out.fill = real(b, "fill");
       out.low = flag(b, "low");
@@ -1939,6 +1941,8 @@ struct Mapper {
     c.depth = whole(j, "depth");
     c.title = txt(j, "title");
     c.category = txt(j, "category");
+    // By the category's English, which is what the logic words; a translation is laid over what is shown, not over this.
+    c.kind = named(text(j, "category"), {"Other", "Delivery", "Effect", "Action", "Condition"}, view::BlockKind::Other);
     c.partial = flag(j, "partial");
     c.partialTip = txt(j, "partialTip");
     c.summary = txt(j, "summary");

@@ -4,8 +4,8 @@
 // as JSON into the seam's structs (seamFrame), and is the place where every exception is caught: the engine's
 // modules are built without exceptions and must never see one.
 //
-// The sound outside the match (the menu's music, the previews, the loading screen's music) is laid into the frame
-// here, after the logic built it (seamSound.h).
+// The language's row among the settings (session/language.h) and the sound outside the match (the menu's music, the
+// previews, the loading screen's music; seamSound.h) are laid into the frame here, after the logic built it.
 //
 // The client is a function of what it is handed: its clock is the sum of the seconds given to advance(), and that
 // clock is what base::nowMs() answers while it runs. With ClientConfig::replayFile set, the socket and the player
@@ -13,6 +13,7 @@
 #include <cstdlib>
 #include <exception>
 #include <memory>
+#include <optional>
 #include <string>
 #include <variant>
 #include <vector>
@@ -23,7 +24,9 @@
 #include "client/seam/seamIntent.h"
 #include "client/seam/seamSound.h"
 #include "client/session/client.h"
+#include "client/session/language.h"
 #include "client/view/client.h"
+#include "client/words/say.h"
 
 namespace cl::client {
 
@@ -66,8 +69,9 @@ void setContentDirectory(const std::string& directory) {
 
 class SeamClient : public view::Client {
  public:
-  explicit SeamClient(const view::ClientConfig& config) {
+  explicit SeamClient(const view::ClientConfig& config) : words_(config.words) {
     try {
+      useWords(words_);
       setContentDirectory(config.contentDir);
       base::Ref<Transport> transport = createNetTransport();
       if (!config.replayFile.empty()) {
@@ -78,6 +82,7 @@ class SeamClient : public view::Client {
         tapeSeconds_ = header["frameSeconds"].asNumber();
       }
       const base::Ref<Store> store = config.replayFile.empty() ? createFileStore(config.userDir) : createMemoryStore();
+      language_.emplace(store, words_);
       base::setClock([] { return 0.0; });
       const auto lan = base::make<LanOptions>({.serverProgram = config.lanServer,
                                                .logDir = config.lanLogDir.empty() ? config.userDir : config.lanLogDir,
@@ -109,10 +114,12 @@ class SeamClient : public view::Client {
       }
       now_ += step * 1000;
       base::setClock([at = now_] { return at; });
+      useWords(words_);
       const base::Record<base::Json> frame = (*client_)->advance(step);
       (*client_)->takeSent();
       sound_.frame(frame, *(*client_)->session->desk->settings(), now_,
                    [this](const view::Intent& report) { (*client_)->send(intentJson(report).asObject()); });
+      language_->frame(frame, static_cast<bool>((*client_)->session->match));
       return seam_.fill(base::Json(frame), (*client_)->session->match, now_);
     } catch (const std::exception& e) {
       failed(e.what());
@@ -130,6 +137,7 @@ class SeamClient : public view::Client {
                         std::holds_alternative<view::VoiceDropped>(intent);
     if (tape_.has() && !report) return;
     try {
+      if (language_->intent(intent)) return;
       if (sound_.intent(intent, *(*client_)->session->desk->settings(), now_)) return;
       (*client_)->send(intentJson(intent).asObject());
     } catch (const std::exception& e) {
@@ -145,6 +153,8 @@ class SeamClient : public view::Client {
     base::consoleError(base::cat("cyberlane client: ", what));
   }
 
+  std::shared_ptr<view::Words> words_;
+  std::optional<LanguageChoice> language_;
   base::Opt<base::Ref<HeadlessClient>> client_ = base::none;
   base::Opt<base::Ref<TapeTransport>> tape_ = base::none;
   base::Array<std::string> tapeLines_;

@@ -3,6 +3,7 @@
 #pragma once
 
 #include "CoreMinimal.h"
+#include "CyberlaneWords.h"
 #include "client/view/types.h"
 
 #include <string>
@@ -24,9 +25,12 @@ inline FText Text(cl::view::Text Utf8) {
 inline float LineHeight(float Css = 1.4f, bool bMono = false) {
   return Css / (bMono ? 1.32f : 1.21f);
 }
-/** The upper case of a text (`text-transform: uppercase`). */
+/** The upper case of a text (`text-transform: uppercase`), as the language shown writes it. */
 inline FText Upper(const FText& In) {
-  return In.ToUpper();
+  return CyberlaneWords::Upper(In);
+}
+inline FString Upper(const FString& In) {
+  return CyberlaneWords::Upper(In);
 }
 
 /**

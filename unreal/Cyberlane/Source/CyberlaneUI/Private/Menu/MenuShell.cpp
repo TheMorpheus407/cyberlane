@@ -198,12 +198,18 @@ public:
     const cl::view::Frame& Frame = *Now.Frame;
     const bool bRoom = Frame.screen == cl::view::Screen::Room;
     if (!bPlaced || bRoom != bInRoom) {
+      // Built anew in another language with a panel open: it stands open again, without coming in from the edge.
+      const int32 Again = bPlaced ? INDEX_NONE : Find(Context->MenuEntry);
       bPlaced = true;
       bInRoom = bRoom;
       // A panel open on the way between home and room closes; a room that arrives is seen from its top.
       if (Drawer->IsOpen()) Drawer->Close();
       Pages->SetActiveWidgetIndex(bRoom ? 1 : 0);
       if (bRoom) Page->ScrollToTop();
+      if (Again != INDEX_NONE) {
+        Open(Again);
+        Drawer->SkipSlide();
+      }
     }
     if (Now.Viewport != SizedFor) {
       SizedFor = Now.Viewport;
@@ -227,6 +233,7 @@ public:
       UpdateHub(Now);
     }
     Drawer->Update(Now);
+    Context->MenuEntry = Drawer->IsOpen() && Opened != INDEX_NONE ? Entries[Opened].Id : FName();
   }
 
 private:
@@ -235,8 +242,8 @@ private:
     Alert.SetVisibility(Error.empty() ? EVisibility::Collapsed : EVisibility::HitTestInvisible);
   }
 
-  int32 Find(const TCHAR* Id) const {
-    return Entries.IndexOfByPredicate([Id](const FCyberlaneMenuTile& Entry) { return Entry.Id == FName(Id); });
+  int32 Find(FName Id) const {
+    return Id.IsNone() ? INDEX_NONE : Entries.IndexOfByPredicate([Id](const FCyberlaneMenuTile& Entry) { return Entry.Id == Id; });
   }
 
   void Open(int32 Index) {

@@ -63,10 +63,10 @@ inline const cl::view::Structure* FindStructure(const cl::view::Frame& Frame, cl
   return nullptr;
 }
 
-/** Whether a unit holds a camp buff ("BITE", "ESCORT", "OVERCLOCK"). */
+/** Whether a unit holds a camp buff, by its id ("BITE", "ESCORT", "OVERCLOCK"). */
 inline bool HasBuff(const cl::view::Entity& Unit, cl::view::Text Buff) {
   for (const cl::view::CampBuff& B : Unit.buffs) {
-    if (B.name == Buff) return true;
+    if (B.id == Buff) return true;
   }
   return false;
 }

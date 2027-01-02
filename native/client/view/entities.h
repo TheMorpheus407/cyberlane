@@ -73,7 +73,8 @@ struct Status {
 
 /** A camp buff an Operative holds or a pickup carries (BuffView): ESCORT, BITE or OVERCLOCK. */
 struct CampBuff {
-  Text name;
+  Text id;    // "ESCORT", "BITE", "OVERCLOCK" in every language: what the icon, the colour and the effects go by
+  Text name;  // what is shown
   Seconds endsAt = 0;
   float left = 1.f;  // share of its time that is left, 0..1
 };

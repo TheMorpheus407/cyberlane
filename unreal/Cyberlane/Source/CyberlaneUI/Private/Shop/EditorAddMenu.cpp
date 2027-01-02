@@ -85,10 +85,9 @@ void SEditorAddMenu::Set(cl::view::List<cl::view::BlockChoice> Accepts) {
       Category = Choice.category;
       List->AddSlot().AutoHeight().Padding(6.f, 6.f, 6.f, 2.f)[
           SNew(STextBlock)
-              .Text(CyberlaneUiText::Text(Choice.category))
+              .Text(CyberlaneUiText::Upper(CyberlaneUiText::Text(Choice.category)))
               .Font(EditorParts::SmallLabelFont(Style))
-              .ColorAndOpacity(Style.CInk3)
-              .TransformPolicy(ETextTransformPolicy::ToUpper)];
+              .ColorAndOpacity(Style.CInk3)];
     }
     const int32 Index = Items.Num();
     TSharedPtr<EditorAddMenu::SItem> Item;

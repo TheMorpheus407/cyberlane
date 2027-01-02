@@ -4,6 +4,7 @@
 
 #include "Common/KeyMap.h"
 #include "Common/STooltip.h"
+#include "Common/UiText.h"
 #include "HudDialog.h"
 
 namespace Scoreboard {
@@ -128,7 +129,7 @@ void FCyberlaneScoreTables::Take(const FCyberlaneUiContext& Context, float Width
       Row.Name.Set(From.name);
       if (Row.Figure.Set(From.figure)) {
         Row.Face = CyberlanePortrait::Find(From.figure);
-        Row.FigureName = (*Row.Figure).ToUpper();
+        Row.FigureName = CyberlaneUiText::Upper(*Row.Figure);
       }
       const int32 Values[ScoreColumns] = {From.kills, From.deaths, From.assists, From.lastHits};
       for (int32 Index = 0; Index < ScoreColumns; ++Index) {

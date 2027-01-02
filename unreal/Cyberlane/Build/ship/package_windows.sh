@@ -187,12 +187,13 @@ step_content() {
   # The same tree, or two commits between which nothing changed that the asset scripts read (the images, the game's
   # content, the layout code, the scripts themselves, and of this directory env.sh and package.sh, which name the
   # dumped maps and models and the asset steps, and the bridges; not the other delivery scripts or the checks).
+  # content/locales is not read by them either: the texts travel with content/ below (step send).
   # A file of this directory that is in neither list counts as read: a new one costs an import, never stale assets.
   local not_read=(package_windows.sh ship.sh prove.sh connect.sh still_check.py licenses.py ue-clang.cmake LIESMICH.txt launcher windows)
   not_read=("${not_read[@]/#/:!unreal/Cyberlane/Build/ship/}")
   if [ -n "$theirs" ] && [ "$theirs" != "$ours" ] && git -C "$CALLER_REPO" rev-parse -q --verify "$theirs^{commit}" >/dev/null 2>&1 \
      && git -C "$CALLER_REPO" rev-parse -q --verify "$ours^{commit}" >/dev/null 2>&1 \
-     && git -C "$CALLER_REPO" diff --quiet "$theirs" "$ours" -- art content packages unreal/Cyberlane/Build unreal/Cyberlane/Content "${not_read[@]}" ':!unreal/Cyberlane/Build/checks'; then
+     && git -C "$CALLER_REPO" diff --quiet "$theirs" "$ours" -- art content packages unreal/Cyberlane/Build unreal/Cyberlane/Content "${not_read[@]}" ':!unreal/Cyberlane/Build/checks' ':!content/locales'; then
     echo "content: nothing the asset scripts read differs between the Linux delivery (${theirs:0:8}) and this tree (${ours:0:8})"
     theirs=$ours
   fi

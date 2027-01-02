@@ -52,7 +52,7 @@ FMargin KindPadding(const FCyberlaneUiStyle& S, ECyberlanePanelKind Kind) {
 
 TSharedRef<STextBlock> Label(const FCyberlaneUiContext& Context, const FText& Text) {
   const FCyberlaneUiStyle& S = *Context.Style;
-  return SNew(STextBlock).Font(S.Label()).ColorAndOpacity(S.CInk3).Text(Text.ToUpper());
+  return SNew(STextBlock).Font(S.Label()).ColorAndOpacity(S.CInk3).Text(CyberlaneUiText::Upper(Text));
 }
 
 TSharedRef<STextBlock> Small(const FCyberlaneUiContext& Context, const FText& Text) {
@@ -142,12 +142,12 @@ void SCyberlanePanelHead::Construct(const FArguments& InArgs) {
                  SHorizontalBox::Slot().AutoWidth().VAlign(VAlign_Center)[SAssignNew(Title, STextBlock)
                                                                               .Font(S.Text(S.TMicro, CyberlanePanel::LabelWeight, S.TrackLabel))
                                                                               .ColorAndOpacity(S.CInk2)
-                                                                              .Text(InArgs._Text.ToUpper())] +
+                                                                              .Text(CyberlaneUiText::Upper(InArgs._Text))] +
                  SHorizontalBox::Slot().FillWidth(1.f).HAlign(InArgs._ContentAlign).VAlign(VAlign_Center).Padding(FMargin(S.S2, 0.f, 0.f, 0.f))[InArgs._Content.Widget]]];
 }
 
 void SCyberlanePanelHead::SetText(const FText& InText) {
-  const FText Upper = InText.ToUpper();
+  const FText Upper = CyberlaneUiText::Upper(InText);
   if (!Title->GetText().EqualTo(Upper)) {
     Title->SetText(Upper);
   }
